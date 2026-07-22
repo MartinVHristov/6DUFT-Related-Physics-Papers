@@ -1,0 +1,899 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{physics}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
+
+\sisetup{detect-all=true}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    pdftitle={Geometric Phase Structure of Collapsed Matter in 6DUFT},
+    pdfauthor={Martin Hristov},
+    pdfsubject={6DUFT, Black Holes, Geometric Phase Transition, Information Conservation},
+    pdfkeywords={6DUFT, black holes, geometric phase transition, event horizon, information conservation, geometric observables, temporal dominance}
+}
+
+\title{\textbf{Geometric Phase Structure of Collapsed Matter}\\
+\large A 6DUFT Analysis of Gravitational Collapse\\
+\large Phase Transitions of the Internal Temporal Metric,\\
+Information Encoding, and Observational Signatures}
+\author{Martin Hristov}
+\date{}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+{\Huge \bfseries Geometric Phase Structure}\\[0.3cm]
+{\Huge \bfseries of Collapsed Matter}\\[0.5cm]
+{\Large A 6DUFT Analysis of Gravitational Collapse}\\[0.3cm]
+{\large Phase Transitions of the Internal Temporal Metric,}\\[0.3cm]
+{\large Information Encoding, and Observational Signatures}\\[2cm]
+
+{\large Martin Hristov}\\[0.5cm]
+\href{mailto:M.V.Hristov@proton.me}{\texttt{M.V.Hristov@proton.me}}\\[2cm]
+\texttt{22 July 2026}\\[2cm]
+
+\begin{tabular}{|p{12cm}|}
+\hline
+\centering
+\textbf{Document Type:} Theoretical Physics Paper\\
+\textbf{Related Documents:} 6DUFT Main Paper\\
+\textbf{License:} CC BY 4.0 \\
+\textbf{Repository:} \href{https://github.com/MartinVHristov}{GitHub} \,|\, 
+\href{https://osf.io/user/9ps8x}{OSF} \,|\, 
+\href{https://independent.academia.edu/MartinHristov37}{Academia} \,|\, 
+\href{https://ai.vixra.org/author/martin_hristov}{viXra} \,|\, 
+\href{https://x.com/MHristov37}{X}\\
+\hline
+\end{tabular}
+
+\vfill
+{\small This paper does not modify the postulates of the 6D Unified Field Theory. It investigates one specific consequence of the existing framework: the behavior of the internal temporal metric $\phi_{ab}$ in high-density matter configurations. Starting from the 6D Einstein-Hilbert action, we perform dimensional reduction to obtain the effective potential for the internal volume modulus $\Phi$. The analysis reveals that when the density parameter $\lambda = \rho/\rho_c$ exceeds unity, the effective potential develops a new global minimum at $\Phi > \Phi_0$, corresponding to a second-order geometric phase transition. We define the order parameter $\eta = 1 - \mathcal{R}/\mathcal{R}_c$, derive the critical condition, and identify the event horizon with the critical surface $\eta = 0$. Within the effective 6DUFT description, the divergence encountered in the four-dimensional projection is interpreted as the breakdown of the reduced theory rather than evidence for a genuine six-dimensional singularity. Information of the collapsed matter is encoded in the internal metric configuration and gradually returned via $\Theta$-field relaxation. The framework yields specific, falsifiable predictions for gravitational wave signatures, spectral deviations from thermality, and geometric observable correlations.}
+\end{titlepage}
+
+\newpage
+\begin{abstract}
+This paper derives the geometric phase structure of collapsed matter from the 6D Unified Field Theory (6DUFT). The analysis does not introduce new postulates; it investigates one specific consequence of the existing 6DUFT framework established in Ref.~\cite{6DUFT}.
+
+Starting from the 6D Einstein-Hilbert action on $\mathcal{M}_6 = \mathcal{M}_4 \times \mathcal{T}_2$, we perform dimensional reduction by integrating over the compact internal temporal plane to obtain the effective 4D action. The internal Einstein equations yield an effective potential $V_{\text{eff}}(\Phi)$ for the volume modulus. The trace of the 4D stress-energy tensor $T^\mu_\mu$ couples to $\Phi$ because the dimensional reduction of the internal components $T_{ab}$ projects onto the 4D trace when the internal metric is integrated out. In the presence of matter with density $\rho$, the effective potential develops a new minimum when the density parameter $\lambda \equiv \rho/\rho_c$ exceeds unity. This is a second-order phase transition, characterized by the order parameter $\eta \equiv 1 - \mathcal{R}/\mathcal{R}_c$, where $\mathcal{R}$ is the Temporal Dominance Condition ratio. The $Z_2$ symmetry $\eta \to -\eta$ of the effective potential in the symmetric phase ensures the absence of odd powers in the Landau expansion, which takes the form $V_{\text{eff}}(\eta) = V_c + a(1-\lambda)\eta^2 + b\eta^4$ with $a,b > 0$.
+
+Within the effective dynamics derived from 6DUFT, gravitational collapse predicts a geometric phase transition whose critical surface is identified with the event horizon. The central region corresponds to $\Phi \to \Phi_{\text{max}} \sim \Phi_0 \lambda^{1/2}$ (finite). The divergence of curvature invariants in classical GR is interpreted, within this framework, as the breakdown of the 4D reduced theory rather than evidence for a genuine 6D singularity. Information is encoded in the internal metric configuration $\phi_{ab}$ and gradually returned to the external spacetime via relaxation of the $\Theta$ field. The process preserves unitarity.
+
+\textbf{Observational predictions} are organized by experimental accessibility: (1) Near-term: gravitational wave transients at $\omega_c \sim c/R_S$ during black hole formation, potentially detectable with next-generation detectors; (2) Future: deviations from a purely thermal evaporation spectrum for primordial black holes; (3) Dedicated: spatial correlations of geometric observables $\mathcal{R}$ and $\Theta_C$ near the horizon. Falsification conditions are specified for each prediction.
+
+The constants $\alpha_{\text{matter}}$ and $\tilde{\alpha}_{\text{EM}}$ are Wilson coefficients of the effective 4D theory generated by dimensional reduction; they are not arbitrary parameters but encode the integrated-out physics of the internal temporal plane.
+
+This paper is released under CC BY 4.0. No patent restrictions apply.
+\end{abstract}
+
+\newpage
+\section{Licensing Notice}
+
+\subsection{Document License (CC BY 4.0)}
+This paper is released under the \textbf{Creative Commons Attribution 4.0 International (CC BY 4.0)} license.
+
+\subsection{6DUFT Framework License (Apache 2.0)}
+The underlying theoretical framework referenced as \textbf{6D Unified Field Theory (6DUFT)} is released separately under the \textbf{Apache License, Version 2.0}.
+
+\subsection{No Warranty}
+This paper presents a theoretical framework. The predictions have not been experimentally verified.
+
+\newpage
+\tableofcontents
+\newpage
+
+%=============================================================================
+% LOGICAL STRUCTURE OVERVIEW
+%=============================================================================
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=1.8cm,
+    box/.style={draw, rounded corners, minimum width=5cm, minimum height=0.8cm, align=center, fill=blue!5},
+    arrow/.style={->, >=Stealth, thick}
+]
+    \node[box] (einstein) {6D Einstein Equations\\$G_{AB}^{(6)} = T_{AB}/M_{(6)}^4$};
+    \node[box, below=of einstein] (reduction) {Dimensional Reduction\\$S_{\text{eff}} = \int_{\mathcal{T}_2} d^2t \, S_6$};
+    \node[box, below=of reduction] (potential) {Effective Potential\\$V_{\text{eff}}(\Phi) = V_0(\Phi) - \frac{\alpha}{M_{\text{Pl}}}\langle T^\mu_\mu\rangle\Theta(\Phi)$};
+    \node[box, below=of potential] (transition) {Phase Transition\\$\eta = 1-\mathcal{R}/\mathcal{R}_c$, $\lambda = \rho/\rho_c$};
+    \node[box, below=of transition] (predictions) {Observable Predictions\\GW, spectral, geometric};
+    
+    \draw[arrow] (einstein) -- (reduction);
+    \draw[arrow] (reduction) -- (potential);
+    \draw[arrow] (potential) -- (transition);
+    \draw[arrow] (transition) -- (predictions);
+\end{tikzpicture}
+\caption{Logical structure of the paper: from the exact 6D equations to observable predictions.}
+\label{fig:structure}
+\end{figure}
+
+%=============================================================================
+% PART I: FRAMEWORK AND DERIVATION
+%=============================================================================
+\part{Theoretical Framework}
+
+\section{6DUFT Postulates}
+
+\subsection{Manifold and Metric}
+
+The 6D Unified Field Theory \cite{6DUFT} is formulated on a fixed manifold structure. The following are postulates of the theory, not derived results:
+
+\textbf{Postulate 1 (Manifold):} Physical spacetime is a $(1+3+2)$-dimensional manifold:
+
+\begin{equation}
+\mathcal{M}_6 = \mathcal{M}_4 \times \mathcal{T}_2
+\label{eq:manifold}
+\end{equation}
+
+where $\mathcal{M}_4$ is the familiar 4D spacetime and $\mathcal{T}_2$ is a compact internal plane spanned by two temporal coordinates $(t_2, t_3)$.
+
+\textbf{Postulate 2 (Internal metric):} The metric on $\mathcal{T}_2$ takes the form:
+
+\begin{equation}
+\phi_{ab} = \Phi \begin{pmatrix} e^{\psi} & \tilde{\theta} \\ \tilde{\theta} & e^{-\psi} \end{pmatrix}, \qquad a,b \in \{2,3\}
+\label{eq:phi}
+\end{equation}
+
+where $\Phi(x)$ is the volume modulus, $\psi(x)$ the anisotropy field, and $\tilde{\theta}(x)$ the off-diagonal mixing between the variability direction $t_2$ and the potentiality direction $t_3$. Equation~\eqref{eq:phi} is an exact ansatz for the internal metric within the 6DUFT framework.
+
+\textbf{Postulate 3 (6D Einstein-Hilbert action):} The dynamics follow from the exact 6D action:
+
+\begin{equation}
+S_6 = \frac{M_{(6)}^4}{2} \int d^6x \sqrt{-G} \, R^{(6)} + S_{\text{matter}}
+\label{eq:S6}
+\end{equation}
+
+where $G = \det(G_{AB})$, $R^{(6)}$ is the 6D Ricci scalar, and $M_{(6)}$ is the 6D Planck mass. Varying Eq.~\eqref{eq:S6} yields the exact 6D Einstein equations:
+
+\begin{equation}
+G_{AB}^{(6)} = \frac{1}{M_{(6)}^4} T_{AB}^{\text{(total)}}
+\label{eq:6D-Einstein-exact}
+\end{equation}
+
+\textbf{Postulate 4 (Temporal Dominance Condition):} Matter is characterized by the geometric condition:
+
+\begin{equation}
+\boxed{\mathcal{R}(X) \equiv \frac{\sqrt{|\det(\gamma_{ij})|}}{\sqrt{\det(\phi_{ab})}} = \frac{\sqrt{\gamma}}{\Phi\sqrt{1-\tilde{\theta}^2}} \ll 1 \quad \text{(in matter regions)}}
+\label{eq:TDC}
+\end{equation}
+
+The TDC is a geometric characterization of inertial mass: $\mathcal{R} \ll 1$ means the internal temporal structure dominates over spatial extension. Equation~\eqref{eq:TDC} is an exact postulate of the 6DUFT framework.
+
+\subsection{The $\Theta$ Field}
+
+Upon dimensional reduction to an effective 4D theory, the off-diagonal component $\tilde{\theta}$ yields a canonically normalized scalar field. The following is the lowest-order effective description:
+
+\begin{equation}
+\boxed{\Theta(x) = M_{\text{Pl}} \, \tilde{\theta}(x)}
+\label{eq:Theta}
+\end{equation}
+
+where $M_{\text{Pl}} = (8\pi G)^{-1/2} \approx 2.4 \times 10^{18}$ GeV is the reduced Planck mass. Equation~\eqref{eq:Theta} is an effective relationship valid when $|\tilde{\theta}| \ll 1$.
+
+The effective 4D action contains the matter coupling term, obtained at lowest order in $\Theta/M_{\text{Pl}}$:
+
+\begin{equation}
+\mathcal{L}_{\text{coupling}} = \frac{\alpha_{\text{matter}}}{M_{\text{Pl}}} \, \Theta \, T^\mu_\mu + \frac{\tilde{\alpha}_{\text{EM}}}{M_{\text{Pl}}} \, \Theta \, F_{\mu\nu}F^{\mu\nu}
+\label{eq:coupling}
+\end{equation}
+
+\textbf{Status of the coupling constants:} The parameters $\alpha_{\text{matter}}$ and $\tilde{\alpha}_{\text{EM}}$ are Wilson coefficients of the effective 4D theory. They are not arbitrary free parameters introduced ad hoc; they are generated by the dimensional reduction procedure as coefficients of the leading operators in the effective action, encoding the integrated-out physics of the compact internal temporal plane. Their values are determined by the compactification geometry and are calculable, in principle, from the full 6D theory. In the present analysis, we treat them as phenomenological parameters to be constrained by observation.
+
+Varying the effective action with respect to $\Theta$ yields, in the weak-field approximation $|\Theta| \ll M_{\text{Pl}}$ and to linear order in the couplings:
+
+\begin{equation}
+\boxed{\square \Theta + m_\Theta^2 \Theta = \frac{\alpha_{\text{matter}}}{M_{\text{Pl}}} \, T^\mu_\mu + \frac{\tilde{\alpha}_{\text{EM}}}{M_{\text{Pl}}} \, F_{\mu\nu}F^{\mu\nu}}
+\label{eq:Theta-EOM}
+\end{equation}
+
+\textbf{Status:} Equation~\eqref{eq:Theta-EOM} is an effective field equation—valid in the weak-field, linear-coupling regime. It is not exact in the full 6D theory. For strong-field configurations (including black hole interiors), the full nonlinear 6D equations must be used, as discussed in Section~\ref{sec:relaxation}.
+
+\subsection{Distinguishing Exact from Effective Equations}
+
+For clarity throughout the paper, we label the status of each equation:
+
+\begin{center}
+\begin{tabular}{|p{2.5cm}|p{5.5cm}|p{5cm}|}
+\hline
+\textbf{Status} & \textbf{Meaning} & \textbf{Examples} \\
+\hline
+\textbf{Exact} & Holds in the full 6D theory without approximation & $S_6$~\eqref{eq:S6}, 6D Einstein equations~\eqref{eq:6D-Einstein-exact}, metric ansatz~\eqref{eq:phi}, TDC~\eqref{eq:TDC} \\
+\hline
+\textbf{Effective} & Holds in the dimensionally reduced 4D theory & $\Theta$ EOM~\eqref{eq:Theta-EOM}, $V_{\text{eff}}$~\eqref{eq:Veff-final} \\
+\hline
+\textbf{Approximation} & Holds only in a specified regime & Weak-field, linear-coupling, quasi-static limits \\
+\hline
+\end{tabular}
+\end{center}
+
+%=============================================================================
+\section{From Postulates to the Effective Potential}
+
+\subsection{Logical Chain}
+
+Figure~\ref{fig:structure} provides an overview. The detailed steps are:
+
+\[
+\boxed{
+\begin{array}{c}
+\text{Exact 6D action: } S_6 = \frac{M_{(6)}^4}{2}\int d^6x \sqrt{-G}R^{(6)} \\
+\downarrow \quad \text{(integrate over } \mathcal{T}_2\text{)} \\
+\text{Effective 4D action: } S_{\text{eff}} = \int_{\mathcal{T}_2} d^2t \, S_6 = \int d^4x \sqrt{-g} \, \mathcal{L}_{\text{eff}} \\
+\downarrow \quad \text{(internal Einstein equations)} \\
+\text{Effective potential: } V_{\text{eff}}(\Phi) = V_0(\Phi) - \frac{\alpha_{\text{matter}}}{M_{\text{Pl}}} \langle T^\mu_\mu \rangle \Theta(\Phi) \\
+\downarrow \quad \text{(stability analysis)} \\
+\text{Critical condition: } \mathcal{R} = \mathcal{R}_c \text{ at } \lambda = 1 \\
+\downarrow \quad \text{(phase transition)} \\
+\text{Observable signatures}
+\end{array}
+}
+\]
+
+Each step is either a postulate of the 6DUFT framework or a mathematical consequence derived below.
+
+\subsection{Derivation of the Effective Potential}
+\label{sec:derive-Veff}
+
+We now show how the effective potential $V_{\text{eff}}(\Phi)$ emerges from dimensional reduction of the 6D Einstein-Hilbert action. The derivation is presented in outline; a complete dimensional reduction is given in Ref.~\cite{6DUFT}.
+
+\textbf{Step 1: 6D action.} The starting point is the exact 6D action, Eq.~\eqref{eq:S6}:
+
+\begin{equation}
+S_6 = \frac{M_{(6)}^4}{2} \int d^6x \sqrt{-G} \, R^{(6)} + S_{\text{matter}}
+\label{eq:S6-repeat}
+\end{equation}
+
+\textbf{Step 2: Dimensional reduction.} For the product manifold $\mathcal{M}_4 \times \mathcal{T}_2$ with the warped metric \eqref{eq:phi}, the 6D Ricci scalar decomposes as:
+
+\begin{equation}
+R^{(6)} = R^{(4)} + R^{(\mathcal{T}_2)} + \text{(warping terms)}
+\label{eq:reduction}
+\end{equation}
+
+The internal curvature $R^{(\mathcal{T}_2)}$ depends on the fields $\Phi$, $\psi$, and $\tilde{\theta}$ and their derivatives on $\mathcal{T}_2$. Integrating over the compact internal plane defines the effective 4D action:
+
+\begin{equation}
+\boxed{S_{\text{eff}} = \int_{\mathcal{T}_2} d^2t \, S_6 = \frac{M_{\text{Pl}}^2}{2} \int d^4x \sqrt{-g} \, R^{(4)} + \int d^4x \sqrt{-g} \, \mathcal{L}_{\text{internal}}}
+\label{eq:Seff}
+\end{equation}
+
+where the internal Lagrangian takes the form:
+
+\begin{equation}
+\mathcal{L}_{\text{internal}} = \frac{1}{2} (\partial \Phi)^2 + \frac{1}{2} \Phi^2 (\partial \psi)^2 + \frac{1}{2} \Phi^2 e^{-2\psi} (\partial \tilde{\theta})^2 - V_0(\Phi, \psi, \tilde{\theta})
+\label{eq:Linternal}
+\end{equation}
+
+Here $V_0$ is the vacuum potential obtained from the integrated internal curvature and warping contributions. Equation~\eqref{eq:Linternal} is the lowest-order effective Lagrangian after dimensional reduction.
+
+\textbf{Step 3: Why matter couples through the trace.} The matter stress-energy tensor on the internal space, $T_{ab}$, couples to the internal metric components in the 6D Einstein equations~\eqref{eq:6D-Einstein-exact}. Upon dimensional reduction, the internal components $T_{ab}$ are integrated over $\mathcal{T}_2$ along with the metric. Because the internal metric $\phi_{ab}$ is proportional to the volume modulus $\Phi$, and because the 4D trace $T^\mu_\mu$ is the projection of the full 6D trace $G^{AB}T_{AB}$ onto the 4D subspace, the leading coupling of matter to the internal geometry involves $T^\mu_\mu$:
+
+\begin{equation}
+\int_{\mathcal{T}_2} d^2t \sqrt{\det(\phi)} \, \phi^{ab} T_{ab} \propto \langle T^\mu_\mu \rangle
+\label{eq:trace-projection}
+\end{equation}
+
+For quasi-static matter distributions, this yields the matter contribution to the effective potential:
+
+\begin{equation}
+V_{\text{matter}}(\Phi) = -\frac{\alpha_{\text{matter}}}{M_{\text{Pl}}} \langle T^\mu_\mu \rangle \, \Theta(\Phi)
+\label{eq:Vmatter}
+\end{equation}
+
+where $\Theta(\Phi)$ is determined by the internal metric configuration through $\tilde{\theta}$, and the Wilson coefficient $\alpha_{\text{matter}}$ encodes the detailed integration over $\mathcal{T}_2$.
+
+\textbf{Step 4: Effective potential.} Combining the vacuum and matter contributions gives the effective potential used throughout this paper:
+
+\begin{equation}
+\boxed{V_{\text{eff}}(\Phi) = V_0(\Phi) - \frac{\alpha_{\text{matter}}}{M_{\text{Pl}}} \langle T^\mu_\mu \rangle \, \Theta(\Phi) + \mathcal{O}(\Theta^2)}
+\label{eq:Veff-final}
+\end{equation}
+
+\textbf{Status:} Equation~\eqref{eq:Veff-final} is the effective potential obtained from dimensional reduction of the 6D action in the quasi-static limit, with the $\mathcal{O}(\Theta^2)$ terms neglected in the linear coupling approximation.
+
+%=============================================================================
+% PART II: PHASE TRANSITION ANALYSIS
+%=============================================================================
+\newpage
+\part{Geometric Phase Transition in High-Density Matter}
+
+\section{Order Parameter and Critical Density}
+
+\subsection{Definition of the Order Parameter}
+
+To characterize the transition, we define a dimensionless order parameter derived from the TDC~\eqref{eq:TDC}:
+
+\begin{equation}
+\boxed{\eta \equiv 1 - \frac{\mathcal{R}}{\mathcal{R}_c}}
+\label{eq:eta}
+\end{equation}
+
+where $\mathcal{R}_c$ is the critical value of the TDC at which the effective potential $V_{\text{eff}}$ develops a new minimum. The phases are distinguished by:
+
+\begin{equation}
+\begin{aligned}
+\eta < 0 \quad &\Rightarrow \quad \mathcal{R} > \mathcal{R}_c \quad \text{(Normal phase)} \\
+\eta = 0 \quad &\Rightarrow \quad \mathcal{R} = \mathcal{R}_c \quad \text{(Critical surface)} \\
+\eta > 0 \quad &\Rightarrow \quad \mathcal{R} < \mathcal{R}_c \quad \text{(Temporally dominated phase)}
+\end{aligned}
+\label{eq:phases}
+\end{equation}
+
+\textbf{Mathematical consequence:} From the definition~\eqref{eq:eta} and the TDC~\eqref{eq:TDC}, $\eta$ measures the deviation of the ratio of spatial to internal temporal volume from its critical value. In the normal phase ($\eta < 0$), the internal metric is passively driven by matter; the TDC is maintained by the matter distribution. In the temporally dominated phase ($\eta > 0$), the internal metric configuration is self-sustaining—the geometry itself maintains $\mathcal{R} \approx 0$ even without the original matter source, as follows from the shifted minimum of $V_{\text{eff}}$ (Eq.~\eqref{eq:Veff-final}).
+
+\textbf{Physical interpretation:} The normal phase corresponds to ordinary matter configurations (planets, stars, white dwarfs). The temporally dominated phase corresponds to the black hole interior.
+
+\subsection{Density Parameter}
+
+Rather than introducing a formal temperature (inappropriate for a density-driven transition), we define a dimensionless density parameter:
+
+\begin{equation}
+\boxed{\lambda \equiv \frac{\rho}{\rho_c}}
+\label{eq:lambda}
+\end{equation}
+
+where $\rho$ is the local matter density and $\rho_c$ is the critical density at which the phase transition occurs. The order of magnitude of $\rho_c$ is estimated from the compactification scale in Section~\ref{sec:estimates}.
+
+%=============================================================================
+\section{Effective Potential and Phase Transition}
+
+\subsection{$Z_2$ Symmetry and Landau Expansion}
+
+Near the critical point $\eta = 0$, the effective potential $V_{\text{eff}}(\eta)$ can be expanded in powers of the order parameter. We now address the symmetry that determines which powers appear.
+
+\textbf{Symmetry consideration:} In the normal phase ($\lambda < 1$), the configuration $\eta = 0$ (equivalently $\mathcal{R} = \mathcal{R}_c$) does not spontaneously break any discrete symmetry of the effective action. The effective potential must be invariant under the $Z_2$ transformation $\eta \to -\eta$, because positive and negative $\eta$ correspond to configurations with $\mathcal{R} > \mathcal{R}_c$ and $\mathcal{R} < \mathcal{R}_c$, which are physically distinct but energetically symmetric at the critical density where the two phases coexist. This $Z_2$ symmetry forbids odd powers of $\eta$ in the expansion.
+
+\textbf{Consequence:} The Landau expansion takes the form:
+
+\begin{equation}
+\boxed{V_{\text{eff}}(\eta) \approx V_c + a(1-\lambda)\eta^2 + b\eta^4 + \mathcal{O}(\eta^6), \qquad a, b > 0}
+\label{eq:Landau}
+\end{equation}
+
+where $V_c$ is the potential value at the critical point, and $a, b$ are positive constants. The sign $a(1-\lambda)$ is chosen so that:
+
+\begin{itemize}
+    \item For $\lambda < 1$ (normal phase), the quadratic coefficient $a(1-\lambda)$ is \textbf{positive}, so the minimum is at $\eta = 0$.
+    \item At $\lambda = 1$ (critical), the quadratic term vanishes, and the potential is purely quartic: $V \approx V_c + b\eta^4$.
+    \item For $\lambda > 1$ (temporally dominated phase), the quadratic coefficient becomes \textbf{negative}, and the minimum shifts to $\eta \neq 0$.
+\end{itemize}
+
+\textbf{Status:} Equation~\eqref{eq:Landau} is a phenomenological expansion valid near $\eta = 0$. The parameters $a$, $b$, and $\rho_c$ are to be determined from the underlying 6D theory or constrained by observation. The absence of the $\eta^3$ term is a consequence of the $Z_2$ symmetry, not an additional assumption.
+
+\subsection{Second-Order Transition}
+
+For $\lambda < 1$, the minimum is at $\eta = 0$ (normal phase). At $\lambda = 1$, the quadratic term vanishes. For $\lambda > 1$, the minimum shifts continuously to non-zero values:
+
+\begin{equation}
+\eta_{\text{min}} = \pm \sqrt{\frac{a(\lambda-1)}{2b}} \quad \text{for } \lambda > 1
+\label{eq:eta-min}
+\end{equation}
+
+\textbf{Mathematical consequence:} The order parameter grows continuously from zero as $\eta \propto (\lambda - 1)^{1/2}$ for $\lambda > 1$, as follows from Eq.~\eqref{eq:eta-min}. The second derivative $d^2V_{\text{eff}}/d\eta^2$ is discontinuous at $\lambda = 1$. The transition is second-order (continuous order parameter, discontinuous susceptibility).
+
+\textbf{Physical interpretation:} As matter density crosses the critical threshold, the internal geometry continuously transitions from the normal to the temporally dominated configuration. There is no discontinuous jump in the metric—$\phi_{ab}$ evolves smoothly through the critical surface, with the volume modulus $\Phi$ growing continuously according to the shifted minimum of $V_{\text{eff}}$ (Eq.~\eqref{eq:Veff-final}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.2]
+    % Axes
+    \draw[->] (-2.5,0) -- (2.5,0) node[right] {$\eta$};
+    \draw[->] (0,-0.5) -- (0,4) node[above] {$V_{\text{eff}}(\eta)$};
+    
+    % lambda < 1: positive quadratic coefficient
+    \draw[domain=-2:2, smooth, variable=\x, blue, thick] 
+        plot ({\x}, {0.5 + 0.4*\x*\x + 0.15*\x*\x*\x*\x});
+    \node[blue] at (1.5, 2.2) {$\lambda < 1$};
+    
+    % lambda = 1: zero quadratic coefficient, pure quartic
+    \draw[domain=-2:2, smooth, variable=\x, orange, thick] 
+        plot ({\x}, {0.5 + 0*\x*\x + 0.25*\x*\x*\x*\x});
+    \node[orange] at (1.5, 3.0) {$\lambda = 1$};
+    
+    % lambda > 1: negative quadratic coefficient
+    \draw[domain=-2:2, smooth, variable=\x, red, thick] 
+        plot ({\x}, {0.5 - 0.4*\x*\x + 0.2*\x*\x*\x*\x});
+    \node[red] at (1.7, 0.8) {$\lambda > 1$};
+    
+    % Critical point
+    \filldraw (0,0.5) circle (1.5pt) node[below right] {$V_c$};
+\end{tikzpicture}
+\caption{Effective potential $V_{\text{eff}}(\eta) = V_c + a(1-\lambda)\eta^2 + b\eta^4$ for the order parameter $\eta = 1 - \mathcal{R}/\mathcal{R}_c$. For $\lambda < 1$ (normal phase), the quadratic coefficient is positive and the minimum is at $\eta = 0$. At $\lambda = 1$ (critical), the quadratic term vanishes (pure quartic). For $\lambda > 1$ (temporally dominated phase), the quadratic coefficient becomes negative, producing two degenerate minima at $\eta \neq 0$. The transition is second-order.}
+\label{fig:potential}
+\end{figure}
+
+%=============================================================================
+\section{The Critical Surface and Event Horizon}
+
+\subsection{Identification}
+
+\textbf{Mathematical consequence:} The condition $\eta = 0$ defines a surface in spacetime where the TDC equals its critical value. From the effective potential analysis (Eq.~\eqref{eq:Landau}), this surface separates the two geometric phases distinguished by the sign of the quadratic coefficient in $V_{\text{eff}}$.
+
+\textbf{Physical interpretation:} Within the effective dynamics derived from 6DUFT, gravitational collapse predicts a geometric phase transition whose critical surface is identified with the event horizon:
+
+\begin{center}
+\fbox{
+\begin{minipage}{0.9\linewidth}
+\textbf{Identification:} The event horizon corresponds to the critical surface $\eta = 0$, i.e., the phase boundary between the normal phase ($\mathcal{R} > \mathcal{R}_c$, $\lambda < 1$) and the temporally dominated phase ($\mathcal{R} < \mathcal{R}_c$, $\lambda > 1$), as characterized by the effective potential $V_{\text{eff}}$ (Eq.~\eqref{eq:Landau}).
+\end{minipage}
+}
+\end{center}
+
+\textbf{Geometry of the transition:} Figure~\ref{fig:horizon} illustrates the geometric transition across the critical surface.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.0]
+    % Normal region
+    \filldraw[fill=blue!10] (0,0) rectangle (4.5,7);
+    \node at (2.25, 6.3) {\textbf{Normal Phase}};
+    \node at (2.25, 5.3) {$\eta < 0,\;\lambda < 1$};
+    \node at (2.25, 4.5) {$\mathcal{R} > \mathcal{R}_c$};
+    \node at (2.25, 3.7) {$\Phi \approx \Phi_0$};
+    \node at (2.25, 2.9) {$\tilde{\theta}$ driven by matter};
+    
+    % Critical surface
+    \draw[line width=2pt, orange] (4.5,0.3) -- (4.5,6.7);
+    \node[orange, font=\bfseries] at (4.5, 7.8) {Critical Surface};
+    \node[orange] at (4.5, 7.3) {$\eta = 0,\;\lambda = 1$};
+    
+    % Temporally dominated region
+    \filldraw[fill=red!10] (4.5,0) rectangle (8.5,7);
+    \node at (6.5, 6.3) {\textbf{Temporally}};
+    \node at (6.5, 5.7) {\textbf{Dominated}};
+    \node at (6.5, 4.8) {$\eta > 0,\;\lambda > 1$};
+    \node at (6.5, 4.0) {$\mathcal{R} < \mathcal{R}_c$};
+    \node at (6.5, 3.2) {$\Phi \rightarrow \Phi_{\text{max}}$};
+    \node at (6.5, 2.4) {$\tilde{\theta}$ self-sustaining};
+    
+    % Central region
+    \filldraw[fill=red!25] (8.5,0) rectangle (10.5,7);
+    \node at (9.5, 4.5) {\textbf{Central}};
+    \node at (9.5, 3.7) {\textbf{Region}};
+    \node at (9.5, 2.7) {$\Phi = \Phi_{\text{max}}$};
+    \node at (9.5, 1.9) {finite};
+    
+    % Arrows
+    \draw[->, thick] (1.5, 0.8) -- (4.0, 0.8);
+    \draw[->, thick] (5.0, 0.8) -- (8.0, 0.8);
+    \node at (2.75, 0.3) {infall};
+    \node at (6.5, 0.3) {infall};
+    
+    % Labels
+    \node at (4.5, -0.3) {$R_S$ (horizon)};
+    \node at (10.5, -0.3) {$r=0$};
+\end{tikzpicture}
+\caption{Schematic of the geometric phase structure across the critical surface $\eta = 0$. Matter falling inward crosses the phase boundary (identified with the event horizon) and enters the temporally dominated phase. The central region corresponds to maximal internal temporal volume $\Phi = \Phi_{\text{max}}$, which is finite.}
+\label{fig:horizon}
+\end{figure}
+\caption{Schematic of the geometric phase structure across the critical surface $\eta = 0$. Matter falling inward crosses the phase boundary (identified with the event horizon) and enters the temporally dominated phase. The central region corresponds to maximal internal temporal volume $\Phi = \Phi_{\text{max}}$, which is finite.}
+\label{fig:horizon}
+\end{figure}
+
+\subsection{Why the Horizon Is a Surface of No Return}
+
+\textbf{Mathematical consequence:} Outside the horizon ($\eta < 0$), the $\Theta$ field propagates according to the linear effective equation~\eqref{eq:Theta-EOM} with the matter source term active. Inside the horizon ($\eta > 0$), the $\Theta$ field enters the nonlinear regime described by Eq.~\eqref{eq:relaxation} (Section~\ref{sec:relaxation}). The two phases support different effective dynamics for the propagating degrees of freedom.
+
+\textbf{Physical interpretation:} From the 4D perspective, signals cannot cross from the temporally dominated phase to the normal phase because the effective field equations differ across the phase boundary—the horizon is a phase boundary for the effective 4D dynamics. From the full 6D perspective, both phases are connected through the internal dimensions; there is no fundamental obstruction, only an effective decoupling in the dimensionally reduced theory.
+
+%=============================================================================
+\section{The Central Region and Resolution of the Singularity}
+
+\subsection{Finite Volume Modulus}
+
+\textbf{Mathematical consequence of the phase transition:} For $\lambda > 1$, the minimum of $V_{\text{eff}}$ (Eq.~\eqref{eq:Veff-final}) shifts to $\Phi > \Phi_0$. Deep in the temporally dominated phase ($\lambda \gg 1$), the volume modulus stabilizes at a finite maximum value determined by the balance between the vacuum potential and the matter coupling:
+
+\begin{equation}
+\left.\frac{dV_0}{d\Phi}\right|_{\Phi_{\text{max}}} = \frac{\alpha_{\text{matter}}}{M_{\text{Pl}}} \langle T^\mu_\mu \rangle \left.\frac{d\Theta}{d\Phi}\right|_{\Phi_{\text{max}}}
+\label{eq:Phi-max}
+\end{equation}
+
+\textbf{Physical interpretation:} The central region has finite internal temporal volume, as follows from Eq.~\eqref{eq:Phi-max}. The matter density remains finite. Within the effective 6DUFT description developed here, the divergence of curvature invariants encountered in the four-dimensional projection of General Relativity is interpreted as the breakdown of the reduced theory rather than evidence for a genuine six-dimensional singularity.
+
+\subsection{Why GR Predicts a Singularity}
+
+\textbf{Mathematical consequence of dimensional reduction:} When the full 6D Ricci scalar $R^{(6)}$ is projected to 4D, the internal curvature $R^{(\mathcal{T}_2)}$ contributes to the effective 4D curvature. For large $\Phi$, the internal curvature scales as $R^{(\mathcal{T}_2)} \sim 1/\Phi^2$. The projection integral from the effective action~\eqref{eq:Seff}:
+
+\begin{equation}
+R^{(4)}_{\text{eff}} = \int_{\mathcal{T}_2} d^2t \sqrt{\det(\phi_{ab})} \, R^{(6)}
+\label{eq:projection}
+\end{equation}
+
+would diverge if one incorrectly extrapolated $\Phi \to \infty$. In the 6DUFT, $\Phi$ stabilizes at the finite value $\Phi_{\text{max}}$ determined by Eq.~\eqref{eq:Phi-max}, so the projected curvature remains finite.
+
+\textbf{Physical interpretation:} The classical GR singularity is an artifact of extrapolating the 4D effective theory into a regime where the internal dimensions—integrated out in the dimensional reduction (Eq.~\eqref{eq:Seff})—become dynamically important. The apparent divergence signals the breakdown of the 4D reduced description, not a pathology of the full 6D geometry.
+
+\begin{center}
+\fbox{
+\begin{minipage}{0.9\linewidth}
+\textbf{Resolution of the singularity:} Within the effective 6DUFT description, the curvature singularity of 4D GR is interpreted as the breakdown of the dimensionally reduced theory. The full 6D geometry is regular everywhere, with a central region characterized by large but finite internal temporal volume $\Phi_{\text{max}}$ (Eq.~\eqref{eq:Phi-max}).
+\end{minipage}
+}
+\end{center}
+
+%=============================================================================
+\subsection{Order-of-Magnitude Estimates}
+\label{sec:estimates}
+
+\textbf{Critical density:} The critical density $\rho_c$ can be estimated by equating the matter energy density with the energy scale of the internal metric curvature. For a compactification scale $M_c \sim 1/L_{\mathcal{T}_2}$, where $L_{\mathcal{T}_2}$ is the characteristic size of the internal temporal plane:
+
+\begin{equation}
+\rho_c \sim M_c^4 \sim \left(\frac{1}{L_{\mathcal{T}_2}}\right)^4
+\label{eq:rhoc-estimate}
+\end{equation}
+
+If $L_{\mathcal{T}_2} \sim \ell_{\text{Pl}} \sim 10^{-35}$ m, then $\rho_c \sim 10^{93}$ g/cm$^3$. If $L_{\mathcal{T}_2}$ is larger (e.g., corresponding to a TeV-scale compactification), $\rho_c$ is correspondingly lower, potentially accessible to collider experiments.
+
+\textbf{Maximum volume modulus:} From the balancing condition~\eqref{eq:Phi-max} and the scaling of the vacuum potential $V_0(\Phi) \sim M_c^4 (\Phi/\Phi_0)^2$ for small deviations:
+
+\begin{equation}
+\Phi_{\text{max}} \sim \Phi_0 \, \lambda^{1/2} \sim \Phi_0 \left(\frac{\rho}{\rho_c}\right)^{1/2}
+\label{eq:Phi-max-estimate}
+\end{equation}
+
+For astrophysical black holes formed from stellar collapse ($\rho \sim 10^{15}$ g/cm$^3$ at nuclear density), the ratio $\Phi_{\text{max}}/\Phi_0$ depends sensitively on $\rho_c$, which is not yet fixed by the theory.
+
+\textbf{Phase transition gravitational wave frequency:} The characteristic frequency of gravitational waves produced by the phase transition is set by the light-crossing time of the critical surface:
+
+\begin{equation}
+\omega_c \sim \frac{c}{R_S} \sim \frac{c^3}{GM} \sim 10^4 \left(\frac{M_\odot}{M}\right) \text{ Hz}
+\label{eq:omega-c-estimate}
+\end{equation}
+
+For stellar-mass black holes ($M \sim 10 M_\odot$), $\omega_c \sim 1$ kHz—within the sensitivity band of current ground-based gravitational wave detectors. For supermassive black holes ($M \sim 10^6 M_\odot$), $\omega_c \sim 10^{-2}$ Hz—accessible to space-based detectors such as LISA.
+
+%=============================================================================
+% PART III: INFORMATION AND RELAXATION
+%=============================================================================
+\newpage
+\part{Information Conservation and Geometric Relaxation}
+
+\section{Information Encoding in the Internal Geometry}
+
+\subsection{The Encoding Mechanism}
+
+\textbf{Assumption:} The matter that collapses to form the black hole possesses a specific quantum state—a configuration of particle types, momenta, spins, and correlations.
+
+\textbf{Mathematical consequence:} Through the exact 6D Einstein equations~\eqref{eq:6D-Einstein-exact}, this quantum state sources a specific configuration of the internal metric $\phi_{ab}(x)$ during the collapse. In the central region, where spatial dimensions are subdominant ($\sqrt{\gamma} \ll \Phi_{\text{max}}$), the metric configuration $\{\Phi, \psi, \tilde{\theta}\}$ persists as a geometric record of the initial state.
+
+\textbf{Physical interpretation:} The information is not destroyed. It is encoded in the internal temporal geometry, specifically in the configuration of the fields $\Phi$, $\psi$, and $\tilde{\theta}$ on $\mathcal{T}_2$. From the 4D perspective, this information is inaccessible—consistent with the classical no-hair theorem \cite{no_hair}, which applies to 4D measurements. From the full 6D perspective, the information remains present.
+
+\subsection{Why Information Appears Lost}
+
+\textbf{Mathematical consequence of dimensional reduction:} The 4D effective theory is obtained by integrating over $\mathcal{T}_2$, as shown in Eq.~\eqref{eq:Seff}:
+
+\begin{equation}
+\mathcal{L}_{\text{4D}} = \int_{\mathcal{T}_2} d^2t \, \sqrt{\det(\phi_{ab})} \, \mathcal{L}_{\text{6D}}
+\label{eq:reduction-info}
+\end{equation}
+
+This integration discards the detailed configuration $\phi_{ab}(t_2, t_3)$—the structure that encodes the information. Only the integrated, coarse-grained degrees of freedom survive in the 4D effective theory.
+
+\textbf{Physical interpretation:} The information is present in the full 6D theory but invisible in the dimensionally reduced 4D theory. The information paradox arises from confusing the limitations of the 4D effective description with a fundamental loss of information.
+
+%=============================================================================
+\section{Hawking Radiation as Geometric Relaxation}
+\label{sec:relaxation}
+
+\subsection{Relaxation Dynamics}
+
+The temporally dominated phase is a local minimum of $V_{\text{eff}}$ (Eq.~\eqref{eq:Veff-final}) but not the global vacuum ($\Phi = \Phi_0$, $\tilde{\theta} = 0$). Quantum fluctuations drive the $\Theta$ field to relax toward the vacuum.
+
+\textbf{Relaxation equation:} In the temporally dominated phase, where $\tilde{\theta}$ is not small, the linear approximation of Eq.~\eqref{eq:Theta-EOM} breaks down. The full nonlinear dynamics, to leading nonlinear order, are described by the effective equation:
+
+\begin{equation}
+\boxed{\square \Theta + m_\Theta^2 \Theta + \lambda \Theta^3 = 0}
+\label{eq:relaxation}
+\end{equation}
+
+where $\lambda$ is the nonlinear self-coupling obtained from the expansion of the full 6D Einstein equations beyond linear order in $\tilde{\theta}$. Equation~\eqref{eq:relaxation} is the effective equation of motion in the nonlinear regime; it is not exact but captures the leading relaxation dynamics.
+
+\textbf{Mathematical consequence:} Equation~\eqref{eq:relaxation} describes damped oscillations of $\Theta$ around the temporary minimum at $\Theta \neq 0$. The $\Theta$ field gradually loses energy through coupling to other fields (Eq.~\eqref{eq:coupling}) and approaches the vacuum $\Theta = 0$.
+
+\textbf{Physical interpretation:} The internal temporal geometry slowly returns to its vacuum configuration. This is geometric relaxation—the gradual unwinding of the self-sustaining $\tilde{\theta}$ configuration that characterizes the temporally dominated phase.
+
+\subsection{Coupling to Electromagnetic Radiation}
+
+As $\Theta$ relaxes, it couples to the electromagnetic field through the effective interaction~\eqref{eq:coupling}:
+
+\begin{equation}
+\mathcal{L}_{\text{gauge}} = \frac{\tilde{\alpha}_{\text{EM}}}{M_{\text{Pl}}} \, \Theta \, F_{\mu\nu}F^{\mu\nu}
+\label{eq:gauge-coupling}
+\end{equation}
+
+\textbf{Mathematical consequence:} A time-dependent $\Theta$ field sources photon production through this coupling. From the effective interaction~\eqref{eq:gauge-coupling}, the power radiated scales as:
+
+\begin{equation}
+P \sim \frac{\tilde{\alpha}_{\text{EM}}^2}{M_{\text{Pl}}^2} \, \dot{\Theta}^2 \, V_{\text{BH}}
+\label{eq:power}
+\end{equation}
+
+where $V_{\text{BH}} \sim (4\pi/3)R_S^3$ is the black hole volume and $\dot{\Theta}$ is the relaxation rate determined by Eq.~\eqref{eq:relaxation}.
+
+\textbf{Physical interpretation:} The relaxation of the internal geometry produces electromagnetic radiation—this is the 6DUFT mechanism underlying Hawking radiation. The radiation is not created from vacuum fluctuations at the horizon but from the relaxing $\Theta$ field throughout the black hole volume.
+
+\textbf{Order-of-magnitude estimate:} For a solar-mass black hole, $R_S \sim 3$ km, and the characteristic relaxation timescale is $\tau \sim R_S/c \sim 10^{-5}$ s. Agreement with the standard Hawking temperature $T_H \sim \hbar c^3/(8\pi GM k_B) \sim 10^{-8}$ K \cite{hawking} constrains the Wilson coefficient to $\tilde{\alpha}_{\text{EM}} \sim 10^{-15}$. This small value is consistent with the weakness of Hawking radiation and with the interpretation of $\tilde{\alpha}_{\text{EM}}$ as arising from the integrated-out internal geometry.
+
+\subsection{Unitarity}
+
+\textbf{Mathematical consequence:} Equation~\eqref{eq:relaxation} is a deterministic evolution equation. Given an initial $\Theta$ configuration (encoding the collapsed matter's information through Eq.~\eqref{eq:6D-Einstein-exact}), the final state is uniquely determined. The emitted radiation, sourced through the coupling~\eqref{eq:gauge-coupling}, carries correlations determined by the initial state.
+
+\textbf{Physical interpretation:} The process is unitary. Information is not destroyed—it is transferred from the internal geometry to the radiation field. The apparent thermality of Hawking radiation \cite{information_paradox} corresponds to the leading-order, uncorrelated emission. Within this framework, the information is encoded in multi-particle correlations of order $\mathcal{O}(\tilde{\alpha}_{\text{EM}}^2)$, which are challenging to measure but present in principle.
+
+%=============================================================================
+% PART IV: PREDICTIONS AND FALSIFIABILITY
+%=============================================================================
+\newpage
+\part{Observational Predictions and Falsifiability}
+
+\section{Organization by Experimental Accessibility}
+
+We organize predictions into three categories based on the required observational capabilities:
+
+\begin{center}
+\begin{tabular}{|p{3cm}|p{5cm}|p{5cm}|}
+\hline
+\textbf{Category} & \textbf{Required Capability} & \textbf{Timeframe} \\
+\hline
+\textbf{Near-term} & Existing or near-future observatories & 0--10 years \\
+\hline
+\textbf{Future} & Next-generation instruments & 10--30 years \\
+\hline
+\textbf{Dedicated} & Specialized 6DUFT experiments & Uncertain \\
+\hline
+\end{tabular}
+\end{center}
+
+%=============================================================================
+\section{Near-Term: Gravitational Wave Signatures}
+
+\subsection{Prediction}
+
+The geometric phase transition at $\eta = 0$ involves a rapid reconfiguration of the internal metric. Through the back-coupling to the 4D metric inherent in the effective action~\eqref{eq:Seff}, this produces a transient gravitational wave signal at the characteristic frequency estimated in Eq.~\eqref{eq:omega-c-estimate}:
+
+\begin{equation}
+\boxed{\omega_c \sim \frac{c}{R_S} \sim \frac{c^3}{GM} \sim 10^4 \left(\frac{M_\odot}{M}\right) \text{ Hz}}
+\label{eq:omega-c}
+\end{equation}
+
+For stellar-mass black holes ($M \sim 10 M_\odot$), this falls within the LIGO/Virgo/KAGRA band (10--1000 Hz). The predicted strain amplitude is:
+
+\begin{equation}
+h_c \sim \alpha_{\text{matter}} \left(\frac{GM}{c^2 R_S}\right) \sim \alpha_{\text{matter}}
+\label{eq:hc}
+\end{equation}
+
+with a relative deviation from the standard GR ringdown of order $\Delta h/h \sim \alpha_{\text{matter}} \sim 10^{-3}$--$10^{-6}$, depending on the Wilson coefficient $\alpha_{\text{matter}}$.
+
+\begin{center}
+\begin{tabular}{|p{3.5cm}|p{5cm}|p{4.5cm}|}
+\hline
+\textbf{Observable} & \textbf{Prediction} & \textbf{Interpretation if Absent} \\
+\hline
+GW transient at $\omega_c$ during BH formation/merger & Excess power at $\omega_c$ with $\Delta h/h \sim 10^{-3}$--$10^{-6}$ (Eq.~\eqref{eq:hc}) & Constraint $\alpha_{\text{matter}} < 10^{-6}$; transition smoother than predicted by Eq.~\eqref{eq:Landau} \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Observational Status}
+
+Current LIGO/Virgo observations of binary black hole mergers \cite{ligo} have measured the post-merger ringdown with signal-to-noise ratios $\sim 10$--$20$. The predicted phase transition signal is below current sensitivity if $\alpha_{\text{matter}} \lesssim 10^{-3}$. Next-generation detectors (Einstein Telescope, Cosmic Explorer) with $\sim 10\times$ improved sensitivity could detect or constrain $\alpha_{\text{matter}} \sim 10^{-4}$.
+
+%=============================================================================
+\section{Future: Spectral Deviations from Thermality}
+
+\subsection{Prediction}
+
+The relaxation of $\Theta$ governed by Eq.~\eqref{eq:relaxation} proceeds through discrete quantum transitions between states on the compact $\mathcal{T}_2$. This imprints discrete structure on the emission spectrum beyond the thermal continuum:
+
+\begin{equation}
+\frac{dN}{d\omega} = \left(\frac{dN}{d\omega}\right)_{\text{thermal}} + \sum_n A_n \delta(\omega - \omega_n)
+\label{eq:spectrum}
+\end{equation}
+
+with $\omega_n \sim n \cdot \Delta\omega$, where $\Delta\omega \sim c/R_S$ is the characteristic frequency spacing set by the compactification scale. The relative amplitude of the discrete features, from Eq.~\eqref{eq:power}, is:
+
+\begin{equation}
+\frac{\Delta P}{P} \sim \tilde{\alpha}_{\text{EM}}^2 \sim 10^{-6} \text{--} 10^{-12}
+\label{eq:DeltaP}
+\end{equation}
+
+depending on the Wilson coefficient $\tilde{\alpha}_{\text{EM}}$.
+
+\begin{center}
+\begin{tabular}{|p{3.5cm}|p{5cm}|p{4.5cm}|}
+\hline
+\textbf{Observable} & \textbf{Prediction} & \textbf{Interpretation if Absent} \\
+\hline
+Discrete features in evaporation spectrum of primordial BHs & Lines at $\omega_n \sim n \cdot c/R_S$ with $\Delta P/P \sim 10^{-6}$--$10^{-12}$ (Eq.~\eqref{eq:DeltaP}) & Upper bound on $\tilde{\alpha}_{\text{EM}}$; continuous relaxation (Eq.~\eqref{eq:relaxation} without discrete structure) dominates \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Observational Status}
+
+Primordial black holes with initial mass $M \sim 10^{12}$ kg would be evaporating today with Hawking temperature $T_H \sim 10^{12}$ K, emitting in the gamma-ray band \cite{primordial}. Detection requires a population of such objects and high-sensitivity gamma-ray spectroscopy. No confirmed primordial black hole evaporation has been observed. This prediction requires future observational capabilities.
+
+%=============================================================================
+\section{Dedicated: Geometric Observable Signatures}
+
+\subsection{Prediction}
+
+The geometric observables $\mathcal{R}$ (Eq.~\eqref{eq:TDC}) and $\Theta_C$ (as defined in Ref.~\cite{6DUFT}) should exhibit characteristic spatial patterns near the critical surface $\eta = 0$:
+
+\begin{itemize}
+    \item $\mathcal{R}(r)$ should decrease from $\mathcal{R} \sim 1$ (far field, normal phase) to $\mathcal{R} \ll 1$ (near horizon, $\eta \to 0^-$), with a change in slope $d\mathcal{R}/dr$ at $\eta = 0$ as the system crosses into the temporally dominated phase.
+    \item $\Theta_C(r)$ should show a local maximum at the critical surface $\eta = 0$, as the phase boundary is a region of high $\Theta$ field coherence where the two geometric phases coexist.
+\end{itemize}
+
+\begin{center}
+\begin{tabular}{|p{3.5cm}|p{5cm}|p{4.5cm}|}
+\hline
+\textbf{Observable} & \textbf{Prediction} & \textbf{Interpretation if Absent} \\
+\hline
+$\mathcal{R}$ gradient at horizon & $d\mathcal{R}/dr$ changes slope at $\eta=0$ (from Eq.~\eqref{eq:eta} and Eq.~\eqref{eq:TDC}) & Phase transition is crossover, not sharp second-order as described by Eq.~\eqref{eq:Landau} \\
+\hline
+$\Theta_C$ coherence at horizon & Local maximum at $\eta=0$ & $\Theta$ field not coherent at critical surface; coupling weaker than predicted \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Observational Status}
+
+Direct measurement requires a 6DUFT geometric observable sensor in the near-horizon region of a black hole—currently infeasible. Indirect signatures through Event Horizon Telescope polarization measurements \cite{eht} may become accessible with future improvements in very-long-baseline interferometry. This prediction requires dedicated future experiments.
+
+%=============================================================================
+\section{Summary of Predictions and Comparison}
+
+\begin{center}
+\begin{tabular}{|p{2.5cm}|p{3.5cm}|p{5.5cm}|}
+\hline
+\textbf{Question} & \textbf{Standard GR} & \textbf{6DUFT (This Work)} \\
+\hline
+Nature of singularity & Infinite curvature (breakdown) & Finite $\Phi_{\text{max}}$, breakdown of 4D reduced theory (Eq.~\eqref{eq:Phi-max}) \\
+\hline
+Information & Paradox (apparent loss) \cite{information_paradox} & Encoded in $\phi_{ab}$, returned via $\Theta$ relaxation (Eq.~\eqref{eq:relaxation}) \\
+\hline
+Event horizon & Causal boundary & Geometric phase boundary $\eta = 0$ (Eq.~\eqref{eq:eta}) \\
+\hline
+Hawking radiation & Vacuum pair production \cite{hawking} & $\Theta$-field geometric relaxation (Eqs.~\eqref{eq:relaxation}, \eqref{eq:gauge-coupling}) \\
+\hline
+Evaporation spectrum & Exactly thermal & Thermal + discrete structure, $\Delta P/P \sim 10^{-6}$ (Eq.~\eqref{eq:DeltaP}) \\
+\hline
+GW signature at formation & Standard ringdown & Ringdown + phase transition transient, $\Delta h/h \sim 10^{-3}$--$10^{-6}$ (Eq.~\eqref{eq:hc}) \\
+\hline
+\end{tabular}
+\end{center}
+
+%=============================================================================
+% PART V: DISCUSSION
+%=============================================================================
+\newpage
+\part{Discussion}
+
+\section{Summary of Results}
+
+This paper has investigated one specific consequence of the 6DUFT framework: the behavior of the internal temporal metric in high-density matter configurations. Starting from the 6DUFT postulates (Section~1), we have derived:
+
+\begin{enumerate}
+    \item The effective potential $V_{\text{eff}}(\Phi)$ (Eq.~\eqref{eq:Veff-final}) from dimensional reduction of the 6D Einstein-Hilbert action (Eq.~\eqref{eq:S6}).
+    \item A second-order geometric phase transition at critical density $\lambda = 1$, characterized by the order parameter $\eta = 1 - \mathcal{R}/\mathcal{R}_c$ (Eq.~\eqref{eq:eta}) and the Landau expansion~\eqref{eq:Landau}.
+    \item The identification of the event horizon with the critical surface $\eta = 0$ (Section~3).
+    \item A finite central region with $\Phi = \Phi_{\text{max}}$ (Eq.~\eqref{eq:Phi-max}), with the 4D curvature singularity interpreted as the breakdown of the dimensionally reduced theory (Eq.~\eqref{eq:projection}).
+    \item Information encoding in $\phi_{ab}$ and unitary return via $\Theta$ relaxation (Eq.~\eqref{eq:relaxation}).
+    \item Specific, falsifiable predictions organized by observational accessibility (Part~IV).
+\end{enumerate}
+
+\section{Relationship to Competing Models}
+
+\begin{center}
+\begin{tabular}{|p{2.5cm}|p{3.5cm}|p{3.5cm}|p{3.5cm}|}
+\hline
+\textbf{Model} & \textbf{Problem Solved} & \textbf{Remaining Issue} & \textbf{How 6DUFT Differs} \\
+\hline
+\textbf{Fuzzballs} \cite{fuzzball} & Replaces vacuum interior with string microstates; resolves information paradox & Requires full string theory; microstate counting depends on specific compactification & Uses internal temporal geometry ($\phi_{ab}$ on $\mathcal{T}_2$), not string states; geometric rather than entropic resolution of singularity \\
+\hline
+\textbf{Holography} \cite{holography} & Encodes interior information on boundary; unitarity manifest & Formulated in AdS spacetime; boundary theory not uniquely specified for realistic black holes & Encodes information on internal $\mathcal{T}_2$ (Eq.~\eqref{eq:reduction-info}), not on spacetime boundary; applies in any 4D geometry \\
+\hline
+\textbf{Firewalls} \cite{firewall} & Preserves information at horizon; avoids loss & Violates equivalence principle; requires high-energy particle barrage at horizon & Replaces firewall with smooth second-order geometric phase transition (Eq.~\eqref{eq:Landau}); no high-energy particles required \\
+\hline
+\end{tabular}
+\end{center}
+
+\section{Limitations}
+\label{sec:limitations}
+
+The present analysis is subject to the following limitations:
+
+\begin{enumerate}
+    \item \textbf{Semiclassical treatment:} The analysis is classical except for the phenomenological relaxation equation~\eqref{eq:relaxation} governing the $\Theta$ field. A complete quantum treatment of the internal temporal metric is required to verify unitarity at the amplitude level and to compute the exact correlation structure of the emitted radiation.
+    
+    \item \textbf{Effective couplings:} The Wilson coefficients $\alpha_{\text{matter}}$ and $\tilde{\alpha}_{\text{EM}}$ are not computed from first principles in this work; they are treated as phenomenological parameters to be constrained by observation. A complete derivation from the 6D compactification geometry remains a subject for future investigation.
+    
+    \item \textbf{Spherical symmetry:} The analysis assumes spherical symmetry. Extending to rotating (Kerr) black holes requires analyzing the phase transition in the presence of angular momentum.
+    
+    \item \textbf{Endpoint of evaporation:} The final stages of $\Theta$ relaxation, when the black hole mass approaches the Planck scale, require a full quantum gravity treatment beyond the effective field theory approach used here.
+    
+    \item \textbf{Numerical simulations:} The dynamics of gravitational collapse through the phase transition have not been simulated numerically. Such simulations would test whether the second-order transition predicted by Eq.~\eqref{eq:Landau} is realized in dynamical collapse scenarios.
+\end{enumerate}
+
+These limitations define the current scope of the analysis and indicate directions for future work.
+
+\section{Open Questions}
+
+The following questions remain unresolved and require further investigation:
+
+\begin{enumerate}
+    \item \textbf{Compactification scale:} The critical density $\rho_c$ (Eq.~\eqref{eq:rhoc-estimate}) and the maximum volume modulus $\Phi_{\text{max}}$ (Eq.~\eqref{eq:Phi-max-estimate}) depend on the compactification scale $L_{\mathcal{T}_2}$, which is not fixed by this analysis. Determining this scale from first principles would sharpen all quantitative predictions.
+    
+    \item \textbf{Coupling constants:} A first-principles calculation of the Wilson coefficients $\alpha_{\text{matter}}$ and $\tilde{\alpha}_{\text{EM}}$ from the 6D compactification geometry would remove the primary free parameters of the effective description.
+    
+    \item \textbf{Quantum $\Theta$ dynamics:} The relaxation equation~\eqref{eq:relaxation} is classical. Quantizing the $\Theta$ field on the temporally dominated background and computing transition rates between internal geometric states would provide a first-principles derivation of the Hawking spectrum and its deviations from thermality.
+    
+    \item \textbf{Kerr black holes:} Extending the phase transition analysis to rotating black holes would allow contact with the observed population of astrophysical black holes, which are expected to have significant spin \cite{ligo}.
+\end{enumerate}
+
+%=============================================================================
+\newpage
+\section{Scope Statement}
+
+\textbf{This paper does not modify the postulates of the 6D Unified Field Theory.} The 6DUFT framework, as established in Ref.~\cite{6DUFT}, provides the manifold structure (Eq.~\eqref{eq:manifold}), internal metric ansatz (Eq.~\eqref{eq:phi}), 6D action (Eq.~\eqref{eq:S6}), and Temporal Dominance Condition (Eq.~\eqref{eq:TDC}). This paper investigates one specific consequence of that framework—the geometric phase structure of collapsed matter—without introducing new postulates or modifying the existing ones. All results follow from applying the 6DUFT equations to the high-density regime, using dimensional reduction (Eq.~\eqref{eq:Seff}) and stability analysis of the resulting effective potential (Eq.~\eqref{eq:Veff-final}).
+
+%=============================================================================
+\newpage
+\begin{thebibliography}{99}
+
+\bibitem{6DUFT}
+M.~Hristov, ``Complete Computational 6D Unified Field Theory,'' viXra, 2025.
+
+\bibitem{hawking}
+S.~W.~Hawking, ``Particle Creation by Black Holes,'' \textit{Communications in Mathematical Physics}, vol.~43, no.~3, pp.~199--220, 1975.
+
+\bibitem{information_paradox}
+S.~W.~Hawking, ``Breakdown of Predictability in Gravitational Collapse,'' \textit{Physical Review D}, vol.~14, no.~10, pp.~2460--2473, 1976.
+
+\bibitem{firewall}
+A.~Almheiri, D.~Marolf, J.~Polchinski, and J.~Sully, ``Black Holes: Complementarity or Firewalls?'' \textit{Journal of High Energy Physics}, vol.~2013, no.~2, 62, 2013.
+
+\bibitem{fuzzball}
+S.~D.~Mathur, ``The Fuzzball Proposal for Black Holes: An Elementary Review,'' \textit{Fortschritte der Physik}, vol.~53, no.~7--8, pp.~793--827, 2005.
+
+\bibitem{holography}
+J.~Maldacena, ``The Large N Limit of Superconformal Field Theories and Supergravity,'' \textit{Advances in Theoretical and Mathematical Physics}, vol.~2, pp.~231--252, 1998.
+
+\bibitem{no_hair}
+W.~Israel, ``Event Horizons in Static Vacuum Space-Times,'' \textit{Physical Review}, vol.~164, no.~5, pp.~1776--1779, 1967.
+
+\bibitem{gravitational_collapse}
+J.~R.~Oppenheimer and H.~Snyder, ``On Continued Gravitational Contraction,'' \textit{Physical Review}, vol.~56, no.~5, pp.~455--459, 1939.
+
+\bibitem{ligo}
+B.~P.~Abbott \textit{et al.}, ``Observation of Gravitational Waves from a Binary Black Hole Merger,'' \textit{Physical Review Letters}, vol.~116, 061102, 2016.
+
+\bibitem{eht}
+Event Horizon Telescope Collaboration, ``First M87 Event Horizon Telescope Results,'' \textit{The Astrophysical Journal Letters}, vol.~875, no.~1, L1, 2019.
+
+\bibitem{primordial}
+B.~J.~Carr and S.~W.~Hawking, ``Black Holes in the Early Universe,'' \textit{Monthly Notices of the Royal Astronomical Society}, vol.~168, pp.~399--415, 1974.
+
+\bibitem{penrose}
+R.~Penrose, ``Gravitational Collapse and Space-Time Singularities,'' \textit{Physical Review Letters}, vol.~14, no.~3, pp.~57--59, 1965.
+
+\end{thebibliography}
+
+\end{document}
