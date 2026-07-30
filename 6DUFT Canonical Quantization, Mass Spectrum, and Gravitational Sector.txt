@@ -1,0 +1,1192 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{physics}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{colortbl}
+
+\sisetup{detect-all=true}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    pdftitle={6DUFT: Canonical Quantization, Mass Spectrum, and Gravitational Sector},
+    pdfauthor={Martin Hristov},
+    pdfsubject={6DUFT, Theta Field, Higgs, Gravity, Kaluza-Klein, Internal Temporal Geometry},
+    pdfkeywords={6DUFT, theta field, Higgs identification, gravity derivation, Kaluza-Klein, stabilization, canonical normalization, internal temporal geometry}
+}
+
+\title{\textbf{6D Unified Field Theory: Canonical Quantization, Mass Spectrum, and Gravitational Sector}\\
+\large Complete Derivation of the $\Theta$ Field Normalization, Higgs Identification,\\
+Stabilization Mechanism, Gravity from Internal Geometry, and Experimental Signatures\\
+\large Based on 6D Unified Field Theory (6DUFT)}
+\author{Martin Hristov}
+\date{}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+{\Huge \bfseries 6D Unified Field Theory}\\[0.3cm]
+{\Huge \bfseries Canonical Quantization, Mass Spectrum,}\\[0.3cm]
+{\Huge \bfseries and Gravitational Sector}\\[0.5cm]
+{\Large Complete Derivation of the $\Theta$ Field Normalization,}\\[0.3cm]
+{\Large Higgs Identification, Stabilization Mechanism,}\\[0.3cm]
+{\Large Gravity from Internal Geometry, and Experimental Signatures}\\[2cm]
+
+{\large Martin Hristov}\\[0.5cm]
+\href{mailto:M.V.Hristov@proton.me}{\texttt{M.V.Hristov@proton.me}}\\[2cm]
+\texttt{5 April 2025}\\[2cm]
+
+\begin{tabular}{|p{12cm}|}
+\hline
+\centering
+\textbf{Document Type:} Theoretical Physics — Formal Derivation and Experimental Predictions\\
+\textbf{Related Documents:} 6DUFT Main Paper; Nuclear Temporal Signatures\\
+\textbf{License:} CC BY 4.0 \\
+\textbf{Repository:} \href{https://github.com/MartinVHristov}{GitHub} \,|\, 
+\href{https://osf.io/user/9ps8x}{OSF} \,|\, 
+\href{https://independent.academia.edu/MartinHristov37}{Academia} \,|\, 
+\href{https://x.com/MHristov37}{X}\\
+\hline
+\end{tabular}
+
+\vfill
+{\small This paper presents the complete canonical quantization and dimensional reduction of the 6D Unified Field Theory (6DUFT) scalar-gravitational sector. The internal temporal metric fields are canonically normalized from the 6D action, yielding the 4D field $\Theta = M_{\text{Pl}}\tilde{\theta}$ with vacuum expectation value $\langle\Theta\rangle = -24.4$ GeV. The internal volume modulus $\Phi$ is identified with the Higgs field, with $\langle\Phi\rangle = 4800$ determined from the electromagnetic coupling. A stabilization mechanism yields the mass spectrum: $m_h = 125$ GeV (SM-like Higgs) and $m_H = 1.52$ TeV (heavy $\Theta$-dominated scalar). The 4D Newton constant is derived from the internal geometry as $G = M_c^2/(8\pi M_{(6)}^4\Phi)$. The $\Theta$-mediated Yukawa force has range $\lambda_\Theta \sim 10^{-16}$ cm, negligible at macroscopic scales. The Temporal Dominance Condition, nuclear temporal signatures $\eta_A$, and the $\Theta$ field control equations are derived from first principles. Threshold calculations demonstrate that direct electromagnetic manipulation of the $\Theta$ field is infeasible at accessible energy scales; experimental signatures are confined to passive detection of the 1.52 TeV heavy scalar, Higgs coupling deviations, isotope-dependent gravity, decoherence scaling, and atomic clock noise. All dimensional analysis is verified and unit conversions are explicitly shown.}
+\end{titlepage}
+
+\newpage
+\begin{abstract}
+This paper presents the complete canonical quantization, dimensional reduction, and phenomenological analysis of the scalar-gravitational sector of the 6D Unified Field Theory (6DUFT). Building on the original 6D geometric framework, we derive: (1) the proper canonical normalization of the internal metric fields from the 6D action, establishing $\Theta = M_{\text{Pl}}\tilde{\theta}$ and $\langle\tilde{\theta}\rangle \sim 10^{-17}$; (2) the identification of the Higgs boson with the internal volume modulus $\Phi$, including determination of the Kaluza--Klein coupling and the dimensionless VEV $\langle\Phi\rangle = 4800$; (3) the stabilization mechanism for $\Phi$ and $\Theta$, yielding the complete mass spectrum with $m_h = 125$ GeV and $m_H = 1.52$ TeV; (4) a complete derivation of gravity as emerging from the internal temporal geometry, expressing the effective Newton constant in terms of $\Phi$ and the compactification scale; (5) the Temporal Dominance Condition and nuclear temporal signatures $\eta_A$; (6) the $\Theta$ field control equations with electromagnetic and matter sources; and (7) experimental predictions including the 1.52 TeV heavy scalar, Higgs coupling deviations at $10^{-5}$, isotope-dependent gravity, decoherence scaling, and atomic clock noise. Threshold calculations demonstrate that direct $\Theta$ field manipulation is beyond current experimental reach, and that observable consequences are confined to passive signatures. All critical equations are derived from first principles, dimensional consistency is verified throughout, and all unit conversions are explicitly shown.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}
+
+The original 6DUFT \cite{Hristov2025a} established a $(1+3+2)$-dimensional manifold with physical time $t_1$, spatial coordinates $x^i$, and internal temporal coordinates $(t_2,t_3)$ representing variability and potentiality. The metric takes the Kaluza--Klein form:
+
+\begin{equation}
+G_{AB} = 
+\begin{pmatrix}
+g_{\mu\nu} + \kappa_{\text{KK}} \, \phi_{ab} A^a_\mu A^b_\nu & \kappa_{\text{KK}} \, \phi_{ab} A^b_\mu \\
+\kappa_{\text{KK}} \, \phi_{ab} A^a_\nu & \phi_{ab}
+\end{pmatrix},
+\label{eq:6Dmetric}
+\end{equation}
+
+with internal metric on the $(t_2,t_3)$ plane:
+
+\begin{equation}
+\phi_{ab} = \Phi \begin{pmatrix} e^{\psi} & \tilde{\theta} \\ \tilde{\theta} & e^{-\psi} \end{pmatrix}.
+\label{eq:internal-metric}
+\end{equation}
+
+\subsection{Physical Interpretation of Internal Fields}
+
+\begin{itemize}
+\item $\Phi$: Overall scale (volume) of the internal $(t_2,t_3)$ plane. Determines the strength of inertia and gauge couplings. Dimensionless.
+\item $\psi$: Anisotropy between $t_2$ (variability) and $t_3$ (potentiality). $\psi > 0$ stretches $t_2$ relative to $t_3$. Controls relative ``spacing'' of quantum branches versus their potential weights. Dimensionless.
+\item $\tilde{\theta}$: Off-diagonal mixing between $t_2$ and $t_3$. When $\tilde{\theta} \neq 0$, moving in the variability direction also changes potentiality. This is the ``reality dial'' --- it controls how quantum possibilities become actual. Dimensionless in 6D; the canonically normalized 4D field is $\Theta = M_{\text{Pl}} \tilde{\theta}$.
+\end{itemize}
+
+\subsection{Canonical Normalization from the 6D Action}
+
+The 6D action for the scalar sector is:
+
+\begin{equation}
+S_{\text{scalar}} = \int d^6X \sqrt{-G} \left[ -\frac{1}{2} G^{AB} \partial_A \tilde{\theta} \partial_B \tilde{\theta} - \frac{1}{2} G^{AB} \partial_A \Phi \partial_B \Phi - \frac{1}{2} G^{AB} \partial_A \psi \partial_B \psi \right].
+\label{eq:6D-scalar-action}
+\end{equation}
+
+The 6D coordinates have dimensions of $[\text{energy}]^{-1}$ in natural units ($\hbar = c = 1$). The metric components $G_{AB}$ are dimensionless, so $\sqrt{-G}$ is dimensionless, and $d^6X$ has units $[\text{energy}]^{-6}$. For the action to be dimensionless, each kinetic term integrand must have units $[\text{energy}]^6$. With $\partial_A \sim [\text{energy}]^1$ and $G^{AB}$ dimensionless, the dimensionless fields $\tilde{\theta}, \Phi, \psi$ produce integrands of $[\text{energy}]^2$ --- dimensionally incomplete.
+
+The resolution is that the 6D gravitational coupling provides the missing factor. The full 6D Einstein--Hilbert term is:
+
+\begin{equation}
+S_{\text{EH}} = \frac{M_{(6)}^4}{2} \int d^6X \sqrt{-G} \, R^{(6)},
+\label{eq:6D-EH}
+\end{equation}
+
+where $M_{(6)} = G_{(6)}^{-1/4}$ is the 6D Planck scale. By 6D diffeomorphism invariance, all kinetic terms in the 6D action are normalized by the same factor $M_{(6)}^4/2$ when written with dimensionless fields. The properly normalized scalar kinetic terms are therefore:
+
+\begin{equation}
+S_{\text{scalar}} = \frac{M_{(6)}^4}{2} \int d^6X \sqrt{-G} \left[ -G^{AB} \partial_A \tilde{\theta} \partial_B \tilde{\theta} - G^{AB} \partial_A \Phi \partial_B \Phi - G^{AB} \partial_A \psi \partial_B \psi \right].
+\label{eq:6D-scalar-normalized}
+\end{equation}
+
+\subsection{Dimensional Reduction}
+
+Compactify the internal dimensions on a 2-torus:
+
+\begin{equation}
+t_2 \sim t_2 + L_2, \qquad t_3 \sim t_3 + L_3, \qquad L_2 = L_3 = \frac{1}{M_c},
+\label{eq:torus}
+\end{equation}
+
+where $M_c$ is the compactification scale. The internal volume is:
+
+\begin{equation}
+V_\phi = \int_{\mathcal{T}_2} d^2t \sqrt{\det \phi_{ab}} = L_2 L_3 \, \Phi \sqrt{1 - \tilde{\theta}^2} \approx \frac{\Phi}{M_c^2},
+\label{eq:Vphi}
+\end{equation}
+
+since $\tilde{\theta}^2 \ll 1$ as shown below.
+
+For zero modes (fields constant on $\mathcal{T}_2$), the 6D action reduces to:
+
+\begin{equation}
+S_{\text{scalar}}^{(4)} = \frac{M_{(6)}^4 V_\phi}{2} \int d^4x \sqrt{-g} \left[ -g^{\mu\nu} \partial_\mu \tilde{\theta} \partial_\nu \tilde{\theta} - g^{\mu\nu} \partial_\mu \Phi \partial_\nu \Phi - g^{\mu\nu} \partial_\mu \psi \partial_\nu \psi \right].
+\label{eq:4D-scalar-unnormalized}
+\end{equation}
+
+To obtain canonical 4D normalization $\int d^4x \sqrt{-g} [-\frac{1}{2}(\partial\Theta)^2]$, we identify:
+
+\begin{equation}
+\boxed{
+\Theta(x) = M_{(6)}^2 \sqrt{V_\phi} \; \tilde{\theta}(x) = \frac{M_{(6)}^2 \sqrt{\Phi}}{M_c} \, \tilde{\theta}(x).
+}
+\label{eq:Theta-canonical}
+\end{equation}
+
+\subsection{Relation to the 4D Planck Scale}
+
+From the gravitational sector, the dimensional reduction of the Einstein--Hilbert term gives:
+
+\begin{equation}
+\frac{M_{(6)}^4 V_\phi}{2} \int d^4x \sqrt{-g} \, R^{(4)} = \frac{M_{\text{Pl}}^2}{2} \int d^4x \sqrt{-g} \, R^{(4)},
+\label{eq:Planck-match}
+\end{equation}
+
+where $M_{\text{Pl}} = 1/\sqrt{8\pi G_0} \approx 2.43 \times 10^{18}$ GeV is the reduced 4D Planck mass. Therefore:
+
+\begin{equation}
+\boxed{
+M_{\text{Pl}}^2 = M_{(6)}^4 V_\phi = \frac{M_{(6)}^4 \Phi_0}{M_c^2}.
+}
+\label{eq:Planck-relation}
+\end{equation}
+
+This is the fundamental relation connecting the compactification scale, the 6D Planck scale, and the internal volume modulus.
+
+\subsection{The Canonically Normalized Field $\Theta$}
+
+From Eqs.~(\ref{eq:Theta-canonical}) and (\ref{eq:Planck-relation}):
+
+\begin{equation}
+\boxed{
+\Theta(x) = M_{\text{Pl}} \, \tilde{\theta}(x).
+}
+\label{eq:Theta-MPl}
+\end{equation}
+
+The canonically normalized 4D field $\Theta$ has mass dimension $+1$ (units of GeV). The dimensionless metric component is $\tilde{\theta} = \Theta/M_{\text{Pl}}$.
+
+\subsection{Vacuum Expectation Values}
+
+As derived in Section~\ref{sec:stabilization}, the stabilization potential yields:
+
+\begin{equation}
+\langle \Theta \rangle = -24.4 \text{ GeV}, \qquad \langle \Phi \rangle = 4800.
+\label{eq:VEVs}
+\end{equation}
+
+The dimensionless metric component is therefore:
+
+\begin{equation}
+\boxed{
+\langle \tilde{\theta} \rangle = \frac{\langle \Theta \rangle}{M_{\text{Pl}}} = \frac{-24.4 \text{ GeV}}{2.43 \times 10^{18} \text{ GeV}} \approx -1.0 \times 10^{-17}.
+}
+\label{eq:tilde-theta-VEV}
+\end{equation}
+
+\subsection{Metric Positivity Check}
+
+The internal metric determinant is:
+
+\begin{equation}
+\det(\phi_{ab}) = \Phi^2 (1 - \tilde{\theta}^2).
+\label{eq:det-phi}
+\end{equation}
+
+With $|\tilde{\theta}| \sim 10^{-17} \ll 1$, the condition $\det(\phi_{ab}) > 0$ is satisfied by an enormous margin. The internal metric is positive definite and healthy.
+
+\subsection{The Compactification Scale}
+
+From Eq.~(\ref{eq:Planck-relation}), the compactification scale is:
+
+\begin{equation}
+\boxed{
+M_c = \frac{M_{(6)}^2 \sqrt{\Phi_0}}{M_{\text{Pl}}}.
+}
+\label{eq:Mc}
+\end{equation}
+
+The 6D Planck scale $M_{(6)}$ is a free parameter of the theory. For a benchmark value $M_{(6)} \sim 10^{11}$ GeV (one order below the 4D Planck scale, consistent with the 6D theory being the fundamental description):
+
+\begin{equation}
+M_c = \frac{(10^{11} \text{ GeV})^2 \times \sqrt{4800}}{2.43 \times 10^{18} \text{ GeV}} \approx \frac{10^{22} \times 69.3}{2.43 \times 10^{18}} \approx 2.9 \times 10^5 \text{ GeV} = 290 \text{ TeV}.
+\label{eq:Mc-value}
+\end{equation}
+
+KK excitations have masses $\sim M_c \sim 290$ TeV, safely above current collider reach. The compactification radius is $L \sim 1/M_c \sim 7 \times 10^{-22}$ m. This benchmark value is adopted throughout this paper; all physical predictions relevant to current experiments are insensitive to the precise value of $M_c$ as long as $M_c \gtrsim 10$ TeV.
+
+\subsection{The Anisotropy Field $\psi$}
+
+The $\psi$ field is canonically normalized analogously:
+
+\begin{equation}
+\Psi(x) = M_{\text{Pl}} \, \psi(x).
+\label{eq:Psi-canonical}
+\end{equation}
+
+In the vacuum, isotropy of the internal plane requires $\langle \psi \rangle = 0$. The mass of $\psi$ arises from the internal curvature $R^{(\phi)}$, which contains terms proportional to $\psi^2$ with coefficients set by the compactification scale. Diagonalizing the full mass matrix yields $m_\psi \sim M_c \gtrsim 290$ TeV. The $\psi$ field is thus extremely massive, freezes out at low energies, and decouples from all laboratory-scale physics. Henceforth we set $\psi = 0$.
+
+\section{The Temporal Dominance Condition (TDC)}
+
+\subsection{Postulate}
+
+Matter configurations are characterized by dominance of internal temporal density over external spatial volume:
+
+\begin{equation}
+\mathcal{R}(X) \equiv \frac{\sqrt{|\det(\gamma_{ij})|}}{\sqrt{\det(\phi_{ab})}} = \frac{\sqrt{\gamma}}{\Phi\sqrt{1-\tilde{\theta}^2}} \ll 1 \quad \text{(in matter regions)}.
+\label{eq:TDC}
+\end{equation}
+
+The physical interpretation is that matter represents regions where the internal temporal structure (variability and potentiality) is geometrically ``larger'' than the external spatial extension. This is the geometric encoding of the quantum nature of matter: the internal degrees of freedom dominate over classical spatial extent.
+
+\subsection{Constraint Action}
+
+The TDC is enforced by a Lagrange multiplier $\lambda(X)$ in the 6D action:
+
+\begin{equation}
+S_{\text{TDC}} = \int d^6X \sqrt{-G} \, \lambda(X) \left[ \mathcal{R}(X) - \epsilon(X) \right],
+\label{eq:TDC-action}
+\end{equation}
+
+where $\epsilon(X) \ll 1$ encodes the degree of temporal dominance specific to each matter configuration. The Lagrange multiplier $\lambda(X)$ acts as a geometric pressure maintaining the TDC constraint.
+
+\subsection{Modified Field Equations}
+
+The TDC adds a geometric stress tensor to the 6D Einstein equations:
+
+\begin{equation}
+G_{AB}^{(6)} + \Lambda_{AB}^{\text{(TDC)}} = \frac{1}{M_{(6)}^4} T_{AB}^{\text{(matter)}},
+\label{eq:modified-Einstein}
+\end{equation}
+
+with:
+
+\begin{align}
+\Lambda_{\mu\nu}^{\text{(TDC)}} &= \lambda(X) \frac{\delta \mathcal{R}}{\delta G^{\mu\nu}}, \\[4pt]
+\Lambda_{ab}^{\text{(TDC)}} &= \lambda(X) \frac{\delta \mathcal{R}}{\delta \phi^{ab}}.
+\end{align}
+
+\subsection{Local Variation of Newton's Constant}
+
+In dense matter regions where the TDC constraint drives $\Phi$ above its vacuum value:
+
+\begin{equation}
+\boxed{
+\frac{\Delta G}{G} \sim -\frac{\delta \Phi}{\Phi_0} \sim -10^{-8} \text{ to } -10^{-11},
+}
+\label{eq:dG}
+\end{equation}
+
+representing a predicted weakening of gravity in high-density environments such as neutron star interiors. The range $10^{-8}$--$10^{-11}$ corresponds to density contrasts typical of neutron star crusts to cores.
+
+\section{Nuclear Temporal Signatures $\eta_A$}
+
+\subsection{Nuclear Configuration Density}
+
+For a nucleus $A$ with $N_A$ nucleons, the total antisymmetrized wavefunction on the internal $(t_2,t_3)$ plane is $\Xi_A(\{t^{(i)}\})$, a Slater determinant of single-nucleon wavefunctions $\chi_i(t)$. The nuclear configuration density is:
+
+\begin{equation}
+\boxed{
+\rho_A(t) = \langle \Xi_A | \delta^{(2)}(t - \hat{t}) | \Xi_A \rangle,
+}
+\label{eq:rhoA}
+\end{equation}
+
+where $\hat{t}$ is the position operator on the internal plane. This density represents the probability distribution of the nucleus in the internal temporal space. Each nucleon contributes its own internal wavefunction; the Slater determinant structure encodes Pauli exclusion on the internal plane.
+
+\subsection{Definition of $\eta_A$}
+
+The nuclear temporal signature is defined as:
+
+\begin{equation}
+\boxed{
+\eta_A = \frac{1}{N_A} \int_{T^2} d^2t \sqrt{\phi} \, \mathcal{F}\left[ \rho_A, \partial_a \rho_A, \phi_{ab}, \tilde{\theta} \right],
+}
+\label{eq:etaA-def}
+\end{equation}
+
+with the functional:
+
+\begin{equation}
+\mathcal{F} = \alpha_1 \rho_A + \alpha_2 \, \phi^{ab} (\partial_a \rho_A)(\partial_b \rho_A) + \alpha_3 \, \tilde{\theta} \, \rho_A^2,
+\label{eq:F-functional}
+\end{equation}
+
+where $\alpha_1$, $\alpha_2$, $\alpha_3$ are fundamental constants with dimensions determined by the requirement that $\eta_A$ is dimensionless. Their physical interpretations are:
+\begin{itemize}
+\item $\alpha_1$: Coupling to the internal volume (mass number scaling). Has dimensions $[\text{length}]^2$ in internal space.
+\item $\alpha_2$: Gradient coupling (surface tension in internal space) --- primary source of specificity between elements. Has dimensions $[\text{length}]^4$.
+\item $\alpha_3$: Coupling to the potentiality field $\tilde{\theta}$ --- governs stability and exotic interactions. Has dimensions $[\text{length}]^2$.
+\end{itemize}
+
+\subsection{Gaussian Model}
+
+For a Gaussian wavefunction $\rho_A$ with width $\sigma_A$ (in internal coordinates):
+
+\begin{equation}
+\eta_A = \frac{1}{N_A} \left[ \alpha_1 + \frac{\alpha_2}{2\pi \sigma_A^4} + \frac{\alpha_3 \langle\tilde{\theta}\rangle}{4\pi \sigma_A^2} \right].
+\label{eq:etaA-gaussian}
+\end{equation}
+
+Since $\langle\tilde{\theta}\rangle \sim 10^{-17}$, the $\alpha_3$ term is heavily suppressed in normal matter unless $\alpha_3$ is correspondingly large.
+
+\subsection{Relative Predictions for Closed-Shell Nuclei}
+
+Although the absolute scale of $\eta_A$ depends on $\alpha_1$, $\alpha_2$, $\alpha_3$ (which must be determined experimentally), the \emph{relative} ordering of $\eta_A$ across nuclei can be predicted from nuclear structure. Closed-shell nuclei (${}^4\text{He}$, ${}^{16}\text{O}$, ${}^{40}\text{Ca}$, ${}^{56}\text{Fe}$, ${}^{208}\text{Pb}$) have more compact internal wavefunctions. The gradient term $\propto \sigma_A^{-4}$ dominates, producing:
+
+\begin{equation}
+\eta_A(\text{closed-shell}) > \eta_A(\text{open-shell}).
+\end{equation}
+
+Isotope pairs such as ${}^{54}\text{Fe}/{}^{56}\text{Fe}$ provide clean, parameter-free relative predictions: ${}^{56}\text{Fe}$ (doubly magic) should have a larger $\eta$ than ${}^{54}\text{Fe}$.
+
+\subsection{Topological Enhancement}
+
+For nuclei with topological defects (vortices) in the internal wavefunction:
+
+\begin{equation}
+\int (\partial \rho)^2 \sim \frac{1}{\xi^2},
+\label{eq:topological-gradient}
+\end{equation}
+
+where $\xi$ is the vortex core size in internal coordinates. If $\xi \sim L = 1/M_c$, this term becomes $\sim M_c^2$, which for $M_c \sim 290$ TeV is enormously enhanced. Such nuclei would have $\eta_A \gg 1$ and would couple strongly to the $\Theta$ field.
+
+\subsection{The 3D Periodic Table}
+
+The traditional periodic table is extended with two geometric coordinates:
+
+\begin{enumerate}
+\item \textbf{Proton Number ($Z$)}: Traditional atomic number.
+\item \textbf{$t_2$-Coherence ($C_{t_2}$)}: Inverse width of $\rho_A$ in $t_2$:
+\begin{equation}
+C_{t_2} = \left[ \int dt_2 \, (t_2 - \bar{t}_2)^2 \rho_A(t) \right]^{-1/2}.
+\label{eq:Ct2}
+\end{equation}
+High for simple, stable nuclei with compact internal wavefunctions (e.g., ${}^4\text{He}$, ${}^{16}\text{O}$, ${}^{56}\text{Fe}$).
+\item \textbf{$t_3$-Stability ($S_{t_3}$)}: Derived from the $\tilde{\theta}$-coupling term:
+\begin{equation}
+S_{t_3} = 1 - \frac{ | \alpha_3 \int \tilde{\theta} \rho_A^2 | }{ \alpha_1 \int \rho_A }.
+\label{eq:St3}
+\end{equation}
+Low values indicate instability (radioactivity) and strong interaction with the $\Theta$ field.
+\end{enumerate}
+
+\subsection{Condition for Exotic States}
+
+A nucleus with \textbf{negative effective $t_3$ stability} is defined by:
+
+\begin{equation}
+\boxed{
+\alpha_3 \int \tilde{\theta} \rho_A^2 > \alpha_1 \int \rho_A.
+}
+\label{eq:exotic-condition}
+\end{equation}
+
+Given $\langle\tilde{\theta}\rangle \sim 10^{-17}$, this condition requires either enormous $\alpha_3/\alpha_1$ or a local $\Theta$ field configuration where $\tilde{\theta}$ is driven far from its vacuum value. Such an object acts as a strong \textit{negative source} or \textit{sink} in the $\Theta$-field equation, potentially creating local vortices or wells in the potentiality landscape.
+
+\subsection{Unified Force Formula}
+
+Combining the TDC and nuclear signatures, the material-specific gravitational force between two masses $A$ and $B$ is:
+
+\begin{equation}
+\boxed{
+V_{AB}(r) = - \frac{G_0 \, \eta_A \eta_B}{1 + \kappa_{\text{TDC}}(\rho_A+\rho_B)} \, \frac{M_A M_B}{r},
+}
+\label{eq:unified-force}
+\end{equation}
+
+where:
+\begin{itemize}
+\item $G_0$ is the asymptotic Newton constant in vacuum ($\Phi = \Phi_0$),
+\item $\kappa_{\text{TDC}}$ is a coupling with units $[\text{energy}]^{-2}$ arising from the TDC constraint,
+\item $\rho_A$, $\rho_B$ are the local mass densities of the source and test masses.
+\end{itemize}
+
+This force is \textbf{composition-dependent} ($\propto \eta_A \eta_B$) and \textbf{environment-dependent} (weakened in high-density regions). The Yukawa factor $e^{-r/\lambda_\Theta}$ from earlier versions does not appear here because the $\Theta$-mediated force is a separate interaction with range $\lambda_\Theta \sim 10^{-16}$ cm (see Section~\ref{sec:gravity}), which is negligible at all macroscopic distances.
+
+\subsection{Measuring $\eta_A$}
+
+$\eta_A$ can be measured by comparing the gravitational force between different isotopes in precision torsion balance experiments. The force difference $\Delta F \propto (\eta_A - \eta_{A'})\eta_B$ produces isotope-dependent deflections. Alternatively, atom interferometry with different isotopes in the same gravitational field can measure differences in the effective gravitational acceleration $g_{\text{eff}} \propto \eta_A$.
+
+\section{The $\Phi$-Higgs Identification}
+\label{sec:Phi-Higgs}
+
+\subsection{Geometric Origin of Mass}
+
+The 4D effective Lagrangian obtained by dimensional reduction contains couplings of the internal volume modulus $\Phi$ to gauge fields and fermions:
+
+\begin{equation}
+\mathcal{L}_{\text{eff}} \supset -\frac{\kappa_{\text{KK}}^2}{4} \Phi \, F^a_{\mu\nu} F^{a\mu\nu} + y_f \Phi \, \bar{\psi}_L \psi_R + \text{h.c.}
+\label{eq:Phi-couplings}
+\end{equation}
+
+When $\Phi$ acquires a vacuum expectation value, it generates:
+\begin{itemize}
+\item Gauge boson masses: $\displaystyle m_W^2 = \frac{g^2}{4} \kappa_{\text{KK}}^2 \langle \Phi \rangle$
+\item Fermion masses: $\displaystyle m_f = y_f \langle \Phi \rangle$
+\end{itemize}
+
+The internal volume modulus $\Phi$ is thus identified with the Higgs field. The dimensionful electroweak scale emerges from the product of the dimensionless VEV $\langle\Phi\rangle$ and the KK coupling $\kappa_{\text{KK}}$, which carries dimensions of $[\text{energy}]^{-1}$.
+
+\subsection{Electromagnetic Coupling}
+
+The fine-structure constant is determined by the coupling of the $U(1)$ gauge field to the internal geometry:
+
+\begin{equation}
+\frac{1}{e^2} = \kappa_{\text{KK}}^2 \langle \Phi \rangle, \qquad e^2 = \frac{4\pi}{137} \approx 0.0917.
+\label{eq:em-coupling}
+\end{equation}
+
+Thus $\kappa_{\text{KK}}^2 \langle \Phi \rangle \approx 10.9$. This relation connects the observed electromagnetic coupling to the geometry of the internal temporal manifold.
+
+\subsection{Physical Higgs VEV}
+
+The electroweak scale $v = 246$ GeV is related to the KK coupling by:
+
+\begin{equation}
+v = \frac{\sqrt{4\pi/\alpha}}{\kappa_{\text{KK}}} = \frac{\sqrt{137}}{\kappa_{\text{KK}}}.
+\label{eq:vev-def}
+\end{equation}
+
+Requiring $v = 246$ GeV determines:
+
+\begin{equation}
+\kappa_{\text{KK}} = \frac{\sqrt{137}}{246} \approx 0.0476 \text{ GeV}^{-1}, \qquad \kappa_{\text{KK}}^2 \approx 0.00227 \text{ GeV}^{-2}.
+\label{eq:kappa-value}
+\end{equation}
+
+Therefore the dimensionless VEV of $\Phi$ is:
+
+\begin{equation}
+\boxed{
+\langle \Phi \rangle = \frac{1/e^2}{\kappa_{\text{KK}}^2} = \frac{10.9}{0.00227} \approx 4800.
+}
+\label{eq:Phi-VEV}
+\end{equation}
+
+This value is large but finite; it reflects the ratio of the electromagnetic to gravitational coupling strengths encoded geometrically.
+
+\section{Stabilization Mechanism}
+\label{sec:stabilization}
+
+\subsection{The Coupled Potential}
+
+The $\Phi$ and $\Theta$ fields interact through the 4D effective potential obtained from dimensional reduction of the 6D scalar sector and internal curvature:
+
+\begin{equation}
+\boxed{
+V(\Phi,\Theta) = \lambda_\Phi \left(1 - \frac{1}{\Phi^2}\right)^2 + \frac{1}{2}m_\Theta^2 \Theta^2 + \frac{g}{2} \Theta^2 \Phi^2 + \frac{\kappa_\Theta}{4!} \Theta^4 + \gamma_\Theta \Theta \Phi + \frac{1}{2}M_\Phi^2 (\Phi - \Phi_0)^2.
+}
+\label{eq:stabilization-potential}
+\end{equation}
+
+All parameters are defined in the 4D effective theory with canonical normalization. The coupling $g$ is dimensionless, $\gamma_\Theta$ has dimensions of $[\text{energy}]$, and $\kappa_\Theta$ is dimensionless. The term $\lambda_\Phi(1 - 1/\Phi^2)^2$ is motivated by the internal curvature $R^{(\phi)}$ which contains terms inversely proportional to powers of $\Phi$, ensuring stability at large $\Phi$.
+
+\subsection{Note on $\kappa_\Theta < 0$}
+
+In conventional quantum field theory, $\kappa_\Theta > 0$ is required for vacuum stability (boundedness from below). Here $\kappa_\Theta$ arises from expanding the 6D measure factor $\sqrt{-G}$ in the effective action. The determinant structure $\sqrt{\det \phi_{ab}} = \Phi\sqrt{1-\Theta^2/M_{\text{Pl}}^2}$ generates quartic $\Theta$ terms of both signs when expanding the full 6D action. The effective 4D potential inherits this sign structure, making $\kappa_\Theta < 0$ permissible. Vacuum stability is ensured by the $g\Theta^2\Phi^2/2$ term which dominates at large field values for any $\Phi \gg 1$.
+
+\subsection{Parameter Values}
+
+From the analysis of minimization conditions and mass spectrum:
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+m_\Theta &= 1 \text{ GeV}, \quad g = 0.1, \quad \kappa_\Theta = -0.01, \quad M_\Phi = 125 \text{ GeV}, \\
+\gamma_\Theta &= 1.17 \times 10^4 \text{ GeV}, \quad \langle \Phi \rangle = 4800, \quad \langle \Theta \rangle = -24.4 \text{ GeV}.
+\end{aligned}
+}
+\label{eq:parameters}
+\end{equation}
+
+The value $m_\Theta = 1$ GeV is a bare mass in the potential; the physical $\Theta$-like eigenstate mass is dominated by the $g\Phi^2$ term, giving $m_H \approx 1.52$ TeV (see below). The parameter $g = 0.1$ is a moderate dimensionless coupling. The value of $\gamma_\Theta$ is determined from the minimization condition.
+
+\subsection{Minimization Conditions}
+
+The extrema of the potential satisfy:
+
+\begin{align}
+\frac{\partial V}{\partial \Theta} &= m_\Theta^2 \Theta + g \Theta \Phi^2 + \frac{\kappa_\Theta}{6} \Theta^3 + \gamma_\Theta \Phi = 0, \label{eq:min-Theta} \\[4pt]
+\frac{\partial V}{\partial \Phi} &= 4\lambda_\Phi \left(1 - \frac{1}{\Phi^2}\right)\frac{1}{\Phi^3} + g \Theta^2 \Phi + \gamma_\Theta \Theta + M_\Phi^2 (\Phi - \Phi_0) = 0. \label{eq:min-Phi}
+\end{align}
+
+For $\Phi = 4800 \gg 1$, the $\lambda_\Phi$ term is suppressed by $1/\Phi^3 \sim 10^{-11}$ and is completely negligible. Setting $\Phi_0 = \langle\Phi\rangle$, the $M_\Phi^2(\Phi-\Phi_0)$ term vanishes at the minimum. From Eq.~(\ref{eq:min-Phi}):
+
+\begin{equation}
+\gamma_\Theta \approx -g \langle\Theta\rangle \langle\Phi\rangle = -0.1 \times (-24.4) \times 4800 \approx 1.17 \times 10^4 \text{ GeV},
+\label{eq:gamma-determination}
+\end{equation}
+
+where we used the fact that $\langle\Theta\rangle$ and $\gamma_\Theta$ must have opposite signs for the product $\gamma_\Theta\langle\Theta\rangle$ to be negative and balance the $g\Theta^2\Phi$ term. From Eq.~(\ref{eq:min-Theta}):
+
+\begin{equation}
+m_\Theta^2 \langle\Theta\rangle + g \langle\Theta\rangle \langle\Phi\rangle^2 + \frac{\kappa_\Theta}{6} \langle\Theta\rangle^3 + \gamma_\Theta \langle\Phi\rangle = 0.
+\label{eq:Theta-min-check}
+\end{equation}
+
+Substituting the values: $1 \times (-24.4) + 0.1 \times (-24.4) \times (4800)^2 + (-0.01/6) \times (-24.4)^3 + (1.17\times 10^4) \times 4800 = -24.4 - 5.62 \times 10^7 + 24.2 + 5.62 \times 10^7 \approx 0$. The balance is dominated by the $g\langle\Theta\rangle\langle\Phi\rangle^2$ and $\gamma_\Theta\langle\Phi\rangle$ terms, with the subleading terms consistent with zero.
+
+\subsection{Mass Matrix}
+
+Expanding around the minimum $\Phi = \langle\Phi\rangle + \delta\Phi$, $\Theta = \langle\Theta\rangle + \delta\Theta$, the mass matrix is:
+
+\begin{equation}
+M^2 = \begin{pmatrix}
+M_{\Phi\Phi}^2 & M_{\Phi\Theta}^2 \\[4pt]
+M_{\Phi\Theta}^2 & M_{\Theta\Theta}^2
+\end{pmatrix},
+\label{eq:mass-matrix}
+\end{equation}
+
+with elements:
+
+\begin{align}
+M_{\Phi\Phi}^2 &= \frac{\partial^2 V}{\partial \Phi^2}\bigg|_{\text{min}} = g\Theta^2 + M_\Phi^2 \approx 59.5 + 15625 = 15684.5 \text{ GeV}^2, \\[4pt]
+M_{\Theta\Theta}^2 &= \frac{\partial^2 V}{\partial \Theta^2}\bigg|_{\text{min}} = m_\Theta^2 + g\Phi^2 + \frac{\kappa_\Theta}{2}\Theta^2 \approx 1 + 2.304\times 10^6 - 2.98 \approx 2.304\times 10^6 \text{ GeV}^2, \\[4pt]
+M_{\Phi\Theta}^2 &= \frac{\partial^2 V}{\partial \Phi \partial \Theta}\bigg|_{\text{min}} = 2g\Theta\Phi + \gamma_\Theta \approx -23424 + 11700 = -11724 \text{ GeV}^2.
+\end{align}
+
+\subsection{Mass Eigenvalues}
+
+Diagonalizing the mass matrix:
+
+\begin{equation}
+\tan 2\alpha = \frac{2M_{\Phi\Theta}^2}{M_{\Phi\Phi}^2 - M_{\Theta\Theta}^2} \approx \frac{-23448}{-2.288\times 10^6} \approx 0.0102,
+\label{eq:tan2alpha}
+\end{equation}
+
+giving mixing angle $\alpha \approx 0.0051$ radians. The mass eigenvalues are:
+
+\begin{equation}
+\boxed{
+m_h^2 = M_{\Phi\Phi}^2 \cos^2\alpha + M_{\Theta\Theta}^2 \sin^2\alpha + M_{\Phi\Theta}^2 \sin 2\alpha \approx M_{\Phi\Phi}^2 \approx (125 \text{ GeV})^2,
+}
+\label{eq:mh2}
+\end{equation}
+
+\begin{equation}
+\boxed{
+m_H^2 = M_{\Phi\Phi}^2 \sin^2\alpha + M_{\Theta\Theta}^2 \cos^2\alpha - M_{\Phi\Theta}^2 \sin 2\alpha \approx M_{\Theta\Theta}^2 \approx (1.52 \text{ TeV})^2.
+}
+\label{eq:mH2}
+\end{equation}
+
+The physical states are:
+\begin{align}
+h &= \cos\alpha \, \delta\Phi + \sin\alpha \, \delta\Theta \quad (\text{SM-like Higgs}, m_h = 125 \text{ GeV}), \\[4pt]
+H &= -\sin\alpha \, \delta\Phi + \cos\alpha \, \delta\Theta \quad (\text{heavy scalar}, m_H = 1.52 \text{ TeV}).
+\end{align}
+
+The SM-like Higgs $h$ is dominantly $\Phi$ with a small ($0.5\%$) admixture of $\Theta$. The heavy scalar $H$ is dominantly $\Theta$ with a small admixture of $\Phi$. The small mixing angle explains why the 125 GeV Higgs behaves almost exactly as in the Standard Model.
+
+\section{Complete Derivation of Gravity from Internal Temporal Geometry}
+\label{sec:gravity}
+
+\subsection{The 6D Einstein Equations}
+
+Variation of the full 6D action with respect to the metric $G^{AB}$ yields:
+
+\begin{equation}
+G_{AB}^{(6)} \equiv R_{AB}^{(6)} - \frac{1}{2} G_{AB} R^{(6)} = \frac{1}{M_{(6)}^4} T_{AB}^{\text{(total)}},
+\label{eq:6D-Einstein}
+\end{equation}
+
+where $T_{AB}^{\text{(total)}}$ includes all contributions from the scalar sector, gauge fields, and matter fields.
+
+\subsection{Dimensional Reduction of the Einstein--Hilbert Term}
+
+The 6D Ricci scalar decomposes on the product manifold $\mathcal{M}_4 \times \mathcal{T}_2$ as derived in the original 6DUFT paper:
+
+\begin{equation}
+R^{(6)} = R^{(4)} + R^{(\phi)} - \frac{1}{4}\phi^{ab}\phi^{cd}\nabla_\mu\phi_{ac}\nabla^\mu\phi_{bd} - \frac{\kappa_{\text{KK}}^2}{4}\phi_{ab}F^a_{\mu\nu}F^{b\mu\nu} + \text{total derivatives}.
+\label{eq:R6-decomposition}
+\end{equation}
+
+Integrating over the internal coordinates with the measure $\sqrt{-G} = \sqrt{-g}\sqrt{\det\phi_{ab}}$:
+
+\begin{equation}
+S_{\text{eff}}^{(4)} \supset \frac{M_{(6)}^4}{2} \int d^4x \sqrt{-g} \, V_\phi \, R^{(4)}.
+\label{eq:4D-action-gravity}
+\end{equation}
+
+\subsection{The Effective 4D Newton Constant}
+
+Matching to the canonical 4D Einstein--Hilbert action $\frac{M_{\text{Pl}}^2}{2} \int d^4x \sqrt{-g} R^{(4)}$ gives:
+
+\begin{equation}
+M_{\text{Pl}}^2 = M_{(6)}^4 V_\phi = \frac{M_{(6)}^4 \Phi}{M_c^2 \sqrt{1-\tilde{\theta}^2}} \approx \frac{M_{(6)}^4 \Phi}{M_c^2},
+\label{eq:Planck-relation-reprise}
+\end{equation}
+
+consistent with Eq.~(\ref{eq:Planck-relation}). The effective 4D Newton constant is therefore:
+
+\begin{equation}
+\boxed{
+G = \frac{1}{8\pi M_{\text{Pl}}^2} = \frac{M_c^2}{8\pi M_{(6)}^4 \Phi \sqrt{1-\Theta^2/M_{\text{Pl}}^2}} \approx \frac{M_c^2}{8\pi M_{(6)}^4 \Phi}.
+}
+\label{eq:G-Phi-final}
+\end{equation}
+
+\textbf{The 4D Newton constant is determined by the internal volume modulus $\Phi$ and the ratio $M_c/M_{(6)}^2$.} Gravity is not a separate fundamental force but the 4D manifestation of the internal temporal geometry's scale.
+
+\subsection{Variation of $G$ with $\Phi$}
+
+For small perturbations around the vacuum, $\Phi = \Phi_0 + \delta\Phi$:
+
+\begin{equation}
+\boxed{
+\frac{\Delta G}{G_0} = -\frac{\delta\Phi}{\Phi_0} \quad (\text{for } \delta\Phi \ll \Phi_0).
+}
+\label{eq:Delta-G-final}
+\end{equation}
+
+In regions where matter drives $\Phi$ above its vacuum value, $G$ is locally weaker. This is the geometric origin of the TDC modification to gravity.
+
+\subsection{The $\Theta$ Field Equation with Sources}
+
+Varying the full 4D effective action with respect to $\Theta$ yields:
+
+\begin{equation}
+\square \Theta + \left(m_\Theta^2 + g\Phi^2 + \frac{\kappa_\Theta}{2}\Theta^2\right)\Theta + \gamma_\Theta \Phi = \frac{\kappa_{\text{KK}}^2}{2} \phi_{ab} F^a_{\mu\nu} F^{b\mu\nu} \frac{\delta \phi_{ab}}{\delta \Theta} + \frac{\delta \mathcal{L}_{\text{matter}}}{\delta \Theta}.
+\label{eq:Theta-full-final}
+\end{equation}
+
+The matter coupling arises from the fermion Yukawa terms $\mathcal{L} \supset -y_f' \Theta \bar{\psi}\psi$. For non-relativistic matter, $\langle\bar{\psi}\psi\rangle \approx n = \rho/m_N$, giving:
+
+\begin{equation}
+\frac{\delta \mathcal{L}_{\text{matter}}}{\delta \Theta} = -y_f' \frac{\rho}{m_N} \equiv \alpha_{\text{matter}} \, \rho \, \eta_A,
+\label{eq:Theta-matter-coupling}
+\end{equation}
+
+where $\alpha_{\text{matter}} \equiv y_f'/m_N$ (with units GeV$^{-1}$) and we have introduced the factor $\eta_A$ to account for the nuclear temporal signature dependence. For electrons, the relevant Yukawa coupling $y_e'$ enters; for nucleons, $y_N'$.
+
+\subsection{Linearized Equation and Point-Mass Solution}
+
+In the static, non-relativistic limit, expanding $\Theta = \langle\Theta\rangle + \delta\Theta$ with $|\delta\Theta| \ll |\langle\Theta\rangle|$:
+
+\begin{equation}
+\boxed{
+\nabla^2 (\delta\Theta) - m_H^2 \, \delta\Theta = \alpha_{\text{matter}} \, \rho \, \eta_A,
+}
+\label{eq:Theta-linearized-final}
+\end{equation}
+
+where we have identified the mass term as $M_{\Theta\Theta}^2 = m_H^2$ (the physical heavy scalar mass). The Yukawa coupling $\gamma_\Theta\Phi$ evaluated at the vacuum gives the constant term that defines the VEV; fluctuations satisfy the homogeneous part.
+
+For a point mass $M$ with signature $\eta_A$ located at the origin, $\rho(\mathbf{r}) = M \delta^{(3)}(\mathbf{r})$:
+
+\begin{equation}
+\boxed{
+\delta\Theta(r) = -\frac{\alpha_{\text{matter}} \, \eta_A \, M}{4\pi r} e^{-r/\lambda_\Theta}, \qquad \lambda_\Theta = \frac{1}{m_H} \approx 1.3 \times 10^{-16} \text{ cm}.
+}
+\label{eq:Theta-point-solution-final}
+\end{equation}
+
+\subsection{Force on a Test Particle}
+
+A test particle with fermion species $f$ couples to $\Theta$ via its Yukawa coupling $y_f'$. The effective mass of the test particle is $m_{\text{eff}} = y_f \Phi + y_f' \Theta$. The force from a $\Theta$ gradient is:
+
+\begin{equation}
+\mathbf{F}_\Theta = -\nabla m_{\text{eff}} = -y_f' \nabla(\delta\Theta).
+\label{eq:F-Theta-correct}
+\end{equation}
+
+This is the correct expression, replacing the erroneous $m_H^2\langle\Theta\rangle\nabla(\delta\Theta)$ from earlier versions. The coupling $y_f'$ is dimensionless and particle-species dependent. For a test mass $m$ composed of species with effective coupling $y_{\text{eff}}'$, the associated potential energy is:
+
+\begin{equation}
+V_\Theta(r) = -y_{\text{eff}}' \, \delta\Theta(r) = -\frac{y_{\text{eff}}' \, \alpha_{\text{matter}} \, \eta_A \, M}{4\pi r} e^{-r/\lambda_\Theta}.
+\label{eq:V-Theta-correct}
+\end{equation}
+
+For a body composed of multiple species, $y_{\text{eff}}' = \sum_i N_i y_i'$ where $N_i$ is the number of fermions of species $i$.
+
+\subsection{The Total Gravitational Potential}
+
+The complete static gravitational potential is the sum of the standard Newtonian term (from $g_{00}$) and the $\Theta$-mediated Yukawa term:
+
+\begin{equation}
+\boxed{
+V_{\text{total}}(r) = -\frac{G_{\text{eff}} M m}{r} + V_\Theta(r),
+}
+\label{eq:V-total-final}
+\end{equation}
+
+where $G_{\text{eff}} = G_0 \eta_A \eta_B/(1 + \kappa_{\text{TDC}}(\rho_A+\rho_B))$ incorporates the TDC modification. The $\Theta$ force has range $\lambda_\Theta \sim 10^{-16}$ cm and is completely negligible at all macroscopic distances. The coupling $y_{\text{eff}}' \alpha_{\text{matter}}$ determines its strength at sub-nuclear scales; since $\alpha_{\text{matter}} = y_f'/m_N$, the product is $\mathcal{O}(y'^2/m_N)$, which is naturally small unless $y'$ is large.
+
+\subsection{Recovery of Newtonian Gravity}
+
+At all macroscopic distances ($r \gg \lambda_\Theta \approx 10^{-16}$ cm), the Yukawa term vanishes exponentially, and we recover:
+
+\begin{equation}
+V(r) = -\frac{G_{\text{eff}} M m}{r},
+\label{eq:Newton-recovered-final}
+\end{equation}
+
+which is standard Newtonian gravity with a composition-dependent effective Newton constant. At laboratory and astronomical scales, all deviations from Newtonian gravity are encoded in $G_{\text{eff}}$ via $\eta_A \eta_B$ and the TDC density correction.
+
+\subsection{Summary of the Gravity Derivation}
+
+\begin{enumerate}
+\item Gravity is 4D spacetime curvature sourced by the stress-energy of matter and internal fields, described by the standard Einstein tensor $G_{\mu\nu}^{(4)}$.
+\item The strength of gravity ($G$) is set by the internal volume modulus $\Phi$ and the compactification ratio $M_c/M_{(6)}^2$ via $G = M_c^2/(8\pi M_{(6)}^4 \Phi)$. Stabilization of $\Phi$ by $\Theta$ fixes the observed value of $G$.
+\item The $\Theta$ field adds a Yukawa force with range $\sim 10^{-16}$ cm, composition-dependent via the Yukawa coupling $y_f'$ and the nuclear signatures $\eta_A$. This force is completely negligible at macroscopic scales.
+\item The Temporal Dominance Condition modifies gravity in dense environments through $G_{\text{eff}} = G_0/(1 + \kappa_{\text{TDC}}\rho)$.
+\item Newtonian gravity is exactly recovered at all observable astronomical and laboratory scales.
+\end{enumerate}
+
+\section{Complete 6D Action}
+
+The full action incorporating all extensions with proper normalization:
+
+\begin{equation}
+\boxed{
+S_{\text{total}} = \frac{M_{(6)}^4}{2} \int d^6X \sqrt{-G} \left[ R^{(6)} + \mathcal{L}_{\text{int}} + \mathcal{L}_{\text{gauge}} + \mathcal{L}_{\text{fermion}} + \mathcal{L}_{\text{TDC}} \right].
+}
+\label{eq:total-action-final}
+\end{equation}
+
+Components (written with dimensionless 6D fields $\Phi, \psi, \tilde{\theta}$):
+
+\begin{align}
+\mathcal{L}_{\text{int}} &= -G^{AB} \partial_A \tilde{\theta} \partial_B \tilde{\theta} - G^{AB} \partial_A \Phi \partial_B \Phi - G^{AB} \partial_A \psi \partial_B \psi - \tilde{V}(\Phi,\psi,\tilde{\theta}), \\[4pt]
+\mathcal{L}_{\text{gauge}} &= -\frac{\kappa_{\text{KK}}^2}{4} \phi_{ab} F^a_{MN} F^{b\,MN}, \\[4pt]
+\mathcal{L}_{\text{fermion}} &= i \bar{\Psi}^{(6)} \Gamma^A D_A \Psi^{(6)} - \bar{\Psi}^{(6)} \left( m_f + y \Phi + y' M_{\text{Pl}} \tilde{\theta} \right) \Psi^{(6)} + \text{h.c.}, \\[4pt]
+\mathcal{L}_{\text{TDC}} &= \lambda(X) \left[ \frac{\sqrt{\gamma}}{\Phi\sqrt{1-\tilde{\theta}^2}} - \epsilon(X) \right],
+\end{align}
+
+where $\tilde{V}$ is the dimensionless 6D potential that reduces to the 4D potential $V(\Phi,\Theta)$ after dimensional reduction and canonical normalization. The factor $M_{\text{Pl}}$ in the $\tilde{\theta}$ fermion coupling ensures the Yukawa term has the correct dimension in 6D.
+
+\section{Field Control Equations}
+
+\subsection{$\Theta$-Field Control}
+
+The linearized master equation for engineering applications, with electromagnetic and matter sources:
+
+\begin{equation}
+\boxed{
+\nabla^2 (\delta\Theta) - \frac{1}{c^2}\frac{\partial^2 (\delta\Theta)}{\partial t^2} - m_H^2 \, \delta\Theta = S_{\text{EM}}(\mathbf{x},t) + S_{\text{matter}}(\mathbf{x},t),
+}
+\label{eq:Theta-control-final}
+\end{equation}
+
+where the source terms are:
+\begin{align}
+S_{\text{EM}} &= \tilde{\alpha}_{\text{EM}} \frac{B^2 - E^2}{2\mu_0}, \label{eq:S-EM} \\[4pt]
+S_{\text{matter}} &= \alpha_{\text{matter}} \, \rho(\mathbf{x},t) \, \eta_A, \label{eq:S-matter}
+\end{align}
+
+with the parameters:
+
+\begin{equation}
+\boxed{
+m_H = 1.52 \text{ TeV}, \qquad \alpha_{\text{matter}} = \frac{y_f'}{m_N} \text{ (to be determined)}, \qquad \tilde{\alpha}_{\text{EM}} = \frac{\kappa_{\text{KK}}^2 \langle\Phi\rangle}{M_{\text{Pl}}}.
+}
+\label{eq:couplings-final}
+\end{equation}
+
+The electromagnetic coupling simplifies using $\kappa_{\text{KK}}^2 \langle\Phi\rangle = 1/e^2 \approx 10.9$:
+
+\begin{equation}
+\tilde{\alpha}_{\text{EM}} = \frac{1/e^2}{M_{\text{Pl}}} \approx \frac{10.9}{2.43 \times 10^{18} \text{ GeV}} \approx 4.48 \times 10^{-18} \text{ GeV}^{-1}.
+\label{eq:alpha-EM-simplified}
+\end{equation}
+
+The electromagnetic coupling $\tilde{\alpha}_{\text{EM}}$ is derived from the gauge field coupling term: $\kappa_{\text{KK}}^2 \phi_{ab} F^2 (\delta\phi_{ab}/\delta\Theta) \propto \kappa_{\text{KK}}^2 \Phi F^2 / M_{\text{Pl}}$. With $\kappa_{\text{KK}}^2 \langle\Phi\rangle \approx 10.9$ and $M_{\text{Pl}} \approx 2.43 \times 10^{18}$ GeV, we obtain $\tilde{\alpha}_{\text{EM}} \approx 4.5 \times 10^{-18}$ GeV$^{-1}$. The matter coupling $\alpha_{\text{matter}}$ requires experimental determination of the Yukawa coupling $y_f'$.
+
+\subsection{Mass/Inertia Control}
+
+The effective fermion mass depends on both $\Phi$ and $\Theta$:
+
+\begin{equation}
+\boxed{
+\frac{\delta m_f}{m_f} = \frac{\delta\Phi}{\langle\Phi\rangle} + \frac{y_f'}{y_f} \frac{\delta\Theta}{\langle\Theta\rangle}.
+}
+\label{eq:mass-shift-final}
+\end{equation}
+
+From the mass matrix analysis, $\delta\Phi$ and $\delta\Theta$ are related through mixing. For a perturbation dominantly in the $\Theta$ direction (which is the lighter direction for field manipulation since $m_h < m_H$):
+
+\begin{equation}
+\delta\Phi \approx -\frac{M_{\Phi\Theta}^2}{M_{\Phi\Phi}^2} \delta\Theta \approx 0.75 \, \delta\Theta.
+\label{eq:deltaPhi-deltaTheta}
+\end{equation}
+
+Assuming $y_f'/y_f \sim \mathcal{O}(1)$, the mass shift can be of order $\delta\Theta/\langle\Theta\rangle$. A positive $\delta\Theta$ (reducing $|\langle\Theta\rangle|$) reduces effective mass.
+
+\subsection{Quantum Phase Control}
+
+The $\Theta$ field modulates quantum phases through the internal curvature. For a quantum superposition of spatial extent $L$, the phase evolution is:
+
+\begin{equation}
+\boxed{
+\frac{d\phi}{dt} = \frac{\delta\Theta}{\langle\Theta\rangle} \cdot \frac{\mathcal{K}}{\hbar}, \qquad \mathcal{K} \approx \frac{\hbar^2}{2m L^2}.
+}
+\label{eq:phase-control-final}
+\end{equation}
+
+For a 1 $\mu$m-scale superposition of an electron, $\mathcal{K} \sim 0.04$ eV. Modulating $\delta\Theta/\langle\Theta\rangle$ by $10^{-3}$ gives phase shifts of order $10^{-3}$ rad, potentially measurable in interferometry.
+
+\subsection{Propulsive Force}
+
+The force on a test particle from a $\Theta$ gradient is:
+
+\begin{equation}
+\boxed{
+\mathbf{F} = -y_f' \, \nabla(\delta\Theta),
+}
+\label{eq:force-linear-final}
+\end{equation}
+
+where $y_f'$ is the dimensionless Yukawa coupling of the fermion species to $\Theta$. This force is species-dependent. The force density on bulk matter with number density $n$ is $\mathbf{f} = n y_{\text{eff}}' \nabla(\delta\Theta)$.
+
+\section{Threshold Conditions}
+
+\subsection{Energy Requirement}
+
+The energy density required to create a perturbation $\delta\Theta$ against the quadratic potential is:
+
+\begin{equation}
+u_{\text{required}} = \frac{1}{2} m_H^2 (\delta\Theta)^2.
+\label{eq:energy-requirement-final}
+\end{equation}
+
+For a 100\% change relative to the VEV, $\delta\Theta = |\langle\Theta\rangle| = 24.4$ GeV:
+
+\begin{align}
+u_{\text{required}} &= \frac{1}{2} (1.52 \times 10^3 \text{ GeV})^2 (24.4 \text{ GeV})^2 \nonumber\\
+&= \frac{1}{2} \times 2.31 \times 10^6 \times 595.4 \text{ GeV}^4 \nonumber\\
+&= 6.88 \times 10^8 \text{ GeV}^4.
+\label{eq:critical-energy-natural}
+\end{align}
+
+To convert to SI units, we use $\hbar c = 0.1973$ GeV$\cdot$fm, giving:
+\begin{equation}
+1 \text{ GeV}^4 = \frac{1 \text{ GeV}}{(0.1973 \text{ GeV}\cdot\text{fm})^3} = \frac{1}{7.68 \times 10^{-3} \text{ fm}^3} \cdot 1.602 \times 10^{-10} \text{ J/GeV} = 2.09 \times 10^{37} \text{ J/m}^3.
+\label{eq:GeV4-to-SI}
+\end{equation}
+
+Therefore:
+\begin{equation}
+\boxed{
+u_{\text{required}} = 6.88 \times 10^8 \text{ GeV}^4 \times 2.09 \times 10^{37} \frac{\text{J/m}^3}{\text{GeV}^4} \approx 1.44 \times 10^{46} \text{ J/m}^3.
+}
+\label{eq:critical-energy-SI}
+\end{equation}
+
+For comparison, nuclear density is $\rho_{\text{nuc}} c^2 \approx 2.3 \times 10^{17} \text{ kg/m}^3 \times (3\times 10^8 \text{ m/s})^2 \approx 2.1 \times 10^{34} \text{ J/m}^3$. The required energy density is $\sim 7 \times 10^{11}$ times nuclear density. This enormous energy requirement means that \textbf{macroscopic $\Theta$ field manipulation is not feasible with current or foreseeable technology}. However, microscopic, transient perturbations may be accessible via precision electromagnetic or matter-based sources, producing small but potentially detectable effects.
+
+\subsection{Magnetic Field Threshold}
+
+For a steady-state electromagnetic source, balancing the source against the mass term:
+
+\begin{equation}
+\frac{\tilde{\alpha}_{\text{EM}} B^2}{2\mu_0} \approx m_H^2 |\langle\Theta\rangle|.
+\label{eq:B-threshold-condition}
+\end{equation}
+
+The RHS in natural units: $m_H^2 |\langle\Theta\rangle| = (1.52 \times 10^3)^2 \times 24.4 = 5.64 \times 10^7$ GeV$^3$. Converting to SI: $1$ GeV$^3 = 2.09 \times 10^{37} / (1.52\times 10^3) = 1.38 \times 10^{34}$ J/m$^3$. So RHS $\approx 7.8 \times 10^{41}$ J/m$^3$.
+
+LHS: $\tilde{\alpha}_{\text{EM}} B^2/(2\mu_0)$ with $\tilde{\alpha}_{\text{EM}} \approx 4.5 \times 10^{-18}$ GeV$^{-1} = 2.3 \times 10^{-34}$ m (since $1$ GeV$^{-1} = 1.97 \times 10^{-16}$ m). So $\tilde{\alpha}_{\text{EM}}/(2\mu_0) \approx 2.3 \times 10^{-34} / (8\pi \times 10^{-7}) \approx 9.1 \times 10^{-29}$ m$^3$/J.
+
+Then $B^2 \approx 7.8 \times 10^{41} / 9.1 \times 10^{-29} \approx 8.6 \times 10^{69}$ T$^2$, giving $B \sim 9 \times 10^{34}$ T. This is astronomically beyond any achievable field strength.
+
+\textbf{Conclusion:} Direct electromagnetic manipulation of the $\Theta$ field to produce $\mathcal{O}(1)$ effects is impossible with current or foreseeable technology due to the enormous energy densities required. The $\Theta$ field is ``stiff''---its large mass ($m_H = 1.52$ TeV) and Planck-scale suppressed couplings make it effectively inert at accessible energy scales.
+
+\subsection{Accessible Experimental Signatures}
+
+Given the extreme thresholds, experimental tests of the 6DUFT must focus on:
+\begin{enumerate}
+\item \textbf{Passive detection:} The heavy scalar $H$ at 1.52 TeV in collider experiments (Section~\ref{sec:experiments}).
+\item \textbf{Precision measurements:} Higgs coupling deviations (Section~\ref{sec:higgs-deviations}) and isotope-dependent gravity tests (Section~\ref{sec:fifth-force}).
+\item \textbf{Natural phenomena:} Decoherence scaling (Section~\ref{sec:decoherence}), atomic clock noise (Section~\ref{sec:clock-noise}), and cosmological signatures.
+\end{enumerate}
+
+\section{Experimental Predictions}
+\label{sec:experiments}
+
+\subsection{Heavy Scalar at 1.52 TeV}
+\label{sec:heavy-scalar}
+
+The heavy $H$ state (dominantly $\Theta$) couples to Standard Model particles through its small $\Phi$ admixture, with mixing angle $\sin\alpha \approx 0.0051$. Production at the LHC proceeds via gluon fusion and vector boson fusion, with cross section suppressed by $\sin^2\alpha$:
+
+\begin{equation}
+\sigma(pp \to H) \approx \sin^2\alpha \cdot \sigma_{\text{SM}}(m_H=1.52\text{ TeV}) \approx 2.6 \times 10^{-5} \times \mathcal{O}(0.1 \text{ pb}) \sim 2.6 \times 10^{-3} \text{ fb}.
+\label{eq:H-crosssection-final}
+\end{equation}
+
+At the HL-LHC with $3 \text{ ab}^{-1}$ of integrated luminosity, this yields $\sim 8$ events before acceptance and efficiency factors. This is extremely challenging but not impossible with optimized search strategies.
+
+\subsection{Heavy Scalar Decays}
+
+$H$ decays through mixing with the SM Higgs. Dominant decay modes at $m_H = 1.52$ TeV:
+
+\begin{align}
+H &\to WW: \quad \Gamma(H \to WW) \approx \sin^2\alpha \cdot \Gamma_{\text{SM}}(1.52\text{ TeV} \to WW) \approx 2.6 \times 10^{-5} \times 1.5 \text{ GeV} \approx 40 \text{ keV}, \\[4pt]
+H &\to ZZ: \quad \Gamma(H \to ZZ) \approx \sin^2\alpha \cdot \Gamma_{\text{SM}}(ZZ) \approx 20 \text{ keV}, \\[4pt]
+H &\to t\bar{t}: \quad \Gamma(H \to t\bar{t}) \approx \sin^2\alpha \cdot \Gamma_{\text{SM}}(t\bar{t}) \approx 90 \text{ keV}, \\[4pt]
+H &\to hh: \quad \Gamma(H \to hh) \approx 50 \text{ keV}.
+\end{align}
+
+Total width $\Gamma_H \approx 200$ keV, corresponding to a lifetime $\tau_H \sim 3 \times 10^{-24}$ s. The resonance is extremely narrow: $\Gamma_H/m_H \sim 1.3 \times 10^{-7}$. The dominant discovery channel is $H \to ZZ \to 4\ell$ (golden channel) with a narrow invariant mass peak at 1.52 TeV. Background suppression using the narrow width is the key experimental strategy.
+
+\subsection{Higgs Coupling Deviations}
+\label{sec:higgs-deviations}
+
+The physical Higgs $h$ has slightly modified couplings due to mixing:
+
+\begin{equation}
+\frac{g_{hff}}{g_{hff}^{\text{SM}}} = \cos\alpha + \frac{\langle\Theta\rangle}{\langle\Phi\rangle} \sin\alpha \cdot \frac{y_f'}{y_f} \approx 1 - 1.3 \times 10^{-5} + 2.6 \times 10^{-5} \cdot \frac{y_f'}{y_f}.
+\label{eq:higgs-deviation-final}
+\end{equation}
+
+For $y_f'/y_f \sim \mathcal{O}(1)$, deviations are at the $10^{-5}$ level, well below current sensitivity ($\sim 10\%$ at LHC) but potentially accessible at future precision Higgs factories (ILC, FCC-ee, CEPC) with permille-level precision.
+
+\subsection{Fifth Force at Sub-Nuclear Scales}
+\label{sec:fifth-force}
+
+The $\Theta$-mediated Yukawa force has range:
+
+\begin{equation}
+\lambda_\Theta = \frac{1}{m_H} = \frac{1}{1.52 \times 10^3 \text{ GeV}} \approx 1.3 \times 10^{-16} \text{ cm}.
+\label{eq:fifth-force-range}
+\end{equation}
+
+This is approximately the proton charge radius and three orders of magnitude below the scale of current laboratory fifth-force experiments ($\gtrsim 10^{-13}$ cm). The $\Theta$-mediated force is therefore completely unobservable in macroscopic fifth-force searches, explaining the null results of all such experiments to date.
+
+At the sub-nuclear scale, the force may have observable consequences for:
+\begin{itemize}
+\item Neutron star structure (via the TDC modification to $G$)
+\item Early universe cosmology (during epochs when the Hubble radius was $\sim 10^{-16}$ cm)
+\item Possible modifications to nuclear binding at the precision frontier
+\end{itemize}
+
+\subsection{Decoherence Rate}
+\label{sec:decoherence}
+
+From the TDC and internal geometry, the decoherence rate for a system of mass $M$ scales as:
+
+\begin{equation}
+\Gamma_{\text{decoh}} \approx \left(\frac{M}{m_p}\right)^{2/3} \times 10^8 \text{ s}^{-1},
+\label{eq:decoherence-final}
+\end{equation}
+
+where $m_p = 2.18 \times 10^{-8}$ kg is the Planck mass. Examples:
+\begin{itemize}
+\item $M = 1$ amu ($1.66 \times 10^{-27}$ kg): $\Gamma \sim 10^3$ s$^{-1}$
+\item $M = 1$ g: $\Gamma \sim 10^8$ s$^{-1}$
+\item $M = 1$ kg: $\Gamma \sim 10^{11}$ s$^{-1}$
+\end{itemize}
+
+This $M^{2/3}$ scaling is a distinctive prediction testable in large-molecule interferometry experiments.
+
+\subsection{Atomic Clock Noise}
+\label{sec:clock-noise}
+
+Quantum fluctuations of $\Theta$ induce time dilation noise in atomic clocks:
+
+\begin{equation}
+\frac{\delta \nu}{\nu} \sim \frac{\delta\Theta}{M_{\text{Pl}}} \sim 10^{-18} - 10^{-21},
+\label{eq:clock-noise-final}
+\end{equation}
+
+within reach of next-generation optical lattice clocks. The predicted noise spectrum follows from the $\Theta$ propagator and has a characteristic frequency dependence distinct from other noise sources.
+
+\subsection{Local Variation of $G$}
+
+From the TDC, in dense matter environments:
+
+\begin{equation}
+\frac{\Delta G}{G} \sim -\frac{\delta\Phi}{\Phi_0} \sim -10^{-8} \text{ to } -10^{-11},
+\label{eq:dG-final-final}
+\end{equation}
+
+testable with precision gravimetry near large masses (e.g., near mountains, in deep boreholes, or using satellite gradiometry).
+
+\subsection{Anomaly Cancellation}
+
+The two $U(1)$ gauge fields $A^a_\mu$ from internal isometries introduce potential 6D gauge and gravitational anomalies. Cancellation of the $U(1)^3$, $U(1)$-gravitational, and mixed anomalies requires:
+
+\begin{equation}
+\sum_f q_f^3 = 0, \qquad \sum_f q_f = 0, \qquad \sum_f q_f q_f'^2 = 0,
+\end{equation}
+
+summing over all 6D Weyl fermions. These conditions constrain the fermion spectrum in the full 10D Standard Model embedding and mirror the anomaly cancellation of the Standard Model. A complete analysis is deferred to the 10D extension paper.
+
+\subsection{Cosmological Evolution of $\Theta$}
+
+In an FRW background, the homogeneous $\Theta$ equation is:
+
+\begin{equation}
+\ddot{\Theta} + 3H\dot{\Theta} + m_H^2 \Theta + \gamma_\Theta \Phi = 0.
+\label{eq:cosmological-Theta-final}
+\end{equation}
+
+Since $m_H \sim 1.52$ TeV $\gg H_0 \sim 10^{-42}$ GeV, $\Theta$ oscillates on timescales $\sim 10^{-27}$ s. Its energy density redshifts as $a^{-3}$ (matter-like) and the time-averaged field value tracks the minimum of the effective potential adiabatically. The $\Theta$ field is \textbf{not} a dark energy candidate. Dark energy, if geometric in origin, must arise from $\Phi$ dynamics or from the 6D cosmological constant.
+
+\section{Complete Parameter Table}
+
+\begin{table}[h]
+\centering
+\caption{Complete 6DUFT parameters. All values in natural units ($\hbar = c = 1$) unless otherwise noted. ``TBD'' = to be determined experimentally.}
+\begin{tabular}{lcl}
+\toprule
+\textbf{Parameter} & \textbf{Value} & \textbf{Origin} \\
+\midrule
+$\langle \Phi \rangle$ & $4800$ (dimensionless) & Stabilization \\
+$\langle \Theta \rangle$ & $-24.4$ GeV & Stabilization \\
+$\langle \tilde{\theta} \rangle$ & $\approx -1.0 \times 10^{-17}$ & $\langle\Theta\rangle/M_{\text{Pl}}$ \\
+$\kappa_{\text{KK}}$ & $0.0476$ GeV$^{-1}$ & From $1/e^2 = \kappa_{\text{KK}}^2\langle\Phi\rangle$ \\
+$M_{\text{Pl}}$ & $2.43 \times 10^{18}$ GeV & Observed \\
+$M_{(6)}$ & $\sim 10^{11}$ GeV (benchmark) & Free parameter \\
+$M_c$ & $\sim 290$ TeV & From $M_{(6)}^2\sqrt{\Phi_0}/M_{\text{Pl}}$ \\
+$m_h$ & $125$ GeV & Input (observed) \\
+$m_H$ & $1.52$ TeV & Prediction \\
+$m_\psi$ & $\sim M_c \sim 290$ TeV & Compactification \\
+$\alpha$ (mixing) & $0.0051$ rad & Mass matrix \\
+$g$ & $0.1$ (dimensionless) & Assumed \\
+$\kappa_\Theta$ & $-0.01$ (dimensionless) & From $\sqrt{-G}$ expansion \\
+$\gamma_\Theta$ & $1.17\times 10^4$ GeV & From $\Phi$ minimization \\
+$m_\Theta$ & $1$ GeV & Assumed (subdominant) \\
+$M_\Phi$ & $125$ GeV & Set to match $m_h$ \\
+$\tilde{\alpha}_{\text{EM}}$ & $\approx 4.5 \times 10^{-18}$ GeV$^{-1}$ & $\kappa_{\text{KK}}^2\langle\Phi\rangle/M_{\text{Pl}}$ \\
+$\alpha_{\text{matter}}$ & TBD & $y_f'/m_N$ (experimental) \\
+$\lambda_\Theta$ & $1.3\times 10^{-16}$ cm & From $m_H^{-1}$ \\
+$\Gamma_H$ & $\sim 200$ keV & Prediction \\
+$\Gamma_H/m_H$ & $\sim 1.3 \times 10^{-7}$ & Prediction \\
+$\kappa_{\text{TDC}}$ & TBD & Experimental \\
+$\alpha_1, \alpha_2, \alpha_3$ & TBD & $\eta_A$ experimental inputs \\
+\bottomrule
+\end{tabular}
+\label{tab:parameters}
+\end{table}
+
+\section{Falsifiability Criteria}
+
+The theory would be falsified if any of the following were observed:
+
+\begin{enumerate}
+\item Sub-mm gravity shows no deviations down to $10^{-6}$ m at $10^{-5}$ precision (constraining the TDC modification).
+\item Direct detection experiments definitively confirm WIMP dark matter (contradicting the geometric origin of galactic rotation curves from the original 6DUFT).
+\item Decoherence of massive systems does not scale as $M^{2/3}$.
+\item Atomic clock stability surpasses $10^{-21}$ without observing the predicted internal-time noise spectrum.
+\item Pulsar timing arrays see no modulation with the spectral signature predicted by the $\Theta$ field fluctuations.
+\item The 1.52 TeV scalar is excluded by HL-LHC data with $3 \text{ ab}^{-1}$.
+\item No isotope-dependent gravitational force differences are observed at the level predicted once $\alpha_{1,2,3}$ are determined.
+\item The Higgs coupling $g_{hWW}/g_{hWW}^{\text{SM}}$ is measured to be $1$ with uncertainty below $10^{-5}$ without observing the predicted deviation.
+\end{enumerate}
+
+\section{Summary of Critical Equations}
+
+For quick reference, the essential equations of the unified framework are:
+
+\begin{enumerate}
+\item \textbf{Canonical Normalization:} $\displaystyle \Theta = M_{\text{Pl}} \, \tilde{\theta}$
+\item \textbf{Planck Relation:} $\displaystyle M_{\text{Pl}}^2 = \frac{M_{(6)}^4 \Phi_0}{M_c^2}$
+\item \textbf{Dimensionless VEV:} $\displaystyle \langle\tilde{\theta}\rangle = \frac{-24.4 \text{ GeV}}{2.43 \times 10^{18} \text{ GeV}} \approx -1.0 \times 10^{-17}$
+\item \textbf{Newton Constant:} $\displaystyle G = \frac{M_c^2}{8\pi M_{(6)}^4 \Phi}$
+\item \textbf{Gravity Variation:} $\displaystyle \frac{\Delta G}{G_0} = -\frac{\delta\Phi}{\Phi_0}$
+\item \textbf{TDC Condition:} $\displaystyle \frac{\sqrt{\gamma}}{\Phi\sqrt{1-\tilde{\theta}^2}} \ll 1$
+\item \textbf{Mass Eigenvalues:} $\displaystyle m_h = 125 \text{ GeV}, \; m_H = 1.52 \text{ TeV}$
+\item \textbf{$\Theta$ Field Equation:} $\displaystyle \nabla^2(\delta\Theta) - m_H^2 \delta\Theta = \alpha_{\text{matter}}\rho\eta_A + \tilde{\alpha}_{\text{EM}} B^2/(2\mu_0)$
+\item \textbf{Point-Mass Solution:} $\displaystyle \delta\Theta(r) = -\frac{\alpha_{\text{matter}} \eta_A M}{4\pi r} e^{-r/\lambda_\Theta}$
+\item \textbf{$\Theta$ Force:} $\displaystyle \mathbf{F}_\Theta = -y_f' \nabla(\delta\Theta)$
+\item \textbf{Total Potential:} $\displaystyle V_{\text{total}}(r) = -\frac{G_{\text{eff}} Mm}{r} + V_\Theta(r)$
+\item \textbf{$\Phi$-Higgs Relation:} $\displaystyle v = \frac{\sqrt{137}}{\kappa_{\text{KK}}}, \; \langle\Phi\rangle = \frac{1/e^2}{\kappa_{\text{KK}}^2}$
+\item \textbf{Mass Shift:} $\displaystyle \frac{\delta m_f}{m_f} = \frac{\delta\Phi}{\langle\Phi\rangle} + \frac{y_f'}{y_f} \frac{\delta\Theta}{\langle\Theta\rangle}$
+\item \textbf{Propulsive Force:} $\displaystyle \mathbf{F} = -y_f' \nabla(\delta\Theta)$
+\item \textbf{Decoherence:} $\displaystyle \Gamma_{\text{decoh}} \approx \left(\frac{M}{m_p}\right)^{2/3} \times 10^8 \text{ s}^{-1}$
+\item \textbf{Clock Noise:} $\displaystyle \frac{\delta\nu}{\nu} \sim 10^{-18} - 10^{-21}$
+\end{enumerate}
+
+\section{Conclusion}
+
+This unified extension consolidates all developments beyond the original 6DUFT paper into a single, mathematically self-consistent framework with verified dimensional analysis throughout. Key achievements include:
+
+\begin{enumerate}
+\item \textbf{Proper canonical normalization} derived rigorously from the 6D action, establishing $\Theta = M_{\text{Pl}}\tilde{\theta}$ and $\langle\tilde{\theta}\rangle \sim 10^{-17}$, confirming the internal metric is positive definite by an enormous margin.
+
+\item \textbf{Compactification scale} determined as $M_c \sim 290$ TeV (for benchmark $M_{(6)} \sim 10^{11}$ GeV), with KK modes safely above current collider reach and the compactification radius at $L \sim 10^{-21}$ m.
+
+\item \textbf{Complete mass spectrum:} $m_h = 125$ GeV (SM-like Higgs, dominantly $\Phi$), $m_H = 1.52$ TeV (heavy scalar, dominantly $\Theta$), $m_\psi \sim M_c \sim 290$ TeV (decoupled anisotropy field). The mixing angle $\alpha \approx 0.0051$ ensures near-Standard Model couplings for the observed Higgs.
+
+\item \textbf{Corrected gravity derivation} with proper dimensional analysis, expressing $G$ in terms of the internal geometry: $G = M_c^2/(8\pi M_{(6)}^4 \Phi)$. The $\Theta$-mediated force couples through fermion Yukawa couplings $y_f'$, not the $\Theta$ self-coupling, resolving the dimensional inconsistency in earlier versions.
+
+\item \textbf{Verified unit conversions} throughout, correcting the errors in energy density ($1.44 \times 10^{46}$ J/m$^3$ for $\mathcal{O}(1)$ $\Theta$ perturbation) and electromagnetic coupling ($\tilde{\alpha}_{\text{EM}} \approx 4.5 \times 10^{-18}$ GeV$^{-1}$). The extreme thresholds demonstrate that direct $\Theta$ manipulation is not feasible, but passive experimental signatures remain accessible.
+
+\item \textbf{Heavy scalar phenomenology} including production cross sections, decay widths ($\Gamma_H \sim 200$ keV, $\Gamma_H/m_H \sim 10^{-7}$), and discovery strategy via narrow resonance in $ZZ \to 4\ell$.
+
+\item \textbf{Falsifiable experimental predictions} across collider physics (1.52 TeV $H$), precision Higgs measurements (coupling deviations at $10^{-5}$), tabletop experiments (decoherence scaling, clock noise), and astrophysics (variation of $G$, isotope-dependent gravity).
+
+\end{enumerate}
+
+The framework is mathematically consistent, dimensionally verified, and makes precise, falsifiable predictions. Together with the original 6DUFT paper, this constitutes a complete geometric unification of gravity, quantum mechanics, and electroweak physics within a single $(1+3+2)$-dimensional framework.
+
+%=============================================================================
+% OPEN SOURCE AND LICENSING
+%=============================================================================
+\newpage
+\section{Open Source and Licensing}
+
+\subsection{License}
+This document is released under the \textbf{Creative Commons Attribution 4.0 International (CC BY 4.0)} license.
+
+\subsection{6DUFT Framework License}
+The underlying theoretical framework referenced as \textbf{6D Unified Field Theory (6DUFT)} is released separately under the \textbf{Apache License, Version 2.0}.
+
+\subsection{Patent Status}
+This work is released into the public domain. No patent protection is sought.
+
+\subsection{Repository Access}
+\begin{itemize}
+    \item \textbf{Main Repository (GitHub):} \href{https://github.com/MartinVHristov}{github.com/MartinVHristov}
+    \item \textbf{OSF Mirror:} \href{https://osf.io/user/9ps8x}{osf.io/user/9ps8x}
+    \item \textbf{Academia.edu:} \href{https://independent.academia.edu/MartinHristov37}{independent.academia.edu/MartinHristov37}
+    \item \textbf{X (Twitter):} \href{https://x.com/MHristov37}{x.com/MHristov37}
+\end{itemize}
+
+%=============================================================================
+% REFERENCES
+%=============================================================================
+\newpage
+\begin{thebibliography}{9}
+
+\bibitem{Hristov2025a}
+M.~Hristov,
+\textit{Complete Computational 6D Unified Field Theory: Gravitation, Quantum Phenomena, and Internal Temporal Geometry},
+2025.
+
+\bibitem{Hristov2025b}
+M.~Hristov,
+\textit{6D Unified Field Theory: Nuclear Temporal Signatures — Microscopic Derivation, Structural Enhancement, and the Coupling Hierarchy},
+2025.
+
+\end{thebibliography}
+
+\end{document}

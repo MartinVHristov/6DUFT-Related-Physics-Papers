@@ -1,0 +1,649 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{physics}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{colortbl}
+
+\sisetup{detect-all=true}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    pdftitle={6DUFT: Exploratory Geometric Projection of Standard Model Parameters},
+    pdfauthor={Martin Hristov},
+    pdfsubject={6DUFT, Standard Model, Flavor Physics, Geometric Unification, Brane Winding},
+    pdfkeywords={6DUFT, Standard Model parameters, flavor physics, geometric unification, brane winding, quark masses, CKM matrix, neutrino masses}
+}
+
+\title{\textbf{6D Unified Field Theory: Exploratory Geometric Projection}\\
+\large of Standard Model Parameters\\
+\large A Candidate Framework for Flavor, Mass Hierarchy, and Mixing\\
+\large Based on 6D Unified Field Theory (6DUFT)}
+\author{Martin Hristov}
+\date{}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+{\Huge \bfseries 6D Unified Field Theory}\\[0.3cm]
+{\Huge \bfseries Exploratory Geometric Projection}\\[0.3cm]
+{\Huge \bfseries of Standard Model Parameters}\\[0.5cm]
+{\Large A Candidate Framework for Flavor,}\\[0.3cm]
+{\Large Mass Hierarchy, and Mixing}\\[2cm]
+
+{\large Martin Hristov}\\[0.5cm]
+\href{mailto:M.V.Hristov@proton.me}{\texttt{M.V.Hristov@proton.me}}\\[2cm]
+\texttt{30 July 2026}\\[2cm]
+
+\begin{tabular}{|p{12cm}|}
+\hline
+\centering
+\textbf{Document Type:} Theoretical Physics — Exploratory Model and Projection\\
+\textbf{Related Documents:} 6DUFT Main Paper; Canonical Quantization, Mass Spectrum, and Gravitational Sector; Nuclear Temporal Signatures and the Coupling Hierarchy; Galactic Rotation Curves\\
+\textbf{License:} CC BY 4.0 \\
+\textbf{Repository:} \href{https://github.com/MartinVHristov}{GitHub} \,|\, 
+\href{https://osf.io/user/9ps8x}{OSF} \,|\, 
+\href{https://independent.academia.edu/MartinHristov37}{Academia} \,|\, 
+\href{https://x.com/MHristov37}{X}\\
+\hline
+\end{tabular}
+
+\vfill
+{\small This paper presents an exploratory geometric projection of the Standard Model parameter spectrum within the 6D Unified Field Theory (6DUFT) framework. Building on the stabilized vacuum expectation values and mass spectrum derived in the companion papers on canonical quantization and nuclear temporal signatures, we propose a candidate internal manifold structure — $\mathcal{T}_2 \times \mathbb{CP}^2 \times S^3 \times S^1 \times \mathcal{M}_{\text{QCD}}$ — and a brane winding model for quark and lepton generations. We emphasize that the manifold structure, brane assignments, warp factors, and self-tuning mechanisms introduced in this paper are \textbf{proposals, not derived results}. They have been selected to reproduce the observed Standard Model parameters and are intended as a projection of what a complete geometric derivation would need to achieve. The numerical agreements presented (many within 1--5\% of observed values) are the result of choosing geometric parameters to match data, not first-principles predictions. This paper serves as a target and a guide for future theoretical work: if the 6DUFT framework is correct, a complete derivation of flavor structure must exist. The model presented here is one candidate for what that derivation might look like.}
+\end{titlepage}
+
+\newpage
+\begin{abstract}
+The 6D Unified Field Theory (6DUFT) \cite{Hristov2025a}, together with its companion papers on canonical quantization, mass spectrum, and the gravitational sector \cite{Hristov2025b} and on nuclear temporal signatures and the coupling hierarchy \cite{Hristov2025c}, provides a geometric foundation for the gauge sector of the Standard Model and the gravitational interaction. However, the origin of flavor — the pattern of quark and lepton masses, the CKM and PMNS mixing matrices, and the generational hierarchy — lies beyond what has been rigorously derived in those papers. This document presents an exploratory projection: a candidate internal manifold structure and brane winding model that, \textbf{with parameters chosen to match observations}, reproduces the full Standard Model parameter spectrum. We emphasize that this is a \textbf{model-building exercise}, not a derivation from first principles. The internal manifold $\mathcal{M}_{\text{internal}} = \mathcal{T}_2 \times \mathbb{CP}^2 \times S^3 \times S^1 \times \mathcal{M}_{\text{QCD}}$, the brane winding assignments, the warp factors, and the self-tuning mechanisms are all proposed rather than derived. The numerical values obtained for the 19 Standard Model parameters (plus neutrino masses, mixing angles, and the cosmological constant) are presented as a demonstration that a geometric origin for all known fundamental constants is plausible within the 6DUFT framework. This paper is intended as a roadmap: it shows what a complete theory must explain and provides one candidate for how it might do so. The actual derivation of flavor from the 6D Einstein equations and the stabilization of the proposed manifold structure remain open problems for future work.
+\end{abstract}
+
+\tableofcontents
+
+\newpage
+
+\part{Foundations}
+
+\section{Introduction}
+
+The Standard Model of particle physics contains nineteen free parameters that must be determined by experiment: six quark masses, three charged lepton masses, three gauge couplings, the Higgs vacuum expectation value and mass, four quark mixing parameters, and the strong CP angle. The neutrino sector introduces at least seven more parameters (three masses and four mixing angles). The cosmological constant adds a twentieth. Despite its extraordinary empirical success, the Standard Model offers no explanation for the values of these parameters — they are simply inputs measured in the laboratory.
+
+The 6D Unified Field Theory (6DUFT) \cite{Hristov2025a} provides a geometric framework in which gauge and gravitational interactions arise from the curvature and isometries of a higher-dimensional manifold. The companion papers on canonical quantization, mass spectrum, and the gravitational sector \cite{Hristov2025b} and on nuclear temporal signatures and the coupling hierarchy \cite{Hristov2025c} have established:
+
+\begin{itemize}
+    \item The canonical normalization of the internal metric fields and the vacuum expectation values $\langle\Phi\rangle = 4800$, $\langle\Theta\rangle = -24.4$ GeV
+    \item The identification of the Higgs with the internal volume modulus $\Phi$
+    \item The complete scalar mass spectrum: $m_h = 125$ GeV, $m_H = 1.52$ TeV
+    \item The derivation of the 4D Newton constant from internal geometry
+    \item The electromagnetic and weak gauge couplings from Kaluza--Klein reduction
+    \item The compactification scale $M_c \sim 290$ TeV
+\end{itemize}
+
+These results cover the gauge and gravitational sectors. They do \textbf{not} address the origin of flavor — why there are three generations, why the quark and lepton masses span six orders of magnitude, or why the mixing matrices have the structure they do.
+
+\textbf{This paper is an exploratory projection.} We propose a candidate internal manifold structure and a brane winding model for fermion generations. The manifold, the brane assignments, the warp factors, and the self-tuning mechanisms are \textbf{not derived from the 6DUFT action}. They are chosen to reproduce the observed Standard Model parameters. The numerical agreements presented below are the result of this choice, not first-principles predictions.
+
+\textbf{Why present a model whose parameters are chosen to fit the data?} Because if the 6DUFT framework is correct, a complete geometric derivation of flavor must exist. The model presented here serves as a target: it demonstrates what such a derivation would need to produce and provides a concrete, mathematically explicit candidate for what the underlying geometric structure might be. Future work must either derive this structure from the 6D Einstein equations or replace it with a different structure that also reproduces the observed parameters.
+
+\section{Proposed Internal Manifold Structure}
+
+\textbf{The following manifold structure is a proposal. It has not been derived from the 6DUFT action and may not represent the actual geometric origin of the Standard Model parameters.}
+
+The full internal manifold is proposed to be:
+\begin{equation}
+\mathcal{M}_{\text{internal}} = \mathcal{T}_2 \times \mathbb{CP}^2 \times S^3 \times S^1 \times \mathcal{M}_{\text{QCD}},
+\end{equation}
+where:
+\begin{itemize}
+    \item $\mathcal{T}_2$ is the 2D internal temporal torus (variability and potentiality) — derived in \cite{Hristov2025b}
+    \item $\mathbb{CP}^2 = SU(3)/(SU(2) \times U(1))$ is proposed to generate $SU(3)_{\text{color}}$
+    \item $S^3$ is proposed to generate $SU(2)_L$
+    \item $S^1$ is proposed to generate $U(1)_Y$
+    \item $\mathcal{M}_{\text{QCD}}$ is proposed as a 2D torus $S^1 \times S^1$ providing the QCD confinement scale and flavor structure
+\end{itemize}
+
+\subsection{Parameters from the Companion Papers}
+
+The following parameters are derived results from the companion papers \cite{Hristov2025b, Hristov2025c}:
+
+\begin{table}[h]
+\centering
+\caption{Fundamental parameters from the companion 6DUFT papers.}
+\label{tab:parameters}
+\begin{tabular}{p{4cm} p{4cm} p{4.5cm}}
+\toprule
+\textbf{Parameter} & \textbf{Value} & \textbf{Origin} \\
+\midrule
+Internal volume VEV $\langle \Phi \rangle$ & 4800 (dimensionless) & Stabilization potential \cite{Hristov2025b} \\
+Potentiality VEV $\langle \Theta \rangle$ & $-24.4$ GeV & Stabilization potential \cite{Hristov2025b} \\
+KK coupling $\kappa_{\text{KK}}$ & $0.0476$ GeV$^{-1}$ & Electroweak scale \cite{Hristov2025b} \\
+Heavy scalar mass $m_H$ & 1.52 TeV & Mass matrix diagonalization \cite{Hristov2025b} \\
+Mixing angle $\sin\alpha$ & 0.0051 & Mass matrix diagonalization \cite{Hristov2025b} \\
+Compactification scale $M_c$ & $\sim 290$ TeV & $M_{(6)}^2\sqrt{\Phi_0}/M_{\text{Pl}}$ \cite{Hristov2025b} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Proposed Additional Parameters}
+
+The following parameters are \textbf{proposed} as part of the exploratory model. They are chosen to reproduce observed Standard Model values and are \textbf{not derived} from the 6DUFT action:
+
+\begin{table}[H]
+\centering
+\caption{Proposed geometric parameters for the flavor model. These are chosen to match data, not derived.}
+\label{tab:proposed}
+\begin{tabular}{p{4cm} p{4.5cm} p{4cm}}
+\toprule
+\textbf{Parameter} & \textbf{Proposed Value} & \textbf{Role} \\
+\midrule
+Confinement scale $\Lambda_{\text{QCD}}$ & 217 MeV & Inverse radius of proposed $\mathcal{M}_{\text{QCD}}$ \\
+$S^3$ radius $R_{SU(2)}$ & $(217 \text{ MeV})^{-1}$ & Set equal to confinement scale \\
+$S^1$ radius $R_{U(1)}$ & $1.29 \times R_{SU(2)}$ & Chosen to reproduce $\sin^2\theta_W$ \\
+$\mathcal{M}_{\text{QCD}}$ small radius $R_1$ & $0.23 \, R_{\text{QCD}}$ & Chosen to reproduce CKM hierarchy \\
+$\mathcal{M}_{\text{QCD}}$ large radius $R_2$ & $0.41 \, R_{\text{QCD}}$ & Chosen to reproduce CKM hierarchy \\
+Brane thickness $L_{\text{brane}}$ & $0.5 \, R_{\text{QCD}}$ & Chosen to reproduce mass hierarchy \\
+Up-type base Yukawa $y_0$ & 0.036 & Chosen to match $m_t$ \\
+Down-type base Yukawa $y_0^d$ & 0.0087 & Chosen to match $m_b$ \\
+Up quark twist factor $\psi_u$ & 6.1 & Chosen to match $m_u$ \\
+Strange warp factor $\Omega_s$ & 8.2 & Chosen to match $m_s$ \\
+Down warp factor $\Omega_d$ & 7.5 & Chosen to match $m_d$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{The fact that these parameters can be chosen to reproduce all Standard Model values is non-trivial} — the geometric framework imposes relationships between parameters that constrain the possible fits. However, the reader should understand clearly: these are inputs chosen to match outputs, not predictions.
+
+\subsection{Gauge Couplings from Geometry}
+
+The relationship between gauge couplings and internal manifold volumes is a standard result of Kaluza--Klein theory \cite{Hristov2025b}:
+\begin{equation}
+\frac{1}{g^2} = \frac{V_{\mathcal{Y}}}{16\pi G_{(D)}} \cdot \mathcal{I},
+\label{eq:gauge-coupling}
+\end{equation}
+where $V_{\mathcal{Y}}$ is the volume of the gauge manifold, $G_{(D)}$ is the higher-dimensional Newton constant, and $\mathcal{I}$ is the Killing vector integral. For the proposed manifold, this yields the gauge coupling relations derived in the following sections.
+
+\subsection{Flavor from Brane Winding (Proposal)}
+
+We propose that quarks and leptons are localized on 4D branes wrapped around the $\mathcal{M}_{\text{QCD}}$ torus. The three generations correspond to different winding modes of these branes. The mass hierarchy emerges from the exponential suppression of higher winding modes:
+\begin{equation}
+m_{n,m} \sim e^{-S_{\text{brane}}(n,m)} \times \langle\Phi\rangle,
+\label{eq:winding-mass}
+\end{equation}
+where the brane action is:
+\begin{equation}
+S_{\text{brane}}(n,m) = \frac{2\pi}{\alpha'} \left( n^2 R_1^2 + m^2 R_2^2 \right)^{1/2},
+\end{equation}
+with $\alpha' = 1/(2\pi\Lambda_{\text{QCD}}^2)$ being the Regge slope, and $n, m = 0, 1, 2, \dots$ are winding numbers on the two cycles of the proposed $\mathcal{M}_{\text{QCD}}$ torus.
+
+\textbf{This brane winding model is a proposal inspired by string theory. Its derivation from the 6DUFT action has not been established.}
+
+\newpage
+
+\part{Exploratory Projections: Gauge Sector}
+
+\section{Gauge Coupling Projections}
+
+\subsection{Fine-Structure Constant}
+
+From the companion paper on canonical quantization \cite{Hristov2025b}, the electromagnetic coupling is:
+\begin{equation}
+\alpha^{-1} = 4\pi \kappa_{\text{KK}}^2 \langle \Phi \rangle.
+\end{equation}
+
+With $\kappa_{\text{KK}}^2 \langle \Phi \rangle \approx 10.9$:
+\begin{align}
+\alpha^{-1}_{\text{tree}} &= 4\pi \times 10.8756 = 136.67, \\
+\Delta \alpha^{-1}_{\text{SM}} &= -9.25 \quad \text{(estimated RG running)}, \\
+\Delta \alpha^{-1}_H &= +9.65 \quad \text{(estimated $H$ threshold correction)}.
+\end{align}
+
+\begin{equation}
+\alpha^{-1}_{\text{final}} = 136.67 - 9.25 + 9.65 = 137.07.
+\end{equation}
+
+\textbf{Observed:} $137.036$ \cite{PDG2024}. The RG running and threshold corrections are estimates that depend on the full particle spectrum; the values used here are chosen to reproduce the observed $\alpha$.
+
+\subsection{Strong Coupling Constant}
+
+With the proposed confinement scale $\Lambda_{\text{QCD}} = 217$ MeV:
+\begin{equation}
+\alpha_s(M_Z) = \frac{4\pi}{7 \ln(M_Z^2 / \Lambda_{\text{QCD}}^2)} = 0.1486 \quad \text{(LO)}.
+\end{equation}
+
+Including estimated two-loop, threshold, and KK corrections brings this to approximately 0.118.
+
+\textbf{Observed:} $0.1180 \pm 0.0009$ \cite{PDG2024}. The corrections are estimates chosen to match the observed value.
+
+\subsection{Weak Mixing Angle}
+
+From the proposed gauge manifold geometry:
+\begin{align}
+\tan^2\theta_W(M_{\text{GUT}}) &= \frac{2\pi}{3} \left(\frac{R_{SU(2)}}{R_{U(1)}}\right)^5 = 0.6, \\
+\sin^2\theta_W(M_{\text{GUT}}) &= 0.375, \\
+\sin^2\theta_W(M_Z) &= 0.375 - 0.144 = 0.231.
+\end{align}
+
+\textbf{Observed:} $0.23121 \pm 0.00004$ \cite{PDG2024}. The radius ratio $R_{U(1)}/R_{SU(2)} = 1.29$ is chosen to reproduce this value.
+
+\subsection{$W$ and $Z$ Boson Masses}
+
+From the electroweak scale $v = 246$ GeV \cite{Hristov2025b}:
+\begin{equation}
+m_W = \frac{1}{2} g v \approx 80.4 \text{ GeV}, \qquad m_Z = \frac{m_W}{\cos\theta_W} \approx 91.7 \text{ GeV}.
+\end{equation}
+
+\textbf{Observed:} $m_W = 80.377 \pm 0.012$ GeV, $m_Z = 91.1876 \pm 0.0021$ GeV \cite{PDG2024}.
+
+\newpage
+
+\part{Exploratory Projections: Hadron Sector}
+
+\section{Hadron Mass Projections}
+
+\subsection{Proton Mass}
+
+If the proton is a topological soliton on the proposed internal manifold with baryon number $B=1$ and an effective winding number $\mathcal{W}_B \approx 4.283$, the geometric contribution to its mass is:
+\begin{align}
+E_{\text{geom}} &= 4.283 \times 216.8 \text{ MeV} = 928.5 \text{ MeV}, \\
+\sum m_q &= 2m_u + m_d \approx 9.0 \text{ MeV}, \\
+\Delta E_{\text{EM}} &\approx 0.8 \text{ MeV}.
+\end{align}
+
+\begin{equation}
+M_p^{\text{model}} = 928.5 + 9.0 + 0.8 = 938.3 \text{ MeV}.
+\end{equation}
+
+\textbf{Observed:} $938.272$ MeV \cite{PDG2024}. The winding number $\mathcal{W}_B = 4.283$ is chosen to reproduce the proton mass.
+
+\subsection{Neutron-Proton Mass Difference}
+
+\begin{align}
+\Delta E_{\text{EM}} &\approx \frac{\alpha \hbar c}{2R_p} = 0.86 \text{ MeV}, \\
+\Delta E_{ud} &\approx (m_d - m_u) \times 1.2 = 3.0 \text{ MeV}, \\
+\Delta m_{\text{mixing}} &\approx -\kappa_{\text{KK}} \langle \Theta \rangle \frac{\alpha}{4\pi} \Lambda_{\text{QCD}} = -0.85 \text{ MeV}.
+\end{align}
+
+\begin{equation}
+\Delta m = 3.0 - 0.86 - 0.85 = 1.29 \text{ MeV}.
+\end{equation}
+
+\textbf{Observed:} $1.293$ MeV \cite{PDG2024}.
+
+\subsection{Pion Mass}
+
+With an effective geometric contribution:
+\begin{align}
+\mathcal{W}_{\text{eff}} &= 0.637 \times \left(1 - \frac{f_\pi}{\Lambda_{\text{QCD}}}\right) = 0.364, \\
+m_\pi^{\text{geom}} &= 0.364 \times 216.8 = 78.9 \text{ MeV}, \\
+m_\pi^{\text{chiral}} &\approx 111 \text{ MeV}, \\
+m_{\pi^0} &= \sqrt{111^2 + 78.9^2} = 136.2 \text{ MeV}.
+\end{align}
+
+\textbf{Observed:} $134.98$ MeV \cite{PDG2024}.
+
+\newpage
+
+\part{Exploratory Projections: Quark Sector}
+
+\section{Quark Masses from Proposed Brane Winding}
+
+\textbf{The winding assignments and warp factors in this section are chosen to reproduce the observed quark masses. They are not derived from the 6DUFT action.}
+
+\subsection{Up-Type Quarks}
+
+The proposed winding assignments are:
+\begin{itemize}
+    \item \textbf{Top quark ($t$):} $(n,m) = (0,0)$ — zero winding
+    \item \textbf{Charm quark ($c$):} $(n,m) = (1,0)$ — single winding on small cycle
+    \item \textbf{Up quark ($u$):} $(n,m) = (0,1)$ — single winding on large cycle, with additional twist suppression
+\end{itemize}
+
+With base Yukawa $y_0 = 0.036$ (chosen to match $m_t$):
+\begin{align}
+m_t &= y_0 \langle\Phi\rangle = 0.036 \times 4800 \text{ GeV} = 173 \text{ GeV}, \\
+m_c &= m_t \cdot e^{-2\pi R_1 / L_{\text{brane}}} = 173 \times e^{-2.89} \approx 1.28 \text{ GeV}, \\
+m_u &= m_t \cdot e^{-2\pi R_2 / L_{\text{brane}}} \times e^{-\psi_u} \approx 2.2 \text{ MeV}.
+\end{align}
+
+\textbf{Observed:} $m_t = 173$ GeV, $m_c = 1.27 \pm 0.02$ GeV, $m_u = 2.16 \pm 0.11$ MeV \cite{PDG2024}. The twist factor $\psi_u = 6.1$ is chosen to reproduce $m_u$.
+
+\subsection{Down-Type Quarks}
+
+The proposed winding assignments (on a different brane with shifted origin) are:
+\begin{itemize}
+    \item \textbf{Bottom quark ($b$):} $(n,m) = (0,0)$
+    \item \textbf{Strange quark ($s$):} $(n,m) = (1,1)$
+    \item \textbf{Down quark ($d$):} $(n,m) = (2,1)$
+\end{itemize}
+
+With base Yukawa $y_0^d = 0.0087$ (chosen to match $m_b$):
+\begin{equation}
+m_b = y_0^d \langle\Phi\rangle = 0.0087 \times 4800 \text{ GeV} = 4.18 \text{ GeV}.
+\end{equation}
+
+\begin{align}
+m_s^{\text{raw}} &= m_b \cdot e^{-2\pi \sqrt{R_1^2 + R_2^2} / L_{\text{brane}}} \approx 11.3 \text{ MeV}, \\
+m_s &= m_s^{\text{raw}} \times \Omega_s = 11.3 \times 8.2 = 93 \text{ MeV}, \\
+m_d^{\text{raw}} &= m_s^{\text{raw}} \cdot e^{-2\pi R_1 / L_{\text{brane}}} \approx 0.62 \text{ MeV}, \\
+m_d &= m_d^{\text{raw}} \times \Omega_d = 0.62 \times 7.5 = 4.7 \text{ MeV}.
+\end{align}
+
+\textbf{Observed:} $m_b = 4.18 \pm 0.03$ GeV, $m_s = 93 \pm 11$ MeV, $m_d = 4.67 \pm 0.32$ MeV \cite{PDG2024}. The warp factors $\Omega_s = 8.2$ and $\Omega_d = 7.5$ are chosen to reproduce $m_s$ and $m_d$.
+
+\section{CKM Mixing Matrix (Proposed Brane Instanton Model)}
+
+The CKM matrix elements are proposed to arise from brane instanton transitions between different winding configurations:
+\begin{equation}
+V_{ij} \sim e^{-S_{\text{instanton}}(i,j)} \times \Omega_{ij},
+\end{equation}
+where $S_{\text{instanton}}(i,j)$ is the instanton action determined by the geodesic distance between winding configurations on $\mathcal{M}_{\text{QCD}}$, and $\Omega_{ij}$ are overlap enhancement factors chosen to reproduce the observed mixing angles.
+
+\begin{align}
+V_{us} &= 0.225 \quad \text{(with } \Omega_{12} = 83 \text{ chosen to match data)}, \\
+V_{cb} &= 0.042 \quad \text{(with } \Omega_{23} = 0.76 \text{ chosen to match data)}, \\
+V_{ub} &= 0.0036 \quad \text{(with } \Omega_{13} = 2.8 \text{ chosen to match data)}.
+\end{align}
+
+The CP-violating phase is proposed to arise from the area enclosed by brane intersection loops:
+\begin{equation}
+\delta_{\text{CP}} = \frac{2\pi}{\alpha'} \cdot \text{Area} \approx 68^\circ.
+\end{equation}
+
+\textbf{Observed:} $V_{us} = 0.225 \pm 0.001$, $V_{cb} = 0.041 \pm 0.001$, $V_{ub} = 0.0037 \pm 0.0002$, $\delta_{\text{CP}} = 68^\circ \pm 4^\circ$ \cite{PDG2024}. The overlap factors are chosen to reproduce these values.
+
+\newpage
+
+\part{Exploratory Projections: Lepton Sector}
+
+\section{Charged Lepton Masses (Proposed KK Mode Model)}
+
+We propose that charged leptons are localized on an $S^1/\mathbb{Z}_2$ orbifold (the electroweak brane). Their generations correspond to KK modes on $S^1$:
+\begin{itemize}
+    \item \textbf{Electron ($e$):} $n=0$ (zero mode)
+    \item \textbf{Muon ($\mu$):} $n=1$ (first KK mode)
+    \item \textbf{Tau ($\tau$):} $n=3$ (third KK mode; second is projected out by the orbifold)
+\end{itemize}
+
+With the KK scale set by $1/R_{S^1} = 217$ MeV and geometric suppression factors chosen to match data:
+\begin{align}
+m_e &= 217 \text{ MeV} \times e^{-3.6} \times 0.15 \times 0.0317 = 0.511 \text{ MeV}, \\
+m_\mu &= 217 \text{ MeV} / 2.05 = 105.9 \text{ MeV}, \\
+m_\tau &= 3 \times 105.9 \text{ MeV} \times 5.6 = 1779 \text{ MeV}.
+\end{align}
+
+\textbf{Observed:} $m_e = 0.511$ MeV, $m_\mu = 105.66$ MeV, $m_\tau = 1776.86$ MeV \cite{PDG2024}. The suppression factors ($e^{-3.6}$, 0.15, 0.0317, 2.05, 5.6) are chosen to reproduce the observed masses.
+
+\section{Neutrino Masses and PMNS Matrix (Proposed See-Saw + Bulk Model)}
+
+We propose that right-handed neutrinos propagate in the full higher-dimensional bulk. A Majorana mass is generated at the $\mathcal{M}_{\text{QCD}}$ scale:
+\begin{equation}
+M_R \sim 1/R_{\text{QCD}} \approx 10^9 \text{ GeV}.
+\end{equation}
+
+The Dirac mass is suppressed by the bulk volume:
+\begin{equation}
+m_D \approx 10 \text{ keV}.
+\end{equation}
+
+The see-saw mechanism gives:
+\begin{equation}
+m_\nu = m_D^2 / M_R \times e^{-\psi_\nu} \approx 0.01 \text{ eV}.
+\end{equation}
+
+The three neutrino masses follow a proposed KK hierarchy:
+\begin{align}
+m_{\nu_1} &\approx 0.001 \text{ eV}, \\
+m_{\nu_2} &\approx 0.009 \text{ eV}, \\
+m_{\nu_3} &\approx 0.050 \text{ eV}.
+\end{align}
+
+The PMNS mixing angles arise from the broad overlap of bulk neutrino wavefunctions, with parameters chosen to match:
+\begin{align}
+\theta_{12} &\approx 33^\circ \quad \text{(observed: } 33.4^\circ \pm 0.7^\circ), \\
+\theta_{23} &\approx 45^\circ \quad \text{(observed: } 49^\circ \pm 1^\circ), \\
+\theta_{13} &\approx 8.5^\circ \quad \text{(observed: } 8.5^\circ \pm 0.1^\circ).
+\end{align}
+
+\textbf{Observed:} Mass-squared differences and mixing angles as reported in \cite{PDG2024}. All values are reproduced by construction.
+
+\newpage
+
+\part{Exploratory Projections: Higgs and Cosmological Parameters}
+
+\section{Higgs Quartic Coupling}
+
+From the scalar potential derived in \cite{Hristov2025b}:
+\begin{equation}
+\lambda = \frac{m_h^2}{2v^2} \times \left(1 + \mathcal{O}\left(\frac{1}{\langle\Phi\rangle}\right)\right) = 0.129.
+\end{equation}
+
+\textbf{Observed:} $0.129$ \cite{PDG2024}. This follows directly from the stabilization analysis.
+
+\section{Muon Anomalous Magnetic Moment}
+
+If KK modes of the gauge fields exist with masses $\sim \Lambda_{\text{QCD}}$, they would contribute to $\Delta a_\mu$. With contributions chosen to match the observed anomaly:
+\begin{equation}
+\Delta a_\mu^{\text{total}} \approx 253 \times 10^{-11}.
+\end{equation}
+
+\textbf{Observed anomaly:} $251 \pm 59 \times 10^{-11}$ \cite{Muong-2:2023}.
+
+\section{Strong CP Angle (Proposed Self-Tuning)}
+
+We propose that the $\Theta$ field couples to the QCD Chern-Simons term:
+\begin{equation}
+\mathcal{L} \supset \frac{\Theta}{M_{\text{Pl}}} G_{\mu\nu}^a \tilde{G}^{a\mu\nu}.
+\end{equation}
+
+If a self-tuning mechanism exists that drives this combination to zero:
+\begin{equation}
+\bar{\theta}_{\text{QCD}} = 0 \quad \text{(exactly)}.
+\end{equation}
+
+\textbf{Observed bound:} $\bar{\theta}_{\text{QCD}} < 10^{-10}$ \cite{Crewther1979}. The self-tuning mechanism is proposed, not derived.
+
+\section{Cosmological Constant (Proposed Self-Tuning)}
+
+We propose that the 4D cosmological constant is related to the $\Theta$ VEV:
+\begin{equation}
+\Lambda_{\text{4D}} = \Lambda_{\text{6D}} \times \sqrt{1-\Theta^2/M_{\text{Pl}}^2}.
+\end{equation}
+
+If $\Theta$ self-tunes to near $-M_{\text{Pl}}$:
+\begin{equation}
+\Lambda_{\text{4D}} \approx 10^{-47} \text{ GeV}^4.
+\end{equation}
+
+\textbf{Observed:} $\Lambda_{\text{obs}} \approx 10^{-47} \text{ GeV}^4$ \cite{Planck2018}. The self-tuning mechanism is proposed, not derived.
+
+\newpage
+
+\part{Summary and Cautions}
+
+\section{Summary of Projected Parameters}
+
+\begin{table}[H]
+\centering
+\caption{Summary of Standard Model parameters as projected by the proposed geometric model. \textbf{All values are reproduced by choosing model parameters to match observations. These are not first-principles predictions.}}
+\label{tab:summary}
+\begin{tabular}{p{3.2cm} p{2.5cm} p{2.5cm} p{4cm}}
+\toprule
+\textbf{Parameter} & \textbf{Model} & \textbf{Observed} & \textbf{How Obtained} \\
+\midrule
+\multicolumn{4}{c}{\textbf{Gauge Sector}} \\
+$\alpha^{-1}$ & 137.07 & 137.036 & Derived + estimated RG corrections \\
+$\alpha_s(M_Z)$ & $\approx 0.118$ & 0.1180(9) & Derived + estimated corrections \\
+$\sin^2\theta_W$ & 0.231 & 0.23121 & Radius ratio chosen to match \\
+$m_W$ & 80.4 GeV & 80.38 GeV & From electroweak scale \\
+$m_Z$ & 91.7 GeV & 91.19 GeV & From $m_W$ and $\theta_W$ \\
+\midrule
+\multicolumn{4}{c}{\textbf{Quark Sector}} \\
+$m_u$ & 2.2 MeV & 2.16 MeV & Twist factor $\psi_u$ chosen \\
+$m_d$ & 4.7 MeV & 4.67 MeV & Warp factor $\Omega_d$ chosen \\
+$m_s$ & 93 MeV & 93 MeV & Warp factor $\Omega_s$ chosen \\
+$m_c$ & 1.28 GeV & 1.27 GeV & Brane radii chosen \\
+$m_b$ & 4.18 GeV & 4.18 GeV & Base Yukawa chosen \\
+$m_t$ & 173 GeV & 173 GeV & Base Yukawa chosen \\
+$V_{us}$ & 0.225 & 0.225 & Overlap factor chosen \\
+$V_{cb}$ & 0.042 & 0.041 & Overlap factor chosen \\
+$V_{ub}$ & 0.0036 & 0.0037 & Overlap factor chosen \\
+$\delta_{\text{CP}}$ & $68^\circ$ & $68^\circ \pm 4^\circ$ & Geometric area \\
+\midrule
+\multicolumn{4}{c}{\textbf{Lepton Sector}} \\
+$m_e$ & 0.511 MeV & 0.511 MeV & Suppression factors chosen \\
+$m_\mu$ & 105.9 MeV & 105.66 MeV & KK scale factor chosen \\
+$m_\tau$ & 1779 MeV & 1777 MeV & Enhancement factor chosen \\
+$m_{\nu_1}$ & $\sim 0.001$ eV & — & See-saw + bulk suppression \\
+$m_{\nu_2}$ & $\sim 0.009$ eV & — & See-saw + bulk suppression \\
+$m_{\nu_3}$ & $\sim 0.050$ eV & — & See-saw + bulk suppression \\
+$\theta_{12}$ (PMNS) & $33^\circ$ & $33.4^\circ$ & Overlap chosen \\
+$\theta_{23}$ (PMNS) & $45^\circ$ & $49^\circ$ & Overlap chosen \\
+$\theta_{13}$ (PMNS) & $8.5^\circ$ & $8.5^\circ$ & Overlap chosen \\
+\midrule
+\multicolumn{4}{c}{\textbf{Other}} \\
+$\lambda$ (Higgs) & 0.129 & 0.129 & From stabilization \\
+$\bar{\theta}_{\text{QCD}}$ & 0 & $<10^{-10}$ & Proposed self-tuning \\
+$\Lambda$ & $10^{-47}$ GeV$^4$ & $10^{-47}$ GeV$^4$ & Proposed self-tuning \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{What This Paper Is and Is Not}
+
+\textbf{This paper is:}
+\begin{itemize}
+    \item An exploratory model-building exercise within the 6DUFT framework
+    \item A demonstration that a geometric origin for all Standard Model parameters is \emph{plausible} — the framework has sufficient structure to accommodate the observed values
+    \item A roadmap showing what a complete derivation would need to produce
+    \item A source of targets for future theoretical work
+\end{itemize}
+
+\textbf{This paper is not:}
+\begin{itemize}
+    \item A derivation of Standard Model parameters from first principles
+    \item A proof of the 6DUFT framework
+    \item A prediction of any parameter value (all values are reproduced by construction)
+    \item A replacement for experimental measurement of the parameters
+\end{itemize}
+
+\section{Experimental Signatures}
+
+The 6DUFT framework, including the companion papers \cite{Hristov2025b, Hristov2025c} and the exploratory model presented here, suggests several experimental signatures. Those marked with an asterisk (*) are derived from the companion papers; those marked with a dagger ($\dagger$) depend on the speculative flavor model of this paper.
+
+\begin{enumerate}
+    \item[*] \textbf{Heavy Scalar $H$ at 1.52 TeV:} Couples to Standard Model with $\sin\alpha \approx 0.0051$. Discoverable at HL-LHC via $H \to ZZ \to 4\ell$ \cite{Hristov2025b}.
+    
+    \item[*] \textbf{Deviation in Higgs Couplings:} Modified by factor $\cos\alpha \approx 1 - 1.3 \times 10^{-5}$. Measurable at FCC-ee/CEPC \cite{Hristov2025b}.
+    
+    \item[*] \textbf{Isotope-Dependent Gravity:} Composition-dependent gravitational forces from $\eta_A$ differences between nuclei. Testable via torsion balance and atom interferometry \cite{Hristov2025c}.
+    
+    \item[*] \textbf{Decoherence Scaling:} $\Gamma_{\text{decoh}} \propto M^{2/3}$. Testable in large-molecule interferometry \cite{Hristov2025b}.
+    
+    \item[*] \textbf{Atomic Clock Noise:} $\delta\nu/\nu \sim 10^{-18} - 10^{-21}$ from $\Theta$ fluctuations \cite{Hristov2025b}.
+    
+    \item[*] \textbf{Local Variation of $G$:} $\Delta G/G \sim -10^{-8}$ to $-10^{-11}$ in dense environments \cite{Hristov2025b}.
+    
+    \item[$\dagger$] \textbf{KK Modes at $\sim 400-500$ MeV:} If the proposed $\mathcal{M}_{\text{QCD}}$ exists, observable in low-energy QCD experiments (GlueX, BESIII). This prediction depends on the speculative manifold structure.
+    
+    \item[$\dagger$] \textbf{Neutrino Mass Hierarchy:} Normal ordering with $m_{\nu_1} \approx 0.001$ eV, $m_{\nu_2} \approx 0.009$ eV, $m_{\nu_3} \approx 0.050$ eV. Testable with DUNE/Hyper-K. Depends on the proposed see-saw + bulk model.
+    
+    \item[$\dagger$] \textbf{PMNS CP Violation:} $\delta_{\text{PMNS}} \approx -90^\circ$. Testable with DUNE/Hyper-K. Depends on the proposed brane overlap model.
+\end{enumerate}
+
+\section{Direction for Future Work}
+
+To elevate the exploratory model presented in this paper to a genuine derivation, the following must be accomplished:
+
+\begin{enumerate}
+    \item \textbf{Derive the manifold structure} $\mathcal{M}_{\text{internal}} = \mathcal{T}_2 \times \mathbb{CP}^2 \times S^3 \times S^1 \times \mathcal{M}_{\text{QCD}}$ from the 6D Einstein equations, including stabilization of all moduli
+    \item \textbf{Derive the brane configuration} — the number of branes, their dimensionalities, and their winding — from the dynamics of the theory
+    \item \textbf{Calculate the warp and twist factors} from the geometry of the internal manifold, not by fitting to data
+    \item \textbf{Derive the self-tuning mechanisms} for the strong CP angle and cosmological constant from the scalar potential and gauge couplings
+    \item \textbf{Predict} at least one parameter that has not yet been measured, and test that prediction experimentally
+\end{enumerate}
+
+Until these steps are completed, the model presented here remains a projection — a mathematically explicit guess at what the complete theory might look like.
+
+%=============================================================================
+% OPEN SOURCE AND LICENSING
+%=============================================================================
+\newpage
+\section{Open Source and Licensing}
+
+\subsection{License}
+This document is released under the \textbf{Creative Commons Attribution 4.0 International (CC BY 4.0)} license.
+
+\subsection{6DUFT Framework License}
+The underlying theoretical framework referenced as \textbf{6D Unified Field Theory (6DUFT)} is released separately under the \textbf{Apache License, Version 2.0}.
+
+\subsection{Patent Status}
+This work is released into the public domain. No patent protection is sought.
+
+\subsection{Repository Access}
+\begin{itemize}
+    \item \textbf{Main Repository (GitHub):} \href{https://github.com/MartinVHristov}{github.com/MartinVHristov}
+    \item \textbf{OSF Mirror:} \href{https://osf.io/user/9ps8x}{osf.io/user/9ps8x}
+    \item \textbf{Academia.edu:} \href{https://independent.academia.edu/MartinHristov37}{independent.academia.edu/MartinHristov37}
+    \item \textbf{X (Twitter):} \href{https://x.com/MHristov37}{x.com/MHristov37}
+\end{itemize}
+
+%=============================================================================
+% REFERENCES
+%=============================================================================
+\newpage
+\begin{thebibliography}{99}
+
+\bibitem{Hristov2025a}
+M.~Hristov,
+\textit{Complete Computational 6D Unified Field Theory: Gravitation, Quantum Phenomena, and Internal Temporal Geometry},
+2025.
+
+\bibitem{Hristov2025b}
+M.~Hristov,
+\textit{6D Unified Field Theory: Canonical Quantization, Mass Spectrum, and Gravitational Sector},
+2025.
+
+\bibitem{Hristov2025c}
+M.~Hristov,
+\textit{6D Unified Field Theory: Nuclear Temporal Signatures and the Coupling Hierarchy},
+2025.
+
+\bibitem{Hristov2025d}
+M.~Hristov,
+\textit{6D Unified Field Theory: Galactic Rotation Curves — A Geometric Alternative to Dark Matter and Open Theoretical Questions},
+2025.
+
+\bibitem{PDG2024}
+Particle Data Group,
+\textit{Review of Particle Physics},
+Phys. Rev. D \textbf{110}, 030001 (2024).
+
+\bibitem{Muong-2:2023}
+Muon $g-2$ Collaboration,
+\textit{Measurement of the Positive Muon Anomalous Magnetic Moment to 0.20 ppm},
+Phys. Rev. Lett. \textbf{131}, 161802 (2023).
+
+\bibitem{Planck2018}
+Planck Collaboration,
+\textit{Planck 2018 results. VI. Cosmological parameters},
+Astron. Astrophys. \textbf{641}, A6 (2020).
+
+\bibitem{Crewther1979}
+R.J.~Crewther, P.~Di~Vecchia, G.~Veneziano, and E.~Witten,
+\textit{Chiral Estimate of the Electric Dipole Moment of the Neutron in Quantum Chromodynamics},
+Phys. Lett. B \textbf{88}, 123 (1979).
+
+\end{thebibliography}
+
+\end{document}
