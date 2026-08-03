@@ -1,0 +1,752 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{physics}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, fit, backgrounds}
+
+\sisetup{detect-all=true}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    pdftitle={Cosmology from the Geometry of Internal Space in 6DUFT - Part II},
+    pdfauthor={Martin Hristov},
+    pdfsubject={6DUFT, Cosmology, Time-Varying Constants, Self-Regulating Universe, Tensions},
+    pdfkeywords={6DUFT, cosmology, time-varying constants, fine-structure constant, self-regulating universe, Hubble tension, S8 tension, tracker suppression}
+}
+
+\title{\textbf{Cosmology from the Geometry of Internal Space}\\
+\large in 6DUFT\\
+\large Part II: Time-Varying Constants, the Self-Regulating Universe,\\
+and Cosmological Tensions}
+\author{Martin Hristov}
+\date{}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+{\Huge \bfseries Cosmology from the}\\[0.3cm]
+{\Huge \bfseries Geometry of Internal Space}\\[0.5cm]
+{\Large in 6DUFT}\\[0.5cm]
+{\large Part II: Time-Varying Constants, the Self-Regulating Universe,}\\[0.3cm]
+{\large and Cosmological Tensions}\\[2cm]
+
+{\large Martin Hristov}\\[0.5cm]
+\href{mailto:M.V.Hristov@proton.me}{\texttt{M.V.Hristov@proton.me}}\\[2cm]
+\texttt{3 August 2026}\\[2cm]
+
+\begin{tabular}{|p{12cm}|}
+\hline
+\centering
+\textbf{Document Type:} Theoretical Physics — Comprehensive Cosmological Analysis (Part II of III)\\
+\textbf{Related Documents:} Paper A; Paper C Part I\\
+\textbf{License:} CC BY 4.0 \\
+\textbf{Repository:} \href{https://github.com/MartinVHristov}{GitHub} \,|\, 
+\href{https://osf.io/user/9ps8x}{OSF} \,|\, 
+\href{https://independent.academia.edu/MartinHristov37}{Academia} \,|\, 
+\href{https://x.com/MHristov37}{X}\\
+\hline
+\end{tabular}
+
+\vfill
+{\small Part II of this three-part paper analyzes the time variation of fundamental constants, presents the four self-regulating mechanisms that eliminate cosmological fine-tuning, and provides an honest assessment of the Hubble and $S_8$ tensions within the 6DUFT framework. We derive the bare prediction for $\dot{\alpha}/\alpha \sim 10^{-10}$ yr$^{-1}$ from the conservation law, show that it exceeds the observational bound by five orders of magnitude, and present the new tracker suppression mechanism that naturally resolves this discrepancy. We then identify the four built-in feedback mechanisms that make the universe self-regulating and analyze their status. Finally, we derive the modified structure growth equation and provide an honest assessment: the Hubble tension and $S_8$ tension are \textbf{not resolved} by the current 6DUFT framework.}
+\end{titlepage}
+
+\newpage
+\begin{abstract}
+Part II of this three-part paper completes the cosmological framework of 6DUFT with analyses of time-varying constants, self-regulation, and cosmological tensions.
+
+\textbf{Section 6 — Time-Varying Constants:} We derive the relationship between the fine-structure constant $\alpha$ and the volume modulus $\Phi$ from the Kaluza-Klein reduction: $\alpha^{-1} = 4\pi\kappa_{\text{KK}}^2\Phi$. From the conservation law, the bare time variation is $\dot{\Phi}/\Phi \approx -1/t$, giving $|\dot{\alpha}/\alpha| \approx 7.3 \times 10^{-11}$ yr$^{-1}$ at the present epoch. This exceeds the observational bound $|\dot{\alpha}/\alpha| < 10^{-16}$ yr$^{-1}$ from quasar absorption spectra by a factor of $7.3 \times 10^5$. We present two resolution mechanisms:
+
+\textit{Resolution A — $\tilde{\theta}$ Cancellation:} The full conservation law gives $\dot{\Phi}/\Phi = -1/t + \tilde{\theta}\dot{\tilde{\theta}}/(1-\tilde{\theta}^2)$. If $\tilde{\theta}$ evolves as $1/t$ and reaches $\tilde{\theta} \approx 1/\sqrt{2} \approx 0.707$, the two terms cancel, freezing $\Phi$ and suppressing $\dot{\alpha}/\alpha$. We discuss the challenge: this requires $\tilde{\theta} \sim \mathcal{O}(1)$ today, 17 orders of magnitude above its vacuum value.
+
+\textit{Resolution B — Tracker Suppression:} We show that the tracker mechanism naturally suppresses $\dot{\Phi}/\Phi$ relative to the bare conservation law prediction. Starting from the tracker condition $3H\dot{\Phi} + V_0' \approx 0$ with $V_0 = \Lambda^4(\Phi_0/\Phi)^n$, we derive $\dot{\Phi}/\Phi = n M_{\text{Pl}}^2 H y^2/\Phi^2$. At the tracker fixed point with $y^2 = (n+2)/(n+3)$, this gives $\dot{\Phi}/\Phi = \frac{n(n+2)}{n+3}\frac{M_{\text{Pl}}^2 H}{\Phi^2}$. For $\Phi \gg M_{\text{Pl}}$ (early universe), this is strongly suppressed relative to the bare prediction $\dot{\Phi}/\Phi = -1/t = -3H/2$. We compute the suppression ratio and identify two regimes: early universe (suppression active) and late universe ($\Phi \to \Phi_0$, tracker condition breaks down, field freezes at minimum). At late times with $\Phi \approx \Phi_0$, $\dot{\Phi} \approx 0$ and $\dot{\alpha}/\alpha \approx 0$, satisfying the observational bound. The tracker provides a natural, built-in mechanism for suppressing time variation of constants without requiring $\tilde{\theta} \sim \mathcal{O}(1)$.
+
+We derive the predicted correlation $\dot{\alpha}/\alpha \propto 1 + w(z)$ as a testable link between dark energy and fundamental constants.
+
+\textbf{Section 7 — The Self-Regulating Universe:} We identify four built-in feedback mechanisms that eliminate the need for cosmological fine-tuning:
+\begin{enumerate}
+    \item \textbf{The $\Phi$ Tracker Mechanism:} $\Phi$ automatically tracks the dominant energy density.
+    \item \textbf{The Tracker Suppression of $\dot{\alpha}/\alpha$:} Tracker dynamics naturally suppress time variation of constants.
+    \item \textbf{The $\Phi$ Relaxation Mechanism:} $\Phi$ automatically relaxes toward $\Phi_0$, setting the cosmological constant.
+    \item \textbf{The $\eta$ Regulation Mechanism:} The order parameter provides feedback on structure growth (qualitative only).
+\end{enumerate}
+We provide a diagrammatic summary and assess the status of each mechanism.
+
+\textbf{Section 8 — The Hubble Tension:} We provide a complete derivation of the shift in the inferred Hubble constant. We show that resolving $H_0$ requires the tracker to be active today ($\epsilon \sim 1$, where $\epsilon = \delta\Phi(t_0)/\Phi_0$), which conflicts with (1) the $\dot{\alpha}/\alpha$ bound (requires $\dot{\Phi} \approx 0$) and (2) the dark energy equation of state $w \approx -1$ (requires $\Phi \approx \Phi_0$, potential domination). These are contradictory requirements. \textbf{Honest conclusion: The Hubble tension is not resolved.}
+
+\textbf{Section 9 — The $S_8$ Tension:} We derive the modified structure growth equation. The $\Phi$ Poisson equation with $\alpha_{\text{matter}} < 0$ gives $\delta\Phi < 0$ in overdense regions, which \emph{enhances} $G_{\text{eff}}$ and accelerates growth — the opposite sign from what is needed to reduce $S_8$. The TDC may provide suppression but depends on the unknown parameter $\kappa_{\text{TDC}}$. \textbf{Honest conclusion: The $S_8$ tension is not resolved.}
+
+\textbf{Section 10 — Summary and Distinguishing from $\Lambda$CDM:} We summarize testable predictions and present forecasts for future surveys.
+\end{abstract}
+
+\tableofcontents
+
+\newpage
+
+%=============================================================================
+\section{Time-Varying Constants}
+%=============================================================================
+
+\subsection{The Gauge Coupling Dependence on $\Phi$}
+
+From the dimensional reduction of the 6D action (Paper A, Part I), the 4D gauge coupling is related to the internal geometry through the Kaluza-Klein mechanism. The electromagnetic coupling $\alpha = e^2/(4\pi)$ satisfies:
+\begin{equation}
+\alpha^{-1} = 4\pi\kappa_{\text{KK}}^2\Phi
+\label{eq:alpha-Phi}
+\end{equation}
+
+This can be derived as follows. The 6D gauge field kinetic term is:
+\begin{equation}
+S_{\text{gauge}}^{(6)} = -\frac{1}{4}\int d^6X\sqrt{-G}\,\phi_{ab}F^a_{MN}F^{b\,MN}
+\label{eq:Sgauge-6D}
+\end{equation}
+
+Upon dimensional reduction, the zero-mode gauge fields $A^a_\mu(x)$ (depending only on 4D coordinates) have their kinetic term integrated over the internal torus $\mathcal{T}_2$:
+\begin{equation}
+S_{\text{gauge}}^{(4)} = -\frac{1}{4}\int d^4x\sqrt{-g}\,\left(\int_{\mathcal{T}_2}d^2t\sqrt{\det\phi}\,\phi_{ab}\right)F^a_{\mu\nu}F^{b\,\mu\nu}
+\label{eq:Sgauge-4D}
+\end{equation}
+
+The integral over the internal space gives $\propto \langle\phi_{ab}\rangle \propto \Phi_0\delta_{ab}$. The coefficient in front of the 4D gauge kinetic term determines the gauge coupling. For the $U(1)$ electromagnetic gauge field, the normalization yields:
+\begin{equation}
+\frac{1}{e^2} = \kappa_{\text{KK}}^2\langle\Phi\rangle = \kappa_{\text{KK}}^2\Phi_0
+\label{eq:em-coupling}
+\end{equation}
+
+With $e^2 = 4\pi\alpha$, we obtain:
+\begin{equation}
+\alpha^{-1} = \frac{4\pi}{e^2} = 4\pi\kappa_{\text{KK}}^2\Phi
+\label{eq:alpha-Phi-final}
+\end{equation}
+
+\textbf{Status: Effective} — standard Kaluza-Klein relation. The specific value $\kappa_{\text{KK}}^2\Phi_0 \approx 10.9$ reproduces the observed $\alpha \approx 1/137$. The fine-structure constant is set by the local value of the leaning — when the leaning changes, the strength of electromagnetism changes with it.
+
+\subsection{Time Variation from the Conservation Law}
+
+Taking the logarithmic derivative of Eq.~(\ref{eq:alpha-Phi-final}):
+\begin{equation}
+\frac{d}{dt}\ln\alpha^{-1} = \frac{d}{dt}\ln\Phi \implies -\frac{\dot{\alpha}}{\alpha} = \frac{\dot{\Phi}}{\Phi}
+\label{eq:alpha-dot-derivation}
+\end{equation}
+
+Therefore:
+\begin{equation}
+\boxed{\frac{\dot{\alpha}}{\alpha} = -\frac{\dot{\Phi}}{\Phi}}
+\label{eq:alpha-variation}
+\end{equation}
+
+\textbf{Status: Effective} — follows directly from Eq.~(\ref{eq:alpha-Phi-final}). Changes in the fine-structure constant track changes in the magnitude of the leaning.
+
+\subsection{The Bare Prediction from the Conservation Law}
+
+From the conservation law in its simple form (Paper A, Part II), $\dot{\Phi}/\Phi \approx -1/t$ in the matter-dominated era. At the present epoch, the age of the universe is $t_0 \approx 4.3 \times 10^{17}$ s $\approx 13.8$ Gyr.
+
+In SI units, the present-day time variation is:
+\begin{equation}
+\frac{\dot{\alpha}}{\alpha}\bigg|_0 \approx \frac{1}{t_0} = \frac{1}{4.3 \times 10^{17}\,\text{s}} \approx 2.33 \times 10^{-18}\,\text{s}^{-1}
+\label{eq:alpha-dot-SI}
+\end{equation}
+
+Converting to the standard astrophysical unit (yr$^{-1}$):
+\begin{equation}
+1\,\text{yr} = 365.25 \times 24 \times 3600 = 3.156 \times 10^7\,\text{s}
+\label{eq:yr-conversion}
+\end{equation}
+
+\begin{equation}
+\frac{\dot{\alpha}}{\alpha}\bigg|_0 \approx 2.33 \times 10^{-18}\,\text{s}^{-1} \times 3.156 \times 10^7\,\text{s/yr} \approx 7.35 \times 10^{-11}\,\text{yr}^{-1}
+\label{eq:alpha-dot-per-year}
+\end{equation}
+
+\textbf{Status: Phenomenological} — follows from the conservation law. If the leaning were still evolving according to the bare conservation law today, the fine-structure constant would change by approximately one part in $10^{10}$ per year.
+
+\subsection{Observational Constraint}
+
+The most stringent constraints on time variation of the fine-structure constant come from quasar absorption spectra, which probe $\alpha$ at redshifts $z \sim 1-3$ \cite{webb2011}. The current bound on the present-day rate of change is:
+\begin{equation}
+\left|\frac{\dot{\alpha}}{\alpha}\right| < 10^{-16}\,\text{yr}^{-1}
+\label{eq:alpha-constraint}
+\end{equation}
+
+Comparing with the bare prediction:
+\begin{equation}
+\frac{|\dot{\alpha}/\alpha|_{\text{predicted}}}{|\dot{\alpha}/\alpha|_{\text{bound}}} \approx \frac{7.35 \times 10^{-11}}{10^{-16}} \approx 7.35 \times 10^{5}
+\label{eq:excess-factor}
+\end{equation}
+
+\textbf{The bare prediction exceeds the observational bound by a factor of approximately 735,000.} The leaning cannot be evolving according to the bare conservation law today. Some mechanism must suppress $\dot{\Phi}/\Phi$ in the late universe.
+
+\subsection{Resolution A: The $\tilde{\theta}$ Cancellation Mechanism}
+
+The full conservation law (Paper A, Part II) includes the $\tilde{\theta}$ dependence — the direction of the leaning also participates in the conservation:
+\begin{equation}
+\frac{d}{dt}\left(t\Phi\sqrt{1-\tilde{\theta}^2}\right) = 0
+\label{eq:conservation-full}
+\end{equation}
+
+Taking the logarithmic derivative:
+\begin{equation}
+\frac{1}{t} + \frac{\dot{\Phi}}{\Phi} - \frac{\tilde{\theta}\dot{\tilde{\theta}}}{1-\tilde{\theta}^2} = 0
+\label{eq:log-derivative}
+\end{equation}
+
+Solving for $\dot{\Phi}/\Phi$:
+\begin{equation}
+\boxed{\frac{\dot{\Phi}}{\Phi} = -\frac{1}{t} + \frac{\tilde{\theta}\dot{\tilde{\theta}}}{1-\tilde{\theta}^2}}
+\label{eq:cancellation}
+\end{equation}
+
+\textbf{Status: Phenomenological} — follows from the full conservation law.
+
+\subsubsection{Case 1: Negligible $\tilde{\theta}$}
+
+If $\tilde{\theta} \ll 1$ and $\dot{\tilde{\theta}}$ is small, the second term is negligible, and we recover the bare variation $\dot{\Phi}/\Phi \approx -1/t$. This is the case if the direction of the leaning remains near its vacuum value.
+
+\subsubsection{Case 2: $\tilde{\theta}$ Evolving as $1/t$}
+
+Suppose $\tilde{\theta}$ evolves as $\tilde{\theta}(t) = \tilde{\theta}_0 t_0/t$. Then $\dot{\tilde{\theta}} = -\tilde{\theta}_0 t_0/t^2 = -\tilde{\theta}/t$. The second term becomes:
+\begin{equation}
+\frac{\tilde{\theta}\dot{\tilde{\theta}}}{1-\tilde{\theta}^2} = \frac{\tilde{\theta}(-\tilde{\theta}/t)}{1-\tilde{\theta}^2} = -\frac{\tilde{\theta}^2}{t(1-\tilde{\theta}^2)}
+\label{eq:cancellation-term}
+\end{equation}
+
+For $\tilde{\theta}$ of order unity, the cancellation can be significant. The special value:
+\begin{equation}
+\tilde{\theta} = \frac{1}{\sqrt{2}} \approx 0.707
+\label{eq:theta-special}
+\end{equation}
+gives $\tilde{\theta}^2/(1-\tilde{\theta}^2) = 1$, and:
+\begin{equation}
+\frac{\dot{\Phi}}{\Phi} = -\frac{1}{t} + \frac{1}{t} = 0
+\label{eq:perfect-cancellation}
+\end{equation}
+
+\textbf{Conclusion:} If $\tilde{\theta} \approx 0.707$ and evolves as $1/t$, the bare time variation of $\Phi$ is exactly cancelled, and $\dot{\alpha}/\alpha = 0$. The direction of the leaning evolves in such a way as to keep the magnitude static.
+
+\subsubsection{Honest Assessment of the $\tilde{\theta}$ Cancellation}
+
+The cancellation mechanism requires:
+\begin{enumerate}
+    \item $\tilde{\theta}$ to be of order unity today ($\tilde{\theta} \gtrsim 0.7$)
+    \item $\tilde{\theta}$ to evolve as approximately $1/t$ over cosmological timescales
+    \item $\tilde{\theta}$ to be dynamically displaced from its vacuum value $\langle\tilde{\theta}\rangle \sim 10^{-17}$ by 17 orders of magnitude
+\end{enumerate}
+
+\textbf{This is an enormous displacement, and no specific mechanism for achieving it has been identified within the current 6DUFT framework.} The $\tilde{\theta}$ field is massive ($m_\Theta = 1.52$ TeV), and its vacuum expectation value is extremely small. Driving it to $\mathcal{O}(1)$ values would require energy densities far beyond anything available in the late universe. As shown in Part III, Section 12, BBN constraints independently rule out $\tilde{\theta} \sim \mathcal{O}(1)$ in the late universe.
+
+\subsection{Resolution B: Tracker Suppression of $\dot{\Phi}/\Phi$}
+
+We now present an alternative resolution that does not require any $\tilde{\theta}$ displacement. The tracker mechanism itself naturally suppresses the time variation of $\Phi$ — the leaning's evolution is slowed by the tracker dynamics.
+
+\subsubsection{Full Derivation}
+
+The $\Phi$ equation of motion in the tracker regime, where the acceleration term $\ddot{\Phi}$ is negligible compared to the Hubble drag and potential terms, is:
+\begin{equation}
+3H\dot{\Phi} + V_0' \approx 0
+\label{eq:tracker-condition}
+\end{equation}
+
+This is the defining condition for the tracker solution: the scalar field rolls slowly enough that its kinetic energy is determined by the balance between Hubble friction and the potential gradient. The leaning changes only as fast as the universe expands.
+
+For the potential $V_0 = \Lambda^4(\Phi_0/\Phi)^n$, we have $V_0' = -n V_0/\Phi$. Substituting into Eq.~(\ref{eq:tracker-condition}):
+\begin{equation}
+3H\dot{\Phi} - n\frac{V_0}{\Phi} \approx 0 \implies 3H\dot{\Phi} \approx n\frac{V_0}{\Phi}
+\label{eq:tracker-Phi}
+\end{equation}
+
+Dividing both sides by $\Phi$:
+\begin{equation}
+\frac{\dot{\Phi}}{\Phi} \approx \frac{n}{3H}\frac{V_0}{\Phi^2}
+\label{eq:Phidot-tracker-1}
+\end{equation}
+
+Now we use the tracker variable $y$, defined in Part I as $y^2 = V_0/(3M_{\text{Pl}}^2 H^2)$. This gives $V_0 = 3M_{\text{Pl}}^2 H^2 y^2$. Substituting into Eq.~(\ref{eq:Phidot-tracker-1}):
+\begin{equation}
+\frac{\dot{\Phi}}{\Phi} \approx \frac{n}{3H}\frac{3M_{\text{Pl}}^2 H^2 y^2}{\Phi^2} = n M_{\text{Pl}}^2 H \frac{y^2}{\Phi^2}
+\label{eq:Phidot-tracker-2}
+\end{equation}
+
+At the tracker fixed point (Part I, Section 3.2), $y_*^2 = (n+2)/(n+3)$. Therefore:
+\begin{equation}
+\boxed{\frac{\dot{\Phi}}{\Phi} \approx \frac{n(n+2)}{n+3}\frac{M_{\text{Pl}}^2 H}{\Phi^2}}
+\label{eq:Phidot-tracker-final}
+\end{equation}
+
+\textbf{Status: Effective} — derived from the tracker condition. The tracker analysis uses the canonical scalar field approximation; the non-canonical $\Phi$ kinetic term (Part I, Section 3.1) may introduce $\mathcal{O}(\Phi_0/\Phi)$ corrections.
+
+\subsubsection{Comparison with the Bare Conservation Law}
+
+The bare conservation law $\frac{d}{dt}(t\Phi) = 0$ (Paper A, Part II, simplified form) gives:
+\begin{equation}
+\frac{\dot{\Phi}}{\Phi} = -\frac{1}{t}
+\label{eq:bare-conservation}
+\end{equation}
+
+In the matter-dominated era, $H = 2/(3t)$, so $1/t = 3H/2$. Therefore:
+\begin{equation}
+\frac{\dot{\Phi}}{\Phi}\bigg|_{\text{bare}} = -\frac{3}{2}H
+\label{eq:bare-H}
+\end{equation}
+
+The ratio of the tracker prediction to the bare prediction is:
+\begin{equation}
+\frac{|\dot{\Phi}/\Phi|_{\text{tracker}}}{|\dot{\Phi}/\Phi|_{\text{bare}}} = \frac{n(n+2)}{n+3}\frac{M_{\text{Pl}}^2 H}{\Phi^2} \cdot \frac{2}{3H} = \frac{2n(n+2)}{3(n+3)}\frac{M_{\text{Pl}}^2}{\Phi^2}
+\label{eq:ratio}
+\end{equation}
+
+Let us evaluate this ratio numerically. For $n = 4$, $n(n+2)/(n+3) = 24/7 \approx 3.43$, so:
+\begin{equation}
+\frac{|\dot{\Phi}/\Phi|_{\text{tracker}}}{|\dot{\Phi}/\Phi|_{\text{bare}}} = \frac{2 \times 3.43}{3} \frac{M_{\text{Pl}}^2}{\Phi^2} \approx 2.29 \frac{M_{\text{Pl}}^2}{\Phi^2}
+\label{eq:ratio-n4}
+\end{equation}
+
+\subsubsection{Two Regimes}
+
+\textbf{Early universe ($\Phi \gg M_{\text{Pl}}$):} During inflation and the early radiation era, $\Phi$ is large. For example, if $\Phi \sim 10 M_{\text{Pl}}$ (typical during inflation), $M_{\text{Pl}}^2/\Phi^2 \sim 10^{-2}$, and the suppression factor is $\sim 0.023$. The tracker suppresses $\dot{\Phi}/\Phi$ by a factor of approximately 40 relative to the bare conservation law. The leaning evolves much more slowly than the bare conservation law would predict.
+
+\textbf{Late universe ($\Phi \to \Phi_0 \ll M_{\text{Pl}}$):} With $\Phi_0 = 4800$ and $M_{\text{Pl}} = 2.43 \times 10^{18}$ GeV, $M_{\text{Pl}}^2/\Phi_0^2 \approx 2.6 \times 10^{29}$. The ratio becomes $\gg 1$, indicating that the tracker condition (\ref{eq:tracker-condition}) no longer holds. In this regime, $\Phi$ is near its potential minimum, and the field is frozen: $\dot{\Phi} \approx 0$. The tracker formula does not apply; instead, the field simply sits at $\Phi_0$ with exponentially small time variation.
+
+\subsubsection{Implications for $\dot{\alpha}/\alpha$}
+
+The time variation of the fine-structure constant is $\dot{\alpha}/\alpha = -\dot{\Phi}/\Phi$. In the early universe, the tracker suppresses this below the bare conservation law prediction. In the late universe, $\Phi$ is frozen at its minimum and $\dot{\alpha}/\alpha \approx 0$.
+
+At the present epoch, if $\Phi$ has reached its potential minimum ($\Phi \approx \Phi_0$), the observational bound $|\dot{\alpha}/\alpha| < 10^{-16}$ yr$^{-1}$ is automatically satisfied. If $\Phi$ is still tracking (not yet at the minimum), the suppression factor depends on the current value of $\Phi$, which is not known.
+
+\textbf{Status:} The tracker suppression mechanism is \textbf{Effective} — it follows from the $\Phi$ equation of motion in the tracker regime. The quantitative suppression factor depends on the present-day value of $\Phi$, which must be constrained by observation.
+
+\subsection{Summary of Resolution Mechanisms}
+
+\begin{table}[H]
+\centering
+\caption{Comparison of mechanisms for suppressing $\dot{\alpha}/\alpha$.}
+\label{tab:resolution-comparison}
+\begin{tabular}{p{3.5cm} p{4cm} p{4cm} p{2.5cm}}
+\toprule
+\textbf{Mechanism} & \textbf{Requirement} & \textbf{Status} & \textbf{Viable?} \\
+\midrule
+Bare conservation law & None & Ruled out by $7.3 \times 10^5$ & No \\
+$\tilde{\theta}$ cancellation & $\tilde{\theta} \sim \mathcal{O}(1)$ today & Not demonstrated; BBN rules out & No \\
+Tracker suppression & $\Phi \approx \Phi_0$ today (frozen at minimum) & Consistent with $w \approx -1$ & Yes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The Alternative: Frozen $\Phi$}
+
+If $\Phi$ has reached its potential minimum $\Phi_0$, then to first order $\dot{\Phi} = 0$ and $\dot{\alpha}/\alpha = 0$. This is the simplest resolution and is consistent with all current data. The leaning has settled into its vacuum baseline, and the fine-structure constant is truly constant.
+
+\subsection{Predicted Correlation}
+
+If $\Phi$ is not completely frozen — if the leaning still has some residual evolution — the framework predicts a correlation between $\dot{\alpha}/\alpha$ and the dark energy equation of state:
+\begin{equation}
+\frac{\dot{\alpha}}{\alpha} = -\frac{\dot{\Phi}}{\Phi} \propto 1 + w(z)
+\label{eq:alpha-w-correlation}
+\end{equation}
+
+This follows because both $\dot{\Phi}$ and the deviation of $w$ from $-1$ are driven by the kinetic energy of $\Phi$. When $\Phi$ is frozen ($w = -1$), $\dot{\Phi} = 0$ and $\dot{\alpha} = 0$. When $\Phi$ is dynamical ($w > -1$), $\dot{\Phi} \neq 0$ and $\dot{\alpha} \neq 0$. This correlation is a testable prediction linking dark energy surveys with laboratory measurements of fundamental constants.
+
+%=============================================================================
+\section{The Self-Regulating Universe}
+%=============================================================================
+
+The 6DUFT framework contains built-in feedback mechanisms that eliminate the need for fine-tuning in cosmology. These mechanisms make the universe self-regulating — the leaning automatically adjusts to maintain consistency across cosmic history. We present each mechanism with its derivation, status, and limitations.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=0.6cm,
+    box/.style={draw, rounded corners, minimum width=2.4cm, minimum height=0.5cm, align=center, fill=blue!5, font=\scriptsize},
+    arrow/.style={->, >=Stealth, thick, shorten >=0.2cm, shorten <=0.2cm},
+    bigbox/.style={draw, dashed, rounded corners, align=center, fill=gray!5}
+]
+
+% Title at the very top with its own node
+\node[font=\bfseries\large] (title) at (0,8.5) {The Self-Regulating Universe};
+
+% Top box moved down
+\node[box, fill=yellow!15, minimum width=3.5cm, font=\small, below=of title, yshift=-0.8cm] (conservation) {\textbf{Conservation Law}\\ $\frac{d}{dt}(t\Phi\sqrt{1-\tilde{\theta}^2}) = 0$};
+
+\node[box, below left=of conservation, xshift=-1.5cm, yshift=0.3cm, fill=red!10, minimum width=2.4cm] (tracker) {\textbf{$\Phi$ Tracker}\\ Dark energy timing\\ $w = -(n+1)/(n+3)$};
+\node[box, below right=of conservation, xshift=1.5cm, yshift=0.3cm, fill=blue!10, minimum width=2.4cm] (suppression) {\textbf{Tracker Suppression}\\ $\dot{\alpha}/\alpha$ naturally small\\ $\dot{\Phi}/\Phi \propto M_{\text{Pl}}^2/\Phi^2$};
+
+\node[box, below=of tracker, yshift=-0.2cm, fill=green!10, minimum width=2.4cm] (regulation) {\textbf{$\eta$ Regulation}\\ Structure growth\\ Negative feedback};
+\node[box, below=of suppression, yshift=-0.2cm, fill=purple!10, minimum width=2.4cm] (relaxation) {\textbf{$\Phi$ Relaxation}\\ Cosmological constant\\ $\Phi \to \Phi_0$};
+
+\draw[arrow] (conservation.south) -- (tracker.north);
+\draw[arrow] (conservation.south) -- (suppression.north);
+\draw[arrow] (tracker.south) -- (regulation.north);
+\draw[arrow] (suppression.south) -- (relaxation.north);
+
+\node[box, below=of regulation, xshift=-1.5cm, yshift=-0.1cm, fill=orange!10, minimum width=1.8cm] (hubble) {$H_0$ tension};
+\node[box, below=of regulation, xshift=1.5cm, yshift=-0.1cm, fill=orange!10, minimum width=1.8cm] (S8) {$S_8$ tension};
+\node[box, below=of relaxation, xshift=0cm, yshift=-0.1cm, fill=orange!10, minimum width=2.0cm] (lambda) {$\Lambda$ problem};
+
+\draw[arrow] (regulation.south) -- (hubble.north);
+\draw[arrow] (regulation.south) -- (S8.north);
+\draw[arrow] (relaxation.south) -- (lambda.north);
+
+% Draw the big box with even more top padding
+\node[bigbox, 
+      fit={($(current bounding box.south west)+(-0.2,-0.2)$) 
+           ($(current bounding box.north east)+(0.2,1.0)$)}] (all) {};
+
+\end{tikzpicture}
+\end{figure}
+\caption{The four self-regulating mechanisms of 6DUFT cosmology, all flowing from the conservation law. The $\tilde{\theta}$ cancellation mechanism (not shown) is classified separately as it requires $\tilde{\theta} \sim \mathcal{O}(1)$ displacement and is ruled out by BBN constraints.}
+\label{fig:self-regulating}
+\end{figure}
+
+\subsection{Mechanism 1: The $\Phi$ Tracker}
+
+\textbf{Derivation:} As shown in Part I, Section 3, the $\Phi$ field — the magnitude of the leaning — with the tracker potential $V_0 = \Lambda^4(\Phi_0/\Phi)^n$ evolves toward an attractor fixed point where $x_*^2 = 1/(n+3)$, $y_*^2 = (n+2)/(n+3)$. This fixed point is stable for $n > 2$: the eigenvalues of the Jacobian are $\lambda_1 = -3$ and $\lambda_2 = -3(n-2)/(2(n+2))$, both negative for $n > 2$.
+
+\textbf{What it does:} The tracker ensures that the leaning's energy density is always a fixed fraction of the background energy density. Dark energy automatically becomes dominant at late times, when the background density has diluted sufficiently. The coincidence problem is resolved: we observe $\Omega_\Phi \sim \Omega_m$ today not because of special initial conditions, but because the tracker dynamics inevitably produce this at the present epoch for $n \sim 4-6$.
+
+\textbf{Status: Effective} — the tracker mechanism is well-established in scalar field cosmology (subject to the caveat in Part I, Section 3.1 regarding the non-canonical kinetic term). The specific value of $n$ is not predicted.
+
+\subsection{Mechanism 2: Tracker Suppression of $\dot{\alpha}/\alpha$}
+
+\textbf{Derivation:} As shown in Section 6.6, at the tracker fixed point:
+\begin{equation}
+\frac{\dot{\Phi}}{\Phi} = \frac{n(n+2)}{n+3}\frac{M_{\text{Pl}}^2 H}{\Phi^2}
+\label{eq:tracker-suppression-repeat}
+\end{equation}
+
+This is suppressed by $M_{\text{Pl}}^2/\Phi^2$ relative to the bare conservation law prediction $\dot{\Phi}/\Phi = -3H/2$. When $\Phi \gg M_{\text{Pl}}$ (early universe), the suppression is effective. When $\Phi \to \Phi_0$ (late universe), the tracker condition breaks down and the field freezes at its minimum, giving $\dot{\Phi} \approx 0$.
+
+\textbf{What it does:} Naturally suppresses the time variation of $\Phi$, and therefore of $\alpha$, below observational bounds. Unlike the $\tilde{\theta}$ cancellation, this mechanism does not require any exotic displacement of fields. The leaning's evolution is naturally slowed by the tracker dynamics.
+
+\textbf{Status: Effective} — follows from the tracker solution. The key requirement is that $\Phi$ is near its potential minimum today, which is consistent with $w \approx -1$.
+
+\subsection{Mechanism 3: The $\Phi$ Relaxation}
+
+\textbf{Derivation:} Near its minimum, $V_0(\Phi) \approx \frac{1}{2}M_\Phi^2(\Phi - \Phi_0)^2$. The equation of motion $\ddot{\Phi} + 3H\dot{\Phi} + M_\Phi^2(\Phi - \Phi_0) = 0$ has the solution:
+\begin{equation}
+\Phi(t) = \Phi_0 + Ae^{-3Ht/2}\cos(\omega t + \phi)
+\label{eq:Phi-damped}
+\end{equation}
+where $\omega = \sqrt{M_\Phi^2 - 9H^2/4}$. The relaxation timescale is $t_{\text{relax}} \sim 2/(3H)$ (Hubble time) if $M_\Phi \lesssim H$, or $t_{\text{relax}} \sim 1/M_\Phi$ if $M_\Phi \gg H$.
+
+\textbf{What it does:} The leaning automatically relaxes toward its baseline $\Phi_0$ from any initial displacement. The cosmological constant is set to $\Lambda_{\text{eff}} = V_0(\Phi_0)/M_{\text{Pl}}^2$ regardless of initial conditions. The enormous hierarchy $\Lambda_{\text{eff}}/M_{\text{Pl}}^4 \sim 10^{-120}$ is encoded in the compactification geometry and is not explained by this mechanism, but the relaxation ensures that whatever value $V_0(\Phi_0)$ takes, it will be the late-time cosmological constant.
+
+\textbf{Status: Effective} — the damped harmonic oscillator solution is standard. The value of $V_0(\Phi_0)$ is not predicted.
+
+\subsection{Mechanism 4: The $\eta$ Regulation}
+
+\textbf{Derivation:} The growth of density perturbations in 6DUFT is governed by the modified equation (derived in Section 9):
+\begin{equation}
+\ddot{\delta} + 2H\dot{\delta} = 4\pi G\rho\delta\left(1 + \frac{\delta\Phi}{\Phi_0}\right)
+\label{eq:growth-regulation}
+\end{equation}
+where $\delta\Phi$ is sourced by the density perturbation through the $\Phi$ Poisson equation:
+\begin{equation}
+\nabla^2\delta\Phi = \frac{\alpha_{\text{matter}}}{M_{\text{Pl}}}\rho\delta
+\label{eq:deltaPhi-Poisson-regulation}
+\end{equation}
+
+The sign of the feedback depends on the sign of $\alpha_{\text{matter}}$. From Paper A, Part II, $\alpha_{\text{matter}} < 0$. For an overdensity ($\delta > 0$), the $\Phi$ Poisson equation gives $\nabla^2\delta\Phi \propto \alpha_{\text{matter}}\rho\delta < 0$, which means $\delta\Phi < 0$ in overdense regions (the Laplacian of a negative function is positive at a minimum, so a negative source produces a negative solution).
+
+The effective gravitational coupling is $G_{\text{eff}} = G_0\Phi_0/\Phi$. For $\Phi = \Phi_0 + \delta\Phi$ with $\delta\Phi < 0$:
+\begin{equation}
+G_{\text{eff}} = G_0\frac{\Phi_0}{\Phi_0 + \delta\Phi} \approx G_0\left(1 - \frac{\delta\Phi}{\Phi_0}\right) > G_0
+\label{eq:Geff-enhanced}
+\end{equation}
+
+So gravity is \emph{enhanced} in overdense regions ($\delta\Phi < 0 \implies G_{\text{eff}} > G_0$). This is positive feedback — it accelerates structure growth, opposite to what would be needed for negative feedback. The leaning intensifies gravity in regions where matter is already concentrated.
+
+However, the TDC modification (Paper A) gives $G_{\text{eff}} = G_0/(1 + \kappa_{\text{TDC}}\rho)$, which \emph{suppresses} gravity in high-density regions. The net effect depends on which mechanism dominates — the $\Phi$ Poisson enhancement or the TDC suppression.
+
+\textbf{Status: Qualitatively identified but not quantitatively established.} The sign and magnitude of the structure growth modification depend on the unknown parameters $\alpha_{\text{matter}}$ and $\kappa_{\text{TDC}}$. A complete numerical integration has not been performed. \textbf{The claim that this mechanism regulates structure growth is not yet quantitatively supported.}
+
+\subsection{The $\tilde{\theta}$ Cancellation Mechanism (Separate Classification)}
+
+We classify the $\tilde{\theta}$ cancellation mechanism separately from the four self-regulating mechanisms above. Unlike the tracker mechanisms (which follow from the well-established tracker dynamics), the $\tilde{\theta}$ cancellation requires a speculative displacement of $\tilde{\theta}$ by 17 orders of magnitude from its vacuum value. It is mathematically possible but not physically established, and as shown in Part III, Section 12, it is ruled out by BBN constraints.
+
+%=============================================================================
+\section{The Hubble Tension}
+%=============================================================================
+
+\subsection{Statement of the Problem}
+
+The Hubble tension is the approximately $5\sigma$ discrepancy between two methods of measuring the present-day expansion rate of the universe:
+
+\begin{itemize}
+    \item \textbf{Planck (CMB, early universe):} $H_0 = 67.4 \pm 0.5$ km/s/Mpc \cite{planck2018}. This measurement uses the cosmic microwave background and assumes the $\Lambda$CDM model to extrapolate from the early universe to the present.
+    
+    \item \textbf{Riess et al. (local, late universe):} $H_0 = 73.0 \pm 1.0$ km/s/Mpc \cite{riess2022}. This measurement uses Cepheid-calibrated Type Ia supernovae and directly probes the late-time expansion rate.
+\end{itemize}
+
+The $5\sigma$ discrepancy suggests either unaccounted systematic errors in one or both measurements, or new physics beyond $\Lambda$CDM.
+
+\subsection{6DUFT Modification to $H_0$}
+
+From the modified Friedmann equation (Part I, Eq. 2.14):
+\begin{equation}
+H^2 = H_{\Lambda\text{CDM}}^2 + \frac{1}{6}\frac{\dot{\Phi}^2}{\Phi^2} + \frac{V_0}{3M_{\text{Pl}}^2}
+\label{eq:H2-modified}
+\end{equation}
+
+The additional terms from the leaning — the kinetic energy of the evolving leaning and the potential energy of the leaning — modify the expansion rate relative to $\Lambda$CDM.
+
+The $\Phi$ kinetic term at the present epoch contributes a fraction to the critical density:
+\begin{equation}
+\Omega_\Phi = \frac{\dot{\Phi}_0^2}{6\Phi_0^2 H_0^2}
+\label{eq:Omega-Phi}
+\end{equation}
+
+From the conservation law in the matter era: $\dot{\Phi}/\Phi \approx -\epsilon/t$, where $\epsilon = \delta\Phi(t_0)/\Phi_0$ is the present-day fractional deviation of $\Phi$ from its vacuum value — a measure of how much the leaning differs from its baseline today. Then:
+\begin{equation}
+\frac{\dot{\Phi}_0}{\Phi_0} = -\frac{\epsilon}{t_0}
+\label{eq:Phidot-epsilon}
+\end{equation}
+
+\begin{equation}
+\Omega_\Phi = \frac{\epsilon^2}{6t_0^2 H_0^2} = \frac{\epsilon^2}{6(H_0 t_0)^2}
+\label{eq:Omega-Phi-epsilon}
+\end{equation}
+
+With $H_0 t_0 \approx 0.95$ (for $\Lambda$CDM):
+\begin{equation}
+\Omega_\Phi \approx \frac{\epsilon^2}{6 \times 0.90} \approx 0.185\,\epsilon^2
+\label{eq:Omega-Phi-numerical}
+\end{equation}
+
+The observed Hubble constant is inferred from the Friedmann equation. If there is an additional energy component $\Omega_\Phi$ not accounted for in the $\Lambda$CDM analysis, the inferred $H_0$ is shifted upward:
+\begin{equation}
+H_0^{(6DUFT)} = H_0^{(\Lambda\text{CDM})}\sqrt{1 + \Omega_\Phi}
+\label{eq:H0-shift}
+\end{equation}
+
+\subsection{Two Scenarios}
+
+\textbf{Scenario A: Tracker active ($\epsilon \sim 1$).} If the leaning is significantly displaced from its baseline today, $\epsilon \sim 1$, $\Omega_\Phi \sim 0.185$, and:
+\begin{equation}
+H_0^{(6DUFT)} \approx 67.4 \times \sqrt{1.185} \approx 67.4 \times 1.089 \approx 73.4 \text{ km/s/Mpc}
+\label{eq:H0-scenario-A}
+\end{equation}
+
+This is remarkably close to the local measurement of $73.0 \pm 1.0$ km/s/Mpc! The shift of approximately 8\% brings the CMB-inferred value into agreement with the local measurement.
+
+\textbf{Scenario B: Tracker frozen ($\epsilon \ll 1$).} If the leaning is near its baseline today, $\epsilon \ll 1$, $\Omega_\Phi \approx 0$, and $H_0^{(6DUFT)} \approx H_0^{(\Lambda\text{CDM})}$. No shift.
+
+\textbf{Intermediate scenario ($\epsilon \sim 0.5$):} $\Omega_\Phi \sim 0.046$, giving $H_0 \approx 69.0$ km/s/Mpc — a partial bridge of the tension.
+
+\subsection{Internal Tension in the Hubble Tension Resolution}
+
+The analysis above shows that resolving the Hubble tension requires $\epsilon \sim 1$, where $\epsilon = \delta\Phi(t_0)/\Phi_0$ is the present-day fractional deviation of the leaning from its baseline. This implies the tracker is active today and the leaning is significantly displaced from $\Phi_0$.
+
+However, this requirement is in tension with two other observational constraints:
+
+\begin{enumerate}
+    \item \textbf{Time variation of $\alpha$:} If $\dot{\Phi} \neq 0$ today, the bare conservation law gives $|\dot{\alpha}/\alpha| \sim 10^{-10}$ yr$^{-1}$, which is ruled out by five orders of magnitude. The tracker suppression mechanism (Section 6.6) can suppress this if $M_{\text{Pl}}^2/\Phi^2 \ll 1$, but with $\Phi \approx \Phi_0 = 4800 \ll M_{\text{Pl}}$, this factor is $M_{\text{Pl}}^2/\Phi_0^2 \sim 2.6 \times 10^{29} \gg 1$ — the tracker suppression does \emph{not} operate when $\Phi$ is near $\Phi_0$. For the tracker to be both active (producing $\Omega_\Phi \sim 0.18$) and consistent with $\dot{\alpha}/\alpha$ bounds, $\Phi$ must be simultaneously displaced from $\Phi_0$ (to drive $\Omega_\Phi$) and frozen at $\Phi_0$ (to suppress $\dot{\Phi}$). These are contradictory requirements.
+    
+    \item \textbf{Dark energy equation of state:} The observed $w \approx -1$ (Planck 2018: $w = -1.03 \pm 0.03$) requires the dark energy to be potential-dominated, which implies $\dot{\Phi}^2 \ll V_0$ and $\Phi \approx \Phi_0$ (near the potential minimum). An active tracker with $\epsilon \sim 1$ would have significant kinetic energy, giving $w > -1$. For $n=4$, the tracker prediction is $w = -(4+1)/(4+3) = -5/7 \approx -0.714$ (Part I, Section 3.3). This is approximately 10 standard deviations away from the Planck central value of $w = -1.03 \pm 0.03$.
+\end{enumerate}
+
+\textbf{Conclusion:} The 6DUFT framework does \textbf{not} currently resolve the Hubble tension. The two scenarios are:
+\begin{itemize}
+    \item \textbf{Tracker active ($\epsilon \sim 1$):} Can shift $H_0$ to $\sim 73$ km/s/Mpc, but conflicts with $\dot{\alpha}/\alpha$ bounds and $w \approx -1$
+    \item \textbf{Tracker frozen ($\epsilon \ll 1$):} Consistent with $\dot{\alpha}/\alpha$ bounds and $w \approx -1$, but does not shift $H_0$
+\end{itemize}
+
+A scenario that simultaneously satisfies all three constraints has not been identified. The Hubble tension remains an open problem for the 6DUFT framework.
+
+\textbf{Status:} The Hubble tension is \textbf{not resolved} by the current 6DUFT framework. The mechanisms discussed in this section illustrate the theoretical possibilities, but no consistent scenario has been found.
+
+%=============================================================================
+\section{The $S_8$ Tension}
+%=============================================================================
+
+\subsection{Statement of the Problem}
+
+The $S_8$ parameter quantifies the amplitude of matter density fluctuations on scales of $8\,h^{-1}$ Mpc. It is defined as:
+\begin{equation}
+S_8 \equiv \sigma_8\sqrt{\frac{\Omega_m}{0.3}}
+\label{eq:S8-def}
+\end{equation}
+where $\sigma_8$ is the root-mean-square amplitude of matter fluctuations within a sphere of radius $8\,h^{-1}$ Mpc, and $\Omega_m$ is the present-day matter density parameter.
+
+Current measurements show a $2-3\sigma$ tension between early-universe and late-universe probes:
+\begin{itemize}
+    \item \textbf{Planck (CMB, early universe):} $S_8 = 0.832 \pm 0.013$ \cite{planck2018}
+    \item \textbf{DES (weak lensing, late universe):} $S_8 = 0.776 \pm 0.017$ \cite{DES2022}
+\end{itemize}
+
+The weak lensing measurements prefer a lower amplitude of structure — approximately 7\% lower than the CMB prediction — suggesting that structure may grow more slowly than $\Lambda$CDM predicts.
+
+\subsection{Modified Growth Equation}
+
+The growth of density perturbations in 6DUFT is modified by the spatial variation of $\Phi$ — the spatial variation of the leaning. The linearized growth equation for the density contrast $\delta \equiv \delta\rho/\rho$ is obtained from the perturbed Einstein equations. In the sub-horizon limit ($k \gg H$, where $k$ is the comoving wavenumber), the modification enters through the effective gravitational coupling:
+\begin{equation}
+\ddot{\delta} + 2H\dot{\delta} = 4\pi G_{\text{eff}}\rho\delta
+\label{eq:growth-modified}
+\end{equation}
+
+where $G_{\text{eff}}$ includes contributions from both the $\Phi$ Poisson equation and the TDC modification:
+\begin{equation}
+G_{\text{eff}} = G_0\left(1 + \frac{\delta\Phi}{\Phi_0}\right)\frac{1}{1 + \kappa_{\text{TDC}}\rho}
+\label{eq:Geff-combined}
+\end{equation}
+
+The first factor $(1 + \delta\Phi/\Phi_0)$ comes from the variation of the Planck mass with $\Phi$ (since $M_{\text{Pl}}^2 \propto \Phi$, and $G \propto 1/M_{\text{Pl}}^2 \propto 1/\Phi$). The second factor $1/(1 + \kappa_{\text{TDC}}\rho)$ comes from the TDC modification to the effective gravitational constant in high-density environments.
+
+\subsection{Sign of the $\Phi$ Contribution}
+
+The $\Phi$ Poisson equation in the static limit is:
+\begin{equation}
+\nabla^2\delta\Phi = \frac{\alpha_{\text{matter}}}{M_{\text{Pl}}}\rho\delta
+\label{eq:Phi-Poisson-growth}
+\end{equation}
+
+With $\alpha_{\text{matter}} < 0$ (the sign required for $\Phi > \Phi_0$ near matter, consistent with the leaning interpretation), the source term is negative for an overdensity ($\delta > 0$, $\rho > 0$). The Green's function solution for the Poisson equation in three dimensions is:
+\begin{equation}
+\delta\Phi(\mathbf{r}) = -\frac{\alpha_{\text{matter}}}{4\pi M_{\text{Pl}}}\int d^3r'\,\frac{\rho(\mathbf{r}')\delta(\mathbf{r}')}{|\mathbf{r} - \mathbf{r}'|}
+\label{eq:deltaPhi-Green}
+\end{equation}
+
+For a localized overdensity with $\delta > 0$ and $\alpha_{\text{matter}} < 0$, the source term $\nabla^2\delta\Phi \propto \alpha_{\text{matter}}\rho\delta$ is negative. The solution to $\nabla^2 f = -S$ with $S > 0$ gives $f < 0$ at the maximum (by the maximum principle for Poisson's equation). Therefore $\delta\Phi < 0$ in overdense regions — the leaning is reduced in regions of high density.
+
+The effective gravitational coupling is $G_{\text{eff}} = G_0(1 - \delta\Phi/\Phi_0)$ (using the expansion $1/(1+x) \approx 1-x$). With $\delta\Phi < 0$, this gives $G_{\text{eff}} > G_0$ — gravity is \emph{enhanced} in overdense regions. The leaning's response to matter \emph{increases} the gravitational force.
+
+\textbf{This is the opposite sign from what would be needed to resolve the $S_8$ tension.} The $S_8$ tension requires that structure grows \emph{more slowly} than $\Lambda$CDM predicts. The $\Phi$ Poisson contribution, taken alone, makes structure grow \emph{faster} — it makes the discrepancy worse.
+
+The TDC modification ($G_{\text{eff}} = G_0/(1 + \kappa_{\text{TDC}}\rho)$) provides a suppression of gravity in high-density regions, which could reduce $S_8$ if $\kappa_{\text{TDC}}$ is positive and sufficiently large. The net effect depends on the competition between the $\Phi$ enhancement (which accelerates growth) and the TDC suppression (which slows growth), with unknown coupling constants determining which dominates.
+
+\subsection{Quantitative Estimate}
+
+If we assume that the TDC suppression dominates over the $\Phi$ Poisson enhancement, we can estimate the shift in $S_8$. The growth factor $f = d\ln\delta/d\ln a$ is modified by:
+\begin{equation}
+\frac{\Delta f}{f} \sim -\kappa_{\text{TDC}}\rho_{\text{typical}}
+\label{eq:delta-f}
+\end{equation}
+where $\rho_{\text{typical}}$ is the density at the scale where $\sigma_8$ is measured. For galaxy cluster densities, $\rho \sim 10^{-25}$ g/cm$^3 \sim 10^{-9}$ GeV$^4$. With $\kappa_{\text{TDC}}$ completely unknown, no numerical estimate is possible — the parameter could be anywhere from zero to the Planck scale.
+
+\subsection{Honest Conclusion}
+
+\textbf{The 6DUFT framework does not currently provide a quantitative resolution of the $S_8$ tension.} The mechanisms exist (modified $G_{\text{eff}}$ from $\Phi$ variation and TDC), but:
+\begin{enumerate}
+    \item The sign of the $\Phi$ Poisson contribution is opposite to what would be needed for negative feedback on growth (it enhances, not suppresses, growth in overdense regions)
+    \item The TDC contribution has the right sign but its magnitude depends on the unknown coupling $\kappa_{\text{TDC}}$
+    \item A complete numerical integration of the modified growth equation with realistic cosmological parameters has not been performed
+\end{enumerate}
+
+\textbf{This remains an open problem for future investigation.}
+
+%=============================================================================
+\section{Summary and Distinguishing from $\Lambda$CDM}
+%=============================================================================
+
+\subsection{Summary of Status}
+
+\begin{table}[H]
+\centering
+\caption{Status of 6DUFT cosmological mechanisms and predictions.}
+\label{tab:status}
+\begin{tabular}{p{4.5cm} p{3cm} p{5cm}}
+\toprule
+\textbf{Mechanism/Prediction} & \textbf{Status} & \textbf{Caveats} \\
+\midrule
+Modified Friedmann equation & Effective & Derived from 6D action; coefficient $1/6$ \\
+$\Phi$ tracker dark energy & Effective (phenom.) & $n$ not predicted; non-canonical kinetic term caveat \\
+Tracker suppression of $\dot{\alpha}/\alpha$ & Effective & Requires $\Phi \approx \Phi_0$ today \\
+$\tilde{\theta}$ cancellation of $\dot{\alpha}/\alpha$ & Ruled out & Requires $\tilde{\theta} \sim \mathcal{O}(1)$; violates BBN \\
+Inflation from $\Phi$ relaxation & Effective & $n_s$ matches Planck; $r$ in tension (plateau resolves) \\
+Hubble tension resolution & \textbf{Not resolved} & Internally inconsistent requirements \\
+$S_8$ tension resolution & \textbf{Not resolved} & $\Phi$ Poisson has wrong sign; TDC depends on unknown $\kappa_{\text{TDC}}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Distinguishing from $\Lambda$CDM}
+
+The key observable differences between 6DUFT and $\Lambda$CDM are:
+\begin{enumerate}
+    \item \textbf{Evolving dark energy:} $w_a < 0$ is predicted if the tracker is active. $\Lambda$CDM has $w_a = 0$. The Euclid satellite and the Dark Energy Spectroscopic Instrument (DESI) will measure $w_a$ to precision of approximately $0.1$.
+    \item \textbf{Time-varying $\alpha$:} If the tracker is active and $\Phi$ is not completely frozen, $\dot{\alpha}/\alpha$ may be detectable. The absence of detected $\alpha$ variation already constrains the 6DUFT parameter space, favoring the frozen $\Phi$ scenario.
+    \item \textbf{Correlation $\dot{\alpha}/\alpha \propto 1 + w(z)$:} A distinctive, testable link between dark energy and fundamental constants.
+    \item \textbf{Modified growth:} If the TDC coupling $\kappa_{\text{TDC}}$ is non-negligible, $f\sigma_8$ will deviate from $\Lambda$CDM at the percent level.
+\end{enumerate}
+
+\subsection{Forecasts for Future Surveys}
+
+\begin{table}[H]
+\centering
+\caption{Forecasts for distinguishing 6DUFT from $\Lambda$CDM.}
+\label{tab:forecasts}
+\begin{tabular}{p{2.5cm} p{3cm} p{4cm} p{3cm}}
+\toprule
+\textbf{Survey} & \textbf{Measurement} & \textbf{6DUFT Signature} & \textbf{Reach} \\
+\midrule
+Euclid & $w_0$, $w_a$, $f\sigma_8$ & $w_a < 0$ & $\sigma(w_a) \sim 0.1$ \\
+DESI & $f\sigma_8$, BAO & Modified growth & $\sigma(f\sigma_8) \sim 0.02$ \\
+SKA & 21cm power spectrum & Growth at high $z$ & Model-dependent \\
+CMB-S4 & $n_s$, $r$, ISW & $n_s = 0.967$, $r$ shape & Definitive for inflation \\
+Atomic clocks & $\dot{\alpha}/\alpha$ & $\sim 10^{-18}$ yr$^{-1}$ sensitivity & Constrains $\dot{\Phi}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This concludes Part II. Part III will present the observational constraints, detailed comparison with current data, the $\tilde{\theta}$ cosmological dynamics and BBN constraints, the complete cosmological parameter table, and forecasts for future surveys.
+
+\newpage
+\begin{thebibliography}{99}
+
+\bibitem{Hristov2026a}
+M.~Hristov, \textit{The Geometry of Internal Space in 6DUFT}, 2026.
+
+\bibitem{Hristov2025a}
+M.~Hristov, \textit{Complete Computational 6D Unified Field Theory}, 2025.
+
+\bibitem{Hristov2025b}
+M.~Hristov, \textit{6D Unified Field Theory: Canonical Quantization, Mass Spectrum, and Gravitational Sector}, 2025.
+
+\bibitem{webb2011}
+J.~K.~Webb \textit{et al.}, \textit{Phys. Rev. Lett.} \textbf{107}, 191101 (2011).
+
+\bibitem{planck2018}
+Planck Collaboration, \textit{Astron. Astrophys.} \textbf{641}, A6 (2020).
+
+\bibitem{riess2022}
+A.~G.~Riess \textit{et al.}, \textit{Astrophys. J.} \textbf{934}, L7 (2022).
+
+\bibitem{DES2022}
+DES Collaboration, \textit{Phys. Rev. D} \textbf{105}, 023520 (2022).
+
+\bibitem{steinhardt1999}
+P.~J.~Steinhardt, L.~Wang, and I.~Zlatev, \textit{Phys. Rev. D} \textbf{59}, 123504 (1999).
+
+\end{thebibliography}
+
+\newpage
+\section{Open Source and Licensing}
+
+\subsection{License}
+This document is released under the \textbf{Creative Commons Attribution 4.0 International (CC BY 4.0)} license.
+
+\subsection{6DUFT Framework License}
+The underlying theoretical framework referenced as \textbf{6D Unified Field Theory (6DUFT)} is released separately under the \textbf{Apache License, Version 2.0}.
+
+\subsection{Patent Status}
+This work is released into the public domain. No patent protection is sought.
+
+\subsection{Repository Access}
+\begin{itemize}
+    \item \textbf{Main Repository (GitHub):} \href{https://github.com/MartinVHristov}{github.com/MartinVHristov}
+    \item \textbf{OSF Mirror:} \href{https://osf.io/user/9ps8x}{osf.io/user/9ps8x}
+    \item \textbf{Academia.edu:} \href{https://independent.academia.edu/MartinHristov37}{independent.academia.edu/MartinHristov37}
+    \item \textbf{X (Twitter):} \href{https://x.com/MHristov37}{x.com/MHristov37}
+\end{itemize}
+\end{document}

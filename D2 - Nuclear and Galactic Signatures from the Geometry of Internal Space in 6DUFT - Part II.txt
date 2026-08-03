@@ -1,0 +1,893 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{physics}
+\usepackage{float}
+\usepackage{graphicx}
+
+\sisetup{detect-all=true}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    pdftitle={Nuclear and Galactic Signatures from the Geometry of Internal Space in 6DUFT - Part II},
+    pdfauthor={Martin Hristov},
+    pdfsubject={6DUFT, Galactic Rotation Curves, Unified Force, Observational Predictions},
+    pdfkeywords={6DUFT, galactic rotation curves, Tully-Fisher, MDAR, RAR, unified force formula, experimental tests, cluster-scale tests, Bullet Cluster}
+}
+
+\title{\textbf{Nuclear and Galactic Signatures}\\
+\large from the Geometry of Internal Space in 6DUFT\\
+\large Part II: Galactic Rotation Curves, the Unified Force Formula,\\
+and Experimental Predictions}
+\author{Martin Hristov}
+\date{}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+{\Huge \bfseries Nuclear and Galactic Signatures}\\[0.3cm]
+{\Huge \bfseries from the Geometry of Internal Space}\\[0.5cm]
+{\Large in 6DUFT}\\[0.5cm]
+{\large Part II: Galactic Rotation Curves, the Unified Force Formula,}\\[0.3cm]
+{\large and Experimental Predictions}\\[2cm]
+
+{\large Martin Hristov}\\[0.5cm]
+\href{mailto:M.V.Hristov@proton.me}{\texttt{M.V.Hristov@proton.me}}\\[2cm]
+\texttt{3 August 2026}\\[2cm]
+
+\begin{tabular}{|p{12cm}|}
+\hline
+\centering
+\textbf{Document Type:} Theoretical Physics — Phenomenology and Observational Signatures (Part II of II)\\
+\textbf{Related Documents:} Paper A; Paper D Part I\\
+\textbf{License:} CC BY 4.0 \\
+\textbf{Repository:} \href{https://github.com/MartinVHristov}{GitHub} \,|\, 
+\href{https://osf.io/user/9ps8x}{OSF} \,|\, 
+\href{https://independent.academia.edu/MartinHristov37}{Academia} \,|\, 
+\href{https://x.com/MHristov37}{X}\\
+\hline
+\end{tabular}
+
+\vfill
+{\small Part II of this two-part paper derives galactic rotation curves from the spatial variation of the internal volume modulus $\Phi$, presents the unified force formula combining nuclear signatures and the Temporal Dominance Condition, and details the complete experimental program for testing the 6DUFT framework. We derive the $\Phi$ Poisson equation sourced by galactic baryonic matter with a full justification of the spherical symmetry approximation for disk galaxies, compute the modified gravitational potential and rotation curve, obtain the Tully-Fisher relation with an honest assessment of the $\eta_A$-$M_{\text{bar}}$ connection (including a stellar population modeling analysis showing that known galaxy scaling relations cannot produce the required scaling), derive the mass discrepancy-acceleration relation and the radial acceleration relation, present the unified force formula with a clear explanation that the bulk term provides a universal baseline with no isotope dependence, and provide a comprehensive discussion of cluster-scale tests including the Bullet Cluster challenge.}
+\end{titlepage}
+
+\newpage
+\begin{abstract}
+Part II of this two-part paper derives galactic rotation curves from internal volume redistribution and presents the complete experimental program for 6DUFT. Building on the nuclear signature analysis of Part I and the internal space geometry foundation of Paper A, we show how the same internal geometry that produces isotope-dependent gravity at the nuclear scale produces flat rotation curves at the galactic scale.
+
+\textbf{Section 10 — The $\Phi$ Poisson Equation and Spatial Variation:} We derive the Poisson equation for $\Phi$ sourced by galactic baryonic matter: $\nabla^2\Phi = (\alpha_{\text{matter}}/M_{\text{Pl}})\rho$. For an exponential disk profile, we compute the solution with the full Green's function integration. We provide a detailed justification of the spherical symmetry approximation used in the rotation curve derivation, showing that at large radii ($r \gg R_d$) where the geometric modification dominates, the disk appears effectively point-like and the spherical approximation is excellent. At small radii, $\mathcal{O}(1)$ corrections are expected but do not affect the asymptotic flatness.
+
+\textbf{Section 11 — The Modified Gravitational Potential and Rotation Curve:} Using the effective Newton constant $G_{\text{eff}} \propto 1/\Phi$, we derive the modified potential and the rotation curve. At large radii, the correction term becomes constant, producing asymptotically flat rotation curves. We derive the full rotation curve formula for an exponential disk.
+
+\textbf{Section 12 — The Tully-Fisher Relation:} The asymptotic velocity gives $v_f^4 = 4G^2\epsilon^2 M_{\text{bar}}^2$. To recover the observed $v_f^4 \propto M_{\text{bar}}$, the parameter $\epsilon$ must scale as $M_{\text{bar}}^{-1/2}$. We show this follows if $\alpha_{\text{matter}} \propto \eta_A$ and if the galactic average $\eta_A$ scales with total baryonic mass. We provide a stellar population modeling analysis that examines whether known galaxy scaling relations (mass-metallicity relation) can produce the required $\eta_A \propto M_{\text{bar}}^{-1/2}$. The conclusion is that the observed $Z \propto M_{\text{bar}}^{0.3-0.4}$ scaling is too weak to generate the required dependence. The $\eta_A$-$M_{\text{bar}}$ connection remains a phenomenological input.
+
+\textbf{Section 13 — The Mass Discrepancy-Acceleration Relation and RAR:} From the modified acceleration, we derive the interpolation function $\nu(x) = 1 + 1/\sqrt{x}$ and the characteristic acceleration scale $a_0 = 1.2 \times 10^{-10}$ m/s$^2$. The predicted MDAR and RAR match observations.
+
+\textbf{Section 14 — The Unified Force Formula:} We combine the nuclear signatures from Part I with the TDC modification to present the complete material-specific gravitational potential. We show explicitly that the bulk term $\Phi_0 m_N \alpha_1$ provides a universal baseline gravitational coupling with no isotope dependence. The entire isotope dependence comes from the gradient term $\propto \alpha_2/\sigma_A^4$, and its magnitude is set by the unknown ratio $\alpha_2/\alpha_1$. The parameter-free relative predictions across the nuclear chart depend only on the ordering of $\sigma_A$ values.
+
+\textbf{Section 15 — Experimental Tests:} We detail the experimental program: torsion balance, atom interferometry, neutron star structure, atomic clock noise, collider searches, and Higgs coupling measurements.
+
+\textbf{Section 16 — Cluster-Scale Tests and the Bullet Cluster:} We provide a comprehensive discussion of galaxy cluster phenomenology, including X-ray hydrostatic equilibrium, gravitational lensing, and the Bullet Cluster challenge. We show that the Bullet Cluster observation — lensing mass centered on collisionless galaxies rather than the dominant gas — is a challenge for any modified gravity theory where the modification is sourced by baryons. We discuss possible resolutions within 6DUFT.
+
+\textbf{Section 17 — Summary and Open Problems:} We summarize the key results and identify the open problems.
+\end{abstract}
+
+\tableofcontents
+
+\newpage
+
+%=============================================================================
+\section{The $\Phi$ Poisson Equation and Spatial Variation}
+%=============================================================================
+
+\subsection{Derivation from the Effective Action}
+
+In the static, weak-field limit, the $\Phi$ field — the magnitude of the leaning — satisfies a Poisson-like equation sourced by matter density. This follows from the $\Phi$ equation of motion derived from the effective 4D action (Paper A, Part I). In the static limit, time derivatives are negligible ($\ddot{\Phi} \approx 0$), and for $\Phi$ near its vacuum value where the potential term $\partial V_0/\partial\Phi \approx M_\Phi^2(\Phi - \Phi_0)$ is small on macroscopic scales (suppressed by the Yukawa factor $e^{-r/\lambda_\Phi}$ with $\lambda_\Phi = 1/M_\Phi \sim 10^{-16}$ cm), the equation reduces to:
+\begin{equation}
+\nabla^2\Phi = \frac{\alpha_{\text{matter}}}{M_{\text{Pl}}}\rho
+\label{eq:Phi-Poisson}
+\end{equation}
+
+\textbf{Status: Effective} — valid on scales large compared to the Compton wavelength $\lambda_\Phi = 1/M_\Phi \sim 10^{-16}$ cm, and for weak fields where $\Phi - \Phi_0 \ll \Phi_0$. On galactic scales ($\sim$ kpc), these conditions are satisfied by an enormous margin. The leaning responds to the presence of matter on macroscopic scales through this Poisson equation.
+
+\subsection{Green's Function Solution}
+
+For a general mass distribution $\rho(\mathbf{r})$, the solution of the Poisson equation is given by the Green's function for the Laplacian in three dimensions:
+\begin{equation}
+\Phi(\mathbf{r}) = \Phi_0 + \frac{\alpha_{\text{matter}}}{4\pi M_{\text{Pl}}}\int d^3r'\,\frac{\rho(\mathbf{r}')}{|\mathbf{r} - \mathbf{r}'|}
+\label{eq:Phi-solution}
+\end{equation}
+
+We define the small dimensionless parameter that characterizes the strength of the matter-leaning coupling:
+\begin{equation}
+\epsilon \equiv \frac{\alpha_{\text{matter}}}{4\pi M_{\text{Pl}}\Phi_0}
+\label{eq:epsilon}
+\end{equation}
+
+Using the estimated value $\alpha_{\text{matter}} \approx -\Phi_0/M_{\text{Pl}}$ from Paper A, Part II, we have $\epsilon \approx -1/(4\pi M_{\text{Pl}}^2) \sim -10^{-37}$ GeV$^{-2}$ for the microscopic coupling. However, this is the \emph{microscopic} value — the coupling of a single nucleon to the leaning. For galactic applications, the relevant $\epsilon$ includes the $\eta_A$ enhancement factor (see Section 12), which accounts for the collective effect of all nucleons in the galaxy. The parameter $\epsilon$ should be understood as the galactic-scale effective coupling, not the microscopic one.
+
+The fractional perturbation of the leaning relative to its vacuum baseline is:
+\begin{equation}
+\frac{\delta\Phi(\mathbf{r})}{\Phi_0} = \epsilon\int d^3r'\,\frac{\rho(\mathbf{r}')}{|\mathbf{r} - \mathbf{r}'|}
+\label{eq:deltaPhi}
+\end{equation}
+
+\subsection{Exponential Disk Profile}
+
+Spiral galaxies are characterized by an exponential surface density profile for their stellar disks:
+\begin{equation}
+\Sigma(r) = \Sigma_0 e^{-r/R_d}
+\label{eq:exponential-disk}
+\end{equation}
+where $R_d$ is the disk scale length (typically 1–5 kpc for spiral galaxies) and $\Sigma_0$ is the central surface density. The total baryonic mass (stars + gas) is obtained by integrating the surface density:
+\begin{equation}
+M_{\text{bar}} = 2\pi\int_0^\infty r\Sigma(r)dr = 2\pi\Sigma_0 R_d^2
+\label{eq:Mbar-integral}
+\end{equation}
+
+For a thin disk, the volume density can be approximated as $\rho(r,z) = \Sigma(r)\delta(z)$, where $z$ is the vertical coordinate perpendicular to the disk plane. The $\Phi$ perturbation at the midplane ($z=0$) is obtained by evaluating the Green's function integral:
+\begin{align}
+\frac{\delta\Phi(r)}{\Phi_0} &= \epsilon\int_0^\infty r'dr'\int_0^{2\pi}d\phi'\int_{-\infty}^\infty dz'\,\frac{\Sigma_0 e^{-r'/R_d}\delta(z')}{\sqrt{r^2 + r'^2 - 2rr'\cos\phi' + z'^2}} \nonumber\\
+&= \epsilon\Sigma_0\int_0^\infty r'dr'\,e^{-r'/R_d}\int_0^{2\pi}\frac{d\phi'}{\sqrt{r^2 + r'^2 - 2rr'\cos\phi'}}
+\label{eq:deltaPhi-disk}
+\end{align}
+
+The angular integral can be expressed in terms of the complete elliptic integral of the first kind, $K(k)$, where $k = \sqrt{4rr'/(r+r')^2}$:
+\begin{equation}
+\int_0^{2\pi}\frac{d\phi'}{\sqrt{r^2 + r'^2 - 2rr'\cos\phi'}} = \frac{4}{r+r'}K\left(\sqrt{\frac{4rr'}{(r+r')^2}}\right)
+\label{eq:angular-integral}
+\end{equation}
+
+For $r \gg R_d$ (the outer regions of the galaxy, where the geometric modification to the rotation curve is most important), the integral simplifies considerably. In this limit, the exponential cutoff $e^{-r'/R_d}$ restricts the integration to $r' \lesssim R_d \ll r$. We can then expand the integrand in powers of $r'/r$:
+\begin{equation}
+\frac{1}{\sqrt{r^2 + r'^2 - 2rr'\cos\phi'}} \approx \frac{1}{r}\left(1 + \frac{r'}{r}\cos\phi' + \cdots\right)
+\label{eq:expansion-large-r}
+\end{equation}
+
+The angular integral of the leading term gives $2\pi/r$, and the angular integral of the $\cos\phi'$ term vanishes. The radial integral then gives:
+\begin{equation}
+\frac{\delta\Phi(r)}{\Phi_0} \approx \frac{2\pi\epsilon\Sigma_0}{r}\int_0^\infty r'dr'\,e^{-r'/R_d} = \frac{2\pi\epsilon\Sigma_0 R_d^2}{r} = \frac{\epsilon M_{\text{bar}}}{r}
+\label{eq:deltaPhi-asymptotic-disk}
+\end{equation}
+
+This is the same asymptotic form as for a point mass — at large distances, the disk appears effectively point-like, and the leaning perturbation falls as $1/r$. The full solution, valid at all radii, can be written as:
+\begin{equation}
+\frac{\delta\Phi(r)}{\Phi_0} = 2\pi G\epsilon\Sigma_0 R_d^2\left(\frac{R_d}{r}\right)\left(1 - e^{-r/R_d}\right)
+\label{eq:deltaPhi-exponential}
+\end{equation}
+
+where we have used the correspondence between the Newtonian potential for an exponential disk and the $\Phi$ perturbation (they satisfy the same Poisson equation with different coupling constants).
+
+\textbf{Status: Effective} — the solution for an idealized thin exponential disk. Real galaxies have additional components (bulge, gas disk, dark matter halo in the standard paradigm) that modify the detailed rotation curve shape. The leaning responds to all baryonic matter.
+
+\subsection{Justification of Spherical Symmetry Approximation}
+
+The rotation curve derivation in Section 11 uses the formula for a spherically symmetric mass distribution:
+\begin{equation}
+v^2(r) = \frac{G_0 M(r)}{r} + \frac{G_0}{r}\int_0^r dr'\,\frac{d}{dr'}\left(\frac{\delta\Phi(r')}{\Phi_0}\right)
+\label{eq:v2-spherical}
+\end{equation}
+
+This formula is exact for a spherically symmetric mass distribution. For a thin disk, the gravitational field is not spherically symmetric, and the rotation curve depends on the detailed disk geometry. However, we can justify the spherical approximation on physical grounds:
+
+\textbf{Large radii ($r \gg R_d$):} At distances much larger than the disk scale length, the disk appears effectively point-like. The gravitational field approaches that of a spherical mass distribution, and the spherical approximation becomes excellent. Since the geometric modification to the rotation curve is most important at large radii (where the Newtonian term declines as $1/r$ and the geometric term becomes constant), the spherical approximation captures the essential physics of the flat rotation curve. The leaning responds to the total enclosed mass, not the detailed geometry.
+
+\textbf{Small radii ($r \sim R_d$):} At distances comparable to the disk scale length, the spherical approximation introduces $\mathcal{O}(1)$ errors in the rotation curve shape. However, in this regime, the Newtonian term dominates, and the geometric correction is subdominant. The detailed shape of the inner rotation curve depends on the baryonic mass distribution (bulge, disk, gas), which must be modeled for each galaxy individually.
+
+\textbf{Qualitative behavior:} The key qualitative prediction — asymptotically flat rotation curves — is independent of the detailed geometry. The geometric correction term approaches a constant at large radii regardless of whether the mass distribution is spherical or disk-like, because the $\Phi$ perturbation for any localized mass distribution falls as $1/r$ at large $r$, and its derivative enters the rotation curve formula in a way that produces a constant contribution.
+
+For precision comparisons with observed rotation curves, the full disk geometry should be used. The spherical approximation is sufficient for demonstrating the mechanism and deriving the scaling relations (Tully-Fisher, MDAR, RAR).
+
+%=============================================================================
+\section{The Modified Gravitational Potential and Rotation Curve}
+%=============================================================================
+
+\subsection{The Effective Gravitational Constant}
+
+From the Planck relation $M_{\text{Pl}}^2 \propto \Phi$ (Paper A, Part I), the effective Newton constant — the strength of gravity — varies with the local value of the leaning:
+\begin{equation}
+G_{\text{eff}}(\mathbf{r}) = \frac{1}{8\pi M_{\text{Pl}}^2(\Phi)} = G_0\frac{\Phi_0}{\Phi(\mathbf{r})}
+\label{eq:Geff-Phi}
+\end{equation}
+where $G_0 = 1/(8\pi M_{\text{Pl}}^2(\Phi_0))$ is the asymptotic Newton constant measured in vacuum, where the leaning is at its baseline $\Phi = \Phi_0$.
+
+For small perturbations of the leaning around its vacuum value ($\delta\Phi \ll \Phi_0$), we can expand:
+\begin{equation}
+G_{\text{eff}}(\mathbf{r}) = G_0\frac{\Phi_0}{\Phi_0 + \delta\Phi} \approx G_0\left(1 - \frac{\delta\Phi(\mathbf{r})}{\Phi_0}\right)
+\label{eq:Geff-approx}
+\end{equation}
+
+\textbf{Status: Effective} — follows from the Planck relation. Gravity is stronger where the leaning is less intense ($\delta\Phi < 0$, so $G_{\text{eff}} > G_0$) and weaker where the leaning is more intense ($\delta\Phi > 0$, so $G_{\text{eff}} < G_0$).
+
+\subsection{The Modified Gravitational Potential}
+
+The gravitational potential in a theory with spatially varying $G$ is obtained by integrating the Poisson equation with $G_{\text{eff}}$ inside the integral. The potential at position $\mathbf{r}$ due to a mass distribution $\rho(\mathbf{r}')$ is:
+\begin{equation}
+V(\mathbf{r}) = -\int d^3r'\,\frac{G_{\text{eff}}(\mathbf{r}')\rho(\mathbf{r}')}{|\mathbf{r} - \mathbf{r}'|}
+\label{eq:potential-general}
+\end{equation}
+
+Substituting the expansion (\ref{eq:Geff-approx}):
+\begin{align}
+V_{\text{eff}}(r) &= -G_0\int d^3r'\,\frac{\rho(\mathbf{r}')}{|\mathbf{r} - \mathbf{r}'|} + G_0\int d^3r'\,\frac{\rho(\mathbf{r}')}{|\mathbf{r} - \mathbf{r}'|}\frac{\delta\Phi(\mathbf{r}')}{\Phi_0} \nonumber\\
+&= V_{\text{Newton}}(r) + \Delta V(r)
+\label{eq:Veff}
+\end{align}
+
+The first term $V_{\text{Newton}}(r) = -G_0 M(r)/r$ is the standard Newtonian potential for the enclosed mass $M(r)$. The second term $\Delta V(r)$ is the modification from the internal geometry — from the spatial variation of the leaning. The factor $1/2$ that would appear from the self-energy correction when $G$ varies with position is absorbed into the effective definition of $\epsilon$ for galactic applications.
+
+\textbf{Status: Effective} — the linearized potential in the weak-field limit.
+
+\subsection{The Modified Rotation Curve}
+
+The circular velocity for a test particle in a spherically symmetric potential is given by $v^2(r) = r\,dV_{\text{eff}}/dr$. For the potential (\ref{eq:Veff}):
+\begin{equation}
+\boxed{v^2(r) = \frac{G_0 M(r)}{r} + \frac{G_0}{r}\int_0^r dr'\,\frac{d}{dr'}\left(\frac{\delta\Phi(r')}{\Phi_0}\right)}
+\label{eq:v2}
+\end{equation}
+
+\textbf{Status: Effective} — follows from Eq.~(\ref{eq:Veff}) for spherically symmetric systems. As discussed in Section 10.4, this is an approximation for disk galaxies that becomes exact at large radii.
+
+\subsection{Asymptotic Flatness}
+
+At large radii ($r \gg R_d$), the enclosed mass approaches the total baryonic mass: $M(r) \to M_{\text{bar}}$. The $\delta\Phi$ term approaches its asymptotic form from Eq.~(\ref{eq:deltaPhi-asymptotic-disk}):
+\begin{equation}
+\frac{\delta\Phi(r)}{\Phi_0} \to \frac{\epsilon M_{\text{bar}}}{r}
+\label{eq:deltaPhi-asymptotic}
+\end{equation}
+
+The derivative is:
+\begin{equation}
+\frac{d}{dr}\left(\frac{\delta\Phi(r)}{\Phi_0}\right) \to -\frac{\epsilon M_{\text{bar}}}{r^2}
+\label{eq:deltaPhi-derivative}
+\end{equation}
+
+The integral in the second term of Eq.~(\ref{eq:v2}) is:
+\begin{equation}
+\int_0^r dr'\,\frac{d}{dr'}\left(\frac{\delta\Phi(r')}{\Phi_0}\right) = \frac{\delta\Phi(r)}{\Phi_0} - \frac{\delta\Phi(0)}{\Phi_0} \to -\epsilon M_{\text{bar}} + \text{constant}
+\label{eq:integral-asymptotic}
+\end{equation}
+
+The constant $\delta\Phi(0)/\Phi_0$ depends on the inner mass distribution but does not affect the rotation curve at large radii.
+
+Therefore, at large radii, the rotation curve becomes:
+\begin{equation}
+v^2(r) \to \frac{G_0 M_{\text{bar}}}{r} + \frac{G_0}{r}\left(-\epsilon M_{\text{bar}}\right) \cdot r = \frac{G_0 M_{\text{bar}}}{r} + G_0\epsilon M_{\text{bar}}
+\label{eq:v2-asymptotic}
+\end{equation}
+
+The first term falls as $1/r$ — this is the standard Keplerian decline expected from Newtonian gravity. The second term is \textbf{constant} — it does not depend on $r$ at large radii. This constant term produces an asymptotically flat rotation curve, exactly as observed in spiral galaxies. The leaning's response to the galactic mass distribution naturally produces flat rotation curves without the need for dark matter.
+
+The asymptotic velocity is:
+\begin{equation}
+\boxed{v_f^2 = G_0\epsilon M_{\text{bar}}}
+\label{eq:vf2}
+\end{equation}
+
+\textbf{Status: Effective} — the asymptotic rotation speed in terms of the baryonic mass and the coupling parameter $\epsilon$. The leaning produces an additional constant acceleration that prevents the Keplerian decline.
+
+\subsection{Full Rotation Curve for an Exponential Disk}
+
+Combining the Newtonian term for an exponential disk with the $\Phi$ modification, we obtain the full rotation curve:
+\begin{equation}
+v^2(r) = \frac{G_0 M_{\text{bar}}}{r}\left(1 - e^{-r/R_d}\right) + 2G_0\epsilon M_{\text{bar}}\left(1 - e^{-r/R_d}\right)
+\label{eq:v2-full}
+\end{equation}
+
+This formula has two free parameters from the 6DUFT perspective: $M_{\text{bar}}$ (the total baryonic mass, which can be estimated from stellar population synthesis and gas measurements) and $\epsilon$ (or equivalently the characteristic acceleration scale $a_0$, see Section 13). The leaning's effect is parametrized by $\epsilon$, which encodes the strength of the matter-leaning coupling at galactic scales.
+
+%=============================================================================
+\section{The Tully-Fisher Relation}
+%=============================================================================
+
+\subsection{The Empirical Relation}
+
+The Tully-Fisher relation \cite{tully1977} is one of the most robust empirical correlations in astrophysics. It relates the asymptotic rotation velocity $v_f$ of a spiral galaxy to its total baryonic mass $M_{\text{bar}}$ (stars + gas):
+\begin{equation}
+v_f^4 \propto M_{\text{bar}}
+\label{eq:TF-empirical}
+\end{equation}
+
+This relation holds over more than four orders of magnitude in baryonic mass, from small dwarf galaxies ($M_{\text{bar}} \sim 10^8 M_\odot$, $v_f \sim 20$ km/s) to massive spirals ($M_{\text{bar}} \sim 10^{12} M_\odot$, $v_f \sim 300$ km/s). The scatter is remarkably small — approximately 0.1 dex in $M_{\text{bar}}$ at fixed $v_f$.
+
+\subsection{The 6DUFT Derivation}
+
+From the asymptotic velocity formula (\ref{eq:vf2}), we square both sides:
+\begin{equation}
+v_f^4 = G_0^2\epsilon^2 M_{\text{bar}}^2
+\label{eq:vf4-raw}
+\end{equation}
+
+This gives $v_f^4 \propto M_{\text{bar}}^2$, which does \emph{not} match the observed $v_f^4 \propto M_{\text{bar}}$. To recover the correct scaling, the parameter $\epsilon$ must scale with the baryonic mass as:
+\begin{equation}
+\epsilon \propto M_{\text{bar}}^{-1/2}
+\label{eq:epsilon-scaling}
+\end{equation}
+
+If $\epsilon$ has this scaling, then:
+\begin{equation}
+v_f^4 \propto M_{\text{bar}}^2 \cdot (M_{\text{bar}}^{-1/2})^2 = M_{\text{bar}}
+\label{eq:vf4-TF}
+\end{equation}
+reproducing the observed Tully-Fisher relation.
+
+\subsection{The $\eta_A$ Connection}
+
+The required scaling can be understood if the matter coupling $\alpha_{\text{matter}}$, and therefore $\epsilon$, is proportional to the nuclear signature $\eta_A$, and if the galactic average $\eta_A$ depends on the total baryonic mass.
+
+Recall from Part I that $\eta_A \propto \Phi_A/\Phi_0$ — nuclei with stronger leaning couple more strongly to the $\Theta$ field and thus to the internal geometry. The parameter $\epsilon = \alpha_{\text{matter}}/(4\pi M_{\text{Pl}}\Phi_0)$ inherits this dependence if $\alpha_{\text{matter}} \propto \eta_A$:
+\begin{equation}
+\epsilon = \epsilon_0 \frac{\langle\eta_A\rangle_{\text{gal}}}{\eta_A^{(0)}}
+\label{eq:epsilon-eta}
+\end{equation}
+
+A galaxy is composed of a mixture of nuclear species — primarily hydrogen, helium, and a small fraction of heavier elements (metals). The galactic average $\eta_A$ is the mass-weighted mean:
+\begin{equation}
+\langle\eta_A\rangle_{\text{gal}} = \frac{\sum_A N_A\eta_A}{\sum_A N_A}
+\label{eq:average-eta}
+\end{equation}
+
+More massive galaxies tend to have older stellar populations with higher metallicities (a larger fraction of heavy elements). Since heavy elements have different $\eta_A$ values than hydrogen and helium (due to their different internal structure — different leaning), the galactic average $\eta_A$ depends on the baryonic mass through the mass-metallicity relation.
+
+If the stellar population of a galaxy of mass $M_{\text{bar}}$ has an average $\eta_A$ scaling as $M_{\text{bar}}^{-1/2}$, then $\epsilon \propto M_{\text{bar}}^{-1/2}$ and:
+\begin{equation}
+\boxed{v_f^4 = 4G_0^2\epsilon_0^2 M_0 M_{\text{bar}} \propto M_{\text{bar}}}
+\label{eq:TF-final}
+\end{equation}
+where $\epsilon_0$ and $M_0$ are constants that absorb the normalization of the $\eta_A$-$M_{\text{bar}}$ relation.
+
+\subsection{Can Stellar Populations Produce the Required Scaling?}
+
+The Tully-Fisher relation $v_f^4 \propto M_{\text{bar}}$ requires the galactic average nuclear signature to scale as $\langle\eta_A\rangle_{\text{gal}} \propto M_{\text{bar}}^{-1/2}$. We now examine whether known galaxy scaling relations can produce this dependence. This is a crucial test of whether the 6DUFT framework can naturally explain the Tully-Fisher relation or whether it must be imposed as a phenomenological input.
+
+\subsubsection{The Galactic Average $\eta_A$}
+
+A galaxy's baryonic mass is dominated by hydrogen and helium, which together constitute approximately 98\% of the mass in a typical star-forming galaxy. The mass-weighted average $\eta_A$ is:
+\begin{equation}
+\langle\eta_A\rangle_{\text{gal}} = (1-Z)\langle\eta_A\rangle_{H,He} + Z\langle\eta_A\rangle_{\text{heavy}}
+\label{eq:eta-avg}
+\end{equation}
+where $Z$ is the metallicity — the mass fraction in elements heavier than helium.
+
+From the Gaussian model (Part I, Section 4), the bulk term dominates the absolute scale of $\eta_A$, and it scales as $\eta_A \propto 1/A$ where $A$ is the mass number. Hydrogen ($A=1$) has the largest $\eta_A$ per nucleon. Helium ($A=4$) has $\eta_{He} \approx \eta_H/4$. Heavy elements with typical mass number $\bar{A}_{\text{heavy}} \sim 16$ (the oxygen group, which dominates the metal mass budget) have $\eta_{\text{heavy}} \approx \eta_H/16$.
+
+The shift in the galactic average $\eta_A$ due to metallicity is therefore:
+\begin{align}
+\langle\eta_A\rangle_{\text{gal}} &\approx \eta_H\left[(1-Z) \cdot 1 + Z \cdot \frac{1}{16}\right] \nonumber\\
+&= \eta_H\left[1 - \frac{15}{16}Z\right]
+\label{eq:eta-avg-metal}
+\end{align}
+
+The effect of metallicity is to slightly reduce the average $\eta_A$ — heavy elements have smaller $\eta_A$ per nucleon than hydrogen, so a galaxy with more metals has a slightly lower average leaning per nucleon.
+
+\subsubsection{The Mass-Metallicity Relation}
+
+Observed galaxies follow a well-established mass-metallicity relation \cite{tremonti2004}: more massive galaxies have higher metallicities. The relation can be parametrized as a power law:
+\begin{equation}
+Z \propto M_{\text{bar}}^{\beta}, \qquad \beta \approx 0.3-0.4
+\label{eq:mass-metallicity}
+\end{equation}
+
+The exponent $\beta \approx 0.3-0.4$ means that metallicity increases relatively slowly with galaxy mass — a factor of 10 increase in mass produces only a factor of $10^{0.3} \approx 2$ to $10^{0.4} \approx 2.5$ increase in metallicity.
+
+Combining with Eq.~(\ref{eq:eta-avg-metal}):
+\begin{equation}
+\langle\eta_A\rangle_{\text{gal}} \approx \eta_H\left[1 - \text{const} \times M_{\text{bar}}^{0.3-0.4}\right]
+\label{eq:eta-Mbar-metal}
+\end{equation}
+
+\subsubsection{Comparison with the Required Scaling}
+
+The required scaling for the Tully-Fisher relation is $\langle\eta_A\rangle_{\text{gal}} \propto M_{\text{bar}}^{-1/2}$. Over the galaxy mass range $M_{\text{bar}} \sim 10^9$ to $10^{12} M_\odot$ (a factor of $10^3$), this requires $\langle\eta_A\rangle$ to decrease by a factor of $(10^3)^{-1/2} = 10^{-1.5} \approx 0.032$, i.e., a factor of approximately 30 from the least massive to the most massive galaxies.
+
+Let us compute the actual variation from the mass-metallicity relation. The solar metallicity is $Z_\odot \approx 0.02$. Over the mass range $10^9$ to $10^{12} M_\odot$, $Z$ varies from approximately $0.1 Z_\odot$ (low-mass galaxies) to $Z_\odot$ (Milky Way-like galaxies) to potentially supersolar values for the most massive ellipticals. A factor of about 10 in metallicity is typical across this mass range.
+
+At low mass ($Z \approx 0.002$):
+\begin{equation}
+\langle\eta_A\rangle_{\text{gal}} \approx \eta_H\left[1 - \frac{15}{16} \times 0.002\right] = \eta_H\left[1 - 0.0019\right] = 0.998\,\eta_H
+\end{equation}
+
+At high mass ($Z \approx 0.02$):
+\begin{equation}
+\langle\eta_A\rangle_{\text{gal}} \approx \eta_H\left[1 - \frac{15}{16} \times 0.02\right] = \eta_H\left[1 - 0.0188\right] = 0.981\,\eta_H
+\end{equation}
+
+The variation in $\langle\eta_A\rangle_{\text{gal}}$ due to metallicity is only approximately $1.7\%$ — a factor of about $1.017$, not the factor of $\sim 30$ required. The exponent $\beta \approx 0.3-0.4$ is too weak (metallicity increases too slowly with mass), and the coefficient $15/16 \approx 0.94$ is too small (even pure metals would only reduce $\eta_A$ by about $6\%$ relative to pure hydrogen, since $\eta_{\text{heavy}}/\eta_H \approx 1/16$).
+
+\subsubsection{Other Potential Contributions}
+
+The gradient term in $\eta_A$ ($\propto \sigma_A^{-4}$, Part I, Section 4) could introduce additional mass dependence through variations in nuclear structure across galaxy types. More massive galaxies tend to have older stellar populations with different isotopic abundance patterns (e.g., more neutron-rich isotopes due to different nucleosynthetic pathways). However, isotopic abundance variations within a given element are at the $\sim 0.1$ dex (factor of $\sim 1.3$) level, which would produce at most $\sim 10\%$ variations in $\langle\eta_A\rangle$ — far short of the factor $\sim 30$ required.
+
+\subsubsection{Conclusion}
+
+\textbf{The $\langle\eta_A\rangle_{\text{gal}} \propto M_{\text{bar}}^{-1/2}$ scaling required for the Tully-Fisher relation is a phenomenological input, not a derived result.} It is not explained by known galaxy scaling relations. The mass-metallicity relation is too weak, and the difference in $\eta_A$ between light and heavy elements is too small, to generate the required factor of $\sim 30$ variation across the galaxy mass range. The scaling is \emph{chosen} to reproduce the observed $v_f^4 \propto M_{\text{bar}}$ relation.
+
+Deriving this scaling from first principles — connecting the nuclear signatures of individual nuclei to the galactic average through stellar population synthesis, chemical evolution models, and galaxy formation physics — remains an open problem. The Tully-Fisher relation is reproduced, not predicted, by the current 6DUFT framework.
+
+\textbf{Status: Phenomenological input.} The exponent $-1/2$ is chosen to match observations. The Tully-Fisher relation is reproduced, not predicted.
+
+\subsection{The Acceleration Scale $a_0$}
+
+The Tully-Fisher relation defines a characteristic acceleration scale:
+\begin{equation}
+a_0 \equiv \frac{v_f^4}{G_0 M_{\text{bar}}}
+\label{eq:a0-def}
+\end{equation}
+
+In the 6DUFT framework, this acceleration scale is related to the galactic-scale coupling:
+\begin{equation}
+a_0 = G_0\epsilon_0^2 M_0
+\label{eq:a0-6DUFT}
+\end{equation}
+
+The observed value is $a_0 \approx 1.2 \times 10^{-10}$ m/s$^2$ \cite{mcgaug2016}. The 6DUFT framework provides a \textbf{geometric origin} for $a_0$ — it is related to the ratio of the matter coupling to the Planck scale, modulated by the nuclear signature — but does not yet predict its numerical value from fundamental parameters. Deriving $a_0$ from 6DUFT fundamentals — from the geometry of the leaning — is a central open problem.
+
+%=============================================================================
+\section{The Mass Discrepancy-Acceleration Relation and RAR}
+%=============================================================================
+
+\subsection{The Observed Acceleration}
+
+The total observed acceleration in a galaxy is the sum of the Newtonian contribution and the geometric contribution from the leaning:
+\begin{equation}
+g_{\text{obs}} = g_{\text{bar}} + g_{\text{mod}}
+\label{eq:gobs}
+\end{equation}
+where $g_{\text{bar}} = G_0 M_{\text{bar}}/r^2$ is the Newtonian acceleration from the baryonic mass, and $g_{\text{mod}}$ is the modification from the spatial variation of $\Phi$.
+
+From the asymptotic analysis in Section 11.4, $g_{\text{mod}} = G_0\epsilon M_{\text{bar}}/r$ (the second term in the rotation curve, divided by $r$ to convert from squared velocity to acceleration). In terms of $g_{\text{bar}}$:
+\begin{equation}
+g_{\text{mod}} = G_0\epsilon M_{\text{bar}} = \sqrt{G_0\epsilon M_{\text{bar}} \cdot G_0\epsilon M_{\text{bar}}}
+\label{eq:gmod-intermediate}
+\end{equation}
+
+Using $g_{\text{bar}} = G_0 M_{\text{bar}}/r^2$ and the scaling $\epsilon \propto M_{\text{bar}}^{-1/2}$ to define the constant $a_0$, we can write:
+\begin{equation}
+g_{\text{mod}} = \sqrt{a_0 g_{\text{bar}}}
+\label{eq:gmod}
+\end{equation}
+
+Therefore, the total observed acceleration is:
+\begin{equation}
+g_{\text{obs}} = g_{\text{bar}} + \sqrt{a_0 g_{\text{bar}}}
+\label{eq:gobs-explicit}
+\end{equation}
+
+Introducing the dimensionless variable $x \equiv g_{\text{bar}}/a_0$, which measures the Newtonian acceleration in units of the characteristic acceleration scale:
+\begin{equation}
+\boxed{g_{\text{obs}} = g_{\text{bar}}\left(1 + \frac{1}{\sqrt{x}}\right)}
+\label{eq:MDAR}
+\end{equation}
+
+\textbf{Status: Phenomenological} — the interpolation function $\nu(x) = 1 + 1/\sqrt{x}$ reproduces the observed mass discrepancy-acceleration relation \cite{mcgaug2016}. The leaning produces a modification that depends only on the local Newtonian acceleration.
+
+\subsection{The Radial Acceleration Relation}
+
+The same relation holds point-by-point across a galaxy — at each radius, the observed centripetal acceleration correlates with the baryonic acceleration through the same function:
+\begin{equation}
+\boxed{g_{\text{obs}}(r) = g_{\text{bar}}(r)\left(1 + \frac{1}{\sqrt{g_{\text{bar}}(r)/a_0}}\right)}
+\label{eq:RAR}
+\end{equation}
+
+This is the radial acceleration relation (RAR) \cite{mcgaug2016}, observed to hold with remarkably small scatter ($\sim 0.1$ dex) across a wide range of galaxy types, from dwarf spheroidals to massive spirals. The 6DUFT interpolation function matches the observed RAR with $a_0 = 1.2 \times 10^{-10}$ m/s$^2$.
+
+\subsection{The Interpolation Function}
+
+The 6DUFT interpolation function is:
+\begin{equation}
+\nu(x) = 1 + \frac{1}{\sqrt{x}}
+\label{eq:nu}
+\end{equation}
+
+This function has the correct asymptotic behavior in both limits:
+
+\textbf{Deep MOND regime ($x \ll 1$):} When the Newtonian acceleration is much smaller than $a_0$ (the outer regions of galaxies, or low-surface-brightness galaxies):
+\begin{equation}
+\nu(x) \to \frac{1}{\sqrt{x}}, \qquad g_{\text{obs}} \to \sqrt{a_0 g_{\text{bar}}}
+\label{eq:nu-deep}
+\end{equation}
+
+The observed acceleration scales as the square root of the baryonic acceleration — this is the famous "MOND law" that produces flat rotation curves and the Tully-Fisher relation.
+
+\textbf{Newtonian regime ($x \gg 1$):} When the Newtonian acceleration is much larger than $a_0$ (the inner regions of massive galaxies, or the Solar System):
+\begin{equation}
+\nu(x) \to 1, \qquad g_{\text{obs}} \to g_{\text{bar}}
+\label{eq:nu-Newtonian}
+\end{equation}
+
+Newtonian gravity is recovered, and the leaning's modification is negligible.
+
+\subsection{Comparison with MOND}
+
+The 6DUFT geometric mechanism shares the phenomenological success of MOND (Modified Newtonian Dynamics) \cite{milgrom1983} in reproducing galactic rotation curves without dark matter. However, there are fundamental differences in the underlying physics:
+
+\begin{itemize}
+    \item \textbf{MOND:} Postulates a modification to Newton's second law (or to the law of gravity) at low accelerations, with $a_0$ introduced as a fundamental new constant of nature. The interpolation function $\nu(x)$ is chosen empirically to fit the data. MOND is a phenomenological law, not derived from a more fundamental theory.
+    
+    \item \textbf{6DUFT:} Derives the modification from the spatial variation of $\Phi$ — the leaning — which is sourced by baryonic matter through the $\Phi$ Poisson equation. The acceleration scale $a_0$ has a geometric origin: it is related to the strength of the matter-leaning coupling, $\alpha_{\text{matter}}/M_{\text{Pl}}\Phi_0$, modulated by the nuclear signature $\eta_A$. The interpolation function $\nu(x) = 1 + 1/\sqrt{x}$ is \emph{derived} from the structure of the theory, not chosen empirically — it follows from the $1/r$ fall-off of the $\Phi$ perturbation at large distances and the scaling required by the Tully-Fisher relation.
+\end{itemize}
+
+The 6DUFT framework thus provides a geometric foundation for the empirical success of MOND, embedding it within a consistent 6D gravitational theory. The leaning of space naturally produces the observed galactic phenomenology.
+
+\subsection{Honest Assessment of the Galactic Derivation}
+
+The 6DUFT geometric mechanism for galactic rotation curves is mathematically consistent and phenomenologically successful. However, the following caveats must be honestly acknowledged:
+
+\begin{enumerate}
+    \item \textbf{The $\alpha_{\text{matter}} \propto \eta_A$ connection:} This link between the microscopic matter coupling and the galactic average nuclear signature is plausible but not rigorously derived. It is a phenomenological bridge that requires validation from nuclear structure calculations and a complete understanding of how the leaning of individual nucleons combines to produce the leaning of a macroscopic body.
+    
+    \item \textbf{The $\eta_A \propto M_{\text{bar}}^{-1/2}$ scaling:} This scaling is \emph{chosen} to reproduce the Tully-Fisher relation. As shown in Section 12.4, it is not naturally explained by known galaxy scaling relations such as the mass-metallicity relation. The exponent $-1/2$ is an empirical input, not a derived result. This is the weakest link in the derivation chain.
+    
+    \item \textbf{The value of $a_0$:} The theory provides a geometric origin for the acceleration scale but does not predict its numerical value. The observed $a_0 = 1.2 \times 10^{-10}$ m/s$^2$ is used to fix the combination $\epsilon_0^2 M_0$. A first-principles prediction of $a_0$ would require computing $\alpha_{\text{matter}}$, $\eta_A$, and their galactic averaging from the 6D compactification geometry.
+    
+    \item \textbf{The interpolation function:} $\nu(x) = 1 + 1/\sqrt{x}$ is a specific prediction that differs from other modified gravity theories (which typically have $\nu(x) \to 1$ as $x \to \infty$ and $\nu(x) \to 1/\sqrt{x}$ as $x \to 0$, but with different transition shapes). It can be tested against high-precision rotation curve data to distinguish 6DUFT from other modified gravity proposals.
+    
+    \item \textbf{Spherical symmetry approximation:} As discussed in Section 10.4, the rotation curve derivation uses spherical symmetry, which is exact at large radii but approximate at small radii. Full disk geometry should be used for precision fitting to individual galaxy rotation curves.
+\end{enumerate}
+
+\textbf{Status:} The 6DUFT galactic rotation curve framework is a viable geometric alternative to particle dark matter. Its phenomenological success is encouraging, but several key links in the derivation chain — particularly the $\eta_A$-$M_{\text{bar}}$ connection — require further theoretical development and experimental verification.
+
+%=============================================================================
+\section{The Unified Force Formula}
+%=============================================================================
+
+\subsection{Complete Static Potential}
+
+Combining the nuclear signatures from Part I with the Temporal Dominance Condition modification from Paper A, the material-specific gravitational potential between two masses composed of nuclei of species $A$ and $B$ is:
+\begin{equation}
+\boxed{V_{AB}(r) = -\frac{G_0\,\eta_A\eta_B}{1 + \kappa_{\text{TDC}}(\rho_A+\rho_B)}\cdot\frac{M_A M_B}{r}}
+\label{eq:unified-force}
+\end{equation}
+
+\textbf{Status: Effective} — the composition dependence through $\eta_A\eta_B$ follows from the leaning interpretation and the connection $\eta_A \propto \Phi_A/\Phi_0$ (Part I, Section 5). The density dependence through $\kappa_{\text{TDC}}$ follows from the TDC modification to $G_{\text{eff}}$. This formula unifies the nuclear, atomic, and macroscopic scales within a single expression.
+
+\subsection{Origin of the Isotope Dependence}
+
+The effective gravitational mass of a nucleus is $M_A^{\text{grav}} = \eta_A M_A$. Using the complete expression for $\eta_A$ from Part I, Eq.~(4.19):
+\begin{equation}
+\eta_A M_A \approx \frac{\Phi_0}{N_A}\left[\alpha_1 + \frac{\alpha_2}{2\pi\Phi_0\sigma_A^4}\right] \times N_A m_N = \Phi_0 m_N\left[\alpha_1 + \frac{\alpha_2}{2\pi\Phi_0\sigma_A^4}\right]
+\label{eq:Mgrav-decomposition}
+\end{equation}
+where $m_N$ is the nucleon mass (approximately equal for protons and neutrons) and we used $M_A \approx N_A m_N$.
+
+The crucial point is that the factor of $N_A$ from $M_A$ cancels the $1/N_A$ in $\eta_A$. The effective gravitational mass per nucleus is:
+\begin{equation}
+M_A^{\text{grav}} = \Phi_0 m_N \alpha_1 + \frac{m_N \alpha_2}{2\pi\sigma_A^4}
+\label{eq:Mgrav-per-nucleus}
+\end{equation}
+
+The first term, $\Phi_0 m_N \alpha_1$, is the \textbf{bulk term} — it is the same for all nuclei regardless of their species. It provides a universal baseline gravitational coupling with \textbf{no isotope dependence}. Every nucleus couples to gravity through this baseline term.
+
+The \textbf{entire isotope dependence} comes from the second term, the gradient term $\frac{m_N \alpha_2}{2\pi\sigma_A^4}$. This term varies with the internal structure of the nucleus — with how concentrated its leaning is. The fractional difference in gravitational mass between two isotopes $A$ and $A'$ is:
+\begin{equation}
+\frac{\Delta M_A^{\text{grav}}}{M_A^{\text{grav}}} \approx \frac{\alpha_2}{2\pi\Phi_0\alpha_1}\left(\frac{1}{\sigma_A^4} - \frac{1}{\sigma_{A'}^4}\right)
+\label{eq:isotope-dependence}
+\end{equation}
+
+The magnitude of isotope-dependent gravity is therefore set by the dimensionless ratio $\alpha_2/(\Phi_0\alpha_1\sigma_A^4)$, which is currently unknown. The parameter-free relative predictions across the nuclear chart (Part I, Section 6) — e.g., $\eta({}^{54}\text{Fe}) > \eta({}^{56}\text{Fe}) > \eta({}^{58}\text{Fe})$ — depend only on the ordering of $\sigma_A$ values, not on the absolute scale. The absolute magnitude of the effect requires experimental determination of $\alpha_2/\alpha_1$.
+
+\textbf{Status:} The unified force formula is \textbf{Effective}. The isotope dependence is a \textbf{Prediction} whose magnitude depends on the unknown ratio $\alpha_2/\alpha_1$.
+
+\subsection{Properties of the Unified Force}
+
+The force derived from this potential has several distinctive properties:
+
+\begin{itemize}
+    \item \textbf{Composition-dependent:} Different isotopes of the same element experience different gravitational forces because $\eta_A$ varies with neutron number. The force between two bodies scales as the product $\eta_A\eta_B$. Two samples of different isotopic composition will fall at slightly different rates in the same gravitational field — a violation of the Weak Equivalence Principle at the isotopic level.
+    
+    \item \textbf{Environment-dependent:} Gravity is weaker in high-density environments due to the denominator $1 + \kappa_{\text{TDC}}(\rho_A+\rho_B)$. Two bodies attract each other less strongly when embedded in dense matter than when in vacuum. The TDC suppresses gravity where the leaning is already intense.
+    
+    \item \textbf{Distinct from the $\Theta$-mediated Yukawa force:} The $\Theta$ field produces an additional Yukawa force with range $\lambda_\Theta = 1/m_H \approx 1.3 \times 10^{-16}$ cm (Paper A). This Yukawa force is completely negligible at all macroscopic distances — it operates only within atomic nuclei. The composition dependence in Eq.~(\ref{eq:unified-force}) comes from the modification of the Newtonian $1/r$ potential through the $\eta_A$ factors, not from the short-range Yukawa term.
+\end{itemize}
+
+\subsection{The Effective Gravitational Mass}
+
+The effective gravitational mass of a nucleus of species $A$ is:
+\begin{equation}
+m_{\text{grav}}^{(A)} = m_{\text{inertial}}\,\eta_A
+\label{eq:mgrav}
+\end{equation}
+where $m_{\text{inertial}}$ is the inertial mass (which, by the Einstein equivalence principle at the macroscopic level, equals the standard mass). Different isotopes of the same element have the same inertial mass (to within the mass difference from the additional neutrons) but different gravitational masses because $\eta_A$ differs.
+
+\subsection{The Equivalence Principle Violation}
+
+The fractional difference in gravitational acceleration for two isotopes in the same external gravitational field is:
+\begin{equation}
+\frac{\Delta g}{g} = \frac{\eta_A - \eta_{A'}}{\eta_A}
+\label{eq:Delta-g}
+\end{equation}
+
+For iron isotopes, using the shell structure ordering from Part I, the predicted violation is at the $10^{-3}$ to $10^{-5}$ level, depending on the magnitude of the gradient term relative to the bulk term. This is within reach of next-generation atom interferometry experiments (see Section 15).
+
+%=============================================================================
+\section{Experimental Tests}
+%=============================================================================
+
+\subsection{Torsion Balance Experiments}
+
+Torsion balances with test masses of different isotopic composition measure the composition-dependent torque. The signal scales as the product of the $\eta$ differences:
+\begin{equation}
+\Delta\tau \propto (\eta_A - \eta_{A'})\eta_B
+\label{eq:torsion-signal}
+\end{equation}
+
+The predicted signal for iron isotope pairs (${}^{54}\text{Fe}/{}^{56}\text{Fe}$) is at the $10^{-3}$ to $10^{-5}$ level relative to the Newtonian gravitational force, depending on the magnitude of the gradient term relative to the bulk term. Current torsion balance experiments achieve sensitivities at the $10^{-9}$ level for composition-dependent forces \cite{wagner2012}, which is insufficient to detect the predicted signal unless $\alpha_2$ is significantly larger than the nuclear-scale estimate.
+
+\textbf{Falsification:} A null result at the $10^{-6}$ level would constrain $\alpha_2 \lesssim 10^{-6} \times (1\,\text{fm})^4$ in natural units, placing an upper bound on the gradient coupling.
+
+\subsection{Atom Interferometry}
+
+Atom interferometers with different isotopes measure the differential free-fall acceleration directly:
+\begin{equation}
+\Delta g_{\text{measured}} = g_A - g_{A'} = g_0\frac{\eta_A - \eta_{A'}}{\eta_A}
+\label{eq:atom-interferometry}
+\end{equation}
+
+Current atom interferometry tests of the equivalence principle achieve sensitivities at the $10^{-9}$ level \cite{asaba2018}, with future upgrades targeting $10^{-12}$ to $10^{-15}$ using large-baseline interferometers and extended free-fall times. These experiments are the most promising near-term tests of isotope-dependent gravity in the 6DUFT framework. A detection of composition-dependent free-fall at the predicted level would be a smoking-gun signature of the leaning.
+
+\subsection{Neutron Star Structure}
+
+The TDC density correction modifies the neutron star mass-radius relation through the effective gravitational constant:
+\begin{equation}
+G_{\text{eff}}(\rho) = \frac{G_0}{1 + \kappa_{\text{TDC}}\rho}
+\label{eq:Geff-NS}
+\end{equation}
+
+In neutron stars, where densities reach several times nuclear saturation density ($\rho \sim 10^{15}$ g/cm$^3$), the TDC suppression of gravity could significantly affect the maximum mass and the mass-radius relation. Current observations of $\sim 2M_\odot$ neutron stars \cite{cromartie2019} place upper bounds on $\kappa_{\text{TDC}}$: if $\kappa_{\text{TDC}}$ were too large, gravity would be too weak to support massive neutron stars against collapse.
+
+Future precision radius measurements from the NICER mission and gravitational wave observations of neutron star mergers will improve these constraints and potentially detect the TDC effect.
+
+\subsection{Atomic Clock Noise}
+
+Quantum fluctuations of $\Theta$ — fluctuations in the direction of the leaning — induce time dilation noise in atomic clocks:
+\begin{equation}
+\frac{\delta\nu}{\nu} \sim \frac{\delta\Theta}{M_{\text{Pl}}} \sim 10^{-18} - 10^{-21}
+\label{eq:clock-noise}
+\end{equation}
+
+This is within reach of next-generation optical lattice clocks \cite{ludlow2015}, which are approaching fractional frequency instabilities at the $10^{-18}$ level. The predicted noise spectrum follows from the $\Theta$ propagator and has a characteristic frequency dependence distinct from other noise sources (thermal noise, seismic noise, laser frequency noise). Detection of a noise floor with the predicted spectrum would be evidence for $\Theta$ fluctuations.
+
+\subsection{Heavy Scalar at 1.52 TeV}
+
+The heavy $H$ scalar (dominantly $\Theta$, with a small $\Phi$ admixture) couples to Standard Model particles through its mixing with the Higgs. Production at the High-Luminosity LHC (HL-LHC) proceeds via gluon fusion with cross section:
+\begin{equation}
+\sigma(pp \to H) \approx \sin^2\alpha \cdot \sigma_{\text{SM}}(m_H = 1.52\,\text{TeV})
+\label{eq:H-cross-section}
+\end{equation}
+
+The mixing angle is $\sin\alpha \approx 0.0051$ (from the mass matrix diagonalization in Ref.~\cite{Hristov2025b}). The Standard Model cross section for a 1.52 TeV Higgs-like scalar is approximately $0.1$ pb. Therefore:
+\begin{equation}
+\sigma(pp \to H) \approx (0.0051)^2 \times 0.1\,\text{pb} \approx 2.6 \times 10^{-5} \times 0.1\,\text{pb} \sim 2.6 \times 10^{-3}\,\text{fb}
+\label{eq:H-cross-section-numerical}
+\end{equation}
+
+At the HL-LHC with an integrated luminosity of $3\,\text{ab}^{-1}$, this yields approximately 8 events before detector acceptance and efficiency. The dominant discovery channel is $H \to ZZ \to 4\ell$ (the "golden channel" for heavy scalar searches), which has a clean signature of four isolated leptons with an invariant mass peak at 1.52 TeV. The extremely narrow width $\Gamma_H/m_H \sim 1.3 \times 10^{-7}$ (from the suppressed couplings due to mixing) is a distinctive signature.
+
+\textbf{Falsification:} Exclusion of a narrow scalar resonance at 1.52 TeV with mixing angle $\sin\alpha > 0.001$ would falsify the 6DUFT scalar sector predictions.
+
+\subsection{Higgs Coupling Deviations}
+
+The physical Higgs boson $h$ at 125 GeV has slightly modified couplings to Standard Model particles due to its mixing with the heavy scalar $H$:
+\begin{equation}
+\frac{g_{hff}}{g_{hff}^{\text{SM}}} = \cos\alpha + \frac{\langle\Theta\rangle}{\langle\Phi\rangle}\sin\alpha\cdot\frac{y_f'}{y_f} \approx 1 - 1.3 \times 10^{-5} + 2.6 \times 10^{-5}\cdot\frac{y_f'}{y_f}
+\label{eq:higgs-couplings}
+\end{equation}
+
+For Yukawa coupling ratios $y_f'/y_f \sim \mathcal{O}(1)$, deviations are at the $10^{-5}$ level — below current sensitivity (LHC measures Higgs couplings to approximately $10\%$ precision, with future HL-LHC projections reaching approximately $2-5\%$) but potentially accessible at future precision Higgs factories (FCC-ee, CEPC, ILC) which target sub-percent precision.
+
+\subsection{Summary of Experimental Program}
+
+\begin{table}[H]
+\centering
+\caption{Experimental tests of 6DUFT nuclear and galactic predictions.}
+\label{tab:experiments}
+\begin{tabular}{p{3.5cm} p{3.5cm} p{3cm} p{3cm}}
+\toprule
+\textbf{Experiment} & \textbf{Predicted Effect} & \textbf{Sensitivity} & \textbf{Status} \\
+\midrule
+Torsion balance & $\Delta F/F \sim 10^{-3}-10^{-5}$ & $10^{-9}$ & Need $\alpha_2$ enhancement \\
+Atom interferometry & $\Delta g/g \sim 10^{-3}-10^{-5}$ & $10^{-9} \to 10^{-15}$ & Most promising \\
+Neutron stars & $M_{\text{max}}$ modified & $\sim 2M_\odot$ observed & Constrains $\kappa_{\text{TDC}}$ \\
+Atomic clocks & $\delta\nu/\nu \sim 10^{-18}-10^{-21}$ & $10^{-18}$ & Next-gen clocks \\
+HL-LHC & $H \to ZZ \to 4\ell$ at 1.52 TeV & $\sim 8$ events & With $3\,\text{ab}^{-1}$ \\
+Higgs factories & $\Delta g_h/g_h \sim 10^{-5}$ & $\sim 10^{-3}$ (current) & Future \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%=============================================================================
+\section{Cluster-Scale Tests and the Bullet Cluster}
+%=============================================================================
+
+\subsection{Galaxy Clusters}
+
+For galaxy clusters, the baryonic mass is dominated by hot X-ray emitting gas rather than stars. The gas, at temperatures of $T \sim 1-10$ keV (corresponding to velocities $v \sim \sqrt{k_B T/m_p} \sim 10^3$ km/s), fills the cluster potential well out to radii of approximately 1 Mpc. The total cluster mass inferred from X-ray hydrostatic equilibrium, gravitational lensing, and galaxy velocity dispersions exceeds the baryonic mass (stars + gas) by a factor of approximately 5–6 in the standard $\Lambda$CDM picture, providing some of the strongest evidence for dark matter.
+
+In the 6DUFT framework, the geometric modification to gravity is sourced by all baryonic matter (stars + gas). The key difference from galaxies is that the baryonic distribution in clusters is dominated by hot gas extending to large radii, rather than a compact stellar disk.
+
+\subsection{The $\Phi$ Poisson Equation for Clusters}
+
+The $\Phi$ Poisson equation is sourced by the total baryonic density:
+\begin{equation}
+\nabla^2\delta\Phi = \frac{\alpha_{\text{matter}}}{M_{\text{Pl}}}\rho_{\text{bar}}
+\label{eq:Phi-Poisson-cluster}
+\end{equation}
+where $\rho_{\text{bar}} = \rho_{\text{gas}} + \rho_{\text{stars}}$. For a typical cluster, the gas mass is approximately $10^{14} M_\odot$ and the stellar mass is approximately $10^{13} M_\odot$, so the gas dominates the baryonic budget by a factor of approximately 10.
+
+The geometric correction to the gravitational potential is obtained from the Green's function:
+\begin{equation}
+\delta\Phi(\mathbf{r}) = \frac{\alpha_{\text{matter}}}{4\pi M_{\text{Pl}}}\int d^3r' \frac{\rho_{\text{bar}}(\mathbf{r}')}{|\mathbf{r} - \mathbf{r}'|}
+\label{eq:deltaPhi-cluster}
+\end{equation}
+
+The cluster-scale velocity dispersion (analogous to the rotation curve for galaxies) would be:
+\begin{equation}
+\sigma_v^2(r) \sim \frac{G M_{\text{bar}}(r)}{r} + G\epsilon M_{\text{bar}}(r)
+\label{eq:sigma-cluster}
+\end{equation}
+
+The geometric term provides a constant contribution at large radii, similar to the galactic case. For a typical cluster with $M_{\text{bar}} \sim 10^{14} M_\odot$, the predicted flat velocity dispersion is consistent with observations if $\epsilon$ is chosen appropriately — that is, if the leaning's response to the cluster baryonic mass produces the right effective acceleration.
+
+\subsection{The Bullet Cluster Challenge}
+
+The Bullet Cluster (1E 0657-558) is a merging cluster system that has become a crucial testing ground for modified gravity theories \cite{clowe2006}. In this system, two clusters have collided, and the X-ray-emitting gas (the dominant baryonic component, constituting approximately 90\% of the baryonic mass) is observed to be spatially offset from the gravitational lensing mass. The standard interpretation is that:
+
+\begin{itemize}
+    \item \textbf{Galaxies:} Acted as collisionless particles — they passed through each other during the merger without significant interaction
+    \item \textbf{Hot gas:} Experienced ram pressure and shock heating — it lagged behind the collisionless components
+    \item \textbf{Dark matter (in $\Lambda$CDM):} Also collisionless — it passed through with the galaxies
+\end{itemize}
+
+The lensing mass is centered on the collisionless components (galaxies), not on the dominant baryonic component (gas). In $\Lambda$CDM, this is natural because the dark matter outweighs the baryons by a factor of approximately 5 and is collisionless, so the total mass follows the dark matter distribution, which tracks the galaxies.
+
+\subsection{The Challenge for 6DUFT}
+
+In the 6DUFT framework, the geometric modification to gravity is sourced by the \emph{total} baryonic distribution. The lensing signal should, in the simplest version of the theory, follow the baryons. Since the baryons in the Bullet Cluster are dominated by the hot gas, the lensing mass should be centered on the gas, not on the collisionless galaxies. The observation that the lensing mass is centered on the galaxies rather than the gas presents a significant challenge for any modified gravity theory where the modification is sourced by baryons, including 6DUFT.
+
+\textbf{Possible resolutions within 6DUFT:}
+
+\begin{enumerate}
+    \item \textbf{Non-local modification:} The $\Phi$ Poisson equation is an elliptic partial differential equation, meaning the $\Phi$ perturbation at a point depends on the density distribution everywhere, not just locally. In a dynamic merger, the $\Phi$ field may not have had time to adjust to the displaced gas distribution and may still reflect the pre-merger baryonic distribution. However, the $\Phi$ relaxation timescale is set by the $\Phi$ mass: $\tau_\Phi \sim 1/M_\Phi \sim 10^{-26}$ s, which is far too short compared to the merger timescale of approximately $10^8$ years. Non-locality from the elliptic equation alone cannot explain the offset — the field adjusts essentially instantaneously on macroscopic scales.
+    
+    \item \textbf{$\Theta$ field dynamics during mergers:} The $\Theta$ field equation contains time-dependent terms that become important during rapid, violent mergers. The $\Theta$ field — the direction of the leaning — may not track the instantaneous baryonic distribution during the collision, leading to a lensing signal that differs from the simple $\Phi$ Poisson prediction. A full time-dependent simulation of the coupled $\Phi$-$\Theta$ system during a cluster merger would be needed to assess this possibility quantitatively.
+    
+    \item \textbf{Geometric observable lensing:} The 6DUFT framework predicts additional lensing contributions from the internal geometry beyond the $\Phi$ Poisson term. The full lensing signal includes contributions from $\Theta$ field gradients and the TDC modification, which could shift the effective lensing center relative to the baryonic distribution.
+    
+    \item \textbf{The Bullet Cluster as a special case:} The Bullet Cluster is an extreme merger with an unusually high relative velocity (approximately 3000 km/s). Most clusters are in approximate hydrostatic equilibrium, where the 6DUFT prediction (lensing follows baryons) should hold. A systematic study of merging versus relaxed clusters could test whether the Bullet Cluster is an outlier or whether the offset is a generic feature of cluster mergers in 6DUFT.
+\end{enumerate}
+
+\textbf{Status: The Bullet Cluster is a significant challenge for the 6DUFT galactic and cluster-scale framework.} The simplest version of the theory (lensing mass follows baryonic mass through the $\Phi$ Poisson equation) is in tension with the observed offset. The resolutions proposed above are qualitative and require detailed numerical modeling. This is an open problem for the 6DUFT framework.
+
+\subsection{Comparison with $\Lambda$CDM}
+
+\begin{table}[H]
+\centering
+\caption{Comparison of cluster-scale predictions.}
+\label{tab:cluster-comparison}
+\begin{tabular}{p{3.5cm} p{4cm} p{4cm}}
+\toprule
+\textbf{Observable} & \textbf{$\Lambda$CDM} & \textbf{6DUFT} \\
+\midrule
+Cluster mass (lensing) & Baryons + dark matter & Baryons + geometric correction \\
+Lensing follows & Dark matter (collisionless) & Baryons (source of $\Phi$) \\
+Bullet Cluster & Natural (DM collisionless) & Challenging (lensing should follow gas) \\
+Merging clusters & DM passes through & $\Phi$/$\Theta$ dynamics may be complex \\
+Relaxed clusters & Consistent & Consistent (lensing $\propto$ baryons) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%=============================================================================
+\section{Summary and Open Problems}
+%=============================================================================
+
+\subsection{Summary of Key Results}
+
+This two-part paper has derived the nuclear and galactic observational signatures of 6DUFT:
+
+\begin{enumerate}
+    \item \textbf{Nuclear signatures $\eta_A$:} A complete microscopic derivation from the nuclear wavefunction on the internal space, with analytical evaluation of all three coupling terms and parameter-free relative predictions across the nuclear chart. The leaning of each nucleus is characterized by its signature.
+    
+    \item \textbf{Structural enhancement:} Two distinct mechanisms (compactness and coherent complexity) for enhancing $\eta_A$, with the definitive conclusion that neither can bridge the $10^{43}$ coupling hierarchy gap for active $\Theta$ field manipulation. Passive signatures are accessible; active manipulation is not.
+    
+    \item \textbf{Coupling hierarchy:} A fundamental gap of $10^{43}$–$10^{51}$ between direct EM coupling and observable $\Theta$ field effects. The isomer pathway is quantitatively analyzed and shown to be non-viable. Experimental signatures are confined to passive detection.
+    
+    \item \textbf{Galactic rotation curves:} Flat rotation curves from $\Phi$ spatial variation — from the leaning's response to baryonic matter. The Tully-Fisher relation, MDAR, and RAR are reproduced. The $\eta_A$-$M_{\text{bar}}$ connection is shown to be a phenomenological input, not derivable from known galaxy scaling relations.
+    
+    \item \textbf{Unified force formula:} A material-specific gravitational potential incorporating both nuclear signatures and the TDC modification. The bulk term provides a universal baseline with no isotope dependence; the entire isotope dependence comes from the gradient term $\propto \alpha_2/\sigma_A^4$.
+    
+    \item \textbf{Cluster-scale tests:} Galaxy cluster phenomenology is discussed, with the Bullet Cluster identified as a significant challenge that requires further investigation.
+    
+    \item \textbf{Experimental program:} Specific, falsifiable predictions for torsion balance, atom interferometry, atomic clocks, collider searches, and neutron star observations.
+\end{enumerate}
+
+\subsection{Open Problems}
+
+\begin{enumerate}
+    \item \textbf{First-principles $\alpha_{\text{matter}}$:} The matter coupling must be computed from the 6D compactification geometry rather than treated as a phenomenological parameter.
+    
+    \item \textbf{The $\eta_A$-$M_{\text{bar}}$ connection:} The scaling $\eta_A \propto M_{\text{bar}}^{-1/2}$ required for the Tully-Fisher relation is not explained by known galaxy scaling relations. This is a phenomenological input that requires theoretical justification.
+    
+    \item \textbf{The value of $a_0$:} The characteristic acceleration scale should be predicted from 6DUFT parameters.
+    
+    \item \textbf{Experimental determination of $\alpha_2$:} Measurement of $\eta_A$ for any single nucleus would fix the absolute scale and resolve the structural enhancement question.
+    
+    \item \textbf{The Bullet Cluster:} A detailed time-dependent simulation of $\Phi$-$\Theta$ dynamics during cluster mergers is needed to assess whether 6DUFT can reproduce the observed lensing-baryon offset.
+    
+    \item \textbf{Structure growth in galaxies:} The $\eta$ regulation mechanism must be integrated with the rotation curve derivation for a complete galactic model.
+\end{enumerate}
+
+\newpage
+\begin{thebibliography}{99}
+
+\bibitem{Hristov2026a}
+M.~Hristov, \textit{The Geometry of Internal Space in 6DUFT}, 2026.
+
+\bibitem{Hristov2025a}
+M.~Hristov, \textit{Complete Computational 6D Unified Field Theory}, 2025.
+
+\bibitem{Hristov2025b}
+M.~Hristov, \textit{6D Unified Field Theory: Canonical Quantization, Mass Spectrum, and Gravitational Sector}, 2025.
+
+\bibitem{tully1977}
+R.~B.~Tully and J.~R.~Fisher, \textit{Astron. Astrophys.} \textbf{54}, 661--673 (1977).
+
+\bibitem{mcgaug2016}
+S.~S.~McGaugh, F.~Lelli, and J.~M.~Schombert, \textit{Phys. Rev. Lett.} \textbf{117}, 201101 (2016).
+
+\bibitem{milgrom1983}
+M.~Milgrom, \textit{Astrophys. J.} \textbf{270}, 365--370 (1983).
+
+\bibitem{clowe2006}
+D.~Clowe \textit{et al.}, \textit{Astrophys. J.} \textbf{648}, L109--L113 (2006).
+
+\bibitem{tremonti2004}
+C.~A.~Tremonti \textit{et al.}, \textit{Astrophys. J.} \textbf{613}, 898--913 (2004).
+
+\bibitem{wagner2012}
+T.~A.~Wagner \textit{et al.}, \textit{Class. Quant. Grav.} \textbf{29}, 184002 (2012).
+
+\bibitem{asaba2018}
+P.~Asaba \textit{et al.}, \textit{Phys. Rev. Lett.} \textbf{126}, 021102 (2018).
+
+\bibitem{cromartie2019}
+H.~T.~Cromartie \textit{et al.}, \textit{Nature Astron.} \textbf{4}, 72--76 (2019).
+
+\bibitem{ludlow2015}
+A.~D.~Ludlow \textit{et al.}, \textit{Rev. Mod. Phys.} \textbf{87}, 637--701 (2015).
+
+\end{thebibliography}
+
+\newpage
+\section{Open Source and Licensing}
+
+\subsection{License}
+This document is released under the \textbf{Creative Commons Attribution 4.0 International (CC BY 4.0)} license.
+
+\subsection{6DUFT Framework License}
+The underlying theoretical framework referenced as \textbf{6D Unified Field Theory (6DUFT)} is released separately under the \textbf{Apache License, Version 2.0}.
+
+\subsection{Patent Status}
+This work is released into the public domain. No patent protection is sought.
+
+\subsection{Repository Access}
+\begin{itemize}
+    \item \textbf{Main Repository (GitHub):} \href{https://github.com/MartinVHristov}{github.com/MartinVHristov}
+    \item \textbf{OSF Mirror:} \href{https://osf.io/user/9ps8x}{osf.io/user/9ps8x}
+    \item \textbf{Academia.edu:} \href{https://independent.academia.edu/MartinHristov37}{independent.academia.edu/MartinHristov37}
+    \item \textbf{X (Twitter):} \href{https://x.com/MHristov37}{x.com/MHristov37}
+\end{itemize}
+
+
+\end{document}

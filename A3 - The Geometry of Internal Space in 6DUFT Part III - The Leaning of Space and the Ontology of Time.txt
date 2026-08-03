@@ -1,0 +1,740 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{physics}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, fit, backgrounds}
+
+\sisetup{detect-all=true}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    pdftitle={The Geometry of Internal Space in 6DUFT: Part III — The Leaning of Space and the Ontology of Time},
+    pdfauthor={Martin Hristov},
+    pdfsubject={6DUFT, Internal Space, Leaning of Space, Ontology of Time, Three Temporal Dimensions},
+    pdfkeywords={6DUFT, internal space, leaning of space, ontology of time, wavefunction, actualization}
+}
+
+\title{\textbf{The Geometry of Internal Space}\\
+\large in 6DUFT\\
+\large Part III: The Leaning of Space and the Ontology of Time\\
+\large A Complete Reinterpretation of the Internal Dimensions,\\
+the Origin of $t_1$, and the Trinity of Actuality, Possibility, and Probability}
+\author{Martin Hristov}
+\date{}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+{\Huge \bfseries The Geometry of Internal Space}\\[0.3cm]
+{\Huge \bfseries in 6DUFT}\\[0.5cm]
+{\Large Part III: The Leaning of Space}\\[0.3cm]
+{\Large and the Ontology of Time}\\[0.5cm]
+{\large A Complete Reinterpretation of the Internal Dimensions,}\\[0.3cm]
+{\large the Origin of $t_1$, and the Trinity of Actuality, Possibility, and Probability}\\[2cm]
+
+{\large Martin Hristov}\\[0.5cm]
+\href{mailto:M.V.Hristov@proton.me}{\texttt{M.V.Hristov@proton.me}}\\[2cm]
+\texttt{3 August 2026}\\[2cm]
+
+\begin{tabular}{|p{12cm}|}
+\hline
+\centering
+\textbf{Document Type:} Theoretical Physics — Foundation Paper (Part III of III)\\
+\textbf{Related Documents:} Part I: Mathematical Foundation; Part II: The Conservation Law\\
+\textbf{License:} CC BY 4.0 \\
+\textbf{Repository:} \href{https://github.com/MartinVHristov}{GitHub} \,|\, 
+\href{https://osf.io/user/9ps8x}{OSF} \,|\, 
+\href{https://independent.academia.edu/MartinHristov37}{Academia} \,|\, 
+\href{https://x.com/MHristov37}{X}\\
+\hline
+\end{tabular}
+
+\vfill
+{\small This paper is Part III of a three-part series establishing the conceptual and mathematical foundation of the 6D Unified Field Theory's internal spatial geometry. Building on the mathematical derivations of Part I and the conservation law analysis of Part II, Part III presents the ``leaning of space'' interpretation — a comprehensive conceptual framework in which the internal dimensions $(t_2, t_3)$ are understood not as separate places or extra dimensions but as qualities of space in the present moment: a directional inclination within the future. The internal space is the leaning of space toward the future — the landscape of what could be. External space is the space of actuality — the arena of what is. External time $t_1$ is not a fundamental dimension but the process by which potential becomes actual. We reinterpret all three internal fields ($\Phi$, $\tilde{\theta}$, $\psi$) in this framework, show how the conservation law becomes the conservation of total leaning, derive the emergence of external time from the difference between potential and actual, explain the arrow of time as the arrow of actualization, and present a complete ontology in which the wavefunction is the configuration density on the internal space and measurement is the collapse of leaning.}
+\end{titlepage}
+
+\newpage
+\begin{abstract}
+This paper is Part III of a three-part series establishing the conceptual and mathematical foundation of the 6D Unified Field Theory's internal spatial geometry. Building on the mathematical derivations of Part I \cite{Hristov2026a1} (the 6D action, dimensional reduction, canonical normalization, and the $\Theta$ field equation) and the conservation law analysis of Part II \cite{Hristov2026a2} (verification across physical regimes, gravitational time dilation, the $\tilde{\theta}$ cancellation mechanism), Part III presents the \textbf{leaning of space} interpretation.
+
+The central insight of this interpretation is already implicit in the geometric analysis of Part I. The internal dimensions are geometrically spatial — they expand near mass where space expands and time contracts. They are a second kind of space, the leaning of space toward the future, complementing the external space of actuality. What remains is to develop the full conceptual framework: what does it mean for space to have a "leaning," and how does this single idea unify our understanding of matter, time, gravity, and quantum mechanics?
+
+\textbf{Section 1 — Motivation:} We articulate the persistent conceptual confusions created by the language of ``extra dimensions'' and show how the internal space interpretation resolves them. Questions that naturally arise — Where are these dimensions? Are they places we could travel to? How can something be both ``internal'' and physically real? — find natural answers when we recognize that $(t_2, t_3)$ are not separate places but qualities of space at each point. Part I's geometric proof that the internal dimensions are spatial (they expand near mass alongside space, not time) provides the mathematical foundation for this reinterpretation.
+
+\textbf{Section 2 — The Core Insight: Space Has a Leaning:} We propose that the internal geometry is not a separate ``place'' but a \textbf{quality of space in the present moment}. Space in the now is not a static stage. It has a built-in future-pointing quality — a directional inclination, a \textbf{leaning}. The internal dimensions $(t_2, t_3)$ are not dimensions you travel through. They are degrees of freedom in the configuration of the present. They describe the shape of space's inclination toward the future — how strongly it leans, in which direction, and how that leaning is distributed. We develop a detailed analogy with a plant growing toward the light, where the lean is not a separate dimension but a quality of the plant in the present moment.
+
+\textbf{Section 3 — Reinterpreting the Fields:} We provide a complete one-to-one mapping between the mathematical structures and the leaning interpretation for all three internal fields:
+\begin{itemize}
+    \item $\Phi$: The \textbf{magnitude of the leaning} — how strongly space is inclined toward what comes next. $\Phi > \Phi_0$ near mass means the leaning intensifies where matter is present. $\Phi = \Phi_0$ is the baseline leaning of vacuum. $\Phi \to \Phi_{\text{max}}$ in black hole interiors is leaning so intense it detaches from spatial extension.
+    \item $\tilde{\theta}$: The \textbf{direction of the leaning} — whether space leans toward variability (branching, spreading of possibilities) or toward potentiality (weighting, selecting, actualizing). The vacuum value $\langle\tilde{\theta}\rangle \sim -10^{-17}$ is a tiny intrinsic bias toward actualization.
+    \item $\psi$: The \textbf{asymmetry of the leaning} — how the leaning is distributed between the two internal directions. An auxiliary field, determined algebraically by $\Phi$ and $\Theta$.
+\end{itemize}
+
+\textbf{Section 4 — Reinterpreting the Conservation Law:} The conservation law $\frac{d}{dt_1}(t_1\Phi\sqrt{1-\tilde{\theta}^2}) = 0$ becomes the \textbf{conservation of total leaning}. Leaning cannot be created or destroyed; it can only be redistributed between external time and internal space. Matter is space with concentrated leaning — a region where the inclination toward the future is so strong that it dominates over spatial extension. Gravitational time dilation is the redistribution of leaning: matter concentrates leaning into the internal geometry, borrowing from external time.
+
+\textbf{Section 5 — The Origin of $t_1$:} We present the central claim of the leaning interpretation: $t_1$ itself is not fundamental. It is the \textbf{process} of the potential becoming actual. The internal space on $(t_2, t_3)$ encodes the potential — what could happen and how likely each possibility is. The external space on $(x^1, x^2, x^3)$ encodes the actual — what has already been realized. $t_1$ is the conversion of the former into the latter. We derive the rate of actualization, explain why $t_1$ emerges from the difference between potential and actual, why $t_1$ is irreversible, and why it is experienced as flow.
+
+\textbf{Section 6 — The Arrow of Time:} The arrow of time is identified with the arrow of actualization. The leaning always resolves into the actual; the actual never spontaneously dissolves back into pure leaning. This provides a geometric basis for the Second Law of Thermodynamics.
+
+\textbf{Section 7 — A Complete Ontology of the Three Dimensions of Time:} We present the three dimensions as a complete trinity: $t_1$ is the dimension of actuality (``What is happening?''), $t_2$ is the dimension of possibility (``What could happen?''), and $t_3$ is the dimension of probability (``What is likely?''). We note that $t_2$ and $t_3$ are geometrically spatial (Euclidean signature) but encode temporal qualities (possibility and probability). We explain the inseparability of the three and the natural hierarchy $t_3 \to t_2 \to t_1$.
+
+\textbf{Section 8 — The Wavefunction as Configuration on Internal Space:} We reinterpret the quantum wavefunction as the configuration density on the internal space $(t_2, t_3)$: $\rho(t_2, t_3) = |\Psi(t_2, t_3)|^2$. Measurement is the collapse of the leaning to a single outcome. The Born rule emerges as the geometric volume of the corresponding region in internal space.
+
+\textbf{Section 9 — The ``Now'' as Intersection:} The ``now'' is the intersection of external time with the internal space. At each moment, the full 6D geometry projects onto a 4D slice containing both the spatial configuration and the leaning at every point.
+
+\textbf{Section 10 — Reinterpreting Matter and Black Holes:} Matter is space with concentrated leaning. A black hole is space whose leaning has become so strong that it has detached from its spatial substrate — pure leaning, unmoored from space. The event horizon is the limit beyond which leaning can no longer be expressed as space.
+
+\textbf{Section 11 — Summary and Status:} We provide a comprehensive table summarizing which aspects of the leaning interpretation are interpretive (conceptual framework), which are supported by the mathematics of Parts I and II, and which are speculative extensions. Every claim is clearly labelled with its epistemological status.
+
+Throughout, the leaning interpretation is presented as a \textbf{conceptual framework} that does not alter any of the mathematics derived in Parts I and II. The equations of motion, the conservation law, and all observational predictions remain identical. What changes is how we understand what the mathematics means.
+\end{abstract}
+
+\tableofcontents
+
+\newpage
+
+%=============================================================================
+\section{Motivation for a New Interpretation}
+%=============================================================================
+
+\subsection{The Standard Language and Its Limitations}
+
+The 6DUFT framework, as developed in Part I and in the foundational papers \cite{Hristov2025a, Hristov2025b}, describes physical reality in terms of a $(1+3+2)$-dimensional manifold $\mathcal{M}_6 = \mathcal{M}_4 \times \mathcal{T}_2$. The two additional dimensions are coordinates $(t_2, t_3)$ on a compact internal space. The internal metric on this space is parametrized by three scalar fields $\Phi$, $\psi$, and $\tilde{\theta}$.
+
+This mathematical language — coordinates, manifolds, metric tensors — has been enormously effective for formulating the theory and deriving its physical consequences. However, the terminology of ``extra dimensions'' can create persistent conceptual confusion if not properly interpreted. Questions that naturally arise include:
+
+\begin{itemize}
+    \item \textbf{Where are these dimensions?} If they are dimensions of spacetime, they should be ``somewhere.'' But we do not point in their direction. We do not move through them. They seem to be everywhere and nowhere at once.
+    
+    \item \textbf{Are they places we could travel to?} In standard Kaluza-Klein theory, the extra dimensions are spatial — they are rolled up so small that we cannot enter them, but in principle they are locations. Are the 6DUFT internal dimensions like that?
+    
+    \item \textbf{How can dimensions be both ``internal'' and physically real?} In physics, ``internal'' often means abstract — like the internal degrees of freedom of a gauge group. But the 6DUFT internal dimensions have physical consequences: they produce measurable modifications to gravity, they couple to matter through the $\Theta$ field, and they affect galactic rotation curves. How can something be both internal (non-spatial in the usual sense) and physically consequential?
+\end{itemize}
+
+These are legitimate questions. They arise not from a failure of the mathematics but from a mismatch between the mathematical formalism (which treats all coordinates on an equal footing as dimensions of a manifold) and the physical reality (where the internal coordinates describe something quite different from positions in space). The formalism is correct; the interpretation must catch up.
+
+\subsection{The Geometric Resolution}
+
+Part I established a fundamental geometric fact that resolves these questions at the mathematical level. The internal dimensions behave geometrically like space, not like time. Near a mass concentration, external space expands, external time contracts, and the internal volume modulus $\Phi$ expands — following the behavior of space. The internal metric has Euclidean signature $(+,+)$. The coordinates $(t_2, t_3)$ are geometrically spatial.
+
+This means the internal dimensions are not ``extra time dimensions'' in any geometric sense. They are a second kind of space — an internal space that exists at every point of the external 3D space, encoding the structure of potential at that point. They are not places you can travel to because they are not positions in an extended direction. They are qualities — properties of space itself at each point. You cannot ``go'' to a leaning any more than you can ``go'' to a temperature.
+
+What is needed now is not new mathematics but a comprehensive interpretation — a conceptual framework that maps the mathematical structures onto physical concepts in a way that is consistent with the geometry, resolves the conceptual confusions, and provides an intuitive understanding of what the theory is telling us about the nature of reality.
+
+This part presents such a reinterpretation. Its central claim is:
+
+\begin{center}
+\fbox{
+\begin{minipage}{0.9\linewidth}
+\textbf{The internal space is not a place. It is a quality of external space in the present moment — a leaning toward a future outcome.}
+\end{minipage}
+}
+\end{center}
+
+\textbf{Status:} Everything in this part is \textbf{Interpretive}. It is a conceptual framework for understanding the mathematics, not a set of new mathematical claims. The equations of motion, the conservation law, and all physical predictions derived in Parts I and II remain unchanged. What changes is the story we tell about what the mathematics means. The value of a good interpretation is that it resolves conceptual confusions, suggests new directions for investigation, and makes the theory more accessible without altering its empirical content.
+
+\subsection{The Relationship Between Mathematics and Interpretation}
+
+It is important to be clear about the relationship between the mathematical formalism and the interpretive framework:
+
+\begin{itemize}
+    \item The \textbf{mathematical formalism} (Parts I and II) is a set of equations derived from the 6D action. These equations make definite, testable predictions. They stand or fall on their empirical adequacy, regardless of how we interpret them.
+    
+    \item The \textbf{interpretation} (this Part) is a mapping from mathematical structures to physical concepts. It does not change the equations or their predictions. It changes how we think about what the equations mean. A good interpretation is one that is consistent with the mathematics, resolves conceptual puzzles, and proves fruitful for guiding further research.
+\end{itemize}
+
+The leaning interpretation is offered in this spirit. It is not claimed to be the unique or necessary interpretation of the 6DUFT formalism. It is claimed to be a coherent, conceptually clear, and productive way of understanding what the mathematics is telling us about the nature of time and space.
+
+%=============================================================================
+\section{The Core Insight: Space Has a Leaning}
+%=============================================================================
+
+\subsection{The Leaning Analogy}
+
+Consider a plant growing toward the light. At any given moment, the plant has a particular shape — its stem has a certain length, its leaves have certain positions. But the plant also has a \textbf{lean}. It is inclined in the direction of future growth. This lean is not a separate thing from the plant. You cannot remove the lean and hold it in your hand. It is a \textbf{quality} of the plant — a directional tendency that describes where the plant is ``going'' to grow next.
+
+Now, the crucial point: the lean is not a separate dimension from the plant. It does not exist in a different place. It exists \emph{in} the plant, at every point along its stem and in every leaf. It is a property of the plant's present configuration that points toward its future. If you could only see the plant's current shape but not its lean, you would be missing a crucial piece of information about where it is headed.
+
+Space, in the 6DUFT framework, is like the plant. It is not a static stage. It has a built-in future-pointing quality — a directional inclination, a \textbf{leaning}. Space leans toward its future. It carries within itself the information about where it is going to go next. The present moment is not a frozen snapshot; it is a configuration with an inherent directedness.
+
+\subsection{The Internal Space as Leaning}
+
+The internal geometry — the metric $\phi_{ab}$ on $(t_2, t_3)$, with its three fields $\Phi$, $\tilde{\theta}$, and $\psi$ — is the mathematical description of this leaning.
+
+Just as the plant's lean has a magnitude (how strongly it is inclined), a direction (toward which light source), and an asymmetry (whether it leans more to one side than the other), space's leaning has:
+\begin{itemize}
+    \item A \textbf{magnitude} ($\Phi$): how strongly space is inclined toward what comes next. Near mass, $\Phi > \Phi_0$ — the leaning intensifies where matter is present. In vacuum, $\Phi = \Phi_0$ — the baseline leaning of empty space.
+    \item A \textbf{direction} ($\tilde{\theta}$): whether it leans toward variability (branching, spreading of possibilities) or toward potentiality (weighting, selecting, actualizing). The vacuum has a tiny bias toward potentiality ($\langle\tilde{\theta}\rangle \sim -10^{-17}$).
+    \item An \textbf{asymmetry} ($\psi$): how the leaning is distributed between the two internal directions. In vacuum, the leaning is symmetric ($\psi = 0$).
+\end{itemize}
+
+\subsection{Why the Leaning is Not a Separate Dimension}
+
+The leaning exists in space. It is a quality of every point in the 3D spatial manifold. This is why $(t_2, t_3)$ are called ``internal'' dimensions — not because they are inside something else, but because they describe the internal state of space at each point, rather than positions in an extended direction.
+
+This resolves the ``where are the extra dimensions?'' question at a stroke: they are not ``somewhere'' because they are not positions at all. They are properties. Just as temperature is not ``somewhere'' separate from the material whose temperature it is, the leaning is not ``somewhere'' separate from the space whose leaning it is. The leaning is at every point in space, just as the plant's lean is at every point along its stem.
+
+\subsection{Why the Leaning is Not Experienced as Flow}
+
+The leaning describes space's relationship to the future — its inclination, its directedness toward what is to come. But it is not experienced as time flowing because it is not a flow. It is a \textbf{static configuration} — or rather, a configuration that changes on timescales set by $t_1$. The leaning at a point describes the structure of possibilities available at that point. The \emph{flow} — the actualization of those possibilities — is $t_1$, which we experience as the passage of time.
+
+This resolves the question of why we do not experience $t_2$ and $t_3$ as additional time dimensions: because they are not flows. They are the structure of the present moment — the openness of possibilities and the weighting of likelihoods. We experience them not as duration but as the qualitative character of the now: the sense that the future is open, that some outcomes are more likely than others, that choice and chance are real. These are not illusions; they are direct perceptions of the leaning.
+
+\subsection{The Leaning is Physically Real}
+
+The leaning is not a metaphor. It has measurable physical consequences, all derived rigorously in Parts I and II:
+\begin{itemize}
+    \item The magnitude of leaning $\Phi$ determines the strength of gravity through $G \propto 1/\Phi$
+    \item The direction of leaning $\tilde{\theta}$ couples to matter and electromagnetism through the $\Theta$ field equation
+    \item The conservation of total leaning governs black hole interiors and cosmological expansion
+    \item The local concentration of leaning (the TDC) is what distinguishes matter from vacuum
+\end{itemize}
+
+These are not philosophical claims. They are mathematical consequences of the 6D action, derived in Part I, and verified across multiple physical regimes in Part II. The leaning interpretation does not add new physics; it provides a unified language for understanding the physics that is already there.
+
+%=============================================================================
+\section{Reinterpreting the Fields}
+%=============================================================================
+
+\subsection{$\Phi$: The Magnitude of the Leaning}
+
+In the mathematical formalism, $\Phi$ is the volume modulus — a scalar field that determines the overall scale of the internal space. In the leaning interpretation, $\Phi$ is the \textbf{magnitude of space's leaning} toward the future. It describes how strongly space is inclined toward what comes next.
+
+\begin{itemize}
+    \item \textbf{$\Phi = \Phi_0$ (vacuum):} Space has its baseline leaning — the default inclination toward the future. This is the state of empty space, where the leaning is minimal but not zero. Even vacuum has a temporal quality; even empty space is oriented toward what is to come. The baseline leaning of the vacuum is what gives empty space its gravitational and inertial properties.
+    
+    \item \textbf{$\Phi > \Phi_0$ (matter):} Space leans more strongly. Matter is a concentration of leaning — a region where the inclination toward the future is locally intensified. The more matter, the stronger the leaning. This is why gravitational time dilation occurs: when leaning is concentrated in the internal geometry, external time slows down to conserve total leaning, as described by the conservation law of Part II.
+    
+    \item \textbf{$\Phi \to \Phi_{\text{max}}$ (black hole interior):} The leaning is so strong that it overwhelms spatial extension entirely. Space has become pure leaning — unmoored from its spatial substrate. This is the geometric meaning of the black hole interior: not a region of infinite density, but a region where leaning has become self-sustaining and space has ceased to exist as space.
+\end{itemize}
+
+\textbf{Mathematical correspondence:} $\Phi$ is the conformal factor of the internal metric. In the leaning interpretation, this factor measures the total intensity of the leaning at a point, integrated over both internal directions. When $\Phi$ changes, the strength of gravity changes with it, because gravity is the 4D manifestation of internal geometry — the 4D manifestation of the leaning.
+
+\subsection{$\tilde{\theta}$: The Direction of the Leaning}
+
+In the mathematical formalism, $\tilde{\theta}$ is the off-diagonal metric component — a mixing term between the two internal directions. In the leaning interpretation, $\tilde{\theta}$ is the \textbf{direction of the leaning}. It describes whether space leans toward variability or toward potentiality.
+
+The two internal directions have distinct physical meanings:
+\begin{itemize}
+    \item \textbf{$t_2$ (variability):} The direction of branching, spreading, alternative possibilities. Leaning in this direction means space is inclined to generate many distinct futures — to explore the landscape of what could be.
+    \item \textbf{$t_3$ (potentiality):} The direction of weighting, selecting, actualizing. Leaning in this direction means space is inclined to favor specific outcomes over others — to collapse the spread of possibilities into a definite actuality.
+\end{itemize}
+
+$\tilde{\theta}$ measures the projection of the leaning onto these two directions:
+\begin{itemize}
+    \item \textbf{$\tilde{\theta} > 0$:} The leaning is directed toward variability. Space is inclined to branch, to explore many possibilities. This is the geometric condition for quantum superpositions to spread.
+    
+    \item \textbf{$\tilde{\theta} < 0$:} The leaning is directed toward potentiality. Space is inclined to select, to weight, to actualize. This is the geometric condition for wavefunction collapse and measurement.
+    
+    \item \textbf{$\tilde{\theta} = 0$:} The leaning is balanced between variability and potentiality. Both directions are equally weighted.
+\end{itemize}
+
+The vacuum expectation value $\langle\tilde{\theta}\rangle \approx -1.0 \times 10^{-17}$ reveals a profound fact about the universe: space has a tiny intrinsic bias toward potentiality — a minuscule preference for actualization over branching. This bias, multiplied across the vast number of degrees of freedom in the universe, may be the geometric origin of the arrow of time and the dominance of decoherence over the spontaneous emergence of macroscopic superpositions.
+
+However, this vacuum bias is not fixed everywhere. The matter source term in the $\Theta$ field equation drives $\Theta$ positive near mass concentrations (Section 6 of Part I). Matter does not simply intensify the leaning — it also tilts it toward variability. The gravitational field is a combined gradient: as you approach a mass, the leaning becomes stronger ($\Phi > \Phi_0$) and more tilted toward the spread of possibilities ($\Theta$ shifts positive from its negative vacuum value). The "heaviness" of gravity comes from the magnitude of the leaning; the "openness" of the future near mass comes from its direction.
+
+\subsection{$\psi$: The Asymmetry of the Leaning}
+
+In the mathematical formalism, $\psi$ is the anisotropy field — a measure of the asymmetry between the two internal directions. In the leaning interpretation, $\psi$ is the \textbf{asymmetry of the leaning} — how the leaning is distributed between variability and potentiality.
+
+\begin{itemize}
+    \item \textbf{$\psi > 0$:} The leaning is skewed toward variability. More leaning is allocated to generating possibilities than to selecting among them.
+    
+    \item \textbf{$\psi < 0$:} The leaning is skewed toward potentiality. More leaning is allocated to selection than to generation.
+    
+    \item \textbf{$\psi = 0$:} The leaning is symmetric. Variability and potentiality are equally scaled. This is the vacuum configuration.
+\end{itemize}
+
+As established in Paper E, $\psi$ is an auxiliary field — it has no kinetic term and does not propagate. It is determined algebraically by the local values of $\Phi$ and $\Theta$. In vacuum, the leaning is symmetric. In extreme environments (inside black holes, where the $\Theta$ field is large), $\psi$ can be sourced away from zero, creating an asymmetric leaning.
+
+\subsection{Summary Table: Mathematical and Interpretive Meanings}
+
+\begin{table}[H]
+\centering
+\caption{Complete mapping between the mathematical structure and the leaning interpretation.}
+\label{tab:reinterpretation}
+\begin{tabular}{p{2.2cm} p{3.8cm} p{3.5cm} p{3.5cm}}
+\toprule
+\textbf{Field} & \textbf{Mathematical Role} & \textbf{Leaning Interpretation} & \textbf{Physical Meaning} \\
+\midrule
+$\Phi$ & Volume modulus & Magnitude of leaning & How strongly space is inclined toward what comes next \\
+$\tilde{\theta}$ & Off-diagonal mixing & Direction of leaning & Whether space leans toward variability ($+$) or potentiality ($-$) \\
+$\psi$ & Anisotropy field & Asymmetry of leaning & How the leaning is distributed between the two directions \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Status: Interpretive.} This mapping does not change any equations. It provides a physical interpretation of the fields that already appear in the mathematics.
+
+%=============================================================================
+\section{Reinterpreting the Conservation Law}
+%=============================================================================
+
+\subsection{Conservation of Total Leaning}
+
+The conservation law derived and verified in Part II:
+\begin{equation}
+\frac{d}{dt_1}\left(t_1 \Phi \sqrt{1-\tilde{\theta}^2}\right) = 0
+\label{eq:conservation-law}
+\end{equation}
+
+In the leaning interpretation, this becomes the \textbf{conservation of total leaning}.
+
+The total leaning of space — the product of external time and the magnitude of the internal leaning (modified by the direction factor $\sqrt{1-\tilde{\theta}^2}$) — is conserved. Leaning cannot be created or destroyed. It can only be redistributed.
+
+This is a profound statement about the nature of reality. It means that the ``amount'' of future-directedness in the universe is fixed. What changes is where that future-directedness is located — how much is expressed as the passage of external time ($t_1$) and how much is concentrated as internal leaning ($\Phi$).
+
+\subsection{The Redistribution of Leaning}
+
+When matter is present:
+\begin{enumerate}
+    \item \textbf{Leaning is concentrated into the internal geometry:} $\Phi$ grows above $\Phi_0$. Space leans more strongly at that location. The leaning that was distributed throughout external time is now focused into a smaller region of internal space.
+    \item \textbf{External time slows down:} $t_1$ flows more slowly relative to proper time. This is gravitational time dilation. The leaning ``borrowed'' from external time is deposited in the internal geometry.
+    \item \textbf{The product is conserved:} $t_1 \cdot \Phi$ remains constant. The total leaning budget is unchanged.
+\end{enumerate}
+
+When matter is absent (vacuum):
+\begin{enumerate}
+    \item \textbf{Leaning is uniformly distributed:} $\Phi = \Phi_0$ everywhere. Space has its baseline leaning.
+    \item \textbf{External time flows at its baseline rate:} $t_1$ flows uniformly. No time dilation.
+    \item \textbf{The conservation law is trivially satisfied:} $t_1 \cdot \Phi_0 = \text{constant}$ for uniform $\Phi_0$.
+\end{enumerate}
+
+\subsection{Matter as Concentrated Leaning}
+
+In the leaning interpretation, matter is not a substance separate from geometry. Matter is \textbf{space with concentrated leaning} — a region where the inclination toward the future is so strong that it dominates over spatial extension.
+
+This is a radical reconceptualization of what matter \emph{is}. A proton is not a tiny billiard ball located in space. A proton is a region of space whose leaning is intensely concentrated — a knot of future-directedness. The Temporal Dominance Condition:
+\begin{equation}
+\mathcal{R} \equiv \frac{\sqrt{\gamma}}{\Phi\sqrt{1-\tilde{\theta}^2}} \ll 1
+\label{eq:TDC}
+\end{equation}
+is precisely the statement that at a proton, leaning dominates over spatial extension. The ``size'' of the proton in space is tiny compared to the intensity of its leaning.
+
+This explains why quantum mechanics describes matter in terms of wavefunctions (configurations on the internal space) rather than classical trajectories (configurations in external space alone). The wavefunction is the description of the leaning — the structure of potential — which is the primary reality. The spatial manifestation is secondary.
+
+\subsection{Gravitational Time Dilation as Leaning Redistribution}
+
+Gravitational time dilation, expressed in the conservation law as $\frac{dt_1}{d\tau} \propto \Phi_0/\Phi$, now has a simple physical interpretation:
+
+\textbf{Clocks run slower near massive objects because the leaning that would otherwise drive the flow of external time has been concentrated into the internal geometry.} The leaning is ``busy'' being matter; less of it is available to drive the passage of $t_1$.
+
+This is not a metaphor. It is a direct translation of the mathematics into physical terms. The conservation law $t_1\Phi = \text{constant}$ says that if $\Phi$ increases locally, $t_1$ must decrease (for a fixed proper time) to compensate. The mathematics is unchanged; the interpretation makes its physical meaning transparent.
+
+%=============================================================================
+\section{The Origin of $t_1$}
+%=============================================================================
+
+\subsection{$t_1$ as the Process of Actualization}
+
+The most radical claim of the leaning interpretation is that $t_1$ itself is not fundamental. It is not a dimension that exists independently, like a stage upon which events unfold. Rather, $t_1$ is the \textbf{process} by which the potential becomes actual.
+
+\begin{center}
+\fbox{
+\begin{minipage}{0.9\linewidth}
+\textbf{$t_1$ is the flow of information from the internal space into actualized 3D space.}
+\end{minipage}
+}
+\end{center}
+
+The internal space on $(t_2, t_3)$ encodes the \textbf{potential} — what could happen (the spread of possibilities in $t_2$) and how likely each possibility is (the weights in $t_3$). The external space on $(x^1, x^2, x^3)$ encodes the \textbf{actual} — what has already been realized, the definite configuration of matter and fields in space.
+
+$t_1$ is the conversion of the former into the latter. At each moment, some portion of the potential is actualized — one possibility among many is selected (according to the weights encoded in $t_3$) and becomes part of the actual spatial configuration. The new actual configuration then determines a new leaning, a new potential, and the process continues.
+
+This is why $t_1$ is geometrically distinct from $(t_2, t_3)$. The internal coordinates are spatial — they describe a static structure. $t_1$ is not a coordinate on the same footing; it is the parameter that tracks the conversion of that structure into actuality.
+
+\subsection{The Rate of Actualization}
+
+The rate at which potential is converted into actual is governed by the magnitude of the leaning:
+\begin{equation}
+\frac{d(\text{actualized})}{dt_1} \propto \Phi\sqrt{1-\tilde{\theta}^2}
+\label{eq:actualization-rate}
+\end{equation}
+
+When $\Phi$ is large (strong leaning), the rate of actualization is high — change happens rapidly, many possibilities are converted into actuality per unit of external time. When $\Phi$ is small (weak leaning), the rate is low — change happens slowly.
+
+This connects to gravitational time dilation in a new way: near a massive object, $\Phi$ is large, so the \emph{rate} of actualization is high. More potential is being converted into actual per unit of external time. But from the perspective of a clock at that location (which measures proper time, the actualization process itself), external time appears to run slowly because so much leaning is already committed to the matter configuration.
+
+\subsection{Why $t_1$ Emerges}
+
+$t_1$ is not a pre-existing dimension. It \textbf{emerges} from the coexistence of the potential and the actual.
+
+If there were only the actual — only the spatial configuration, with no leaning, no internal space — there would be no $t_1$. The universe would be a static 3D snapshot, frozen and unchanging. This is the universe of classical general relativity without quantum mechanics: a block universe where time is just another coordinate.
+
+If there were only the potential — only the leaning, with no spatial actualization — there would be no $t_1$ either. There would be pure possibility, but nothing ever actually happens. This is the universe of pure quantum potential, a superposition of all possibilities with no collapse, no measurement, no actuality.
+
+$t_1$ exists because both exist \emph{together}. The difference between them — the gap between what could be and what is — drives the flow. $t_1$ is the process of closing that gap, moment by moment. This is the geometric basis for the experience of time: we perceive change in external space (things move, fields evolve) and we call this the passage of time. But the change we observe is the manifestation of a deeper process — the continual conversion of internal spatial structure into external spatial configuration.
+
+\subsection{Why $t_1$ is Irreversible}
+
+The conversion of potential into actual is fundamentally asymmetric:
+\begin{equation}
+\text{Potential} \to \text{Actual} \quad \text{(irreversible)}
+\label{eq:irreversible}
+\end{equation}
+
+Once actualized, the potential is gone. It has become the new actual. A new potential emerges from the new actual configuration, but the old potential — the specific possibilities that were available at the previous moment — can never be recovered.
+
+This is why $t_1$ has an arrow. The arrow of time is the arrow of actualization. There is no symmetry that reverses it because the underlying process is not symmetric. The leaning always resolves into the actual; the actual never spontaneously dissolves back into pure leaning.
+
+\subsection{Why $t_1$ is Experienced as Flow}
+
+We experience $t_1$ as the passage of time — the continuous flow from past to future. In the leaning interpretation, this experience has a direct physical basis: it is the constant conversion of potential into actual, occurring at every point in space, at every moment.
+
+The ``now'' is not a moving spotlight illuminating a static block universe. It is the active surface of actualization — the interface where potential becomes actual. The feeling of time passing is the feeling of reality continuously becoming itself. We do not experience the leaning directly (just as the plant does not ``feel'' its lean as a separate thing), but we experience its consequence: the irreversible flow of actualization.
+
+%=============================================================================
+\section{The Arrow of Time}
+%=============================================================================
+
+\subsection{The Arrow as Actualization}
+
+The arrow of time — the observed fact that time flows in one direction and not the other — has been a persistent puzzle in physics. The fundamental laws of physics (with the exception of weak interaction CP violation) are time-symmetric. Yet the universe as a whole exhibits a clear arrow: entropy increases, we remember the past and not the future, and causation flows from earlier to later.
+
+In the leaning interpretation, the arrow of time is not an emergent statistical phenomenon (as in Boltzmann's statistical mechanics) or a boundary condition (as in the Past Hypothesis). It is built into the fundamental structure of reality: the conversion of potential into actual is inherently directional.
+
+\subsection{Why There Is No Reverse Arrow}
+
+Could the process run in reverse? Could the actual dissolve back into potential?
+
+The mathematics suggests not. The leaning is a geometric quantity — the internal metric $\phi_{ab}$. Its dynamics are governed by the 6D Einstein equations, which are deterministic. But the conversion of potential into actual is not a dynamical evolution of the leaning alone; it is the \emph{relationship} between the leaning (internal geometry) and the actual (4D metric). This relationship is mediated by the $\Theta$ field, whose equation of motion contains a mass term $m_H^2\Theta$ that breaks any would-be time-reversal symmetry at the effective level.
+
+More fundamentally, the leaning interpretation posits that actualization is a primitive process — not reducible to more fundamental dynamics. It is simply the way reality works: potential becomes actual. The arrow is not derived from something else; it is a fundamental feature of the ontology.
+
+\subsection{Connection to the Second Law}
+
+The Second Law of Thermodynamics — that entropy of an isolated system never decreases — finds a natural interpretation in this framework. Each act of actualization reduces the ``spread'' of the potential. Before actualization, there were many possibilities (high potential entropy). After actualization, one possibility has been realized (lower potential entropy), but the actual configuration now has a definite state.
+
+The total entropy (potential + actual) may be conserved or may increase, depending on the detailed dynamics. But the direction — from spread potential to definite actual — is fixed by the arrow of actualization. The Second Law is a macroscopic manifestation of this microscopic directionality. The universe moves from a state of high potential (many possibilities, low entropy) to a state of low potential (few possibilities, high entropy) as actualization proceeds.
+
+%=============================================================================
+\section{A Complete Ontology of the Three Dimensions of Time}
+%=============================================================================
+
+\subsection{The Three Questions}
+
+Every physical situation can be characterized by three fundamental questions:
+\begin{enumerate}
+    \item \textbf{What is happening now?} — The actual state of affairs. The positions, momenta, and fields that constitute the present configuration of the world.
+    \item \textbf{What could happen?} — The range of possibilities consistent with the actual. Given the present configuration, what are the alternative futures?
+    \item \textbf{What is likely to happen?} — The weighting of those possibilities. Among the alternatives, which are more probable and which are less?
+\end{enumerate}
+
+In the 6DUFT framework, each of these questions corresponds to one of the three dimensions. But only one of them — $t_1$ — is temporal in the geometric sense of having Lorentzian signature. The other two are spatial dimensions that encode temporal information. They are the leaning.
+
+\subsection{The Trinity of Time}
+
+\begin{table}[H]
+\centering
+\caption{The three dimensions as a complete ontology. $t_2$ and $t_3$ are geometrically spatial (Euclidean signature) but encode temporal qualities.}
+\label{tab:trinity}
+\begin{tabular}{p{2.2cm} p{2.8cm} p{3.5cm} p{4.5cm}}
+\toprule
+\textbf{Dimension} & \textbf{Role} & \textbf{Question} & \textbf{Geometric Encoding} \\
+\midrule
+$t_1$ & Actuality & ``What is happening now?'' & $g_{00}$ (time-time component of 4D metric), $a(t)$ (scale factor) \\
+$t_2$ & Possibility & ``What could happen?'' & $\Phi$ (magnitude of leaning), $\psi$ (asymmetry toward variability) \\
+$t_3$ & Probability & ``What is likely?'' & $\Phi$ (magnitude of leaning), $\tilde{\theta}$ (direction toward potentiality) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{$t_1$: The Dimension of Actuality}
+
+$t_1$ answers the question ``What is happening?'' It is the dimension of change, evolution, and duration — the time we experience directly as the passage of moments.
+
+Geometrically, $t_1$ is encoded in the 4D metric $g_{\mu\nu}$. The time-time component $g_{00}$ determines the relationship between coordinate time and proper time: $d\tau^2 = -g_{00}dt_1^2$. The scale factor $a(t_1)$ in the FLRW metric describes the expansion of actualized space.
+
+$t_1$ flows forward irreversibly because it is the process of actualization. Once actualized, the potential is spent; a new potential emerges, and the process continues. There is no going back.
+
+\subsection{$t_2$: The Dimension of Possibility}
+
+$t_2$ answers the question ``What could happen?'' It is the dimension of branching, spread, and alternative futures — the landscape of what is possible.
+
+Geometrically, $t_2$ is a spatial dimension on $\mathcal{T}_2$, encoded in the internal metric through $\Phi e^{\psi}$. The magnitude $\Phi$ sets the overall scale of the variability direction (stronger leaning means more possibilities). The asymmetry $\psi$ skews the leaning toward variability ($\psi > 0$) or away from it ($\psi < 0$).
+
+$t_2$ does not flow. It \textbf{spreads}. It is not a direction of motion but a space of alternatives. At each moment, the present configuration opens up a certain range of possible futures. The ``size'' of that range — the number and diversity of distinct possibilities — is the magnitude of $t_2$.
+
+\subsection{$t_3$: The Dimension of Probability}
+
+$t_3$ answers the question ``What is likely?'' It is the dimension of weighting, selection, and actualization probability — the measure on the landscape of possibilities.
+
+Geometrically, $t_3$ is a spatial dimension on $\mathcal{T}_2$, encoded in the internal metric through $\Phi e^{-\psi}$. The magnitude $\Phi$ sets the overall scale, and $\tilde{\theta}$ determines the mixing between variability and potentiality — the coupling between what is possible and what is likely.
+
+$t_3$ does not flow. It \textbf{weighs}. It is a probability measure on the space of possibilities. The Born rule of quantum mechanics — that the probability of an outcome is the squared amplitude of the wavefunction — is, in the leaning interpretation, the statement that the geometric volume in the $t_3$ direction determines likelihood.
+
+\subsection{The Inseparability of the Trinity}
+
+The three dimensions are not independent. They are coupled through the internal metric $\phi_{ab}$, and they form an inseparable trinity:
+
+\begin{itemize}
+    \item \textbf{Without $t_1$, there is no actuality.} Nothing ever happens. The universe is a static landscape of possibilities, forever unrealized. This is the block universe of classical GR, or the many-worlds interpretation without collapse.
+    
+    \item \textbf{Without $t_2$, there is no possibility.} Only a single, predetermined future exists. There is no branching, no alternatives, no freedom. This is the clockwork universe of classical determinism.
+    
+    \item \textbf{Without $t_3$, there is no probability.} All possibilities are equally weighted. Nothing is more likely than anything else. Causation dissolves into chaos. This is a universe without laws.
+\end{itemize}
+
+Each dimension requires the others to have physical meaning. Actuality without possibility is determinism. Possibility without actuality is unrealized potential. Possibility without probability is structureless noise. Only together do they constitute a world where things happen, alternatives are real, and outcomes follow patterns.
+
+\subsection{The Hierarchy}
+
+The three dimensions form a natural hierarchy:
+\begin{equation}
+\boxed{t_3 \to t_2 \to t_1}
+\label{eq:hierarchy}
+\end{equation}
+
+Probability (the weights) determines which possibilities are favored. Possibility (the spread) determines what can be actualized. Actuality (the conversion) determines what actually happens.
+
+The hierarchy is: \textbf{probability $\to$ possibility $\to$ actuality}. This is the causal structure of becoming. It is not a temporal sequence — all three dimensions coexist at every moment — but a logical hierarchy. The weights exist first (in the logical sense), then the spread of possibilities, then the actualization. This is why we can predict probabilities but not certainties: the weights are real, but the actualization is not fully determined by them.
+
+%=============================================================================
+\section{The Wavefunction as Configuration on Internal Space}
+%=============================================================================
+
+\subsection{The Wavefunction is the Leaning}
+
+In the 6DUFT framework, the quantum wavefunction is not an abstract mathematical object living in a Hilbert space disconnected from spacetime. It is the \textbf{configuration density} on the internal space $(t_2, t_3)$:
+\begin{equation}
+\rho(t_2, t_3) = |\Psi(t_2, t_3)|^2
+\label{eq:wavefunction-density}
+\end{equation}
+
+\textbf{Status: Interpretive.} This identification is consistent with the mathematical framework. It is a proposal for how quantum mechanics embeds into the 6DUFT geometry.
+
+The wavefunction describes the shape of space's leaning at a given point. Its amplitude $|\Psi|^2$ is the weight in the potentiality direction $t_3$ — the probability density for different outcomes. Its phase is the configuration in the variability direction $t_2$ — the spread and interference of alternative possibilities.
+
+This is why the wavefunction evolves deterministically (the Schrödinger equation describes the smooth evolution of the leaning) yet produces probabilistic outcomes (the actualization process selects according to the weights). The two aspects of quantum mechanics that have seemed paradoxical — unitary evolution and probabilistic measurement — correspond to two different aspects of the same underlying geometry: the structure of internal space and its conversion into external actuality.
+
+\subsection{Measurement as Collapse of Leaning}
+
+Measurement is the sudden focusing of the leaning to a single outcome:
+\begin{equation}
+\rho(t_2, t_3) \to \delta(t_2 - t_2^*)\delta(t_3 - t_3^*)
+\label{eq:collapse}
+\end{equation}
+
+Before measurement, the leaning is spread across many possibilities in $(t_2, t_3)$. The act of measurement (the interaction of the quantum system with a macroscopic apparatus) collapses this spread to a single point — one specific outcome is actualized.
+
+This is not an additional postulate. In the leaning interpretation, measurement is simply the process of actualization applied to a quantum system. The $\Theta$ field, which couples to matter through $\frac{\alpha_{\text{matter}}}{M_{\text{Pl}}}\Theta T^\mu_\mu$, mediates the interaction between the internal geometry and the macroscopic world. When the coupling is strong enough (as in a measurement apparatus with many degrees of freedom), the leaning collapses.
+
+\subsection{The Born Rule}
+
+The Born rule — that the probability of outcome $i$ is $|\langle i|\Psi\rangle|^2$ — emerges as the geometric volume of the corresponding region in the internal space:
+\begin{equation}
+P(\text{outcome } i) = \int_{\text{region } i} d^2t \, \rho(t_2, t_3)
+\label{eq:born-rule}
+\end{equation}
+
+The probability of an outcome is simply the fraction of the total leaning that is directed toward that outcome. Outcomes with more leaning (larger wavefunction amplitude) are more likely to be actualized. The Born rule is not an additional axiom of quantum mechanics but a consequence of the geometry of internal space.
+
+\subsection{The Measurement Problem}
+
+The measurement problem in quantum mechanics — why measurement produces definite outcomes when the Schrödinger equation describes continuous unitary evolution — has a natural resolution in the leaning interpretation:
+
+\textbf{The Schrödinger equation describes the evolution of the leaning} (the internal geometry on $(t_2, t_3)$), which is continuous, deterministic, and unitary. \textbf{Measurement is the actualization of the leaning} into a definite spatial configuration, which is discontinuous because it is a different kind of process — not an evolution of the leaning, but a conversion of leaning into actuality.
+
+The two processes are complementary aspects of the same underlying reality: the leaning evolves deterministically, and then (under appropriate conditions) it actualizes probabilistically. There is no contradiction because they occur at different levels of the ontology — one in the internal space, the other in the relationship between internal and external space.
+
+\subsection{The Role of the Observer}
+
+In the leaning interpretation, the observer is not a mysterious external agent that causes collapse. The observer is a physical system — a configuration of matter with its own leaning. The act of observation is a physical interaction between the observer's leaning and the system's leaning, mediated by the $\Theta$ field.
+
+The reason macroscopic observers cause collapse while microscopic interactions do not is a matter of scale: the $\Theta$ coupling is extremely weak ($\alpha_{\text{matter}} \sim 10^{-15}$), but macroscopic objects contain enormous numbers of particles. The collective coupling of a measurement apparatus is sufficient to trigger actualization. A single electron is not.
+
+This is not a rigorous derivation of the measurement postulate from the 6DUFT equations. It is a sketch of how such a derivation might work within the leaning framework. The detailed dynamics of wavefunction collapse in 6DUFT remain an open problem.
+
+%=============================================================================
+\section{The ``Now'' as Intersection}
+%=============================================================================
+
+\subsection{The Geometry of the Present}
+
+In standard physics, the ``now'' is a time slice — a 3D hypersurface of constant $t_1$. It contains all of space at a given moment.
+
+In the leaning interpretation, the ``now'' is richer. It is the \textbf{intersection} of external time $t_1$ with the internal space $(t_2, t_3)$:
+\begin{equation}
+\text{Now} = t_1 \cap (t_2, t_3)
+\label{eq:now}
+\end{equation}
+
+At each moment of $t_1$, the full 6D geometry projects onto a 4D slice. But that slice contains not just the 3D spatial configuration — it contains the leaning at every point in space. The ``now'' is not just ``what is where'' but ``what is where, leaning in what direction, with what intensity.''
+
+\subsection{The ``Now'' as a Surface of Actualization}
+
+The ``now'' is the active surface where potential becomes actual. It is not a static slice through a block universe. It is the moving front of actualization — the interface between what has been determined (the past actual) and what is yet to be determined (the future potential).
+
+This is why the ``now'' feels special. It is special. It is the only place where actualization occurs. The past is fixed because it has already been actualized. The future is open because it is still potential. The ``now'' is the moment of becoming.
+
+\subsection{The Conservation Law at Each ``Now''}
+
+The conservation law applies at every ``now'':
+\begin{equation}
+\frac{d}{dt_1}\left(t_1 \Phi \sqrt{1-\tilde{\theta}^2}\right) = 0
+\label{eq:conservation-now}
+\end{equation}
+
+At each moment, the total leaning is conserved. The redistribution of leaning — how much is expressed as external time and how much is concentrated as matter — is renegotiated at every instant. The ``now'' is where this negotiation takes place. It is the continuously updated balance between the actual and the potential.
+
+%=============================================================================
+\section{Reinterpreting Matter and Black Holes}
+%=============================================================================
+
+\subsection{Matter as Concentrated Leaning}
+
+In the leaning interpretation, matter is not a substance. It is \textbf{space whose leaning is locally intense.}
+
+A proton is a knot of leaning — a region where $\Phi$ is significantly larger than $\Phi_0$, where space's inclination toward the future is concentrated. The TDC $\mathcal{R} \ll 1$ quantifies this: the spatial extension is tiny compared to the intensity of the leaning.
+
+This explains the wave-particle duality: a quantum object is \textbf{spread out in leaning} (across the internal space $t_2, t_3$) but \textbf{localized in external space} ($x^i$) upon measurement. The ``particle'' aspect is the actualization; the ``wave'' aspect is the leaning. Both are real; they are different aspects of the same geometric structure.
+
+\subsection{The Black Hole as Leaning Unmoored}
+
+A black hole is the extreme case. When matter collapses beyond the critical density, the leaning becomes so intense that it \textbf{detaches from its spatial substrate.}
+
+Inside the event horizon:
+\begin{itemize}
+    \item $\Phi \to \Phi_{\text{max}}$: the leaning is maximal
+    \item $\mathcal{R} \to 0$: spatial extension becomes negligible compared to leaning
+    \item Space \textbf{ceases to exist} as space. Only leaning remains.
+\end{itemize}
+
+The black hole is not a region of infinite density. It is a region where the leaning has become self-sustaining and no longer requires space to express itself. The leaning has ``lost'' its space — it exists as pure potential, unmoored from the actuality that normally anchors it.
+
+\subsection{The Horizon as the Limit of Leaning}
+
+The event horizon is the critical surface beyond which leaning can no longer be expressed as space. At the horizon:
+\begin{equation}
+\mathcal{R} = \mathcal{R}_c, \qquad \Phi = \Phi_c
+\label{eq:horizon-leaning}
+\end{equation}
+
+Outside the horizon, leaning is a quality of space: $\Phi$ describes how space leans. Inside the horizon, leaning is all that exists: $\Phi$ describes the leaning itself, unmoored from any spatial substrate.
+
+This is why the horizon is a surface of no return. It is not a barrier in space. It is the boundary between two different phases of reality: one where leaning is a property of space, and one where leaning exists independently. To cross the horizon is to transition from a world where potential is anchored in actuality to a world where potential exists on its own. You cannot go back because the external space you came from no longer has the structure to support your return.
+
+\subsection{Black Hole Evaporation as the Return of Leaning}
+
+When a black hole evaporates (Paper B), the leaning relaxes back into space. $\Phi$ returns from $\Phi_{\text{max}}$ to $\Phi_0$. The $\Theta$ field decays to zero. The leaning that was self-sustaining dissolves back into the vacuum.
+
+The information that was encoded in the leaning is returned to the radiation field through the correlations carried by $\Theta$. Nothing is lost. The leaning simply returns to its baseline state. The process is unitary — the total leaning is conserved throughout.
+
+%=============================================================================
+\section{Summary and Status}
+%=============================================================================
+
+\subsection{What the Leaning Interpretation Is}
+
+The leaning interpretation is a \textbf{conceptual framework} for understanding the 6DUFT mathematics. It provides:
+\begin{itemize}
+    \item A clear physical picture of what the internal fields represent (magnitude, direction, and asymmetry of leaning)
+    \item A resolution of the ``where are the extra dimensions?'' question (they are not places but qualities of space)
+    \item An explanation of why $t_2$ and $t_3$ are not experienced as time flow (they are static configurations, not flows)
+    \item A unified understanding of matter, time dilation, and black holes (all are manifestations of leaning and its redistribution)
+    \item A geometric basis for the arrow of time (the arrow of actualization)
+    \item An embedding of quantum mechanics into spacetime geometry (the wavefunction is the leaning)
+    \item A resolution of why the internal dimensions appear hidden (light is constituted by the leaning it would need to detect)
+\end{itemize}
+
+\subsection{What the Leaning Interpretation Is Not}
+
+The leaning interpretation is \textbf{not}:
+\begin{itemize}
+    \item A new physical theory with new equations or new predictions
+    \item A modification of the 6DUFT mathematics derived in Parts I and II
+    \item A complete solution to all conceptual problems in physics (the measurement problem, the origin of the Born rule, and the nature of consciousness remain open)
+\end{itemize}
+
+\subsection{Status of Each Claim}
+
+\begin{table}[H]
+\centering
+\caption{Epistemological status of claims in the leaning interpretation.}
+\label{tab:interpretation-status}
+\begin{tabular}{p{6cm} p{3cm} p{4cm}}
+\toprule
+\textbf{Claim} & \textbf{Status} & \textbf{Basis} \\
+\midrule
+Internal fields describe qualities of space, not separate places & Interpretive & Consistent with mathematics; supported by geometric analysis of Part I, Section 1.2 \\
+$\Phi$ is magnitude of leaning & Interpretive & Mapping from mathematical structure \\
+$\tilde{\theta}$ is direction of leaning & Interpretive & Mapping from mathematical structure \\
+$\psi$ is asymmetry of leaning & Interpretive & Mapping from mathematical structure \\
+Internal dimensions are geometrically spatial & Supported & Gravity well argument, Part I, Section 1.2 \\
+Conservation law is conservation of total leaning & Interpretive & Translation of Part II results \\
+Matter is concentrated leaning & Interpretive & Consistent with TDC and time dilation \\
+$t_1$ emerges from potential-actual difference & Interpretive & Consistent with geometry; goes beyond current derivations \\
+Arrow of time is arrow of actualization & Interpretive & Plausible but not proven from 6D action \\
+Wavefunction is configuration on $(t_2, t_3)$ & Interpretive & Consistent with framework; not rigorously derived \\
+Measurement is collapse of leaning & Interpretive & Mechanism not yet derived from 6DUFT equations \\
+Born rule is geometric volume in $t_3$ & Interpretive & Requires derivation of measurement dynamics \\
+Black hole is leaning unmoored from space & Interpretive & Consistent with phase transition analysis (Paper B) \\
+Internal dimensions hidden because light is constituted by them & Interpretive & Follows from $\alpha$ dependence on $\Phi$; Part I, Section 1.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The leaning interpretation provides a coherent and fruitful conceptual framework for the 6DUFT. Its value lies in its ability to unify disparate phenomena under a single intuitive picture, to resolve long-standing conceptual confusions, and to suggest new directions for theoretical and experimental investigation. The mathematics of Parts I and II stands on its own; the interpretation enriches it without altering it.
+
+What we call time — the flow from past to future — is not a fundamental dimension of reality. It is the experience of a deeper process: the continual conversion of potential into actual, of internal space into external space. The geometry of this conversion is described by the 6DUFT equations. The leaning of space is what makes it possible. We live in a universe that is constantly becoming itself, and the becoming is governed by the geometry of internal space.
+
+\newpage
+\begin{thebibliography}{99}
+
+\bibitem{Hristov2026a1}
+M.~Hristov,
+\textit{The Geometry of Internal Space in 6DUFT, Part I: Mathematical Foundation},
+2026.
+
+\bibitem{Hristov2026a2}
+M.~Hristov,
+\textit{The Geometry of Internal Space in 6DUFT, Part II: The Conservation Law and Its Consequences},
+2026.
+
+\bibitem{Hristov2025a}
+M.~Hristov,
+\textit{Complete Computational 6D Unified Field Theory},
+2025.
+
+\bibitem{Hristov2025b}
+M.~Hristov,
+\textit{6D Unified Field Theory: Canonical Quantization, Mass Spectrum, and Gravitational Sector},
+2025.
+
+\end{thebibliography}
+
+%=============================================================================
+\newpage
+\section{Open Source and Licensing}
+
+\subsection{License}
+This document is released under the \textbf{Creative Commons Attribution 4.0 International (CC BY 4.0)} license.
+
+\subsection{6DUFT Framework License}
+The underlying theoretical framework referenced as \textbf{6D Unified Field Theory (6DUFT)} is released separately under the \textbf{Apache License, Version 2.0}.
+
+\subsection{Patent Status}
+This work is released into the public domain. No patent protection is sought.
+
+\subsection{Repository Access}
+\begin{itemize}
+    \item \textbf{Main Repository (GitHub):} \href{https://github.com/MartinVHristov}{github.com/MartinVHristov}
+    \item \textbf{OSF Mirror:} \href{https://osf.io/user/9ps8x}{osf.io/user/9ps8x}
+    \item \textbf{Academia.edu:} \href{https://independent.academia.edu/MartinHristov37}{independent.academia.edu/MartinHristov37}
+    \item \textbf{X (Twitter):} \href{https://x.com/MHristov37}{x.com/MHristov37}
+\end{itemize}
+
+\end{document}

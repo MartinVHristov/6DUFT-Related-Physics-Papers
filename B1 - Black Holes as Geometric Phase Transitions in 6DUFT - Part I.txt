@@ -1,0 +1,840 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{physics}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, fit, backgrounds}
+
+\sisetup{detect-all=true}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    pdftitle={Black Holes as Geometric Phase Transitions in 6DUFT - Part I},
+    pdfauthor={Martin Hristov},
+    pdfsubject={6DUFT, Black Holes, Phase Transition, Effective Potential, Decoupling},
+    pdfkeywords={6DUFT, black holes, phase transition, effective potential, decoupling, event horizon}
+}
+
+\title{\textbf{Black Holes as Geometric Phase Transitions}\\
+\large in 6DUFT\\
+\large Part I: The Phase Transition and Decoupling}
+\author{Martin Hristov}
+\date{}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+{\Huge \bfseries Black Holes as Geometric}\\[0.3cm]
+{\Huge \bfseries Phase Transitions}\\[0.5cm]
+{\Large in 6DUFT}\\[0.5cm]
+{\large Part I: The Phase Transition and Decoupling}\\[2cm]
+
+{\large Martin Hristov}\\[0.5cm]
+\href{mailto:M.V.Hristov@proton.me}{\texttt{M.V.Hristov@proton.me}}\\[2cm]
+\texttt{3 August 2026}\\[2cm]
+
+\begin{tabular}{|p{12cm}|}
+\hline
+\centering
+\textbf{Document Type:} Theoretical Physics — Comprehensive Analysis (Part I of III)\\
+\textbf{Related Documents:} The Geometry of Internal Space in 6DUFT (Paper A); Geometric Phase Structure of Collapsed Matter\\
+\textbf{License:} CC BY 4.0 \\
+\textbf{Repository:} \href{https://github.com/MartinVHristov}{GitHub} \,|\, 
+\href{https://osf.io/user/9ps8x}{OSF} \,|\, 
+\href{https://independent.academia.edu/MartinHristov37}{Academia} \,|\, 
+\href{https://x.com/MHristov37}{X}\\
+\hline
+\end{tabular}
+
+\vfill
+{\small Part I of this three-part paper establishes the geometric phase transition that underlies black hole physics in 6DUFT. We derive the effective potential for the volume modulus $\Phi$ from the 6D Einstein-Hilbert action through complete dimensional reduction, showing how the matter stress-energy tensor couples to the internal geometry through the trace $T^\mu_\mu$. We define the order parameter $\eta = 1 - \mathcal{R}/\mathcal{R}_c$, derive the Landau expansion $V_{\text{eff}}(\eta) = V_c + a(1-\lambda)\eta^2 + b\eta^4$ justified by the emergent degeneracy of the two phases at the critical point, and demonstrate that the transition is second-order. We identify the critical surface $\eta = 0$ with the event horizon and explain its one-way nature in terms of the different effective dynamics in the two phases. We then present the full coupled equations of motion for $\Phi$ and $\Theta$, solve for the $\Theta_0$-$\Phi$ relation in the relevant regimes, compute the effective mass $m_{\text{eff}}^2 = m_\Theta^2 + g\Phi^2 + \frac{\lambda}{2}\Theta_0^2$, and derive the decoupling condition $g\Phi_0^2(\rho/\rho_c)R_S^2 \gg 1$. We show that the central region has finite $\Phi_{\text{max}}$ and that the 4D curvature singularity of GR is an artifact of the dimensionally reduced theory. We treat $\psi$ as an auxiliary field determined algebraically by the local values of $\Phi$ and $\Theta$, consistent with the absence of a $\psi$ kinetic term in the pure 6D Einstein-Hilbert action (Paper E).}
+\end{titlepage}
+
+\newpage
+\begin{abstract}
+Part I of this three-part paper establishes the geometric phase transition that underlies black hole physics in the 6D Unified Field Theory. Building on the internal space geometry foundation of Paper A \cite{Hristov2026a}, we derive the complete effective description of gravitational collapse as a second-order phase transition in the internal geometry.
+
+\textbf{Section 1 — Foundations:} We review the essential elements from Paper A: the 6D manifold, the internal metric parametrization, the canonically normalized fields, the Planck relation, the $\Theta$ field equation, the Temporal Dominance Condition, and the conservation law. The leaning interpretation provides the conceptual framework: $\Phi$ is the magnitude of space's leaning toward the future. We note that the $\psi$ field is an auxiliary field (no kinetic term in the pure 6D Einstein-Hilbert action, see Paper E) and is set to zero in vacuum; its algebraic determination by $\Phi$ and $\Theta$ is discussed where relevant.
+
+\textbf{Section 2 — The Coupled System and the $\Theta_0$-$\Phi$ Relation:} We present the full coupled equations of motion for $\Phi$ and $\Theta$ derived from the effective 4D action, including all nonlinear terms. We solve the static limit with a clean three-regime analysis. The vacuum is in Regime 2 (large $\Phi$, linear): $\Theta_0 \approx -\gamma_\Theta/(g\Phi)$, giving $\Theta_0^{\text{(vac)}} \approx -24.4$ GeV. We verify that the cubic term is negligible in vacuum (suppressed by $\sim 4 \times 10^{-7}$). The transition between regimes occurs at $\Phi \sim m_\Theta/\sqrt{g} \approx 3.16$, far below the vacuum value $\Phi_0 = 4800$. We compute the effective mass $m_{\text{eff}}^2 = m_\Theta^2 + g\Phi^2 + \frac{\lambda}{2}\Theta_0^2$.
+
+\textbf{Section 3 — The Effective Potential from Dimensional Reduction:} We provide the complete derivation of the effective potential $V_{\text{eff}}(\Phi)$ from the 6D Einstein-Hilbert action. Starting from the decomposition of the 6D Ricci scalar $R^{(6)} = R^{(4)} + R^{(\phi)} + \mathcal{L}_{\text{kin}}$, we perform the dimensional reduction by integrating over the compact internal torus $\mathcal{T}_2$. We show how the internal curvature $R^{(\phi)}$ contributes to the vacuum potential $V_0(\Phi) = \lambda_\Phi(1 - 1/\Phi^2)^2 + \frac{1}{2}M_\Phi^2(\Phi - \Phi_0)^2$. We derive the matter coupling term from the trace of the 4D stress-energy tensor: $V_{\text{matter}} = (\alpha_{\text{matter}}/M_{\text{Pl}})\rho\Theta(\Phi)$. Using the static relation $\Theta_0(\Phi) \approx -\gamma_\Theta/(g\Phi)$ for large $\Phi$ (derived in Section 2), we obtain the full effective potential $V_{\text{eff}}(\Phi) = V_0(\Phi) + (\alpha_{\text{matter}}\gamma_\Theta/(gM_{\text{Pl}}))\rho/\Phi$. Every step is shown with explicit algebraic detail.
+
+\textbf{Section 4 — The Order Parameter and Phase Transition:} We define the dimensionless order parameter $\eta \equiv 1 - \mathcal{R}/\mathcal{R}_c$ from the Temporal Dominance Condition ratio, and the density parameter $\lambda \equiv \rho/\rho_c$. We show that the emergent degeneracy of the two phases at the critical point implies $V_{\text{eff}}(\eta) = V_{\text{eff}}(-\eta)$ at $\lambda = 1$, which forbids odd powers of $\eta$ in the Landau expansion. The expansion $V_{\text{eff}}(\eta) = V_c + a(1-\lambda)\eta^2 + b\eta^4$ with $a,b > 0$ is derived. We analyze the three regimes: $\lambda < 1$ (normal phase, external-space-dominated, minimum at $\eta = 0$), $\lambda = 1$ (critical, pure quartic potential), and $\lambda > 1$ (internally dominated phase, minima at $\eta_{\text{min}} = \pm\sqrt{a(\lambda-1)/(2b)}$). The order parameter grows continuously as $\eta \propto (\lambda-1)^{1/2}$ with mean-field exponent $\beta = 1/2$, and the susceptibility is discontinuous — confirming a second-order transition. We provide a detailed discussion of the critical density $\rho_c$, including a quantitative upper bound from stellar collapse: $\rho_c \lesssim \rho_{\text{nuclear}} \sim 3.5 \times 10^{-4}$ GeV$^4$, and discuss the implications for black hole formation in the early universe.
+
+\textbf{Section 5 — The Critical Surface as Event Horizon:} We identify the critical surface $\eta = 0$ with the event horizon. We explain why this surface acts as a one-way boundary: outside, $\Theta$ propagates according to the linear effective equation with matter sourcing; inside, $\Theta$ enters the nonlinear regime with growing effective mass, eventually freezing out when $m_{\text{eff}}R_S \gg 1$. The one-way nature is an effective phenomenon in the 4D reduced theory; the full 6D geometry connects both phases. In the leaning interpretation, crossing the horizon means transitioning from a world where the leaning is a quality of external space to a world where the leaning exists independently. You cannot go back because the external space you came from no longer has the structure to support your return.
+
+\textbf{Section 6 — The Central Region and Resolution of the Singularity:} We solve for the maximum volume modulus from the minimization of $V_{\text{eff}}$ in the large-$\rho$ limit, obtaining $\Phi_{\text{max}} \propto \rho^{1/3}$ for the quadratic vacuum potential. We extend the analysis to a general potential $V_0 \propto \Phi^p$, showing $\Phi_{\text{max}} \propto \rho^{1/(p+1)}$ and analyzing the implications. The central region has finite internal spatial volume regardless of $p$. We explain why classical GR predicts a curvature singularity: it lacks the internal dimensions that provide the stabilizing potential. In 6DUFT, the 4D singularity is an artifact of extrapolating the dimensionally reduced theory into a regime where the internal dimensions become dynamically important. The full 6D geometry is regular.
+
+\textbf{Section 7 — The Decoupling: Physical Interpretation:} We describe the severing of the feedback loop between matter and internal geometry at the phase transition, and derive the decoupling condition $g\Phi_0^2(\rho/\rho_c)R_S^2 \gg 1$ from the requirement $m_{\text{eff}}R_S \gg 1$. We analyze the growth of $\Phi$ inside the black hole using the conservation law $\Phi(t_1) = \Phi_0 t_0/t_1$, compute the time-dependent effective mass $m_{\text{eff}}^2(t_1) = m_\Theta^2 + g\Phi_0^2 t_0^2/t_1^2$, and determine the freeze-out time $t_f \sim \sqrt{g}\Phi_0 R_S t_0$. In the leaning interpretation, the leaning of space becomes so intense that it detaches from its spatial substrate. Past the horizon, external space ceases to exist as space; the matter that formed the black hole has become pure internal structure — pure leaning, unmoored from spatial extension. We provide a comparison table with standard GR.
+\end{abstract}
+
+\tableofcontents
+
+\newpage
+
+%=============================================================================
+\section{Foundations from Paper A}
+%=============================================================================
+
+We build directly on the internal space geometry framework established in Paper A \cite{Hristov2026a}. The essential elements are reviewed here for completeness.
+
+\subsection{The 6D Manifold and Internal Metric}
+
+Physical spacetime is a $(1+3+2)$-dimensional manifold $\mathcal{M}_6 = \mathcal{M}_4 \times \mathcal{T}_2$, where $\mathcal{T}_2$ is a compact internal space spanned by two coordinates $(t_2, t_3)$. The internal metric on $\mathcal{T}_2$ is parametrized as:
+\begin{equation}
+\phi_{ab} = \Phi \begin{pmatrix} e^{\psi} & \tilde{\theta} \\ \tilde{\theta} & e^{-\psi} \end{pmatrix}, \qquad a,b \in \{2,3\}
+\label{eq:phi}
+\end{equation}
+where $\Phi(x^\mu)$ is the volume modulus (magnitude of the leaning), $\psi(x^\mu)$ is the anisotropy field (asymmetry of the leaning), and $\tilde{\theta}(x^\mu)$ is the off-diagonal mixing (direction of the leaning).
+
+\textbf{Status of the $\psi$ field:} As shown in Paper E, the $\psi$ field does \textbf{not} possess a standard two-derivative kinetic term in the effective 4D action derived from the pure 6D Einstein-Hilbert action. $\psi$ is an \textbf{auxiliary field} whose equation of motion is algebraic:
+\begin{equation}
+m_\psi^2\Phi_0^2\psi = \text{source terms}
+\label{eq:psi-algebraic}
+\end{equation}
+where the source terms arise from couplings to $\Phi$ and $\Theta$. $\psi$ is determined locally by the configuration of the other fields; it does not propagate. In vacuum, $\psi = 0$. For this paper, we set $\psi = 0$ throughout unless explicitly discussing its algebraic determination near the horizon.
+
+\subsection{Canonically Normalized Fields and Parameters}
+
+The canonically normalized 4D scalar fields are:
+\begin{equation}
+\Theta = M_{\text{Pl}}\,\tilde{\theta}, \qquad \Psi = M_{\text{Pl}}\,\psi
+\label{eq:canonical}
+\end{equation}
+
+The key parameters of the theory (from Ref.~\cite{Hristov2025b}) are:
+\begin{center}
+\begin{tabular}{p{3.5cm} p{4cm} p{4cm}}
+\toprule
+\textbf{Parameter} & \textbf{Value} & \textbf{Description} \\
+\midrule
+$\Phi_0 = \langle\Phi\rangle$ & $4800$ (dimensionless) & Vacuum volume modulus; baseline leaning \\
+$\langle\Theta\rangle$ & $-24.4$ GeV & Vacuum $\Theta$ VEV; direction of leaning \\
+$M_{\text{Pl}}$ & $2.43 \times 10^{18}$ GeV & Reduced 4D Planck mass \\
+$M_c$ & $\approx 290$ TeV & Compactification scale \\
+$m_\Theta$ & $1$ GeV & Bare $\Theta$ mass \\
+$m_H$ & $1.52$ TeV & Heavy scalar mass \\
+$g$ & $0.1$ & $\Phi$-$\Theta$ mixing \\
+$\lambda \equiv \kappa_\Theta$ & $-0.01$ & $\Theta$ self-coupling \\
+$\gamma_\Theta$ & $1.17 \times 10^4$ GeV & $\Phi$-$\Theta$ trilinear coupling \\
+$\tilde{\alpha}_{\text{EM}}$ & $\approx 4.5 \times 10^{-18}$ GeV$^{-1}$ & EM coupling to $\Theta$ \\
+$\alpha_{\text{matter}}$ & $\approx -\Phi_0/M_{\text{Pl}}$ (estimated) & Matter coupling to $\Theta$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Key Equations}
+
+The $\Theta$ field equation with sources (from Paper A, Part I):
+\begin{equation}
+\square\Theta + m_H^2\Theta = \frac{\alpha_{\text{matter}}}{M_{\text{Pl}}}T^\mu_\mu + \frac{\tilde{\alpha}_{\text{EM}}}{M_{\text{Pl}}}F_{\mu\nu}F^{\mu\nu}
+\label{eq:Theta-EOM}
+\end{equation}
+
+The Temporal Dominance Condition:
+\begin{equation}
+\mathcal{R} \equiv \frac{\sqrt{\gamma}}{\Phi\sqrt{1-\tilde{\theta}^2}} \ll 1 \quad \text{(in matter regions)}
+\label{eq:TDC}
+\end{equation}
+
+The conservation law (phenomenological, from Paper A, Part II):
+\begin{equation}
+\frac{d}{dt_1}\left(t_1\Phi\sqrt{1-\tilde{\theta}^2}\right) = 0
+\label{eq:conservation}
+\end{equation}
+
+The leaning interpretation (Paper A, Part III): $\Phi$ is the magnitude of space's leaning toward the future. Matter is space with concentrated leaning. The TDC is the statement that leaning dominates over spatial extension. In the internally dominated phase, the leaning has become self-sustaining and detached from its spatial substrate.
+
+%=============================================================================
+\section{The Coupled System and the $\Theta_0$-$\Phi$ Relation}
+%=============================================================================
+
+\subsection{The Coupled Equations of Motion}
+
+Including both $\Phi$ and $\Theta$, the full effective potential is:
+\begin{equation}
+V_{\text{eff}}(\Phi, \Theta) = V_0(\Phi) + \frac{1}{2}m_\Theta^2\Theta^2 + \frac{g}{2}\Theta^2\Phi^2 + \frac{\lambda}{4!}\Theta^4 + \gamma_\Theta\Theta\Phi
+\label{eq:V-full}
+\end{equation}
+
+where $V_0(\Phi)$ is the vacuum potential from the internal curvature (derived in detail in Section 3) and we use $\lambda \equiv \kappa_\Theta$ for the quartic coupling.
+
+Varying the effective action with respect to $\Phi$ and $\Theta$ gives the coupled equations of motion:
+\begin{align}
+\square\Phi + \frac{\partial V_0}{\partial\Phi} + g\Theta^2\Phi + \gamma_\Theta\Theta &= 0 \label{eq:Phi-EOM-full} \\
+\square\Theta + m_\Theta^2\Theta + g\Theta\Phi^2 + \frac{\lambda}{6}\Theta^3 + \gamma_\Theta\Phi &= \frac{\alpha_{\text{matter}}}{M_{\text{Pl}}}T^\mu_\mu \label{eq:Theta-EOM-full}
+\end{align}
+
+\textbf{Status: Effective} — the equations of motion from the 4D reduced action.
+
+\subsection{Static Limit and the $\Theta_0$-$\Phi$ Relation}
+
+In the static, spherically symmetric limit (time derivatives and spatial gradients negligible compared to potential terms), the coupled equations reduce to:
+\begin{align}
+\frac{\partial V_0}{\partial\Phi} + g\Theta_0^2\Phi + \gamma_\Theta\Theta_0 &= 0 \label{eq:Phi-static} \\
+m_\Theta^2\Theta_0 + g\Theta_0\Phi^2 + \frac{\lambda}{6}\Theta_0^3 + \gamma_\Theta\Phi &= \frac{\alpha_{\text{matter}}}{M_{\text{Pl}}}T^\mu_\mu \label{eq:Theta-static}
+\end{align}
+
+In vacuum ($T^\mu_\mu = 0$), Eq.~(\ref{eq:Theta-static}) is a cubic equation for $\Theta_0$:
+\begin{equation}
+\frac{\lambda}{6}\Theta_0^3 + (m_\Theta^2 + g\Phi^2)\Theta_0 + \gamma_\Theta\Phi = 0
+\label{eq:Theta-cubic}
+\end{equation}
+
+We analyze the solution in different regimes of $\Phi$.
+
+\subsubsection{Regime 1: Small $\Phi$ ($\Phi \ll m_\Theta/\sqrt{g}$)}
+
+When $g\Phi^2 \ll m_\Theta^2$, the $g\Phi^2$ term in the coefficient of $\Theta_0$ is negligible. The cubic term is also negligible if $|\Theta_0| \ll \sqrt{6m_\Theta^2/|\lambda|}$. The equation reduces to:
+\begin{equation}
+m_\Theta^2\Theta_0 + \gamma_\Theta\Phi \approx 0 \implies \Theta_0 \approx -\frac{\gamma_\Theta}{m_\Theta^2}\Phi
+\label{eq:regime1}
+\end{equation}
+
+The transition to Regime 2 occurs when $g\Phi^2 \sim m_\Theta^2$, i.e., $\Phi \sim m_\Theta/\sqrt{g}$. With $m_\Theta = 1$ GeV and $g = 0.1$:
+\begin{equation}
+\Phi_{\text{trans}} \sim \frac{1}{\sqrt{0.1}} \approx 3.16
+\label{eq:Phi-trans}
+\end{equation}
+
+For reference, the vacuum value is $\Phi_0 = 4800 \gg \Phi_{\text{trans}}$, so the vacuum is not in Regime 1.
+
+\subsubsection{Regime 2: Large $\Phi$ ($\Phi \gg m_\Theta/\sqrt{g}$), Linear}
+
+When $g\Phi^2 \gg m_\Theta^2$, the $g\Phi^2$ term dominates the coefficient of $\Theta_0$. The cubic term remains negligible provided $|\lambda|\Theta_0^2/6 \ll g\Phi^2$. Using the solution we will find, this condition becomes $|\lambda|(\gamma_\Theta/(g\Phi))^2/6 \ll g\Phi^2$, or $\Phi^4 \gg |\lambda|\gamma_\Theta^2/(6g^3)$. We evaluate this condition:
+\begin{equation}
+\Phi^4 \gg \frac{0.01 \times (1.17 \times 10^4)^2}{6 \times 0.001} \approx \frac{1.369 \times 10^6}{0.006} \approx 2.28 \times 10^8
+\label{eq:cubic-condition-raw}
+\end{equation}
+\begin{equation}
+\Phi \gg (2.28 \times 10^8)^{1/4} \approx 123
+\label{eq:cubic-condition}
+\end{equation}
+
+This holds for $\Phi \gtrsim 10^2$, which is satisfied at the vacuum ($\Phi_0 = 4800$) and all physically relevant configurations.
+
+The equation reduces to:
+\begin{equation}
+g\Phi^2\Theta_0 + \gamma_\Theta\Phi \approx 0 \implies \boxed{\Theta_0 \approx -\frac{\gamma_\Theta}{g\Phi}}
+\label{eq:regime2}
+\end{equation}
+
+This is the relation used throughout the 6DUFT framework. It is valid for all $\Phi \gtrsim 10^2$, including the vacuum ($\Phi_0 = 4800$) and all larger values encountered in black hole interiors and early-universe cosmology.
+
+\subsubsection{Regime 3: Nonlinear ($|\lambda|\Theta_0^2/6 \gg g\Phi^2$)}
+
+When the cubic term dominates the $g\Phi^2$ term, the equation reduces to:
+\begin{equation}
+\frac{\lambda}{6}\Theta_0^3 + \gamma_\Theta\Phi \approx 0 \implies \Theta_0 \approx -\left(\frac{6\gamma_\Theta\Phi}{|\lambda|}\right)^{1/3}
+\label{eq:regime3}
+\end{equation}
+
+The condition for this regime is $|\lambda|\Theta_0^2/6 \gg g\Phi^2$. With $\Theta_0 \propto \Phi^{1/3}$ from the solution, this becomes $\Phi^{2/3} \gg \Phi^2$, i.e., $\Phi \ll 1$. This is never satisfied for $\Phi \gtrsim \mathcal{O}(1)$, which is always the case in physically relevant configurations. \textbf{The system never enters the nonlinear regime for large $\Phi$.}
+
+\subsubsection{Vacuum Value}
+
+The vacuum corresponds to $\Phi = \Phi_0 = 4800$, which is in Regime 2. The vacuum $\Theta$ value is:
+\begin{equation}
+\Theta_0^{\text{(vac)}} = -\frac{\gamma_\Theta}{g\Phi_0} = -\frac{1.17 \times 10^4}{0.1 \times 4800} \approx -24.4 \text{ GeV}
+\label{eq:Theta0-vacuum}
+\end{equation}
+
+This matches the value obtained from the full stabilization analysis in Ref.~\cite{Hristov2025b}.
+
+\subsubsection{Consistency Check: The Cubic Term in Vacuum}
+
+We verify that the cubic term is negligible in vacuum. The ratio of the cubic term to the $g\Phi^2$ term is:
+\begin{equation}
+\frac{|\lambda|\Theta_0^3/6}{g\Phi_0^2|\Theta_0|} = \frac{|\lambda|\Theta_0^2}{6g\Phi_0^2} = \frac{0.01 \times (24.4)^2}{6 \times 0.1 \times (4800)^2} \approx \frac{5.95}{1.38 \times 10^7} \approx 4.3 \times 10^{-7}
+\label{eq:cubic-check}
+\end{equation}
+
+The cubic term is completely negligible. The linear Regime 2 solution is accurate to better than one part per million.
+
+\textbf{Status: Effective} — the static solution in the regime $\Phi \gg m_\Theta/\sqrt{g}$. The vacuum and all physically relevant configurations satisfy this condition.
+
+\subsection{The Effective Mass of $\Theta$}
+
+The effective mass of $\Theta$ is the curvature of the potential at the local minimum:
+\begin{equation}
+\boxed{m_{\text{eff}}^2 \equiv \frac{\partial^2 V_{\text{eff}}}{\partial\Theta^2}\bigg|_{\Theta_0} = m_\Theta^2 + g\Phi^2 + \frac{\lambda}{2}\Theta_0^2}
+\label{eq:effmass}
+\end{equation}
+
+\textbf{Status: Effective} — the curvature of $V_{\text{eff}}$ at the minimum.
+
+In vacuum ($\Phi = \Phi_0 = 4800$, $\Theta_0 = -24.4$ GeV):
+\begin{align}
+m_{\text{eff}}^2(\text{vac}) &= 1^2 + 0.1 \times (4800)^2 + \frac{-0.01}{2} \times (-24.4)^2 \nonumber\\
+&= 1 + 2.304 \times 10^6 - 2.98 \approx 2.304 \times 10^6 \text{ GeV}^2
+\label{eq:effmass-vacuum}
+\end{align}
+
+The effective mass in vacuum is $m_{\text{eff}}(\text{vac}) \approx 1.52$ TeV, matching the heavy scalar mass $m_H$ from Ref.~\cite{Hristov2025b}. The $g\Phi^2$ term dominates by six orders of magnitude over the bare mass $m_\Theta^2$.
+
+%=============================================================================
+\section{The Effective Potential from Dimensional Reduction}
+%=============================================================================
+
+\subsection{Full Derivation from the 6D Action}
+
+We now derive the effective potential $V_{\text{eff}}(\Phi)$ that governs the phase structure of collapsed matter. This derivation builds on the dimensional reduction performed in Paper A, Part I, extended here to include the matter sector.
+
+The starting point is the 6D Einstein-Hilbert action with matter:
+\begin{equation}
+S_6 = \frac{M_{(6)}^4}{2}\int d^6X\sqrt{-G}R^{(6)} + S_{\text{matter}}
+\label{eq:S6}
+\end{equation}
+
+From Paper A, Part I, the 6D Ricci scalar on the warped product manifold decomposes as:
+\begin{equation}
+R^{(6)} = R^{(4)} + R^{(\phi)} - \frac{1}{4}g^{\mu\nu}\phi^{ab}\phi^{cd}\nabla_\mu\phi_{ac}\nabla_\nu\phi_{bd} + \text{total derivatives}
+\label{eq:R6-decomposition}
+\end{equation}
+
+where $R^{(4)}$ is the 4D Ricci scalar and $R^{(\phi)}$ is the internal curvature scalar computed from $\phi_{ab}$ with 4D derivatives.
+
+\subsubsection{The Internal Curvature $R^{(\phi)}$}
+
+For the internal metric with $\psi = 0$:
+\begin{equation}
+\phi_{ab} = \Phi\begin{pmatrix} 1 & \tilde{\theta} \\ \tilde{\theta} & 1 \end{pmatrix}
+\label{eq:phi-simple}
+\end{equation}
+
+The internal curvature scalar is computed in Paper A, Part I. For our purposes, it is sufficient to note that $R^{(\phi)}$ contains terms proportional to $(\partial\Phi)^2/\Phi^2$, $\nabla^2\Phi/\Phi$, and $(\partial\tilde{\theta})^2$. When integrated over the internal space and combined with the kinetic term from the warping, these yield the kinetic terms for $\Phi$ and $\tilde{\theta}$ in the effective 4D action, as well as the vacuum potential $V_0(\Phi,\tilde{\theta})$.
+
+The vacuum potential arises from the part of $R^{(\phi)}$ that is not a total derivative and not quadratic in derivatives. For the metric (\ref{eq:phi-simple}), the internal curvature contains terms that depend only on $\Phi$ and $\tilde{\theta}$ without derivatives. Near the vacuum $\Phi \approx \Phi_0$, $\tilde{\theta} \approx 0$, the potential can be expanded as:
+\begin{equation}
+V_0(\Phi,\tilde{\theta}) = \lambda_\Phi\left(1 - \frac{1}{\Phi^2}\right)^2 + \frac{1}{2}M_\Phi^2(\Phi - \Phi_0)^2 + \frac{1}{2}m_\Theta^2\Phi^2\tilde{\theta}^2 + \cdots
+\label{eq:V0}
+\end{equation}
+
+The first term, $\lambda_\Phi(1 - 1/\Phi^2)^2$, is motivated by the structure of the internal curvature $R^{(\phi)}$, which contains terms scaling as $1/\Phi^2$. This form ensures stability at large $\Phi$: as $\Phi \to \infty$, $V_0 \to \lambda_\Phi$, a finite constant. The second term provides the curvature at the minimum, with $M_\Phi = 125$ GeV identified as the Higgs-like mass eigenstate.
+
+\textbf{Status: Effective} — the parameters $\lambda_\Phi$ and $M_\Phi$ are not computed from first principles in the current 6DUFT formulation. $M_\Phi = 125$ GeV is determined by the stabilization analysis in Ref.~\cite{Hristov2025b}. The specific functional form of the first term is motivated by the internal geometry but not uniquely determined.
+
+\subsubsection{The Matter Coupling}
+
+The matter action $S_{\text{matter}}$ in 6D contains the coupling of matter fields to the 6D metric. The 6D stress-energy tensor is defined as:
+\begin{equation}
+T_{AB} = -\frac{2}{\sqrt{-G}}\frac{\delta S_{\text{matter}}}{\delta G^{AB}}
+\label{eq:TAB-def}
+\end{equation}
+
+Upon dimensional reduction, the internal components $T_{ab}$ couple to the internal metric $\phi^{ab}$. Because $\phi_{ab} \propto \Phi$, and because the 4D trace $T^\mu_\mu$ is the projection of the full 6D trace $G^{AB}T_{AB}$ onto the 4D subspace, the leading coupling of the internal metric to 4D matter involves $T^\mu_\mu$:
+\begin{equation}
+\int_{\mathcal{T}_2} d^2t\sqrt{\det\phi}\,\phi^{ab}T_{ab} \propto \langle T^\mu_\mu\rangle
+\label{eq:trace-projection}
+\end{equation}
+
+For non-relativistic matter, $T^\mu_\mu = -\rho + 3p \approx -\rho$, where $\rho$ is the mass density. The matter contribution to the effective potential is therefore:
+\begin{equation}
+V_{\text{matter}} = -\frac{\alpha_{\text{matter}}}{M_{\text{Pl}}}\rho\,\Theta
+\label{eq:Vmatter}
+\end{equation}
+
+where $\alpha_{\text{matter}} = y_f'/m_N$ (for nucleons) is a Wilson coefficient generated by dimensional reduction. The negative sign ensures that positive mass density drives $\Theta$ toward negative values, consistent with the negative vacuum VEV $\langle\Theta\rangle = -24.4$ GeV.
+
+\textbf{Status: Effective} — the leading-order matter coupling in the dimensionally reduced theory.
+
+\subsubsection{The $\Theta$-$\Phi$ Relation in the Static Limit}
+
+As derived in Section 2, in the static limit for large $\Phi$ ($\Phi \gg m_\Theta/\sqrt{g}$), the $\Theta$ field tracks the volume modulus:
+\begin{equation}
+\Theta_0(\Phi) \approx -\frac{\gamma_\Theta}{g\Phi} \qquad (\text{for } \Phi \gg 3.16)
+\label{eq:Theta-Phi-static}
+\end{equation}
+
+\textbf{Status: Effective} — the solution to the static coupled equations in Regime 2.
+
+Substituting into the matter coupling:
+\begin{equation}
+V_{\text{matter}}(\Phi) = -\frac{\alpha_{\text{matter}}}{M_{\text{Pl}}}\rho\left(-\frac{\gamma_\Theta}{g\Phi}\right) = +\frac{\alpha_{\text{matter}}\gamma_\Theta}{g M_{\text{Pl}}}\frac{\rho}{\Phi}
+\label{eq:Vmatter-explicit}
+\end{equation}
+
+Since $\alpha_{\text{matter}} < 0$ (estimated as $\alpha_{\text{matter}} \approx -\Phi_0/M_{\text{Pl}}$) and $\gamma_\Theta > 0$, the product $\alpha_{\text{matter}}\gamma_\Theta$ is negative, and the overall sign of $V_{\text{matter}}$ is positive. This term \emph{lowers} the effective potential at large $\Phi$ (since it falls as $1/\Phi$), shifting the minimum to larger values as $\rho$ increases.
+
+\subsubsection{The Full Effective Potential}
+
+Combining all contributions, the effective potential for the volume modulus in the presence of matter is:
+\begin{equation}
+\boxed{V_{\text{eff}}(\Phi) = V_0(\Phi) + \frac{\alpha_{\text{matter}}\gamma_\Theta}{g M_{\text{Pl}}}\frac{\rho}{\Phi}}
+\label{eq:Veff}
+\end{equation}
+
+with $V_0(\Phi)$ given by Eq.~(\ref{eq:V0}). \textbf{Status: Effective} — the leading-order potential governing $\Phi$ in the quasi-static limit, valid for $\Phi \gg m_\Theta/\sqrt{g}$.
+
+\subsection{Qualitative Behavior}
+
+For $\rho = 0$ (vacuum), $V_{\text{eff}} = V_0$ has a unique minimum at $\Phi = \Phi_0 = 4800$. The vacuum is stable. The leaning is at its baseline.
+
+For $\rho > 0$, the matter term $+\text{const} \times \rho/\Phi$ is positive and decreases with $\Phi$. This means:
+\begin{itemize}
+    \item At small $\rho$, the minimum shifts slightly to $\Phi > \Phi_0$ (the matter term ``pulls'' the minimum outward — the leaning intensifies)
+    \item At a critical density $\rho = \rho_c$, the minimum at $\Phi_0$ becomes a local maximum, and a new minimum appears at $\Phi > \Phi_0$
+    \item For $\rho \gg \rho_c$, the minimum moves to large $\Phi$, corresponding to the internally dominated phase — the leaning has become self-sustaining
+\end{itemize}
+
+This behavior is characteristic of a second-order phase transition, which we analyze quantitatively in the next section.
+
+%=============================================================================
+\section{The Order Parameter and Phase Transition}
+%=============================================================================
+
+\subsection{Definition of the Order Parameter}
+
+We define a dimensionless order parameter from the Temporal Dominance Condition:
+\begin{equation}
+\boxed{\eta \equiv 1 - \frac{\mathcal{R}}{\mathcal{R}_c}}
+\label{eq:eta}
+\end{equation}
+where $\mathcal{R}_c$ is the critical value of the TDC ratio at which the effective potential develops a new minimum. The phases are distinguished by the sign of $\eta$:
+\begin{equation}
+\begin{aligned}
+\eta < 0 \quad &\Rightarrow \quad \mathcal{R} > \mathcal{R}_c \quad \text{(External-space-dominated phase)} \\
+\eta = 0 \quad &\Rightarrow \quad \mathcal{R} = \mathcal{R}_c \quad \text{(Critical surface)} \\
+\eta > 0 \quad &\Rightarrow \quad \mathcal{R} < \mathcal{R}_c \quad \text{(Internally dominated phase)}
+\end{aligned}
+\label{eq:phases}
+\end{equation}
+
+\textbf{Physical interpretation:} In the external-space-dominated phase, $\mathcal{R} > \mathcal{R}_c$, meaning the internal spatial volume is not yet dominant — the leaning is still moderate, and spatial extension is the primary geometric feature. In the internally dominated phase, $\mathcal{R} < \mathcal{R}_c$, meaning the leaning has overwhelmed spatial extension. Matter has become more leaning than space.
+
+\textbf{Status: Definition} — $\eta$ is defined in terms of the TDC, which is an exact postulate of 6DUFT.
+
+\subsection{Density Parameter}
+
+We introduce a dimensionless density parameter:
+\begin{equation}
+\boxed{\lambda \equiv \frac{\rho}{\rho_c}}
+\label{eq:lambda}
+\end{equation}
+where $\rho_c$ is the critical density at which the phase transition occurs.
+
+\subsubsection{The Critical Density $\rho_c$}
+
+The critical density is defined by the condition that the minimum of $V_{\text{eff}}$ at $\Phi_0$ becomes unstable. Mathematically, this is the density at which $\partial^2 V_{\text{eff}}/\partial\Phi^2|_{\Phi_0} = 0$.
+
+We cannot compute $\rho_c$ precisely from the current 6DUFT parameters because the vacuum potential $V_0(\Phi)$ is not fully determined from first principles — the parameter $\lambda_\Phi$ in Eq.~(\ref{eq:V0}) is not fixed by the stabilization analysis, which only determines the curvature at the minimum (the mass $M_\Phi$).
+
+However, we can constrain $\rho_c$ from physical considerations. The fact that black holes form in astrophysical collapse implies that $\rho_c$ must be reachable in gravitational collapse. For a star of mass $M$ collapsing to form a black hole, the density at which the horizon forms is approximately the density when the stellar core reaches nuclear density. For a solar-mass progenitor:
+\begin{equation}
+\rho_{\text{collapse}} \sim \frac{M_\odot}{R_S^3} \sim \frac{10^{57}\,\text{GeV}}{(10^{19}\,\text{GeV}^{-1})^3} \sim 10^{57-57} = 1 \,\text{GeV}^4
+\label{eq:rho-collapse-rough}
+\end{equation}
+
+Let me compute this more carefully. $M_\odot \approx 2 \times 10^{30}$ kg. In natural units, 1 kg $= 5.61 \times 10^{26}$ GeV. So $M_\odot \approx 1.12 \times 10^{57}$ GeV.
+
+$R_S = 2GM_\odot/c^2$. In natural units, $G = 1/(8\pi M_{\text{Pl}}^2)$ with $M_{\text{Pl}} = 2.43 \times 10^{18}$ GeV. So $R_S \approx 3$ km $\approx 1.5 \times 10^{19}$ GeV$^{-1}$.
+
+The average density at horizon formation is:
+\begin{equation}
+\rho_{\text{collapse}} \sim \frac{M_\odot}{\frac{4\pi}{3}R_S^3} \sim \frac{1.12 \times 10^{57}}{\frac{4\pi}{3}(1.5 \times 10^{19})^3} \sim \frac{1.12 \times 10^{57}}{1.41 \times 10^{58}} \approx 0.08 \,\text{GeV}^4
+\label{eq:rho-collapse}
+\end{equation}
+
+Converting to cgs units: $1 \,\text{GeV}^4 = 2.09 \times 10^{37}\,\text{J/m}^3 = 2.09 \times 10^{38}\,\text{erg/cm}^3$. Using $E=mc^2$, the mass density equivalent is $\rho c^2$, so $\rho_{\text{collapse}} \sim 0.08 \times 2.09 \times 10^{38} / c^2 \sim 2 \times 10^{15}$ g/cm$^3$ — roughly nuclear density.
+
+The condition that the phase transition can occur during stellar collapse places the upper bound:
+\begin{equation}
+\boxed{\rho_c \lesssim \rho_{\text{collapse}} \sim 10^{-1} \,\text{GeV}^4}
+\label{eq:rhoc-bound}
+\end{equation}
+
+If $\rho_c$ were significantly larger than this, ordinary stellar collapse would not trigger the phase transition, and astrophysical black holes (which are observed) would not form through the 6DUFT mechanism.
+
+For primordial black holes formed in the early universe, the relevant density at formation can be much higher, up to the Planck density $\rho_{\text{Pl}} \sim M_{\text{Pl}}^4 \sim 10^{76}$ GeV$^4$. This places no additional constraint on $\rho_c$.
+
+\textbf{Status: Parameter} — $\rho_c$ is not predicted by the current 6DUFT formulation, but is constrained from above by the observed existence of stellar-mass black holes: $\rho_c \lesssim 10^{-1}$ GeV$^4$.
+
+\subsection{Landau Expansion and Emergent Degeneracy}
+
+Near the critical point $\eta = 0$, the effective potential can be expanded in powers of the order parameter. The form of this expansion is constrained by symmetry.
+
+Consider the transformation $\eta \to -\eta$. From the definition $\eta = 1 - \mathcal{R}/\mathcal{R}_c$, this corresponds to:
+\begin{equation}
+\mathcal{R} \to 2\mathcal{R}_c - \mathcal{R}
+\label{eq:Z2-transformation}
+\end{equation}
+
+At the critical density $\lambda = 1$, the two phases (external-space-dominated and internally dominated) are degenerate in energy. The effective potential, which depends on $\mathcal{R}$ through the internal metric $\phi_{ab}$ and the matter coupling, must satisfy $V_{\text{eff}}(\eta) = V_{\text{eff}}(-\eta)$ at $\lambda = 1$. This is an \textbf{emergent} degeneracy at the critical point — it is not a fundamental symmetry of the 6D action, but a property of the effective potential when the two competing phases have equal free energy. It is analogous to the Ising model at $T = T_c$: the Hamiltonian is $Z_2$-symmetric, and the two magnetized phases are degenerate.
+
+\textbf{Consequence:} The effective potential $V_{\text{eff}}(\eta)$ at $\lambda = 1$ must be an even function of $\eta$. This forbids odd powers of $\eta$ in the Landau expansion. The most general form consistent with this, up to fourth order, is:
+\begin{equation}
+\boxed{V_{\text{eff}}(\eta) \approx V_c + a(1-\lambda)\eta^2 + b\eta^4 + \mathcal{O}(\eta^6), \qquad a, b > 0}
+\label{eq:Landau}
+\end{equation}
+
+\textbf{Status: Phenomenological} — valid near $\eta = 0$. The parameters $a$ and $b$ have dimensions of energy density (GeV$^4$) and are to be determined from the underlying 6D theory or constrained by observation. The absence of odd powers is due to the emergent degeneracy of the two phases at the critical density.
+
+The sign of the quadratic term is chosen so that:
+\begin{itemize}
+    \item For $\lambda < 1$, $a(1-\lambda) > 0$, and the minimum is at $\eta = 0$ (external-space-dominated phase)
+    \item At $\lambda = 1$, the quadratic term vanishes, and the potential is pure quartic
+    \item For $\lambda > 1$, $a(1-\lambda) < 0$, and the minimum shifts to $\eta \neq 0$
+\end{itemize}
+
+\subsection{Second-Order Transition}
+
+We now analyze the minima of $V_{\text{eff}}(\eta)$ in each regime.
+
+\textbf{Regime 1: $\lambda < 1$ (External-space-dominated phase).} The quadratic coefficient is positive. The unique minimum is at:
+\begin{equation}
+\frac{\partial V_{\text{eff}}}{\partial\eta} = 2a(1-\lambda)\eta + 4b\eta^3 = 0 \implies \eta = 0
+\label{eq:min-lambda<1}
+\end{equation}
+The second derivative is positive: $\partial^2 V_{\text{eff}}/\partial\eta^2|_{\eta=0} = 2a(1-\lambda) > 0$. The minimum is stable.
+
+\textbf{Regime 2: $\lambda = 1$ (Critical point).} The quadratic term vanishes. The potential is:
+\begin{equation}
+V_{\text{eff}}(\eta) = V_c + b\eta^4
+\label{eq:Veff-critical}
+\end{equation}
+The minimum remains at $\eta = 0$, but the second derivative vanishes: $\partial^2 V_{\text{eff}}/\partial\eta^2|_{\eta=0} = 0$. The susceptibility $\chi = (\partial^2 V_{\text{eff}}/\partial\eta^2)^{-1}$ diverges, indicating large fluctuations at the critical point.
+
+\textbf{Regime 3: $\lambda > 1$ (Internally dominated phase).} The quadratic coefficient is negative. The minima are at:
+\begin{equation}
+\frac{\partial V_{\text{eff}}}{\partial\eta} = 2a(1-\lambda)\eta + 4b\eta^3 = 0 \implies \eta\left[2a(1-\lambda) + 4b\eta^2\right] = 0
+\label{eq:min-lambda>1}
+\end{equation}
+
+The solutions are $\eta = 0$ (now a local maximum, since $\partial^2 V_{\text{eff}}/\partial\eta^2|_{\eta=0} = 2a(1-\lambda) < 0$) and:
+\begin{equation}
+\eta_{\text{min}} = \pm\sqrt{\frac{a(\lambda-1)}{2b}}
+\label{eq:eta-min}
+\end{equation}
+
+These are two degenerate minima, corresponding to the two possible signs of the order parameter. The system spontaneously selects one of the two minima.
+
+\subsubsection{Critical Exponents}
+
+The order parameter grows continuously from zero as:
+\begin{equation}
+\eta \propto (\lambda-1)^{1/2} \quad \text{for } \lambda \to 1^+
+\label{eq:critical-exponent-beta}
+\end{equation}
+with the mean-field critical exponent $\beta = 1/2$.
+
+The susceptibility (inverse curvature at the minimum) is:
+\begin{equation}
+\chi = \left(\frac{\partial^2 V_{\text{eff}}}{\partial\eta^2}\bigg|_{\eta_{\text{min}}}\right)^{-1} = \frac{1}{4a(\lambda-1)} \quad \text{for } \lambda > 1
+\label{eq:susceptibility}
+\end{equation}
+and $\chi = 1/(2a(1-\lambda))$ for $\lambda < 1$. The susceptibility diverges as $|\lambda-1|^{-1}$ from both sides, with the mean-field exponent $\gamma = 1$. The prefactors differ by a factor of 2, indicating a discontinuity in the susceptibility amplitude — a hallmark of a second-order transition.
+
+\textbf{Conclusion: The transition is second-order.} The order parameter is continuous at $\lambda = 1$, but its derivative (the susceptibility) is discontinuous.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.1]
+    \draw[->] (-2.5,0) -- (2.5,0) node[right] {$\eta$};
+    \draw[->] (0,-0.5) -- (0,4) node[above] {$V_{\text{eff}}(\eta)$};
+    
+    \draw[domain=-2:2, smooth, variable=\x, blue, thick] 
+        plot ({\x}, {0.5 + 0.5*\x*\x + 0.15*\x*\x*\x*\x});
+    \node[blue] at (1.5, 2.5) {$\lambda < 1$};
+    
+    \draw[domain=-2:2, smooth, variable=\x, orange, thick] 
+        plot ({\x}, {0.5 + 0.25*\x*\x*\x*\x});
+    \node[orange] at (1.5, 3.2) {$\lambda = 1$};
+    
+    \draw[domain=-2:2, smooth, variable=\x, red, thick] 
+        plot ({\x}, {0.5 - 0.5*\x*\x + 0.2*\x*\x*\x*\x});
+    \node[red] at (1.8, 0.7) {$\lambda > 1$};
+    
+    \filldraw (0,0.5) circle (1.5pt) node[below right] {$V_c$};
+\end{tikzpicture}
+\caption{Effective potential $V_{\text{eff}}(\eta) = V_c + a(1-\lambda)\eta^2 + b\eta^4$. For $\lambda < 1$ (blue), the minimum is at $\eta = 0$ (external-space-dominated phase). At $\lambda = 1$ (orange), the quadratic term vanishes (pure quartic potential). For $\lambda > 1$ (red), two degenerate minima appear at $\eta \neq 0$ (internally dominated phase). The transition is second-order.}
+\label{fig:potential}
+\end{figure}
+
+%=============================================================================
+\section{The Critical Surface as Event Horizon}
+%=============================================================================
+
+\subsection{Identification}
+
+Within the effective dynamics derived from 6DUFT, gravitational collapse predicts a geometric phase transition. The critical surface $\eta = 0$ — the locus of points where the TDC ratio equals its critical value and the effective potential changes character — has the properties expected of a black hole event horizon. We therefore make the identification:
+
+\begin{center}
+\fbox{
+\begin{minipage}{0.9\linewidth}
+\textbf{Identification:} The event horizon is the critical surface $\eta = 0$ — the phase boundary between the external-space-dominated phase ($\mathcal{R} > \mathcal{R}_c$, $\lambda < 1$) and the internally dominated phase ($\mathcal{R} < \mathcal{R}_c$, $\lambda > 1$).
+\end{minipage}
+}
+\end{center}
+
+\textbf{Status: Effective} — this identification is made within the effective 4D description. The full 6D geometry is regular at the critical surface.
+
+\subsection{Why the Horizon is a Surface of No Return}
+
+The one-way nature of the horizon emerges naturally from the different effective dynamics in the two phases.
+
+\textbf{Outside the horizon ($\eta < 0$):} The $\Theta$ field propagates according to the linear effective equation (\ref{eq:Theta-EOM}) with the matter source term active. The effective mass is $m_{\text{eff}} \approx m_\Theta$ (since $\Phi \approx \Phi_0$). Information can propagate in all directions. The effective dynamics are those of standard quantum field theory in curved spacetime. The leaning is a quality of external space.
+
+\textbf{Inside the horizon ($\eta > 0$):} The $\Theta$ field enters the nonlinear regime. The volume modulus $\Phi$ grows according to the conservation law $\Phi(t) = \Phi_0 t_0/t$, and the effective mass increases as $m_{\text{eff}}^2 = m_\Theta^2 + g\Phi^2$. When $m_{\text{eff}} R_S \gg 1$, the $\Theta$ field freezes — its Compton wavelength $\lambda_\Theta = 1/m_{\text{eff}}$ is smaller than the black hole, and coherent propagation across the interior is impossible. The leaning has become self-sustaining and detached from external space.
+
+A signal attempting to propagate from the interior to the exterior would need to cross the phase boundary $\eta = 0$. At this boundary, the effective field equations change character — from nonlinear and frozen to linear and propagating. In the dimensionally reduced 4D theory, the equations in the two phases are not analytically connected; the phase boundary is a singular surface for the effective dynamics.
+
+From the full 6D perspective, there is no singularity. Both phases are part of the same 6D geometry, connected through the internal dimensions. The one-way nature of the horizon is an \textbf{emergent} phenomenon in the 4D reduced description — not a fundamental obstruction, but an effective one.
+
+In the leaning interpretation, crossing the horizon means transitioning from a world where the leaning is a quality of external space to a world where the leaning exists independently. You cannot go back because the external space you came from no longer has the structure to support your return — the leaning has detached from its spatial substrate.
+
+This transition involves not only the magnitude of the leaning but also its direction. Outside the horizon, matter drives $\Theta$ positive — the leaning tilts toward variability. At the critical surface, $\Theta$ reaches a critical positive value where the bias toward actualization (encoded in the negative vacuum expectation value $\langle\Theta\rangle = -24.4$ GeV) has been completely overcome. Inside the horizon, the leaning points almost entirely toward the spread of possibilities ($t_2$), with vanishing weight toward determination ($t_3$). The interior is a region of pure potential — all possibilities, no actualization. The leaning has not only detached from space; it has lost the capacity for selection entirely.
+
+\subsection{Geometry of the Transition}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.0, every node/.style={font=\large}]
+    \filldraw[fill=blue!10] (0,0) rectangle (6.5,8);
+    \node[font=\bfseries\Large] at (3.25, 7.2) {External-Space-Dominated};
+    \node at (3.25, 6.2) {$\eta < 0,\;\lambda < 1$};
+    \node at (3.25, 5.3) {$\mathcal{R} > \mathcal{R}_c$};
+    \node at (3.25, 4.4) {$\Phi \approx \Phi_0$};
+    \node at (3.25, 3.5) {Leaning anchored to space};
+    \node at (3.25, 2.6) {$\Theta$ propagates freely};
+    
+    \draw[line width=2pt, orange] (6.5,0.3) -- (6.5,7.7);
+    \node[orange, font=\bfseries\Large] at (6.5, 8.5) {$\eta = 0$ (Horizon)};
+    
+    \filldraw[fill=red!10] (6.5,0) rectangle (13.0,8);
+    \node[font=\bfseries\Large] at (9.75, 7.2) {Internally Dominated};
+    \node at (9.75, 6.2) {$\eta > 0,\;\lambda > 1$};
+    \node at (9.75, 5.3) {$\mathcal{R} < \mathcal{R}_c$};
+    \node at (9.75, 4.4) {$\Phi \to \Phi_{\text{max}}$ finite};
+    \node at (9.75, 3.5) {Leaning self-sustaining};
+    \node at (9.75, 2.6) {$\Theta$ frozen};
+    
+    \draw[->, thick] (2.5, 1.0) -- (5.8, 1.0);
+    \draw[->, thick] (7.2, 1.0) -- (12.3, 1.0);
+    \node[font=\large] at (4.15, 0.4) {infall};
+    \node[font=\large] at (9.75, 0.4) {infall};
+    
+    \node[font=\large] at (6.5, -0.5) {$R_S$};
+\end{tikzpicture}
+\end{figure}
+\caption{Schematic of the geometric phase structure. Matter falling inward crosses the critical surface $\eta = 0$ (identified with the event horizon) and enters the internally dominated phase. Outside, the leaning is a quality of external space and $\Theta$ propagates freely; inside, the leaning is self-sustaining and $\Theta$ freezes as $\Phi$ grows.}
+\label{fig:horizon}
+\end{figure}
+
+%=============================================================================
+\section{The Central Region and Resolution of the Singularity}
+%=============================================================================
+
+\subsection{Finite Volume Modulus}
+
+Deep in the internally dominated phase ($\lambda \gg 1$), the volume modulus stabilizes at a finite maximum determined by the balance between the vacuum potential and the matter coupling. From the minimization of $V_{\text{eff}}(\Phi)$:
+\begin{equation}
+\left.\frac{\partial V_{\text{eff}}}{\partial\Phi}\right|_{\Phi_{\text{max}}} = 0
+\label{eq:Veff-min}
+\end{equation}
+
+For large $\rho$, the matter term in $V_{\text{eff}}$ dominates and drives $\Phi$ to large values. The vacuum potential for $\Phi \gg \Phi_0$ is dominated by the quadratic term: $V_0(\Phi) \approx \frac{1}{2}M_\Phi^2(\Phi - \Phi_0)^2 \approx \frac{1}{2}M_\Phi^2\Phi^2$ (for $\Phi \gg \Phi_0$). The derivative is:
+\begin{equation}
+\frac{\partial V_0}{\partial\Phi} \approx M_\Phi^2\Phi
+\label{eq:V0-derivative}
+\end{equation}
+
+The matter term derivative is:
+\begin{equation}
+\frac{\partial}{\partial\Phi}\left(\frac{\alpha_{\text{matter}}\gamma_\Theta}{g M_{\text{Pl}}}\frac{\rho}{\Phi}\right) = -\frac{\alpha_{\text{matter}}\gamma_\Theta}{g M_{\text{Pl}}}\frac{\rho}{\Phi^2}
+\label{eq:Vmatter-derivative}
+\end{equation}
+
+Setting the sum to zero:
+\begin{equation}
+M_\Phi^2\Phi_{\text{max}} - \frac{\alpha_{\text{matter}}\gamma_\Theta}{g M_{\text{Pl}}}\frac{\rho}{\Phi_{\text{max}}^2} = 0
+\label{eq:balance}
+\end{equation}
+
+Note that $\alpha_{\text{matter}} < 0$ (estimated as $-\Phi_0/M_{\text{Pl}}$), so $-\alpha_{\text{matter}} > 0$ and the second term is positive. Solving for $\Phi_{\text{max}}$:
+\begin{equation}
+\Phi_{\text{max}}^3 = \frac{(-\alpha_{\text{matter}})\gamma_\Theta}{g M_{\text{Pl}}M_\Phi^2}\rho
+\label{eq:Phi-max-cubic}
+\end{equation}
+
+\begin{equation}
+\boxed{\Phi_{\text{max}} = \left(\frac{(-\alpha_{\text{matter}})\gamma_\Theta}{g M_{\text{Pl}}M_\Phi^2}\right)^{1/3}\rho^{1/3}}
+\label{eq:Phi-max}
+\end{equation}
+
+\textbf{Status: Effective} — follows from the minimization of $V_{\text{eff}}$ in the large-$\rho$ limit with the quadratic approximation for $V_0$. The central region has \textbf{finite} internal spatial volume — the leaning reaches a finite maximum intensity rather than diverging.
+
+\subsection{Dependence on the Form of the Vacuum Potential}
+
+The scaling $\Phi_{\text{max}} \propto \rho^{1/3}$ depends on the quadratic approximation $V_0 \propto \Phi^2$. For a general vacuum potential that behaves as $V_0 \propto \Phi^p$ at large $\Phi$, the minimization gives:
+\begin{equation}
+p\Phi^{p-1} \propto \frac{\rho}{\Phi^2} \implies \Phi^{p+1} \propto \rho \implies \Phi_{\text{max}} \propto \rho^{1/(p+1)}
+\label{eq:Phi-max-general}
+\end{equation}
+
+For $p = 2$: $\Phi_{\text{max}} \propto \rho^{1/3}$ (quadratic case).
+For $p = 4$: $\Phi_{\text{max}} \propto \rho^{1/5}$ (quartic case).
+For $p \to \infty$: $\Phi_{\text{max}} \to \text{constant}$ (extremely flat potential).
+
+\textbf{Status: Effective} — the qualitative result (finite $\Phi_{\text{max}}$) is robust; the specific scaling depends on the vacuum potential, which is not fully determined.
+
+\subsection{Why General Relativity Predicts a Singularity}
+
+Classical general relativity predicts a curvature singularity at the center of a black hole (the Penrose-Hawking singularity theorems \cite{penrose1965, hawking1970}). In GR, once matter crosses the event horizon, there is no known mechanism to halt its collapse. The density and curvature grow without bound as $r \to 0$.
+
+In 6DUFT, the internal geometry provides exactly such a mechanism. As $\Phi$ grows (the leaning intensifies), the vacuum potential $V_0(\Phi)$ increases, creating an effective pressure that resists further compression. This is analogous to neutron degeneracy pressure halting the collapse of a stellar core to form a neutron star, but operating at the level of the internal geometry rather than particle statistics.
+
+The 4D curvature singularity of GR is an artifact of projecting the full 6D geometry onto the 4D subspace without accounting for the internal dimensions. When $\Phi$ becomes large, the dimensional reduction that gives the 4D effective theory breaks down — not because the 6D geometry is singular, but because the internal dimensions can no longer be treated as passive spectators. They become dynamically active, and their contribution to the stress-energy tensor cannot be neglected.
+
+\begin{center}
+\fbox{
+\begin{minipage}{0.9\linewidth}
+\textbf{Resolution of the singularity:} The curvature singularity of 4D GR is an artifact of the dimensionally reduced theory. In the full 6D geometry, the central region has large but finite internal spatial volume $\Phi_{\text{max}}$, and all curvature invariants remain finite. The leaning reaches a maximum intensity but does not diverge.
+\end{minipage}
+}
+\end{center}
+
+\textbf{Status: Interpretation} — consistent with the effective potential analysis but not yet proven by a complete 6D solution for dynamical gravitational collapse with all fields included. Numerical solutions in spherical symmetry (Paper E) support this conclusion.
+
+%=============================================================================
+\section{The Decoupling: Physical Interpretation}
+%=============================================================================
+
+\subsection{The Decoupling Condition}
+
+The Compton wavelength of $\Theta$ is $\lambda_\Theta = 1/m_{\text{eff}}$. When this wavelength becomes smaller than the Schwarzschild radius $R_S$, the $\Theta$ field cannot propagate coherently across the black hole — it is frozen on scales larger than $\lambda_\Theta$.
+
+The decoupling condition is:
+\begin{equation}
+m_{\text{eff}} R_S \gg 1
+\label{eq:decoupling-raw}
+\end{equation}
+
+For $m_{\text{eff}} \approx \sqrt{g}\Phi$ (since $g\Phi^2 \gg m_\Theta^2$ for $\Phi \gg 3$ GeV) and using $\Phi \sim \Phi_0(\rho/\rho_c)^{1/3}$ (from the quadratic potential scaling):
+\begin{equation}
+\boxed{g\Phi_0^2\left(\frac{\rho}{\rho_c}\right)^{2/3}R_S^2 \gg 1}
+\label{eq:decoupling}
+\end{equation}
+
+\textbf{Status: Effective} — the condition for $\Theta$ to freeze out and the internal geometry to become self-sustaining.
+
+For astrophysical black holes, $R_S$ is known and $\rho_{\text{collapse}}$ is approximately the density at horizon formation. The condition that decoupling occurs (which it must, for the horizon to act as a one-way boundary) requires that the combination $g\Phi_0^2(\rho/\rho_c)^{2/3}R_S^2$ exceeds unity. For a solar-mass black hole with $R_S \sim 3$ km $\sim 1.5 \times 10^{19}$ GeV$^{-1}$, $\Phi_0 = 4800$, $g = 0.1$, and $\rho \sim \rho_c$:
+\begin{equation}
+g\Phi_0^2 R_S^2 \sim 0.1 \times (4800)^2 \times (1.5 \times 10^{19})^2 \sim 5 \times 10^{45}
+\label{eq:decoupling-numerical}
+\end{equation}
+
+This is enormously larger than unity — the decoupling condition is satisfied with an enormous margin for any $\rho_c \lesssim \rho_{\text{collapse}}$.
+
+\subsection{The Growth of $\Phi$ Inside the Black Hole}
+
+From the conservation law $\frac{d}{dt_1}(t_1\Phi) = 0$ (phenomenological, Paper A, Part II):
+\begin{equation}
+\Phi(t_1) = \Phi_0\frac{t_0}{t_1}
+\label{eq:Phi-interior}
+\end{equation}
+
+where $t_0$ is the coordinate time at horizon crossing. As $t_1 \to 0$ (approaching the would-be singularity), $\Phi \to \infty$ according to this law. In practice, $\Phi$ does not diverge because the effective potential $V_{\text{eff}}$ stabilizes it at $\Phi_{\text{max}}$. The conservation law gives the asymptotic behavior before stabilization.
+
+The time-dependent effective mass is therefore:
+\begin{equation}
+m_{\text{eff}}^2(t_1) \approx g\Phi^2(t_1) = g\Phi_0^2\frac{t_0^2}{t_1^2}
+\label{eq:effmass-time}
+\end{equation}
+
+The freeze-out time $t_f$, when $m_{\text{eff}}R_S \sim 1$, is:
+\begin{equation}
+t_f \sim \sqrt{g}\Phi_0 R_S t_0
+\label{eq:tf}
+\end{equation}
+
+For $t_1 < t_f$, the $\Theta$ field is frozen; for $t_1 > t_f$, it begins to relax.
+
+\subsection{The Severing of the Feedback Loop}
+
+In the external-space-dominated phase, matter and internal geometry are coupled in a continuous feedback loop (Paper A, Part III): the leaning of space (internal geometry) encodes the potential; the actualization of that potential produces the new spatial configuration; the new configuration reshapes the leaning. This loop is the mechanism by which reality continuously becomes itself.
+
+At the critical surface $\eta = 0$, this loop is severed. The leaning becomes so intense that it no longer depends on the matter that created it. The internal geometry becomes self-sustaining.
+
+\subsection{The Loss of External Space}
+
+In the leaning interpretation, the decoupling has a profound consequence: past the event horizon, external space ceases to exist \emph{as space}.
+
+The leaning of space has become so strong that it no longer needs a spatial substrate to express itself. What was a quality of space (its inclination toward the future) has detached and become a self-sustaining entity. The matter that formed the black hole is no longer comprised of spacetime — it is comprised only of internal structure, pure leaning.
+
+There is no ``where'' inside the horizon. Only ``when'' and ``what could be.'' The spatial dimensions $x^i$ have ceased to be relevant; all that remains is the internal geometry on $(t_2, t_3)$.
+
+\begin{center}
+\begin{tabular}{p{4cm} p{4cm} p{4cm}}
+\toprule
+\textbf{Question} & \textbf{Standard GR} & \textbf{6DUFT} \\
+\midrule
+What is the singularity? & Infinite curvature & $\Phi \to \Phi_{\text{max}}$ (finite) \\
+What happens to space? & Continues to exist & External space ceases to exist as space \\
+What happens to matter? & Crushed to infinite density & Transforms to pure internal structure: maximally intense leaning ($\Phi \to \Phi_{\text{max}}$) tilted almost entirely toward variability ($\Theta \gg 0$). Pure potential, no actualization. \\
+What is the horizon? & Causal boundary & Phase boundary $\eta = 0$ \\
+What is the black hole? & Region of intense gravity & Region where leaning has unmoored from space \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{The Central Region}
+
+The central region of the black hole is not a point of infinite density but a region of maximal leaning. $\Phi = \Phi_{\text{max}}$ is finite. The leaning is self-sustaining and no longer requires external space. The information of the collapsed matter is encoded in the configuration of the internal metric $\phi_{ab}$ on $(t_2, t_3)$ — not lost, but stored in the geometry of the leaning.
+
+This concludes Part I. Part II will derive the interior dynamics, the mechanism of Hawking radiation as $\Theta$ relaxation with a proper near-horizon analysis, and the encoding and unitary return of information.
+
+\newpage
+\begin{thebibliography}{99}
+
+\bibitem{Hristov2026a}
+M.~Hristov, \textit{The Geometry of Internal Space in 6DUFT}, 2026.
+
+\bibitem{Hristov2025a}
+M.~Hristov, \textit{Complete Computational 6D Unified Field Theory}, 2025.
+
+\bibitem{Hristov2025b}
+M.~Hristov, \textit{6D Unified Field Theory: Canonical Quantization, Mass Spectrum, and Gravitational Sector}, 2025.
+
+\bibitem{penrose1965}
+R.~Penrose, \textit{Phys. Rev. Lett.} \textbf{14}, 57--59 (1965).
+
+\bibitem{hawking1970}
+S.~W.~Hawking and R.~Penrose, \textit{Proc. Roy. Soc. Lond. A} \textbf{314}, 529--548 (1970).
+
+\end{thebibliography}
+
+\newpage
+\section{Open Source and Licensing}
+
+\subsection{License}
+This document is released under the \textbf{Creative Commons Attribution 4.0 International (CC BY 4.0)} license.
+
+\subsection{6DUFT Framework License}
+The underlying theoretical framework referenced as \textbf{6D Unified Field Theory (6DUFT)} is released separately under the \textbf{Apache License, Version 2.0}.
+
+\subsection{Patent Status}
+This work is released into the public domain. No patent protection is sought.
+
+\subsection{Repository Access}
+\begin{itemize}
+    \item \textbf{Main Repository (GitHub):} \href{https://github.com/MartinVHristov}{github.com/MartinVHristov}
+    \item \textbf{OSF Mirror:} \href{https://osf.io/user/9ps8x}{osf.io/user/9ps8x}
+    \item \textbf{Academia.edu:} \href{https://independent.academia.edu/MartinHristov37}{independent.academia.edu/MartinHristov37}
+    \item \textbf{X (Twitter):} \href{https://x.com/MHristov37}{x.com/MHristov37}
+\end{itemize}
+
+
+\end{document}

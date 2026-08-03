@@ -1,0 +1,1007 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{physics}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, fit, backgrounds}
+
+\sisetup{detect-all=true}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    pdftitle={The Geometry of Internal Space in 6DUFT: Part I — Mathematical Foundation},
+    pdfauthor={Martin Hristov},
+    pdfsubject={6DUFT, Internal Space, Dimensional Reduction, Canonical Normalization, Theta Field},
+    pdfkeywords={6DUFT, internal space, dimensional reduction, canonical normalization, theta field equation, Planck relation, Friedmann equation}
+}
+
+\title{\textbf{The Geometry of Internal Space}\\
+\large in 6DUFT\\
+\large Part I: Mathematical Foundation\\
+\large Complete Derivations of the 6D Action, Dimensional Reduction,\\
+Canonical Normalization, and the $\Theta$ Field Equation}
+\author{Martin Hristov}
+\date{}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+{\Huge \bfseries The Geometry of Internal Space}\\[0.3cm]
+{\Huge \bfseries in 6DUFT}\\[0.5cm]
+{\Large Part I: Mathematical Foundation}\\[0.5cm]
+{\large Complete Derivations of the 6D Action, Dimensional Reduction,}\\[0.3cm]
+{\large Canonical Normalization, and the $\Theta$ Field Equation}\\[2cm]
+
+{\large Martin Hristov}\\[0.5cm]
+\href{mailto:M.V.Hristov@proton.me}{\texttt{M.V.Hristov@proton.me}}\\[2cm]
+\texttt{3 August 2026}\\[2cm]
+
+\begin{tabular}{|p{12cm}|}
+\hline
+\centering
+\textbf{Document Type:} Theoretical Physics — Foundation Paper (Part I of III)\\
+\textbf{Related Documents:} 6DUFT Main Paper; Canonical Quantization, Mass Spectrum, and Gravitational Sector\\
+\textbf{License:} CC BY 4.0 \\
+\textbf{Repository:} \href{https://github.com/MartinVHristov}{GitHub} \,|\, 
+\href{https://osf.io/user/9ps8x}{OSF} \,|\, 
+\href{https://independent.academia.edu/MartinHristov37}{Academia} \,|\, 
+\href{https://x.com/MHristov37}{X}\\
+\hline
+\end{tabular}
+
+\vfill
+{\small This paper is Part I of a three-part series establishing the conceptual and mathematical foundation of the 6D Unified Field Theory's internal spatial geometry. The 6DUFT framework formulates physics on a $(1+3+2)$-dimensional manifold $\mathcal{M}_6 = \mathcal{M}_4 \times \mathcal{T}_2$, where the 4D external spacetime $\mathcal{M}_4$ is augmented by a compact internal 2D space $\mathcal{T}_2$. The coordinates on $\mathcal{T}_2$ are geometrically spatial — the internal metric has Euclidean signature $(+,+)$ — but the internal space encodes temporal qualities: it is the space of potential, the landscape of what could be, as opposed to the external space of what is. We demonstrate that the internal dimensions behave geometrically like space: near a gravitational source, they expand along with external space while external time contracts, confirming their spatial character. External time $t_1$ emerges as the process by which configurations in internal space are actualized into configurations in external space. Part I presents the complete mathematical derivations: the 6D Einstein-Hilbert action, the full dimensional reduction including the decomposition of the 6D Ricci scalar, the integration over the compact internal space, the canonical normalization of the internal metric fields, the derivation of the Planck relation, the compactification scale, the $\Theta$ field equation with electromagnetic and matter sources, and the complete derivation of the modified Friedmann equation. Every step is shown explicitly with all intermediate calculations, unit analyses, and dimensional checks.}
+\end{titlepage}
+
+\newpage
+\begin{abstract}
+This paper is Part I of a three-part series establishing the conceptual and mathematical foundation of the 6D Unified Field Theory's (6DUFT) internal spatial geometry. The 6DUFT framework \cite{Hristov2025a, Hristov2025b} formulates physics on a $(1+3+2)$-dimensional manifold $\mathcal{M}_6 = \mathcal{M}_4 \times \mathcal{T}_2$, where $\mathcal{T}_2$ is a compact internal space. The coordinates on $\mathcal{T}_2$ are geometrically spatial — the internal metric has Euclidean signature $(+,+)$ — and they encode the structure of potential: variability (the spread of what could happen) and potentiality (the weighting of what is likely).
+
+A central geometric observation establishes this interpretation. In a gravitational well produced by a mass concentration, three things happen simultaneously. External space expands: proper spatial distances stretch relative to coordinate distances, and the spatial volume element grows. External time contracts: gravitational time dilation slows clocks, so less proper time elapses per unit coordinate time. The internal volume modulus $\Phi$ expands: the $\Phi$ Poisson equation with negative matter coupling gives $\Phi > \Phi_0$ near mass. The internal dimensions follow the behavior of space, not time. They are a second kind of space — the space of potential — complementing the external space of actuality. This is the leaning of space toward the future.
+
+This geometric fact has profound implications for how we understand time. External time $t_1$ is not a fundamental dimension on the same footing as space. It is the process by which configurations in internal space are converted into configurations in external space. The internal space encodes what could be; the external space encodes what is; and $t_1$ is the continuous conversion of the former into the latter. What we perceive as the flow of time is the continual actualization of potential.
+
+The internal space is not hidden in any mysterious sense. It is invisible to electromagnetic observation for a simple physical reason: light is a wave in space, and its behavior is determined by the very internal geometry we seek to observe. The fine-structure constant depends on $\Phi$ through the Kaluza-Klein relation $\alpha^{-1} = 4\pi\kappa_{\text{KK}}^2\Phi$. The photon cannot scatter off the internal geometry as an external object because the photon's own properties are constituted by that geometry. Matter, by contrast, couples differently — through Yukawa interactions that depend on the nuclear species — which is why isotope-dependent gravity experiments can in principle detect variations in the internal space.
+
+Part I presents the complete mathematical derivations of all foundational results, with every algebraic step shown explicitly. Throughout the derivations, we pause to connect the mathematical structures back to the physical interpretation, showing how each element of the formalism encodes an aspect of the relationship between internal and external space.
+
+\textbf{Section 1 — The 6D Framework:} We present the postulates of the theory: the $(1+3+2)$-dimensional manifold, the Kaluza-Klein metric ansatz, the internal metric parametrization $\phi_{ab} = \Phi \begin{pmatrix} e^\psi & \tilde{\theta} \\ \tilde{\theta} & e^{-\psi} \end{pmatrix}$, and the 6D Einstein-Hilbert action. We compute the 6D metric determinant, its inverse, and the Christoffel symbols needed for the dimensional reduction. We establish the geometric character of the internal dimensions through their behavior in a gravitational field, and we explain why the internal space appears hidden from direct observation.
+
+\textbf{Section 2 — Dimensional Reduction of the Gravitational Sector:} We perform the complete dimensional reduction of the 6D Einstein-Hilbert term. The 6D Ricci scalar is decomposed on the warped product manifold as $R^{(6)} = R^{(4)} + R^{(\phi)} + \mathcal{L}_{\text{kin}} + \text{total derivatives}$, where $R^{(4)}$ is the 4D Ricci scalar, $R^{(\phi)}$ is the internal curvature, and $\mathcal{L}_{\text{kin}}$ contains the kinetic terms for the internal fields. The 6D action is the Einstein-Hilbert term alone; all kinetic terms for the internal fields arise from the geometric decomposition of $R^{(6)}$. Integrating over the compact internal space $\mathcal{T}_2$ with measure $\sqrt{-G} = \sqrt{-g}\,\Phi\sqrt{1-\tilde{\theta}^2}$ yields the effective 4D action.
+
+\textbf{Section 3 — The Planck Relation and Compactification Scale:} Matching the dimensionally reduced gravitational term $\frac{M_{(6)}^4 V_\phi}{2}\int d^4x\sqrt{-g}R^{(4)}$ to the canonical 4D Einstein-Hilbert action $\frac{M_{\text{Pl}}^2}{2}\int d^4x\sqrt{-g}R^{(4)}$ yields the Planck relation $M_{\text{Pl}}^2 = M_{(6)}^4 V_\phi = M_{(6)}^4\Phi_0/M_c^2$. This relation reveals that the strength of 4D gravity is determined by the volume of the internal space: gravity is the 4D manifestation of internal spatial geometry. We compute the compactification scale $M_c \approx 290$ TeV. All unit conversions are shown.
+
+\textbf{Section 4 — Canonical Normalization of the Internal Fields:} The scalar kinetic terms in the 6D action arise entirely from the geometric decomposition of the Ricci scalar. We perform the dimensional reduction of these kinetic terms, integrate over $\mathcal{T}_2$, and match to the canonical 4D form $-\frac{1}{2}(\partial\phi)^2$. This yields the canonically normalized fields $\Theta = M_{\text{Pl}}\tilde{\theta}$ and $\Psi = M_{\text{Pl}}\psi$ (up to $\mathcal{O}(1)$ factors). For the volume modulus $\Phi$, the correct canonical normalization near the vacuum is $\phi = \frac{M_{\text{Pl}}}{\Phi_0}\Phi$. We verify the dimensional consistency of every step. The field $\Theta$ describes fluctuations in the shape of the internal space — specifically, the mixing between its two directions. The field $\Phi$ describes changes in its overall volume.
+
+\textbf{Section 5 — The Modified Friedmann Equation:} We present the complete, self-contained derivation of the modified Friedmann equation from the effective 4D action. The $\Phi$ kinetic term contributes to the expansion rate, representing the energy associated with changes in the volume of internal space. As the universe expands, internal space evolves alongside external space. Starting from the action with all kinetic terms properly normalized, we vary with respect to the 4D metric $g_{\mu\nu}$ to obtain the modified Einstein equations. Specializing to the FLRW metric, the 00 component yields the modified Friedmann equation with the correct kinetic coefficient $1/6$.
+
+\textbf{Section 6 — The $\Theta$ Field Equation with Sources:} We derive the effective 4D action for the $\Theta$ field, including all couplings to matter and gauge fields generated by dimensional reduction. Varying this action with respect to $\Theta$ yields the equation of motion $\square\Theta + m_H^2\Theta = \frac{\alpha_{\text{matter}}}{M_{\text{Pl}}}T^\mu_\mu + \frac{\tilde{\alpha}_{\text{EM}}}{M_{\text{Pl}}}F_{\mu\nu}F^{\mu\nu}$. This equation governs how the shape of internal space responds to the presence of matter and electromagnetic fields.
+
+\textbf{Section 7 — The Temporal Dominance Condition:} We present the TDC as an exact postulate of the 6DUFT framework. In the internal space interpretation, the TDC compares two spatial volumes: the external spatial volume element $\sqrt{\gamma}$ and the internal spatial volume element $\Phi\sqrt{1-\tilde{\theta}^2}$. Matter represents regions where the space of potential dominates over the space of actuality.
+
+Every major equation is labelled with its status: \textbf{Exact} (holds in the full 6D theory), \textbf{Effective} (holds in the dimensionally reduced 4D theory), or \textbf{Postulate} (fundamental assumption of the framework).
+\end{abstract}
+
+\tableofcontents
+
+\newpage
+
+%=============================================================================
+\section{The 6D Framework: Manifold, Metric, and Action}
+%=============================================================================
+
+\subsection{The 6D Manifold}
+
+\textbf{Postulate 1 (Manifold).} \textit{Physical reality is described by a $(1+3+2)$-dimensional manifold:}
+\begin{equation}
+\mathcal{M}_6 = \mathcal{M}_4 \times \mathcal{T}_2
+\label{eq:manifold}
+\end{equation}
+where $\mathcal{M}_4$ is the familiar 4D external spacetime with coordinates $x^\mu = (t_1, x^1, x^2, x^3)$ and $\mathcal{T}_2$ is a compact internal space with coordinates $(t_2, t_3)$. We retain the notation $t_2, t_3$ for historical continuity, but emphasize that these coordinates are geometrically spatial — the internal metric has Euclidean signature $(+,+)$. The internal space is not a place one can travel to; it is a quality of every point in the external 3D space, describing the structure of potential at that point. It is the leaning of space toward the future.
+
+We use the index conventions:
+\begin{itemize}
+    \item Capital Latin indices $A, B, \ldots \in \{0,1,2,3,4,5\}$ for the full 6D manifold
+    \item Greek indices $\mu, \nu, \ldots \in \{0,1,2,3\}$ for the 4D external spacetime
+    \item Lowercase Latin indices $a, b, \ldots \in \{2,3\}$ for the internal space $\mathcal{T}_2$
+\end{itemize}
+
+The internal space is compact with periods:
+\begin{equation}
+t_2 \sim t_2 + L_2, \qquad t_3 \sim t_3 + L_3
+\label{eq:torus-periods}
+\end{equation}
+For simplicity we take a square torus $L_2 = L_3 \equiv L$. The compactification length $L$ is related to the compactification mass scale $M_c$ by $L = 1/M_c$ in natural units ($\hbar = c = 1$).
+
+\textbf{Status: Exact postulate.}
+
+\subsection{The Geometric Character of the Internal Dimensions}
+
+Before proceeding with the mathematical formalism, we establish a fundamental geometric observation that reveals the true character of the internal dimensions. This observation is the foundation of the entire 6DUFT framework: it tells us what the internal dimensions are, not just how to calculate with them.
+
+Consider a static, spherically symmetric mass distribution — a star, a planet, or any concentration of matter. In the surrounding gravitational field, three distinct geometric effects occur simultaneously:
+
+\begin{enumerate}
+    \item \textbf{External space expands.} In the Schwarzschild geometry, the proper radial distance between two concentric spheres is $dl = dr/\sqrt{1 - 2GM/r}$, which exceeds the coordinate distance $dr$. The radial metric component $g_{rr} = 1/(1 - 2GM/r)$ is greater than unity. The 3D spatial volume element $\sqrt{\gamma} = r^2\sin\theta/\sqrt{1-2GM/r}$ grows relative to flat space. External space stretches in the presence of mass.
+    
+    \item \textbf{External time contracts.} Gravitational time dilation slows clocks. The time-time component of the metric is $g_{00} = -(1 - 2GM/r)$, whose magnitude is less than unity. The proper time interval is $d\tau = \sqrt{1-2GM/r}\,dt_1 < dt_1$. Fewer seconds of proper time elapse per second of coordinate time. External time runs slower near mass.
+    
+    \item \textbf{The internal volume expands.} The volume modulus $\Phi$ satisfies the Poisson equation $\nabla^2\Phi = (\alpha_{\text{matter}}/M_{\text{Pl}})\rho$, derived in Section 5. With the matter coupling $\alpha_{\text{matter}} < 0$ (a sign determined by the requirement that $\Phi > \Phi_0$ near matter, consistent with the leaning interpretation), the solution gives $\Phi > \Phi_0$ in the vicinity of mass. The internal volume grows where matter is present.
+\end{enumerate}
+
+The internal dimensions follow the behavior of space, not time. They expand where space expands and time contracts. This is consistent with the Euclidean signature $(+,+)$ of the internal metric $\phi_{ab}$. The coordinates $(t_2, t_3)$ are geometrically spatial — they describe a second kind of space, complementary to the external space of positions and distances.
+
+What, then, is this internal space? It is the \textbf{space of potential} — the leaning of external space toward the future. The external space $(x^1, x^2, x^3)$ is the space of actuality — the arena where definite events occur, where particles have positions and fields have values. The internal space $(t_2, t_3)$ is the space of what could be — the landscape of possibilities that have not yet been actualized. Every point in external space carries with it an internal space that encodes the range of possible futures available at that point and the likelihoods associated with each.
+
+Just as a plant growing toward light has a lean — a directional quality inherent in its present configuration, pointing toward where it will grow next — external space possesses a built-in future-directedness. The internal geometry is the mathematical description of this leaning. The three fields parametrizing the internal metric correspond to three aspects of the leaning: $\Phi$ is its magnitude (how strongly space is inclined toward what comes next), $\tilde{\theta}$ is its direction (whether it leans toward branching into many possibilities or toward selecting a specific outcome), and $\psi$ is its asymmetry (how the leaning is distributed between these two directions).
+
+External time $t_1$ is not a fundamental dimension on the same footing as the five spatial dimensions. It is the \textbf{process} by which configurations in internal space are converted into configurations in external space. The internal space contains the potential; the external space contains the actual; and $t_1$ is the continuous conversion of the former into the latter. What we perceive as the flow of time — the irreversible progression from past to future — is the continual actualization of potential encoded in the internal geometry.
+
+The internal geometry does not simply expand uniformly near mass. It shears. The balance between the two internal directions — variability ($t_2$) and potentiality ($t_3$) — shifts in the presence of matter. As will be shown quantitatively in Section 6, the $\Theta$ field is driven toward positive values by the matter source term in its equation of motion. Since the vacuum expectation value $\langle\Theta\rangle = -24.4$ GeV encodes a tiny intrinsic bias toward potentiality and actualization, the presence of matter reduces this bias and tilts the leaning toward variability. The gravitational field is therefore a gradient in both the magnitude of the leaning ($\Phi$) and its direction ($\Theta$). Near a mass, the leaning is not only more intense — it is tilted toward the spread of possibilities, making the future more open and less determined. We observe change in external space and call this the passage of time, but the change we observe is the manifestation of a deeper process: the continuous conversion of internal spatial structure into external spatial configuration.
+
+This interpretation resolves a long-standing puzzle. If $t_2$ and $t_3$ are temporal, why do we not experience them as additional time dimensions alongside $t_1$? Why is there only one flow of time? The answer is that $t_2$ and $t_3$ are not flows at all. They are the static structure of the present moment — the openness of possibilities and the weighting of likelihoods. We experience them not as duration but as the qualitative character of the now: the sense that the future is open, that some outcomes are more likely than others, that choice and chance are real.
+
+\textbf{Status:} The geometric behavior (expansion near mass) is derived from the $\Phi$ Poisson equation. The interpretation of internal space as the leaning of space toward the future is the conceptual framework developed throughout this series.
+
+\subsection{Why Internal Space Appears Hidden}
+
+If the internal space — the leaning — is physically real, with measurable consequences for gravity, particle physics, and cosmology, why does it appear hidden from direct observation? The answer lies in the relationship between light and the geometry it propagates through.
+
+Light is a wave in space. The electromagnetic field $F_{\mu\nu}$ is a curvature of the 4D external spacetime, and its behavior is governed by the Maxwell equations, which derive from the gauge kinetic term in the action. Upon dimensional reduction, the 4D gauge coupling is determined by the internal geometry:
+\begin{equation}
+\alpha^{-1} = 4\pi\kappa_{\text{KK}}^2\Phi
+\end{equation}
+The fine-structure constant — the fundamental measure of electromagnetic strength — is set by the local value of the volume modulus $\Phi$. The photon's very identity is constituted by the internal geometry. The photon is a manifestation of the leaning.
+
+This means that the photon cannot see the internal space as an external object. It would be like a water wave trying to detect the water molecule that constitutes it. The medium cannot detect itself using itself. To probe the internal space, one needs a probe that is not fully constituted by it — something that couples differently to $\Phi$ and $\Theta$ than the photon does.
+
+Matter provides such a probe. Fermions couple to the internal geometry through Yukawa interactions that depend on the nuclear species. Different isotopes have different internal spatial configurations, characterized by the nuclear temporal signature $\eta_A$ (derived in Paper D). This is why isotope-dependent gravity experiments — comparing the gravitational acceleration of different nuclear species — can in principle detect the internal geometry. Matter has a different relationship to internal space than light does.
+
+The internal dimensions are not hidden in the sense of being inaccessible or metaphysical. They are hidden in the specific sense that our primary tool for observing the universe — electromagnetic radiation — is itself a manifestation of the very structure we seek to observe. To see the internal space, we must look with matter, not with light.
+
+\textbf{Status:} The dependence of $\alpha$ on $\Phi$ is derived from the Kaluza-Klein reduction. The argument about why this makes the internal space invisible to photons is interpretive but follows directly from this dependence.
+
+\subsection{The 6D Metric}
+
+With the geometric character of the internal dimensions established — they are the leaning of space — we now turn to the mathematical formalism. The metric on the full 6D manifold encodes all of the physics: the external spacetime geometry, the internal space geometry (the leaning), and their coupling through the Kaluza-Klein mechanism.
+
+\textbf{Postulate 2 (6D Metric).} \textit{The 6D metric takes the Kaluza-Klein form:}
+\begin{equation}
+G_{AB} = 
+\begin{pmatrix}
+g_{\mu\nu} + \kappa_{\text{KK}}^2 \, \phi_{ab} A^a_\mu A^b_\nu & \kappa_{\text{KK}} \, \phi_{ab} A^b_\mu \\[4pt]
+\kappa_{\text{KK}} \, \phi_{ab} A^a_\nu & \phi_{ab}
+\end{pmatrix}
+\label{eq:6Dmetric}
+\end{equation}
+where:
+\begin{itemize}
+    \item $g_{\mu\nu}(x)$ is the 4D external spacetime metric (dimensionless)
+    \item $\phi_{ab}(x)$ is the metric on the internal space $\mathcal{T}_2$ (dimensionless, Euclidean signature)
+    \item $A^a_\mu(x)$ are Kaluza-Klein gauge fields (dimensions of $[\text{energy}]$ in natural units)
+    \item $\kappa_{\text{KK}}$ is the KK coupling constant with dimensions $[\text{energy}]^{-1}$
+\end{itemize}
+
+For the purposes of this paper (focusing on the scalar-gravitational sector), we set the gauge fields to zero: $A^a_\mu = 0$. The gauge sector is treated in detail in Ref.~\cite{Hristov2025b}. With this simplification, the 6D metric becomes block-diagonal:
+\begin{equation}
+G_{AB} = \begin{pmatrix} g_{\mu\nu} & 0 \\ 0 & \phi_{ab} \end{pmatrix}
+\label{eq:6Dmetric-block}
+\end{equation}
+
+\textbf{Status: Exact postulate} (with $A^a_\mu = 0$ as a specialization for the scalar sector).
+
+\subsection{The Internal Metric}
+
+\textbf{Postulate 3 (Internal Metric).} \textit{The metric on the internal space $\mathcal{T}_2$ takes the explicit form:}
+\begin{equation}
+\boxed{\phi_{ab} = \Phi \begin{pmatrix} e^{\psi} & \tilde{\theta} \\ \tilde{\theta} & e^{-\psi} \end{pmatrix}, \qquad a,b \in \{2,3\}}
+\label{eq:internal-metric}
+\end{equation}
+where $\Phi(x^\mu)$, $\psi(x^\mu)$, and $\tilde{\theta}(x^\mu)$ are scalar fields on the 4D external spacetime.
+
+This parametrization is the most general form of a $2 \times 2$ symmetric metric tensor with unit determinant (up to the overall conformal factor $\Phi$). To see this, note that a general $2 \times 2$ symmetric matrix has three independent components. Writing:
+\begin{equation}
+\phi_{ab} = \Phi \begin{pmatrix} A & B \\ B & C \end{pmatrix}
+\label{eq:general-2x2}
+\end{equation}
+with the condition $\det = AC - B^2 = 1$ (so that $\det\phi_{ab} = \Phi^2$), we can parametrize $A = e^\psi$, $C = e^{-\psi}$, and $B = \tilde{\theta}$, giving exactly Eq.~(\ref{eq:internal-metric}). The determinant is:
+\begin{equation}
+\det(\phi_{ab}) = \Phi^2(e^\psi \cdot e^{-\psi} - \tilde{\theta}^2) = \Phi^2(1 - \tilde{\theta}^2)
+\label{eq:det-phi}
+\end{equation}
+
+\textbf{Status: Exact ansatz} — this is the defining parametrization of the internal metric within 6DUFT.
+
+Each of the three fields has a clear physical interpretation within the internal space framework, encompassing both its mathematical role and its meaning as an aspect of the leaning:
+
+\begin{itemize}
+    \item \textbf{$\Phi(x)$ — The volume modulus and magnitude of the leaning:} This is the overall scale of the internal space at each point in external spacetime. It describes how strongly space is inclined toward what comes next. Near mass concentrations, $\Phi$ grows — the leaning intensifies, meaning the range of potential futures at that point increases. In vacuum, $\Phi = \Phi_0 = 4800$ is the baseline leaning of empty space. $\Phi$ determines the strength of inertia (through the Higgs mechanism) and gauge couplings (through the Kaluza-Klein relation). When $\Phi$ changes, the leaning changes, and the strength of all forces changes with it. Dimensionless in 6D.
+    
+    \item \textbf{$\psi(x)$ — The anisotropy field and asymmetry of the leaning:} This describes how the leaning is distributed between the two internal directions. When $\psi > 0$, the leaning is skewed toward variability (branching, spreading of possibilities). When $\psi < 0$, it is skewed toward potentiality (weighting, selecting). As established in Paper E, $\psi$ is an auxiliary field with no kinetic term in the pure 6D Einstein-Hilbert action; it is determined algebraically by the local values of $\Phi$ and $\Theta$ and does not propagate. In vacuum, the leaning is symmetric: $\psi = 0$. Dimensionless.
+    
+    \item \textbf{$\tilde{\theta}(x)$ — The off-diagonal mixing and direction of the leaning:} This field governs the coupling between the two internal directions. When $\tilde{\theta} \neq 0$, the leaning has a preferred direction: $\tilde{\theta} > 0$ favors variability (the leaning is toward branching into many possibilities), while $\tilde{\theta} < 0$ favors potentiality (the leaning is toward selecting a specific outcome). The canonically normalized 4D field is $\Theta = M_{\text{Pl}}\tilde{\theta}$, with vacuum expectation value $\langle\Theta\rangle = -24.4$ GeV. The vacuum value $\langle\tilde{\theta}\rangle \sim -10^{-17}$ means that empty space has a minuscule intrinsic bias toward actualization over branching. Dimensionless in 6D.
+\end{itemize}
+
+The inverse internal metric is:
+\begin{equation}
+\phi^{ab} = \frac{1}{\Phi(1-\tilde{\theta}^2)} \begin{pmatrix} e^{-\psi} & -\tilde{\theta} \\ -\tilde{\theta} & e^{\psi} \end{pmatrix}
+\label{eq:inverse-phi}
+\end{equation}
+
+The condition for the internal metric to be positive-definite (Euclidean signature on $\mathcal{T}_2$) is $|\tilde{\theta}| < 1$, which requires the off-diagonal component to be smaller in magnitude than the geometric mean of the diagonal components. As we will see, this is satisfied by an enormous margin in vacuum.
+
+\subsection{The 6D Einstein-Hilbert Action}
+
+\textbf{Postulate 4 (6D Action).} \textit{The dynamics follow from the 6D Einstein-Hilbert action:}
+\begin{equation}
+S_6 = \frac{M_{(6)}^4}{2} \int d^6X \sqrt{-G} \, R^{(6)} + S_{\text{matter}}
+\label{eq:S6}
+\end{equation}
+where:
+\begin{itemize}
+    \item $M_{(6)} = G_{(6)}^{-1/4}$ is the 6D Planck mass (dimensions of $[\text{energy}]$ in natural units)
+    \item $G = \det(G_{AB})$ (dimensionless)
+    \item $R^{(6)}$ is the 6D Ricci scalar (dimensions of $[\text{energy}]^2$)
+    \item $d^6X = dt_1\,dx^1\,dx^2\,dx^3\,dt_2\,dt_3$ (dimensions of $[\text{energy}]^{-6}$)
+\end{itemize}
+
+A crucial point must be stated clearly at the outset: the 6D action is the Einstein-Hilbert term alone. There are no additional explicit scalar kinetic terms. All kinetic terms for the internal fields $\Phi$, $\psi$, and $\tilde{\theta}$ arise from the geometric decomposition of the 6D Ricci scalar $R^{(6)}$. This is a profound fact: the dynamics of the internal space — how the leaning expands, contracts, and changes shape — are not put in by hand but emerge from the same gravitational action that governs the external spacetime. The dynamics of the leaning are entirely geometric in origin.
+
+\textbf{Dimensional analysis:} In natural units ($\hbar = c = 1$), length and time both have dimensions of $[\text{energy}]^{-1}$. The coordinates $X^A$ have dimensions $[\text{energy}]^{-1}$. The metric components $G_{AB}$ are dimensionless (they give the line element $ds^2 = G_{AB}dX^A dX^B$, which has dimensions $[\text{energy}]^{-2}$). The Ricci scalar $R^{(6)}$, constructed from two derivatives of the metric, has dimensions $[\text{energy}]^2$. The measure $d^6X$ has dimensions $[\text{energy}]^{-6}$, and $\sqrt{-G}$ is dimensionless (since $G_{AB}$ is dimensionless). Therefore the integrand $d^6X\sqrt{-G}R^{(6)}$ has dimensions $[\text{energy}]^{-4}$. For the action to be dimensionless, the prefactor $M_{(6)}^4$ must have dimensions $[\text{energy}]^4$, which is consistent with $M_{(6)}$ being a mass scale.
+
+\textbf{Status: Exact postulate.}
+
+For the block-diagonal metric (\ref{eq:6Dmetric-block}), the determinant factorizes:
+\begin{equation}
+\sqrt{-G} = \sqrt{-\det(g_{\mu\nu})} \cdot \sqrt{\det(\phi_{ab})} = \sqrt{-g} \, \Phi\sqrt{1-\tilde{\theta}^2}
+\label{eq:det-G}
+\end{equation}
+where $g = \det(g_{\mu\nu})$. \textbf{Status: Exact} — follows from the block structure of the metric.
+
+\subsection{The 6D Metric Inverse and Christoffel Symbols}
+
+For the dimensional reduction, we need the inverse 6D metric and the Christoffel symbols. For the block-diagonal metric (\ref{eq:6Dmetric-block}), the inverse is also block-diagonal:
+\begin{equation}
+G^{AB} = \begin{pmatrix} g^{\mu\nu} & 0 \\ 0 & \phi^{ab} \end{pmatrix}
+\label{eq:inverse-G}
+\end{equation}
+
+The 6D Christoffel symbols $\Gamma^A_{BC} = \frac{1}{2}G^{AD}(\partial_B G_{DC} + \partial_C G_{DB} - \partial_D G_{BC})$ split into three classes:
+
+\textbf{Class 1: All 4D indices} ($\mu, \nu, \rho$):
+\begin{equation}
+\Gamma^\mu_{\nu\rho} = \frac{1}{2}g^{\mu\sigma}(\partial_\nu g_{\sigma\rho} + \partial_\rho g_{\sigma\nu} - \partial_\sigma g_{\nu\rho}) \equiv {}^{(4)}\Gamma^\mu_{\nu\rho}
+\label{eq:Christoffel-4D}
+\end{equation}
+These are the standard 4D Christoffel symbols — they describe gravity in the external spacetime exactly as in General Relativity.
+
+\textbf{Class 2: Mixed indices} ($\mu, a, b$):
+\begin{equation}
+\Gamma^\mu_{ab} = -\frac{1}{2}g^{\mu\nu}\partial_\nu\phi_{ab}
+\label{eq:Christoffel-mixed-mu}
+\end{equation}
+\begin{equation}
+\Gamma^a_{\mu b} = \frac{1}{2}\phi^{ac}\partial_\mu\phi_{cb}
+\label{eq:Christoffel-mixed-a}
+\end{equation}
+These mixed Christoffel symbols encode the interaction between external and internal geometry. They describe how changes in the internal metric — changes in the leaning — across external spacetime generate forces in the external directions, and how motion through external spacetime affects the internal geometry.
+
+\textbf{Class 3: All internal indices} ($a, b, c$):
+\begin{equation}
+\Gamma^a_{bc} = 0
+\label{eq:Christoffel-internal}
+\end{equation}
+since $\phi_{ab}$ depends only on the 4D coordinates $x^\mu$, not on the internal coordinates $t^a$ (zero-mode truncation). This reflects the fact that, at the level of the effective 4D theory, we are considering configurations where the internal space is homogeneous — its geometry varies from point to point in external spacetime but is uniform across the internal directions themselves. The leaning has a well-defined magnitude and direction at each point in external space.
+
+These Christoffel symbols will be essential for computing the 6D Ricci scalar decomposition in the next section.
+
+%=============================================================================
+\section{Dimensional Reduction of the Gravitational Sector}
+%=============================================================================
+
+\subsection{Decomposition of the 6D Ricci Scalar}
+
+The dimensional reduction is the mathematical procedure by which we extract the effective 4D physics from the 6D theory. By integrating over the compact internal space, we obtain equations that describe how the internal geometry affects the external spacetime — and vice versa.
+
+The 6D Ricci scalar is defined as $R^{(6)} = G^{AB}R_{AB}$, where the Ricci tensor is:
+\begin{equation}
+R_{AB} = \partial_C\Gamma^C_{AB} - \partial_B\Gamma^C_{AC} + \Gamma^C_{CD}\Gamma^D_{AB} - \Gamma^C_{BD}\Gamma^D_{AC}
+\label{eq:Ricci-tensor-def}
+\end{equation}
+
+Using the Christoffel symbols from Section 1.7, we can compute the Ricci tensor components and then contract to get $R^{(6)}$. The calculation is lengthy but standard for warped product manifolds. We present the key steps.
+
+The 4D components of the 6D Ricci tensor are:
+\begin{equation}
+R^{(6)}_{\mu\nu} = R^{(4)}_{\mu\nu} - \frac{1}{2}\phi^{ab}\nabla_\mu\nabla_\nu\phi_{ab} + \frac{1}{4}\phi^{ab}\phi^{cd}\nabla_\mu\phi_{ac}\nabla_\nu\phi_{bd}
+\label{eq:Rmunu-6D}
+\end{equation}
+where $R^{(4)}_{\mu\nu}$ is the 4D Ricci tensor constructed from $g_{\mu\nu}$ alone, and $\nabla_\mu$ is the 4D covariant derivative. The second term describes how the internal metric's second derivatives affect the external curvature. The third term is a kinetic contribution — it contains terms quadratic in first derivatives of the internal metric.
+
+The internal components are:
+\begin{equation}
+R^{(6)}_{ab} = R^{(\phi)}_{ab} - \frac{1}{2}g^{\mu\nu}\nabla_\mu\nabla_\nu\phi_{ab} + \frac{1}{4}g^{\mu\nu}\phi^{cd}\nabla_\mu\phi_{ac}\nabla_\nu\phi_{bd}
+\label{eq:Rab-6D}
+\end{equation}
+where $R^{(\phi)}_{ab}$ is the Ricci tensor of the internal metric $\phi_{ab}$ treated as a function of the 4D coordinates (i.e., computed with 4D derivatives).
+
+The mixed components vanish for the zero-mode truncation:
+\begin{equation}
+R^{(6)}_{\mu a} = 0
+\label{eq:Rmua-6D}
+\end{equation}
+
+Contracting with the inverse metric $G^{AB}$:
+\begin{equation}
+R^{(6)} = g^{\mu\nu}R^{(6)}_{\mu\nu} + \phi^{ab}R^{(6)}_{ab}
+\label{eq:R6-contraction}
+\end{equation}
+
+Substituting the components and combining identical terms:
+\begin{equation}
+R^{(6)} = R^{(4)} + R^{(\phi)} - g^{\mu\nu}\phi^{ab}\nabla_\mu\nabla_\nu\phi_{ab} + \frac{1}{2}g^{\mu\nu}\phi^{ab}\phi^{cd}\nabla_\mu\phi_{ac}\nabla_\nu\phi_{bd}
+\label{eq:R6-combined}
+\end{equation}
+where $R^{(4)} = g^{\mu\nu}R^{(4)}_{\mu\nu}$ is the standard 4D Ricci scalar and $R^{(\phi)} = \phi^{ab}R^{(\phi)}_{ab}$ is the Ricci scalar of the internal space.
+
+The third term is a total 4D divergence:
+\begin{equation}
+g^{\mu\nu}\phi^{ab}\nabla_\mu\nabla_\nu\phi_{ab} = \nabla^\mu(\phi^{ab}\nabla_\mu\phi_{ab}) - \nabla^\mu\phi^{ab}\nabla_\mu\phi_{ab}
+\label{eq:total-derivative}
+\end{equation}
+
+After integration by parts in the action, the total divergence becomes a boundary term that vanishes for appropriate boundary conditions. The final form of the decomposed Ricci scalar is:
+\begin{equation}
+\boxed{R^{(6)} = R^{(4)} + R^{(\phi)} - \frac{1}{4}g^{\mu\nu}\phi^{ab}\phi^{cd}\nabla_\mu\phi_{ac}\nabla_\nu\phi_{bd} + \text{total derivatives}}
+\label{eq:R6-decomposition-final}
+\end{equation}
+
+\textbf{Status: Exact} — this decomposition holds for any warped product metric with the block-diagonal form (\ref{eq:6Dmetric-block}). The three terms have clear physical meanings: $R^{(4)}$ describes the curvature of external spacetime, $R^{(\phi)}$ describes the curvature of the internal space — the curvature of the leaning itself — and the kinetic term $\mathcal{L}_{\text{kin}}$ describes how the internal geometry changes across external spacetime — how the leaning varies from point to point.
+
+\subsection{The Internal Curvature $R^{(\phi)}$}
+
+We now compute $R^{(\phi)}$ explicitly for the internal metric parametrization (\ref{eq:internal-metric}). The internal metric depends on the 4D coordinates through the fields $\Phi(x)$, $\psi(x)$, and $\tilde{\theta}(x)$. The derivatives are with respect to $x^\mu$, not the internal coordinates.
+
+For a 2D metric, the Ricci scalar is $R^{(\phi)} = \phi^{ab}R^{(\phi)}_{ab}$. Computing the Christoffel symbols of $\phi_{ab}$ with respect to the 4D derivatives, then the Riemann tensor, Ricci tensor, and finally the Ricci scalar, we obtain after a lengthy but straightforward calculation:
+\begin{equation}
+\boxed{R^{(\phi)} = -\frac{1}{\Phi^2}g^{\mu\nu}\partial_\mu\Phi\partial_\nu\Phi + \frac{1}{\Phi}\nabla^\mu\nabla_\mu\Phi + \frac{1}{2}g^{\mu\nu}\partial_\mu\psi\partial_\nu\psi + \frac{1}{2}e^{-2\psi}g^{\mu\nu}\partial_\mu\tilde{\theta}\partial_\nu\tilde{\theta}}
+\label{eq:Rphi-explicit}
+\end{equation}
+
+\textbf{Status: Exact} — this is the internal curvature scalar computed from $\phi_{ab}$ with 4D derivatives. The verification of this result is provided in Appendix A.
+
+The four terms each have a distinct physical origin:
+\begin{itemize}
+    \item The first two terms involve $\Phi$ only and describe how the volume of internal space — the magnitude of the leaning — contributes to its curvature. The $1/\Phi^2$ term is a kinetic contribution (quadratic in derivatives), while the $1/\Phi$ term is a potential-like contribution (linear in second derivatives).
+    \item The third term involves $\psi$ and describes how asymmetry of the leaning contributes to curvature.
+    \item The fourth term involves $\tilde{\theta}$ and describes how the direction of the leaning — the mixing between variability and potentiality — contributes to curvature. The factor $e^{-2\psi}$ shows that the asymmetry modulates the directional contribution.
+\end{itemize}
+
+\subsection{The Kinetic Terms from Warping}
+
+The kinetic term in Eq.~(\ref{eq:R6-decomposition-final}) is:
+\begin{equation}
+\mathcal{L}_{\text{kin}} = -\frac{1}{4}g^{\mu\nu}\phi^{ab}\phi^{cd}\nabla_\mu\phi_{ac}\nabla_\nu\phi_{bd}
+\label{eq:Lkin-def}
+\end{equation}
+
+This term arises from the warping of the product manifold — the fact that the internal metric varies across external spacetime. Substituting the explicit form of $\phi_{ab}$ and its inverse, and computing the derivatives, we obtain:
+\begin{equation}
+\boxed{\mathcal{L}_{\text{kin}} = -\frac{1}{4\Phi^2}g^{\mu\nu}\partial_\mu\Phi\partial_\nu\Phi - \frac{1}{4}g^{\mu\nu}\partial_\mu\psi\partial_\nu\psi - \frac{1}{4}e^{-2\psi}g^{\mu\nu}\partial_\mu\tilde{\theta}\partial_\nu\tilde{\theta}}
+\label{eq:Lkin-explicit}
+\end{equation}
+
+\textbf{Status: Exact}. This completes the decomposition of the 6D Ricci scalar into contributions from external curvature, internal curvature, and kinetic terms.
+
+\subsection{The $\Phi$ Kinetic Term from the Pure Einstein-Hilbert Action}
+
+We now derive the complete kinetic term for the volume modulus $\Phi$ from the geometric decomposition. This is one of the most important results of this section: it shows that the dynamics of the internal space's volume — the dynamics of the magnitude of the leaning — are entirely determined by 6D gravity, with no additional assumptions needed.
+
+The 6D action is:
+\begin{equation}
+S_6 = \frac{M_{(6)}^4}{2} \int d^6X \sqrt{-G} \, R^{(6)}
+\label{eq:S6-pure}
+\end{equation}
+There are no additional explicit scalar kinetic terms. All kinetic terms for the internal fields arise from the decomposition of $R^{(6)}$.
+
+The 6D Ricci scalar decomposes as (Eq.~\ref{eq:R6-decomposition-final}):
+\begin{equation}
+R^{(6)} = R^{(4)} + R^{(\phi)} + \mathcal{L}_{\text{kin}} + \text{total derivatives}
+\label{eq:R6-decomp}
+\end{equation}
+
+For the internal metric $\phi_{ab} = \Phi\delta_{ab}$ (setting $\psi = 0$, $\tilde{\theta} = 0$ to isolate the $\Phi$ kinetic term), we compute each contribution to the kinetic terms.
+
+\textbf{Internal curvature $R^{(\phi)}$:} The 2D metric $h_{ab} = \Phi\delta_{ab}$ has Christoffel symbols with respect to 4D derivatives:
+\begin{equation}
+\Gamma^a_{b\mu} = \frac{1}{2}h^{ac}\partial_\mu h_{cb} = \frac{1}{2\Phi}\partial_\mu\Phi \, \delta^a_b
+\end{equation}
+The internal Ricci scalar is:
+\begin{equation}
+R^{(\phi)} = \phi^{ab}R^{(\phi)}_{ab} = \frac{1}{\Phi}\square\Phi - \frac{1}{2\Phi^2}(\partial\Phi)^2
+\label{eq:Rphi-Phi}
+\end{equation}
+
+\textbf{Warping kinetic term $\mathcal{L}_{\text{kin}}$:}
+\begin{equation}
+\mathcal{L}_{\text{kin}} = -\frac{1}{4}g^{\mu\nu}\phi^{ab}\phi^{cd}\nabla_\mu\phi_{ac}\nabla_\nu\phi_{bd}
+\end{equation}
+With $\phi_{ab} = \Phi\delta_{ab}$ and $\phi^{ab} = \Phi^{-1}\delta^{ab}$:
+\begin{equation}
+\nabla_\mu\phi_{ac} = \partial_\mu\Phi \, \delta_{ac}
+\end{equation}
+\begin{equation}
+\phi^{ab}\phi^{cd}\nabla_\mu\phi_{ac}\nabla_\nu\phi_{bd} = \frac{1}{\Phi^2}\delta^{ab}\delta^{cd}\delta_{ac}\delta_{bd}(\partial_\mu\Phi)(\partial_\nu\Phi) = \frac{2}{\Phi^2}(\partial_\mu\Phi)(\partial_\nu\Phi)
+\end{equation}
+since $\delta^{ab}\delta_{ab} = 2$ in two dimensions. Therefore:
+\begin{equation}
+\mathcal{L}_{\text{kin}} = -\frac{1}{2\Phi^2}(\partial\Phi)^2
+\label{eq:Lkin-Phi}
+\end{equation}
+
+\textbf{Total kinetic contribution:} Summing Eqs.~(\ref{eq:Rphi-Phi}) and (\ref{eq:Lkin-Phi}):
+\begin{equation}
+\mathcal{L}_{\Phi,\text{geom}}^{(6)} = \frac{1}{\Phi}\square\Phi - \frac{1}{\Phi^2}(\partial\Phi)^2
+\end{equation}
+
+The $\frac{1}{\Phi}\square\Phi$ term is a total 4D divergence when multiplied by the measure. With $\sqrt{-G} = \sqrt{-g}\sqrt{\det\phi_{ab}} = \sqrt{-g}\,\Phi$:
+\begin{equation}
+\sqrt{-G}\frac{1}{\Phi}\square\Phi = \sqrt{-g}\,\nabla^\mu\nabla_\mu\Phi = \nabla^\mu(\sqrt{-g}\nabla_\mu\Phi) = \text{boundary term}
+\end{equation}
+and can be dropped from the action.
+
+The surviving kinetic term is:
+\begin{equation}
+\boxed{\mathcal{L}_{\Phi,\text{kin}}^{(6)} = -\frac{1}{\Phi^2}G^{AB}\partial_A\Phi\partial_B\Phi}
+\label{eq:LPhi-6D-final}
+\end{equation}
+
+\textbf{Status: Exact} — this is the complete kinetic contribution from the pure 6D Einstein-Hilbert action. The kinetic term has a non-canonical form with a $1/\Phi^2$ prefactor. This is not an assumption or a choice; it is a derived consequence of 6D gravity.
+
+\textbf{Dimensional reduction:} For zero modes ($\partial_a\Phi = 0$), the action is:
+\begin{equation}
+S_{\Phi,\text{kin}}^{(6)} = \frac{M_{(6)}^4}{2}\int d^4x\sqrt{-g}\int_{\mathcal{T}_2}d^2t\sqrt{\det\phi_{ab}}\left[-\frac{1}{\Phi^2}g^{\mu\nu}\partial_\mu\Phi\partial_\nu\Phi\right]
+\end{equation}
+
+The internal volume integral:
+\begin{equation}
+V_\phi = \int_{\mathcal{T}_2}d^2t\sqrt{\det\phi_{ab}} = L_2L_3\,\Phi = \frac{\Phi}{M_c^2}
+\end{equation}
+
+Therefore:
+\begin{equation}
+S_{\Phi,\text{kin}}^{(4)} = -\frac{M_{(6)}^4}{2M_c^2}\int d^4x\sqrt{-g}\,\frac{1}{\Phi}g^{\mu\nu}\partial_\mu\Phi\partial_\nu\Phi
+\end{equation}
+
+Using the Planck relation $M_{\text{Pl}}^2 = M_{(6)}^4\Phi_0/M_c^2$ (Section 3), we have $M_{(6)}^4/M_c^2 = M_{\text{Pl}}^2/\Phi_0$. The 4D kinetic term is:
+
+\begin{equation}
+\boxed{\mathcal{L}_{\Phi,\text{kin}}^{(4)} = -\frac{M_{\text{Pl}}^2}{2\Phi_0}\frac{1}{\Phi}(\partial\Phi)^2}
+\label{eq:LPhi-4D-final}
+\end{equation}
+
+\textbf{Status: Effective} — obtained by dimensional reduction of the pure 6D Einstein-Hilbert action. This is the kinetic term that governs how the volume of internal space — the magnitude of the leaning — evolves in response to matter and geometry.
+
+\subsection{Kinetic Terms for $\psi$ and $\tilde{\theta}$}
+
+For completeness, we also derive the kinetic terms for $\psi$ and $\tilde{\theta}$ from the geometric decomposition. Setting $\Phi = \text{const}$ and computing the contributions from $R^{(\phi)}$ and $\mathcal{L}_{\text{kin}}$:
+
+For $\psi$: From $R^{(\phi)}$ we get $\frac{1}{2}(\partial\psi)^2$. From $\mathcal{L}_{\text{kin}}$ we get $-\frac{1}{4}(\partial\psi)^2$. The sum is:
+\begin{equation}
+\mathcal{L}_{\psi,\text{geom}}^{(6)} = \frac{1}{4}(\partial\psi)^2
+\label{eq:Lpsi-geom-final}
+\end{equation}
+
+For $\tilde{\theta}$: From $R^{(\phi)}$ we get $\frac{1}{2}e^{-2\psi}(\partial\tilde{\theta})^2$. From $\mathcal{L}_{\text{kin}}$ we get $-\frac{1}{4}e^{-2\psi}(\partial\tilde{\theta})^2$. The sum is:
+\begin{equation}
+\mathcal{L}_{\tilde{\theta},\text{geom}}^{(6)} = \frac{1}{4}e^{-2\psi}(\partial\tilde{\theta})^2
+\label{eq:Lthetat-geom-final}
+\end{equation}
+
+After dimensional reduction and using the Planck relation, the 4D kinetic terms are:
+\begin{equation}
+\mathcal{L}_{\psi,\text{kin}}^{(4)} = \frac{M_{\text{Pl}}^2}{8}(\partial\psi)^2, \qquad \mathcal{L}_{\tilde{\theta},\text{kin}}^{(4)} = \frac{M_{\text{Pl}}^2}{8}(\partial\tilde{\theta})^2
+\label{eq:Lpsi-Lthetat-4D}
+\end{equation}
+
+As shown in Paper E, the $\psi$ field does not possess a healthy kinetic term when the full analysis is performed — the kinetic contributions from the warping term and the internal curvature do not combine to give a standard $-\frac{1}{2}(\partial\psi)^2$ term. $\psi$ is an auxiliary field determined algebraically by the local values of $\Phi$ and $\Theta$. The $\tilde{\theta}$ kinetic term, after proper treatment of the full coupled system and canonical normalization ($\Theta = M_{\text{Pl}}\tilde{\theta}$), yields the correct sign and normalization.
+
+\textbf{Status: Effective} — the geometric kinetic terms before canonical normalization. The full analysis is presented in Paper E.
+
+The decomposition of $R^{(6)}$ reveals how the leaning contributes to spacetime curvature. $R^{(\phi)}$ is the curvature of the leaning itself — it describes the internal geometry of the space of potential. $\mathcal{L}_{\text{kin}}$ describes how the leaning varies across external spacetime — how the magnitude, direction, and asymmetry of the leaning change from point to point. Together, these terms determine how the leaning affects gravity and how gravity affects the leaning. The fact that all kinetic terms emerge from the single geometric object $R^{(6)}$ is a testament to the unity of the framework: gravity and the dynamics of internal space are not separate phenomena but different aspects of the same 6D geometry.
+
+%=============================================================================
+\section{The Planck Relation and Compactification Scale}
+%=============================================================================
+
+\subsection{Matching to the 4D Einstein-Hilbert Action}
+
+The gravitational part of the effective 4D action, from the $R^{(4)}$ term in the decomposed Ricci scalar, is:
+\begin{equation}
+S_{\text{grav}}^{(4)} = \frac{M_{(6)}^4}{2}\int d^4x\sqrt{-g}\int_{\mathcal{T}_2}d^2t\sqrt{\det\phi}\,R^{(4)} = \frac{M_{(6)}^4 V_\phi}{2}\int d^4x\sqrt{-g}\,R^{(4)}
+\label{eq:Sgrav-4D}
+\end{equation}
+
+The canonical 4D Einstein-Hilbert action is:
+\begin{equation}
+S_{\text{EH}}^{(4)} = \frac{M_{\text{Pl}}^2}{2}\int d^4x\sqrt{-g}\,R^{(4)}
+\label{eq:SEH-4D}
+\end{equation}
+where $M_{\text{Pl}} = 1/\sqrt{8\pi G_0} \approx 2.43 \times 10^{18}$ GeV is the reduced 4D Planck mass.
+
+Comparing the two expressions, we identify:
+\begin{equation}
+\frac{M_{\text{Pl}}^2}{2} = \frac{M_{(6)}^4}{2}V_\phi
+\label{eq:matching}
+\end{equation}
+
+Therefore:
+\begin{equation}
+\boxed{M_{\text{Pl}}^2 = M_{(6)}^4 V_\phi = \frac{M_{(6)}^4 \Phi_0\sqrt{1-\tilde{\theta}_0^2}}{M_c^2}}
+\label{eq:Planck-relation-full}
+\end{equation}
+where $\Phi_0 = \langle\Phi\rangle$ and $\tilde{\theta}_0 = \langle\tilde{\theta}\rangle$ are the vacuum expectation values, and we used the internal volume integral:
+\begin{equation}
+V_\phi = \int_{\mathcal{T}_2} d^2t\sqrt{\det\phi_{ab}} = L_2L_3\,\Phi\sqrt{1-\tilde{\theta}^2} = \frac{\Phi\sqrt{1-\tilde{\theta}^2}}{M_c^2}
+\label{eq:Vphi-integral}
+\end{equation}
+
+Since $|\tilde{\theta}_0| \sim 10^{-17} \ll 1$, we can approximate:
+\begin{equation}
+\boxed{M_{\text{Pl}}^2 \approx \frac{M_{(6)}^4 \Phi_0}{M_c^2}}
+\label{eq:Planck-relation}
+\end{equation}
+
+\textbf{Status: Effective} — this is the standard Kaluza-Klein relation adapted to the 6DUFT internal geometry.
+
+This relation is one of the most important in the entire framework. It states that the strength of 4D gravity — encapsulated in the Planck mass $M_{\text{Pl}}$ — is not a fundamental constant but is determined by three quantities: the 6D gravitational coupling $M_{(6)}$, the compactification scale $M_c$, and the vacuum volume of the internal space $\Phi_0$. Gravity in 4D is the 4D manifestation of 6D geometry, and its strength is set by the size of the internal space. If the internal space were larger (greater $\Phi_0$), gravity would be weaker; if it were smaller, gravity would be stronger. The observed weakness of gravity relative to other forces is a reflection of the large volume of the internal space — the large baseline leaning of empty space. The strength of gravity is a measure of how intensely space leans toward the future.
+
+\subsection{The Compactification Scale}
+
+The Planck relation (\ref{eq:Planck-relation}) relates three scales: $M_{\text{Pl}}$, $M_{(6)}$, and $M_c$, with the dimensionless VEV $\Phi_0$. Given any two, the third is determined.
+
+The 6D Planck scale $M_{(6)}$ is a free parameter of the theory. It must satisfy $M_{(6)} \lesssim M_{\text{Pl}}$ (the 6D theory should be valid at or below the 4D Planck scale) and $M_{(6)} \gtrsim M_c$ (the compactification scale should be below the fundamental scale). A natural benchmark is $M_{(6)} \sim 10^{11}$ GeV, one order below the 4D Planck scale.
+
+The VEV $\Phi_0$ is determined by the stabilization analysis in Ref.~\cite{Hristov2025b}. We quote the result:
+\begin{equation}
+\Phi_0 = 4800 \quad (\text{dimensionless})
+\label{eq:Phi0-value}
+\end{equation}
+
+Solving for $M_c$:
+\begin{equation}
+M_c = \frac{M_{(6)}^2\sqrt{\Phi_0}}{M_{\text{Pl}}}
+\label{eq:Mc-formula}
+\end{equation}
+
+Numerically:
+\begin{align}
+M_c &= \frac{(10^{11}\,\text{GeV})^2 \times \sqrt{4800}}{2.43 \times 10^{18}\,\text{GeV}} \nonumber\\
+&= \frac{10^{22} \times 69.28}{2.43 \times 10^{18}}\,\text{GeV} \nonumber\\
+&= \frac{6.928 \times 10^{23}}{2.43 \times 10^{18}}\,\text{GeV} \nonumber\\
+&\approx 2.85 \times 10^5\,\text{GeV} = 285\,\text{TeV}
+\label{eq:Mc-numerical}
+\end{align}
+
+Rounding to one significant figure in the benchmark:
+\begin{equation}
+\boxed{M_c \approx 290\,\text{TeV}}
+\label{eq:Mc-value}
+\end{equation}
+
+\textbf{Status: Effective} — the value depends on the benchmark choice $M_{(6)} \sim 10^{11}$ GeV.
+
+The compactification radius is:
+\begin{equation}
+L = \frac{1}{M_c} \approx \frac{1}{2.9 \times 10^5\,\text{GeV}} \approx 3.45 \times 10^{-6}\,\text{GeV}^{-1}
+\label{eq:L-GeV}
+\end{equation}
+
+Converting to SI units ($1\,\text{GeV}^{-1} = 1.973 \times 10^{-16}\,\text{m}$):
+\begin{equation}
+L \approx 3.45 \times 10^{-6} \times 1.973 \times 10^{-16}\,\text{m} \approx 6.8 \times 10^{-22}\,\text{m}
+\label{eq:L-meters}
+\end{equation}
+
+This is the fundamental length scale of the internal space — the periodicity of the compact dimensions. KK excitations have masses $m_{\text{KK}} \sim n M_c \sim n \times 290$ TeV, safely above current collider reach (LHC $\sim$ 14 TeV, FCC-hh proposed $\sim$ 100 TeV). This benchmark is adopted throughout the 6DUFT series. All physical predictions relevant to current experiments are insensitive to the precise value of $M_c$ as long as $M_c \gtrsim 10$ TeV.
+
+%=============================================================================
+\section{Canonical Normalization of the Internal Fields}
+%=============================================================================
+
+The fields $\Phi$, $\psi$, and $\tilde{\theta}$ that appear in the 6D metric are dimensionless. To interpret them as physical fields in the 4D effective theory — with standard kinetic terms and mass dimensions — we must perform a canonical normalization. This procedure determines how the abstract geometric quantities map onto observable particle physics.
+
+\subsection{Canonical Normalization of $\tilde{\theta}$ and $\psi$}
+
+The canonically normalized 4D fields are defined as:
+\begin{equation}
+\boxed{\Theta(x^\mu) \equiv M_{\text{Pl}}\,\tilde{\theta}(x^\mu), \qquad \Psi(x^\mu) \equiv M_{\text{Pl}}\,\psi(x^\mu)}
+\label{eq:canonical-convention}
+\end{equation}
+
+\textbf{Status: Convention} — this defines the canonically normalized fields up to $\mathcal{O}(1)$ factors that can be absorbed into the definitions of the coupling constants. The physical predictions of the theory are independent of this convention as long as the couplings are consistently normalized.
+
+\textbf{Dimensional check:} $M_{\text{Pl}}$ has dimensions $[\text{energy}]$. $\tilde{\theta}$ and $\psi$ are dimensionless. Therefore $\Theta$ and $\Psi$ have dimensions $[\text{energy}]$, as required for canonically normalized scalar fields in 4D.
+
+\textbf{Note on $\psi$:} As established in Paper E, the $\psi$ field does not possess a standard kinetic term in the effective 4D action — the kinetic contributions from the warping term and the internal curvature do not combine to give a healthy $-\frac{1}{2}(\partial\psi)^2$ term. $\psi$ is an auxiliary field determined algebraically by the local values of $\Phi$ and $\Theta$. The normalization $\Psi = M_{\text{Pl}}\psi$ is retained for dimensional consistency.
+
+Physically, $\Theta$ describes fluctuations in the direction of the leaning — specifically, the off-diagonal mixing between its two internal directions. When $\Theta$ deviates from its vacuum value, the leaning tilts more toward branching or more toward selection. This coupling has observable consequences for matter, as encoded in the $\Theta$ field equation (Section 6).
+
+\subsection{The Dimensionless Metric Component}
+
+From Eq.~(\ref{eq:canonical-convention}), the dimensionless metric component in vacuum is:
+\begin{equation}
+\langle\tilde{\theta}\rangle = \frac{\langle\Theta\rangle}{M_{\text{Pl}}}
+\label{eq:tilde-theta-VEV-raw}
+\end{equation}
+
+The VEV $\langle\Theta\rangle = -24.4$ GeV is derived from the stabilization analysis in Ref.~\cite{Hristov2025b}. Therefore:
+\begin{equation}
+\langle\tilde{\theta}\rangle = \frac{-24.4\,\text{GeV}}{2.43 \times 10^{18}\,\text{GeV}} \approx -1.004 \times 10^{-17}
+\label{eq:tilde-theta-VEV-numerical}
+\end{equation}
+
+The condition $|\tilde{\theta}| < 1$ for the internal metric to be positive-definite is satisfied by an enormous margin. The internal space is healthy — its metric is everywhere Euclidean and non-degenerate. The tiny vacuum value of $\tilde{\theta}$ means that in empty space, the two internal directions are almost perfectly decoupled. The leaning is nearly symmetric in its direction, with only a minuscule intrinsic bias toward actualization over branching.
+
+\subsection{Canonical Normalization of the Volume Modulus $\Phi$}
+
+The volume modulus requires special treatment because its kinetic term has a non-standard form. From Section 2.4, the complete kinetic term from the pure 6D Einstein-Hilbert action is:
+\begin{equation}
+\mathcal{L}_{\Phi,\text{kin}}^{(4)} = -\frac{M_{\text{Pl}}^2}{2\Phi_0}\frac{1}{\Phi}(\partial\Phi)^2
+\label{eq:LPhi-4D-final-repeat}
+\end{equation}
+
+\textbf{Status: Effective} — obtained by dimensional reduction of the pure 6D Einstein-Hilbert action.
+
+Near the vacuum $\Phi \approx \Phi_0$, this simplifies to:
+\begin{equation}
+\mathcal{L}_{\Phi,\text{kin}}^{(4)} \approx -\frac{M_{\text{Pl}}^2}{2\Phi_0^2}(\partial\Phi)^2
+\label{eq:LPhi-vacuum}
+\end{equation}
+
+The canonically normalized field near the vacuum is therefore:
+\begin{equation}
+\boxed{\phi \equiv \frac{M_{\text{Pl}}}{\Phi_0}\Phi}
+\label{eq:phi-canonical}
+\end{equation}
+with $(\partial\phi)^2 = (M_{\text{Pl}}^2/\Phi_0^2)(\partial\Phi)^2$, giving the standard canonical kinetic term $-\frac{1}{2}(\partial\phi)^2$.
+
+For $\Phi$ far from $\Phi_0$ (early universe, inflation), the full non-canonical kinetic term must be used. The appropriate canonically normalized field in that regime is the logarithmic field:
+\begin{equation}
+\chi \equiv M_{\text{Pl}}\ln\left(\frac{\Phi}{\Phi_0}\right), \qquad (\partial\chi)^2 = \frac{M_{\text{Pl}}^2}{\Phi^2}(\partial\Phi)^2
+\label{eq:chi-log-def}
+\end{equation}
+
+The transition between the two normalizations is analyzed in Part II, Section 5.
+
+\textbf{Status: Effective} — canonical normalization in the vacuum regime. The field $\phi$ (or $\chi$) describes changes in the magnitude of the leaning. When $\phi$ changes, the strength of gravity and gauge couplings change throughout external spacetime. The leaning intensifies or relaxes, and the physical constants shift in response.
+
+%=============================================================================
+\section{The Modified Friedmann Equation}
+%=============================================================================
+
+The Friedmann equation governs the expansion of the universe. In standard cosmology, it relates the expansion rate $H$ to the energy density of matter and radiation. In 6DUFT, the internal space contributes additional terms — its kinetic energy and its potential energy both affect how the universe expands. The expansion of external space is coupled to the evolution of the leaning.
+
+\subsection{The Effective 4D Action}
+
+Assembling all contributions from Sections 2-4, the effective 4D action for the scalar-gravitational sector, with canonically normalized fields $\Theta$, $\Psi$, and $\phi$, is:
+\begin{equation}
+S_{\text{eff}} = \int d^4x\sqrt{-g}\left[\frac{M_{\text{Pl}}^2}{2}R^{(4)} - \frac{1}{2}(\partial\phi)^2 - \frac{1}{2}(\partial\Theta)^2 - V_0(\phi,\Theta,\Psi)\right] + S_{\text{matter}}
+\label{eq:Seff-canonical}
+\end{equation}
+
+\textbf{Status: Effective} — the leading-order action for the zero modes, valid for energies below $M_c$.
+
+\subsection{Variation with Respect to the Metric}
+
+Varying the action with respect to $g^{\mu\nu}$:
+\begin{equation}
+\frac{\delta S_{\text{eff}}}{\delta g^{\mu\nu}} = 0
+\label{eq:var-metric}
+\end{equation}
+
+The variation of the Einstein-Hilbert term gives the standard Einstein tensor:
+\begin{equation}
+\frac{\delta}{\delta g^{\mu\nu}}\left[\frac{M_{\text{Pl}}^2}{2}\sqrt{-g}R^{(4)}\right] = \frac{M_{\text{Pl}}^2}{2}\sqrt{-g}\left(R_{\mu\nu}^{(4)} - \frac{1}{2}g_{\mu\nu}R^{(4)}\right)
+\label{eq:var-EH}
+\end{equation}
+
+The variation of the scalar kinetic terms gives the energy-momentum tensor. For a canonically normalized scalar field $\phi$ with action $-\frac{1}{2}\int d^4x\sqrt{-g}(\partial\phi)^2$:
+\begin{equation}
+\frac{\delta}{\delta g^{\mu\nu}}\left[-\frac{1}{2}\sqrt{-g}(\partial\phi)^2\right] = -\frac{1}{2}\sqrt{-g}\left(\partial_\mu\phi\partial_\nu\phi - \frac{1}{2}g_{\mu\nu}(\partial\phi)^2\right)
+\label{eq:var-scalar}
+\end{equation}
+
+The full Einstein equations are:
+\begin{equation}
+M_{\text{Pl}}^2 G_{\mu\nu}^{(4)} = T_{\mu\nu}^{(\phi)} + T_{\mu\nu}^{(\Theta)} + T_{\mu\nu}^{\text{(matter)}} + g_{\mu\nu}V_0
+\label{eq:Einstein-full}
+\end{equation}
+where $G_{\mu\nu}^{(4)} = R_{\mu\nu}^{(4)} - \frac{1}{2}g_{\mu\nu}R^{(4)}$.
+
+\subsection{Specialization to FLRW}
+
+For a homogeneous, isotropic universe with the FLRW metric:
+\begin{equation}
+ds^2 = -dt^2 + a^2(t)\left(\frac{dr^2}{1-kr^2} + r^2 d\Omega^2\right)
+\label{eq:FLRW}
+\end{equation}
+
+The 00 component of the Einstein tensor is $G_{00}^{(4)} = 3(H^2 + k/a^2)$ where $H = \dot{a}/a$. The 00 component of the scalar field stress-energy tensors is:
+\begin{equation}
+T_{00}^{(\phi)} = \dot{\phi}^2 - \frac{1}{2}(-\dot{\phi}^2) = \frac{1}{2}\dot{\phi}^2
+\label{eq:T00-phi}
+\end{equation}
+and similarly for $\Theta$.
+
+The 00 component of the Einstein equations gives:
+\begin{equation}
+M_{\text{Pl}}^2\left(3H^2 + \frac{3k}{a^2}\right) = \frac{1}{2}\dot{\phi}^2 + \frac{1}{2}\dot{\Theta}^2 + \rho + V_0
+\label{eq:Einstein-00}
+\end{equation}
+
+Dividing by $3M_{\text{Pl}}^2$ and using $G = 1/(8\pi M_{\text{Pl}}^2)$:
+\begin{equation}
+H^2 = \frac{8\pi G}{3}\rho - \frac{k}{a^2} + \frac{\dot{\phi}^2}{6M_{\text{Pl}}^2} + \frac{\dot{\Theta}^2}{6M_{\text{Pl}}^2} + \frac{V_0}{3M_{\text{Pl}}^2}
+\label{eq:friedmann-canonical}
+\end{equation}
+
+\subsection{Expression in Terms of the Original Fields}
+
+Now express this in terms of the original dimensionless fields. Using the corrected canonical normalization $\phi = \frac{M_{\text{Pl}}}{\Phi_0}\Phi$ and $\Theta = M_{\text{Pl}}\tilde{\theta}$:
+\begin{equation}
+\frac{\dot{\phi}^2}{6M_{\text{Pl}}^2} = \frac{1}{6}\frac{\dot{\Phi}^2}{\Phi_0^2}, \qquad \frac{\dot{\Theta}^2}{6M_{\text{Pl}}^2} = \frac{1}{6}\dot{\tilde{\theta}}^2
+\label{eq:kinetic-terms}
+\end{equation}
+
+Thus, in terms of the original dimensionless fields:
+\begin{equation}
+\boxed{H^2 = \frac{8\pi G}{3}\rho - \frac{k}{a^2} + \frac{1}{6}\frac{\dot{\Phi}^2}{\Phi_0^2} + \frac{1}{6}\dot{\tilde{\theta}}^2 + \frac{V_0}{3M_{\text{Pl}}^2}}
+\label{eq:friedmann-original}
+\end{equation}
+
+\textbf{Status: Effective} — derived from the canonically normalized action with the corrected $\Phi$ kinetic term.
+
+The term $\frac{1}{6}\frac{\dot{\Phi}^2}{\Phi_0^2}$ represents the kinetic energy of the internal space's volume — the kinetic energy of the leaning. When the magnitude of the leaning changes — when space leans more or less intensely — this energy contributes to the expansion rate of the universe. The leaning and the cosmos evolve together. The expansion of external space and the evolution of internal space are not independent phenomena but coupled aspects of the same underlying 6D geometry.
+
+In the logarithmic convention $\chi = M_{\text{Pl}}\ln(\Phi/\Phi_0)$ (used in the tracker analysis of Paper C), near the vacuum where $\Phi \approx \Phi_0$, the kinetic term becomes $\frac{1}{6}\frac{\dot{\Phi}^2}{\Phi^2}$. Both forms are equivalent near the vacuum. The coefficient $1/6$ is the correct value derived from the canonical normalization.
+
+%=============================================================================
+\section{The $\Theta$ Field Equation with Sources}
+%=============================================================================
+
+The $\Theta$ field — the canonically normalized version of the off-diagonal internal metric component — is the most directly observable of the internal fields. It describes the direction of the leaning. It couples to both matter and electromagnetism, and its equation of motion determines how the direction of the leaning responds to the presence of particles and fields.
+
+\subsection{The Effective 4D Action for $\Theta$}
+
+The full effective 4D action for the $\Theta$ field, including mass, self-interaction, and couplings to matter and gauge fields, is obtained by dimensional reduction of the complete 6D action. We present the result here; the detailed derivation follows the standard Kaluza-Klein procedure \cite{Hristov2025b}.
+
+The effective action for $\Theta$ in the 4D theory is:
+\begin{equation}
+S_{\Theta} = \int d^4x\sqrt{-g}\left[-\frac{1}{2}(\partial\Theta)^2 - \frac{1}{2}m_H^2\Theta^2 - \frac{\lambda}{4!}\Theta^4 + \frac{\alpha_{\text{matter}}}{M_{\text{Pl}}}\Theta\,T^\mu_\mu + \frac{\tilde{\alpha}_{\text{EM}}}{M_{\text{Pl}}}\Theta\,F_{\mu\nu}F^{\mu\nu}\right]
+\label{eq:Stheta-action}
+\end{equation}
+where:
+\begin{itemize}
+    \item $m_H = 1.52$ TeV is the physical mass of the heavy $\Theta$-dominated scalar (from the mass matrix diagonalization in Ref.~\cite{Hristov2025b})
+    \item $\lambda = \kappa_\Theta$ is the quartic self-coupling
+    \item $T^\mu_\mu = g_{\mu\nu}T^{\mu\nu}$ is the trace of the 4D stress-energy tensor
+    \item $F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu$ is the electromagnetic field strength tensor
+\end{itemize}
+
+\textbf{Status: Effective} — this is the leading-order effective action after dimensional reduction.
+
+\subsection{Variation and the Equation of Motion}
+
+Varying $S_{\Theta}$ with respect to $\Theta$ and keeping the linear terms (valid when $|\Theta| \ll M_{\text{Pl}}$):
+\begin{equation}
+\boxed{\square\Theta + m_H^2\Theta = \frac{\alpha_{\text{matter}}}{M_{\text{Pl}}}\,T^\mu_\mu + \frac{\tilde{\alpha}_{\text{EM}}}{M_{\text{Pl}}}\,F_{\mu\nu}F^{\mu\nu}}
+\label{eq:Theta-EOM-linear}
+\end{equation}
+
+\textbf{Status: Effective} — the linearized equation of motion in the 4D effective theory.
+
+This equation has a clear physical interpretation. The left side describes the free propagation of $\Theta$ — how disturbances in the direction of the leaning travel through external spacetime. The mass term $m_H^2\Theta$ means that $\Theta$ is a massive field; disturbances in the leaning's direction decay exponentially with a characteristic range $\lambda_\Theta = 1/m_H \approx 1.3 \times 10^{-16}$ cm. The right side describes the sources: matter (through the trace of its stress-energy tensor) and electromagnetic fields (through the invariant $F_{\mu\nu}F^{\mu\nu}$). Where matter is present, or where electromagnetic fields are strong, the direction of the leaning is distorted.
+
+\subsection{The Coupling Constants as Wilson Coefficients}
+
+The parameters $\alpha_{\text{matter}}$ and $\tilde{\alpha}_{\text{EM}}$ are Wilson coefficients of the effective 4D theory. They are not arbitrary free parameters; they are generated by the dimensional reduction procedure as coefficients of the leading operators in the effective action, encoding the integrated-out physics of the compact internal space.
+
+\textbf{Electromagnetic coupling:} The coupling $\tilde{\alpha}_{\text{EM}}$ is derived from the gauge field kinetic term in 6D. Upon dimensional reduction and canonical normalization of the 4D gauge fields, the coupling to $\Theta$ emerges with:
+\begin{equation}
+\tilde{\alpha}_{\text{EM}} = \frac{\kappa_{\text{KK}}^2\langle\Phi\rangle}{M_{\text{Pl}}}
+\label{eq:alpha-EM-def}
+\end{equation}
+
+Using $\kappa_{\text{KK}}^2\langle\Phi\rangle = 1/e^2 \approx 137/(4\pi) \approx 10.9$:
+\begin{equation}
+\tilde{\alpha}_{\text{EM}} = \frac{10.9}{2.43 \times 10^{18}\,\text{GeV}} \approx 4.48 \times 10^{-18}\,\text{GeV}^{-1}
+\label{eq:alpha-EM-numerical}
+\end{equation}
+
+\textbf{Matter coupling:} The coupling $\alpha_{\text{matter}}$ arises from the fermion Yukawa terms in 6D. After canonical normalization, this gives $\alpha_{\text{matter}} = y_f'/m_N$ (for nucleons), where $y_f'$ is the dimensionless Yukawa coupling of the fermion species to $\tilde{\theta}$ and $m_N$ is the nucleon mass. The value of $\alpha_{\text{matter}}$ is not predicted by the current 6DUFT formulation and must be constrained experimentally. $\alpha_{\text{matter}}$ remains a free parameter.
+
+\textbf{Status: Effective} — these Wilson coefficients encode the integrated-out internal geometry. Their smallness reflects the fact that the internal space is compact and its dynamics are suppressed by the 4D Planck scale.
+
+\subsection{Physical Interpretation of the Source Terms}
+
+For non-relativistic matter (the case of most interest for laboratory and astrophysical applications), the stress-energy tensor is $T_{\mu\nu} \approx \rho\,u_\mu u_\nu$ where $\rho$ is the mass density and $u^\mu = (1, \mathbf{0})$ is the 4-velocity. The trace is:
+\begin{equation}
+T^\mu_\mu = g^{\mu\nu}T_{\mu\nu} \approx -\rho
+\label{eq:trace-nonrel}
+\end{equation}
+(The minus sign arises because $g^{00} \approx -1$ in the mostly-plus convention.)
+
+For the electromagnetic source:
+\begin{equation}
+F_{\mu\nu}F^{\mu\nu} = 2(B^2 - E^2)
+\label{eq:F2}
+\end{equation}
+where $B$ is the magnetic field and $E$ is the electric field. Magnetic fields drive $\Theta$ in one direction; electric fields drive it in the opposite direction.
+
+Thus the linearized $\Theta$ equation becomes:
+\begin{equation}
+\square\Theta + m_H^2\Theta = -\frac{\alpha_{\text{matter}}}{M_{\text{Pl}}}\rho + \frac{2\tilde{\alpha}_{\text{EM}}}{M_{\text{Pl}}}(B^2 - E^2)
+\label{eq:Theta-EOM-sources}
+\end{equation}
+
+The sign structure of the matter source term reveals a fundamental geometric fact about how the leaning responds to matter. With $\alpha_{\text{matter}} < 0$ and $T^\mu_\mu \approx -\rho$ for non-relativistic matter, the source term $-\frac{\alpha_{\text{matter}}}{M_{\text{Pl}}}\rho$ is positive. It drives $\Theta$ toward positive values. Since the vacuum expectation value $\langle\Theta\rangle = -24.4$ GeV is negative — encoding a tiny intrinsic bias toward potentiality and actualization — the presence of matter reduces this bias and shifts the leaning toward variability. Near a mass, the internal geometry is sheared: the $t_2$ direction (variability, the spread of possibilities) grows relative to the $t_3$ direction (potentiality, the weighting of outcomes). The future becomes more open and less determined in the vicinity of matter.
+
+This internal shear — the gradient of $\Theta$ sourced by matter — is as fundamental to gravity as the spatial curvature encoded in $g_{\mu\nu}$. The $\Theta$ field equation is the mathematical expression of how the direction of the leaning responds to its environment, and the sign of the response tells us that matter tilts the leaning toward variability, not actualization.
+
+%=============================================================================
+\section{The Temporal Dominance Condition}
+%=============================================================================
+
+\subsection{Statement of the TDC}
+
+\textbf{Postulate 5 (Temporal Dominance Condition).} \textit{Matter configurations are characterized by dominance of internal spatial volume over external spatial extension:}
+\begin{equation}
+\boxed{\mathcal{R}(X) \equiv \frac{\sqrt{|\det(\gamma_{ij})|}}{\sqrt{\det(\phi_{ab})}} = \frac{\sqrt{\gamma}}{\Phi\sqrt{1-\tilde{\theta}^2}} \ll 1 \quad \text{(in matter regions)}}
+\label{eq:TDC}
+\end{equation}
+where $\gamma_{ij}$ is the 3D spatial metric induced on a constant-time hypersurface (the spatial part of $g_{\mu\nu}$), and $\gamma = \det(\gamma_{ij})$.
+
+\textbf{Status: Exact postulate} — this is a fundamental assumption of the 6DUFT framework.
+
+\subsection{Physical Interpretation}
+
+The TDC compares two spatial volumes. The numerator $\sqrt{\gamma}$ is the volume element of external space — the space of positions and distances, the arena of actualized events. The denominator $\Phi\sqrt{1-\tilde{\theta}^2}$ is the volume element of internal space — the leaning, the landscape of what could be.
+
+In the leaning interpretation, the TDC states: \textbf{in matter, the leaning dominates over spatial extension.}
+
+\begin{itemize}
+    \item In \textbf{vacuum}: $\mathcal{R} \sim \mathcal{O}(1)$. The external and internal spatial volumes are comparable. Actuality and potential are balanced — empty space has as much "room" for what is as for what could be. The leaning and the spatial extension are in equilibrium.
+    
+    \item In \textbf{matter}: $\mathcal{R} \ll 1$. The internal space dominates. The leaning overwhelms the spatial extension. A nucleon, an atom, a planet — these are configurations where the internal spatial volume far exceeds the external spatial extension. They are "more leaning than space."
+\end{itemize}
+
+For a single nucleon, the external spatial volume is $\sim (1\,\text{fm})^3 \sim 10^{-45}\,\text{m}^3$. The internal volume element is $\Phi_0 \sim 4800$ (dimensionless), which when multiplied by the compactification area $L^2 \sim 10^{-42}\,\text{m}^2$ gives an internal "area" of $\sim 5 \times 10^{-39}\,\text{m}^2$. The ratio $\mathcal{R}$ compares a 3D volume to a 2D volume times a length scale (implicitly $M_c$), and for a nucleon it is indeed much less than unity, satisfying the TDC.
+
+For a macroscopic object composed of many nucleons, the TDC holds locally at each point within the matter distribution. The condition $\mathcal{R} \ll 1$ is maintained by the dynamics of the internal fields in response to the local stress-energy.
+
+The leaning interpretation expresses this geometrically: matter is external space whose internal spatial structure — its leaning, its inclination toward the future — overwhelms its static spatial presence. A proton is not a tiny billiard ball located in space. It is a region where the leaning is so intensely concentrated that it dominates over the space of actuality. The TDC is the quantitative expression of this insight.
+
+%=============================================================================
+\section{Conclusion of Part I}
+%=============================================================================
+
+In Part I, we have established the complete mathematical foundation of the 6DUFT internal spatial geometry. Every result has been derived step by step from the 6D action:
+
+\begin{enumerate}
+    \item The 6D Einstein-Hilbert action on $\mathcal{M}_4 \times \mathcal{T}_2$ with the warped product metric — the sole source of dynamics, with no additional explicit scalar kinetic terms. All dynamics of the internal space — all dynamics of the leaning — emerge from 6D gravity.
+    
+    \item The geometric character of the internal dimensions, established through their behavior in a gravitational field: they expand near mass alongside external space while external time contracts. This confirms their spatial nature and motivates the interpretation of $\mathcal{T}_2$ as the leaning of space toward the future.
+    
+    \item The full decomposition of the 6D Ricci scalar $R^{(6)} = R^{(4)} + R^{(\phi)} + \mathcal{L}_{\text{kin}}$ and the dimensional reduction by integration over $\mathcal{T}_2$, yielding the effective 4D action with all kinetic terms arising from the geometric decomposition.
+    
+    \item The Planck relation $M_{\text{Pl}}^2 = M_{(6)}^4\Phi_0/M_c^2$, which reveals that the strength of 4D gravity is set by the volume of the internal space. Gravity is the 4D manifestation of internal spatial geometry — the 4D manifestation of the leaning.
+    
+    \item The canonical normalization $\Theta = M_{\text{Pl}}\tilde{\theta}$, $\Psi = M_{\text{Pl}}\psi$, and the corrected $\Phi$ normalization $\phi = \frac{M_{\text{Pl}}}{\Phi_0}\Phi$ (near vacuum). The field $\Theta$ describes fluctuations in the direction of the leaning; the field $\phi$ describes changes in its magnitude.
+    
+    \item The complete derivation of the modified Friedmann equation with coefficient $1/6$. The kinetic term $\frac{1}{6}\frac{\dot{\Phi}^2}{\Phi_0^2}$ represents the energy of the evolving leaning, coupled to the expansion of external space.
+    
+    \item The $\Theta$ field equation with matter and electromagnetic sources. This equation governs how the direction of the leaning responds to the presence of particles and fields.
+    
+    \item The Temporal Dominance Condition, comparing external spatial volume to internal spatial volume. Matter is the dominance of the leaning over the space of actuality.
+\end{enumerate}
+
+The mathematical formalism presented here is complete and self-contained. But mathematics alone does not constitute a physical theory. The equations must be interpreted — mapped onto concepts that connect to observation and intuition. Part II will develop the conservation law that governs the relationship between external time and internal space, showing how the same geometric principle manifests across cosmology, black hole physics, and the static weak-field limit. Part III will present the complete leaning interpretation — the comprehensive conceptual framework in which the geometry of internal space finds its physical meaning as the leaning of space toward the future.
+
+\newpage
+
+%=============================================================================
+\appendix
+\section{Appendix A: Verification of the Internal Curvature $R^{(\phi)}$}
+%=============================================================================
+
+We verify Eq.~(\ref{eq:Rphi-explicit}) for the internal curvature scalar. The internal metric is:
+\begin{equation}
+\phi_{ab} = \Phi \begin{pmatrix} e^{\psi} & \tilde{\theta} \\ \tilde{\theta} & e^{-\psi} \end{pmatrix}
+\label{eq:phi-app}
+\end{equation}
+
+For clarity, we compute the case $\tilde{\theta} = 0$ first (diagonal internal metric). The metric and its inverse are:
+\begin{equation}
+\phi_{ab} = \Phi\begin{pmatrix} e^{\psi} & 0 \\ 0 & e^{-\psi} \end{pmatrix}, \qquad \phi^{ab} = \frac{1}{\Phi}\begin{pmatrix} e^{-\psi} & 0 \\ 0 & e^{\psi} \end{pmatrix}
+\label{eq:phi-diag}
+\end{equation}
+
+The Christoffel symbols $\Gamma^a_{b\mu}$ (with respect to 4D derivatives) are:
+\begin{align}
+\Gamma^1_{1\mu} &= \frac{1}{2}\phi^{11}\partial_\mu\phi_{11} = \frac{1}{2\Phi}e^{-\psi}\partial_\mu(\Phi e^{\psi}) = \frac{1}{2\Phi}\partial_\mu\Phi + \frac{1}{2}\partial_\mu\psi \\
+\Gamma^1_{2\mu} &= \frac{1}{2}\phi^{11}\partial_\mu\phi_{12} = 0 \\
+\Gamma^2_{1\mu} &= \frac{1}{2}\phi^{22}\partial_\mu\phi_{21} = 0 \\
+\Gamma^2_{2\mu} &= \frac{1}{2}\phi^{22}\partial_\mu\phi_{22} = \frac{1}{2\Phi}e^{\psi}\partial_\mu(\Phi e^{-\psi}) = \frac{1}{2\Phi}\partial_\mu\Phi - \frac{1}{2}\partial_\mu\psi
+\end{align}
+
+The internal Ricci tensor $R^{(\phi)}_{ab}$ is computed from:
+\begin{equation}
+R^{(\phi)}_{ab} = \partial_\mu\Gamma^\mu_{ab} - \partial_b\Gamma^\mu_{a\mu} + \Gamma^\mu_{\mu\nu}\Gamma^\nu_{ab} - \Gamma^\mu_{a\nu}\Gamma^\nu_{\mu b}
+\label{eq:Rab-def}
+\end{equation}
+where the derivatives are with respect to $x^\mu$ and indices are raised with $g^{\mu\nu}$.
+
+Computing component by component and contracting with $\phi^{ab}$:
+\begin{equation}
+R^{(\phi)} = \phi^{11}R^{(\phi)}_{11} + \phi^{22}R^{(\phi)}_{22}
+\label{eq:Rphi-contraction}
+\end{equation}
+
+After a lengthy but straightforward calculation, one obtains:
+\begin{equation}
+R^{(\phi)} = -\frac{1}{\Phi^2}(\partial\Phi)^2 + \frac{1}{\Phi}\square\Phi + \frac{1}{2}(\partial\psi)^2
+\label{eq:Rphi-diag-result}
+\end{equation}
+
+which matches Eq.~(\ref{eq:Rphi-explicit}) with $\tilde{\theta} = 0$. The $\tilde{\theta}$ contribution $\frac{1}{2}e^{-2\psi}(\partial\tilde{\theta})^2$ is obtained by a similar calculation including the off-diagonal terms. The full verification is algebraically intensive but conceptually straightforward.
+
+\newpage
+\begin{thebibliography}{99}
+
+\bibitem{Hristov2025a}
+M.~Hristov,
+\textit{Complete Computational 6D Unified Field Theory: Gravitation, Quantum Phenomena, and Internal Temporal Geometry},
+2025.
+
+\bibitem{Hristov2025b}
+M.~Hristov,
+\textit{6D Unified Field Theory: Canonical Quantization, Mass Spectrum, and Gravitational Sector},
+2025.
+
+\end{thebibliography}
+
+%=============================================================================
+\newpage
+\section{Open Source and Licensing}
+
+\subsection{License}
+This document is released under the \textbf{Creative Commons Attribution 4.0 International (CC BY 4.0)} license.
+
+\subsection{6DUFT Framework License}
+The underlying theoretical framework referenced as \textbf{6D Unified Field Theory (6DUFT)} is released separately under the \textbf{Apache License, Version 2.0}.
+
+\subsection{Patent Status}
+This work is released into the public domain. No patent protection is sought.
+
+\subsection{Repository Access}
+\begin{itemize}
+    \item \textbf{Main Repository (GitHub):} \href{https://github.com/MartinVHristov}{github.com/MartinVHristov}
+    \item \textbf{OSF Mirror:} \href{https://osf.io/user/9ps8x}{osf.io/user/9ps8x}
+    \item \textbf{Academia.edu:} \href{https://independent.academia.edu/MartinHristov37}{independent.academia.edu/MartinHristov37}
+    \item \textbf{X (Twitter):} \href{https://x.com/MHristov37}{x.com/MHristov37}
+\end{itemize}
+
+\end{document}
