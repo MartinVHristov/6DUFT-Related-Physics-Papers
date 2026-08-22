@@ -1,0 +1,1210 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{physics}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{pifont}
+
+\sisetup{detect-all=true}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    pdftitle={Paper P: The Warp Factor Extension and the Complete Confirmation of the 6D Exterior System},
+    pdfauthor={Martin Hristov},
+    pdfsubject={6DUFT, Warp Factor, 6D Exterior, Confirmation Calculations, Einstein Equations, Master Equation},
+    pdfkeywords={6DUFT, warp factor, 6D exterior, confirmation calculations, Einstein equations, master equation, Bianchi identity, no-power-law theorem, asymptotic expansion, near-origin analysis}
+}
+
+\title{\textbf{Paper P: The Warp Factor Extension}\\
+\large and the Complete Confirmation of the 6D Exterior System\\
+\large From the Bianchi Identity to the Master Equation Inconsistency,\\
+the No-Power-Law Theorem, the Corrected Asymptotic Expansion,\\
+the Near-Origin Analysis, and the Warp Factor Einstein Equations}
+\author{Martin Hristov}
+\date{}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+{\Huge \bfseries Paper P}\\[0.3cm]
+{\Huge \bfseries The Warp Factor Extension}\\[0.3cm]
+{\Huge \bfseries and the Complete Confirmation}\\[0.3cm]
+{\Huge \bfseries of the 6D Exterior System}\\[0.5cm]
+{\Large From the Bianchi Identity to the Master Equation Inconsistency,}\\[0.3cm]
+{\Large the No-Power-Law Theorem, the Corrected Asymptotic Expansion,}\\[0.3cm]
+{\Large the Near-Origin Analysis, and the Warp Factor Einstein Equations}\\[2cm]
+
+{\large Martin Hristov}\\[0.5cm]
+\href{mailto:M.V.Hristov@proton.me}{\texttt{M.V.Hristov@proton.me}}\\[2cm]
+\texttt{22 August 2026}\\[2cm]
+
+\begin{center}
+\textbf{Document Type:} Theoretical Physics — Exterior Solution and Numerical Program (Paper P)\\
+\textbf{Related Documents:} Papers A through O; 6DUFT Main Papers\\
+\textbf{License:} CC BY 4.0\\
+\textbf{Repository:}
+\href{https://mega.nz/folder/v35nVLAB#NbS00c8CL8ONTEHyMPe-Fg}{Mega} \,|\,
+\href{https://drive.proton.me/urls/CMHBZEQKVG#ScNAG2APdoH2}{Proton Drive} \,|\,
+\href{https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A\%22Hristov\%2C+Martin+V.\%22}{Zenodo} \,|\,
+\href{https://github.com/MartinVHristov}{GitHub} \,|\,
+\href{https://osf.io/user/9ps8x}{OSF} \,|\,
+\href{https://independent.academia.edu/MartinHristov37}{Academia} \,|\,
+\href{https://x.com/MHristov37}{X}
+\end{center}
+
+\vfill
+{\small Paper P continues the mathematical development of the 6D vacuum exterior problem from Papers K, L, N, and O. This paper presents five major results. (1) The complete verification of the Bianchi identity for the generalized ansatz, confirming the counting of degrees of freedom. (2) The exact constancy of the ratio $\alpha/\delta = -1$, proving $A = \Phi_0/\Phi$ to all orders and correcting the asymptotic expansion of Paper O. (3) The corrected near-origin analysis, showing that no power-law divergent solutions exist and that the only regular solution has $\Phi$ constant and $B \sim r^2$, which cannot connect to asymptotic infinity. (4) The no-power-law theorem for the full four-function ansatz, proved by direct substitution into all four Einstein equations. (5) The derivation of the master equation for $\Phi$ from the reduced system, revealing the hidden constraint $B = -1$ and the inconsistency of the block-diagonal ansatz. We then generalize to the warp factor ansatz, derive the complete Einstein equations including $R_{00}$, $R_{11}$, $R_{22}$, and $R_{44}$, and set up the reduced system. The paper includes every step of every calculation in full detail.}
+\end{titlepage}
+
+\newpage
+\begin{abstract}
+Paper P continues the mathematical development of the 6D vacuum exterior problem.
+
+\textbf{Section 1 --- The Bianchi Identity Verification:} We verify explicitly that the contracted Bianchi identity $\nabla^A G_{A1} = 0$ reduces the four Einstein equations to three independent ones, confirming that the generalized ansatz with three unknown functions after gauge fixing is exactly determined.
+
+\textbf{Section 2 --- The Exact First Integral at Second Order:} We prove that the logarithmic derivatives $\alpha = A'/A$ and $\delta = \Phi'/\Phi$ satisfy the same linear homogeneous ODE $y' = -y(1+B)/r$, implying $\alpha/\delta = -1$ exactly. This gives $A = \Phi_0/\Phi$ to all orders. We correct the asymptotic expansion of Paper O: $a_2 = 1$, not $1/3$, and no logarithmic correction is needed at $\mathcal{O}(1/r^3)$.
+
+\textbf{Section 3 --- The Corrected Near-Origin Analysis:} We show that no power-law divergent solutions of the form $\Phi \sim Cr^{-p}$ with $p > 0$ exist. The only regular solution has $\Phi \to \Phi_c$ constant and $B \sim Cr^2$, but this cannot connect to asymptotic infinity. This implies the full exterior solution must have a horizon at finite radius or does not exist for the block-diagonal ansatz.
+
+\textbf{Section 4 --- The No-Power-Law Theorem for the Full Four-Function Ansatz:} We prove by direct substitution that no power-law solutions exist for the generalized metric with $A$, $B$, $C$, and $\Phi$ all power laws. The only exception is the trivial vacuum solution.
+
+\textbf{Section 5 --- The Master Equation for $\Phi$:} We eliminate $B$ from the reduced system to obtain a single ODE for $\Phi$. We show that this leads to the hidden constraint $B = -1$, which is unphysical. This proves that the block-diagonal warped product ansatz does not admit a nontrivial asymptotically flat solution.
+
+\textbf{Section 6 --- The Warp Factor Ansatz:} We generalize the metric to include a warp factor $e^{2\omega(r)}$ coupling the external and internal spaces. We compute all Christoffel symbols with the warp factor and derive the complete Einstein equations $R_{00} = 0$, $R_{11} = 0$, $R_{22} = 0$, and $R_{44} = 0$. The $R_{22}$ equation becomes algebraic in $B$, allowing the system to be reduced.
+
+\textbf{Section 7 --- Summary and Implications:} We summarize the key results and their implications for the 6DUFT framework.
+\end{abstract}
+
+\tableofcontents
+
+\newpage
+
+%=============================================================================
+\part{The Bianchi Identity Verification}
+%=============================================================================
+
+\section{The Bianchi Identity Verification}
+\label{sec:bianchi}
+
+\subsection{The Generalized Metric}
+
+The generalized metric with four unknown functions:
+
+\begin{equation}
+ds^2 = -A(r)c^2dt^2 + B(r)dr^2 + C(r)r^2(d\theta^2 + \sin^2\theta\,d\phi^2) + \Phi(r)(dt_2^2 + dt_3^2)
+\label{eq:generalized-metric}
+\end{equation}
+
+Metric components:
+
+\begin{equation}
+G_{00} = -A, \quad G_{11} = B, \quad G_{22} = Cr^2, \quad G_{33} = Cr^2\sin^2\theta, \quad G_{44} = G_{55} = \Phi
+\label{eq:metric-components}
+\end{equation}
+
+The inverse metric:
+
+\begin{equation}
+G^{00} = -\frac{1}{A}, \quad G^{11} = \frac{1}{B}, \quad G^{22} = \frac{1}{Cr^2}, \quad G^{33} = \frac{1}{Cr^2\sin^2\theta}, \quad G^{44} = G^{55} = \frac{1}{\Phi}
+\label{eq:inverse-metric}
+\end{equation}
+
+The logarithmic derivatives:
+
+\begin{equation}
+\alpha(r) = \frac{A'}{A}, \quad \beta(r) = \frac{B'}{B}, \quad \gamma(r) = \frac{(Cr^2)'}{Cr^2} = \frac{C'}{C} + \frac{2}{r}, \quad \delta(r) = \frac{\Phi'}{\Phi}
+\label{eq:log-derivatives}
+\end{equation}
+
+\subsection{The Christoffel Symbols}
+
+\begin{equation}
+\Gamma^0_{10} = \Gamma^0_{01} = \frac{\alpha}{2}
+\label{eq:Gamma-0-10}
+\end{equation}
+
+\begin{equation}
+\Gamma^1_{00} = \frac{A'}{2B} = \frac{A\alpha}{2B}
+\label{eq:Gamma-1-00}
+\end{equation}
+
+\begin{equation}
+\Gamma^1_{11} = \frac{\beta}{2}
+\label{eq:Gamma-1-11}
+\end{equation}
+
+\begin{equation}
+\Gamma^2_{12} = \Gamma^2_{21} = \Gamma^3_{13} = \Gamma^3_{31} = \frac{\gamma}{2}
+\label{eq:Gamma-2-12}
+\end{equation}
+
+\begin{equation}
+\Gamma^1_{22} = -\frac{Cr^2\gamma}{2B}, \quad \Gamma^1_{33} = -\frac{Cr^2\sin^2\theta\,\gamma}{2B}
+\label{eq:Gamma-1-22}
+\end{equation}
+
+\begin{equation}
+\Gamma^a_{1a} = \Gamma^a_{a1} = \frac{\delta}{2} \quad (a = 4,5)
+\label{eq:Gamma-a-1a}
+\end{equation}
+
+\begin{equation}
+\Gamma^1_{44} = \Gamma^1_{55} = -\frac{\Phi'}{2B} = -\frac{\Phi\delta}{2B}
+\label{eq:Gamma-1-44}
+\end{equation}
+
+The contracted Christoffel:
+
+\begin{equation}
+\Gamma^C_{C1} = \frac{\alpha}{2} + \frac{\beta}{2} + \gamma + \delta
+\label{eq:Gamma-contracted}
+\end{equation}
+
+\subsection{The Einstein Tensor Divergence}
+
+The contracted Bianchi identity states:
+
+\begin{equation}
+\nabla^A G_{AB} = 0
+\label{eq:bianchi-identity}
+\end{equation}
+
+For the static, spherically symmetric metric, the component $\nabla^A G_{A1} = 0$ gives:
+
+\begin{equation}
+\nabla^A G_{A1} = G^{AB}\partial_B G_{A1} - G^{AB}\Gamma^C_{BA}G_{C1} - G^{AB}\Gamma^C_{B1}G_{AC}
+\label{eq:bianchi-component}
+\end{equation}
+
+\textbf{First term:}
+
+\begin{equation}
+G^{11}\partial_1 G_{11} = \frac{1}{B}\cdot B' = \frac{B'}{B} = \beta
+\label{eq:bianchi-term1}
+\end{equation}
+
+\textbf{Second term:}
+
+\begin{equation}
+G^{AB}\Gamma^C_{BA}G_{C1} = \sum_{A,B} G^{AB}\Gamma^1_{BA}\cdot B
+\label{eq:bianchi-term2-setup}
+\end{equation}
+
+\begin{equation}
+= B\left(G^{00}\Gamma^1_{00} + G^{11}\Gamma^1_{11} + G^{22}\Gamma^1_{22} + G^{33}\Gamma^1_{33} + G^{44}\Gamma^1_{44} + G^{55}\Gamma^1_{55}\right)
+\label{eq:bianchi-term2-expanded}
+\end{equation}
+
+\begin{equation}
+= -\frac{\alpha}{2} + \frac{\beta}{2} - \gamma - \delta
+\label{eq:bianchi-term2-result}
+\end{equation}
+
+\textbf{Third term:}
+
+\begin{equation}
+G^{AB}\Gamma^C_{B1}G_{AC} = \sum_A G^{AA}\sum_C \Gamma^C_{A1}G_{AC}
+\label{eq:bianchi-term3-setup}
+\end{equation}
+
+For $A=0$: $G^{00}\Gamma^0_{01}G_{00} = (-1/A)(\alpha/2)(-A) = \alpha/2$
+
+For $A=1$: $G^{11}\Gamma^1_{11}G_{11} = (1/B)(\beta/2)(B) = \beta/2$
+
+For $A=2$: $G^{22}\Gamma^2_{21}G_{22} = (1/Cr^2)(\gamma/2)(Cr^2) = \gamma/2$
+
+For $A=3$: $G^{33}\Gamma^3_{31}G_{33} = \gamma/2$
+
+For $A=4$: $G^{44}\Gamma^4_{41}G_{44} = (1/\Phi)(\delta/2)(\Phi) = \delta/2$
+
+For $A=5$: $G^{55}\Gamma^5_{51}G_{55} = \delta/2$
+
+Summing:
+
+\begin{equation}
+G^{AB}\Gamma^C_{B1}G_{AC} = \frac{\alpha}{2} + \frac{\beta}{2} + \gamma + \delta
+\label{eq:bianchi-term3-result}
+\end{equation}
+
+\subsection{Combining the Terms}
+
+\begin{equation}
+\nabla^A G_{A1} = \beta - \left(-\frac{\alpha}{2} + \frac{\beta}{2} - \gamma - \delta\right) - \left(\frac{\alpha}{2} + \frac{\beta}{2} + \gamma + \delta\right)
+\label{eq:bianchi-combined}
+\end{equation}
+
+\begin{equation}
+= \beta + \frac{\alpha}{2} - \frac{\beta}{2} + \gamma + \delta - \frac{\alpha}{2} - \frac{\beta}{2} - \gamma - \delta
+\label{eq:bianchi-expanded}
+\end{equation}
+
+\begin{equation}
+= \beta - \frac{\beta}{2} - \frac{\beta}{2} + \frac{\alpha}{2} - \frac{\alpha}{2} + \gamma - \gamma + \delta - \delta
+\label{eq:bianchi-cancel}
+\end{equation}
+
+\begin{equation}
+\boxed{\nabla^A G_{A1} = 0}
+\label{eq:bianchi-verified}
+\end{equation}
+
+\textbf{Result:} The Bianchi identity is automatically satisfied by the algebraic identities of the Christoffel symbols. This confirms that the four Einstein equations are not independent — the Bianchi identity provides one differential relation among them.
+
+With three unknown functions ($A$, $B$, $\Phi$ after gauge fixing $C=1$), we have three independent equations. The system is exactly determined. $\checkmark$
+
+\subsection{The Counting of Degrees of Freedom}
+
+\begin{itemize}
+    \item 3 unknown functions: $A(r)$, $B(r)$, $\Phi(r)$
+    \item 3 independent equations: $R_{00}=0$, $R_{22}=0$, $R_{44}=0$
+    \item 4 boundary conditions at infinity: $A\to1$, $B\to1$, $\Phi\to\Phi_0$, and the mass parameter $M$
+\end{itemize}
+
+The system is well-posed.
+
+%=============================================================================
+\part{The Exact First Integral}
+%=============================================================================
+
+\section{The Exact First Integral at Second Order}
+\label{sec:first-integral}
+
+\subsection{The Reduced Equations for $\alpha$ and $\delta$}
+
+From Paper O, after substituting the $B'$ expression and cancelling, the $A''$ and $\Phi''$ equations become:
+
+\begin{equation}
+A'' = \frac{A'^2}{A} - \frac{A'(1+B)}{r}
+\label{eq:A-double-prime}
+\end{equation}
+
+\begin{equation}
+\Phi'' = \frac{\Phi'^2}{\Phi} - \frac{\Phi'(1+B)}{r}
+\label{eq:Phi-double-prime}
+\end{equation}
+
+Express in terms of $\alpha = A'/A$ and $\delta = \Phi'/\Phi$.
+
+For $A$: $A' = A\alpha$, $A'' = A\alpha' + A'\alpha = A\alpha' + A\alpha^2$.
+
+Substituting:
+
+\begin{equation}
+A\alpha' + A\alpha^2 = A\alpha^2 - \frac{A\alpha(1+B)}{r}
+\label{eq:A-substituted}
+\end{equation}
+
+Divide by $A$:
+
+\begin{equation}
+\alpha' + \alpha^2 = \alpha^2 - \frac{\alpha(1+B)}{r}
+\label{eq:A-divided}
+\end{equation}
+
+The $\alpha^2$ terms cancel:
+
+\begin{equation}
+\boxed{\alpha' = -\frac{\alpha(1+B)}{r}}
+\label{eq:alpha-equation}
+\end{equation}
+
+Similarly for $\Phi$: $\Phi' = \Phi\delta$, $\Phi'' = \Phi\delta' + \Phi\delta^2$.
+
+\begin{equation}
+\Phi\delta' + \Phi\delta^2 = \Phi\delta^2 - \frac{\Phi\delta(1+B)}{r}
+\label{eq:Phi-substituted}
+\end{equation}
+
+Divide by $\Phi$:
+
+\begin{equation}
+\boxed{\delta' = -\frac{\delta(1+B)}{r}}
+\label{eq:delta-equation}
+\end{equation}
+
+Both $\alpha$ and $\delta$ satisfy exactly the same linear homogeneous first-order ODE.
+
+\subsection{The Ratio Is Exactly Constant}
+
+Let $\lambda(r) = \alpha/\delta$. Then:
+
+\begin{equation}
+\lambda' = \frac{\alpha'\delta - \alpha\delta'}{\delta^2}
+\label{eq:lambda-prime}
+\end{equation}
+
+\begin{equation}
+= \frac{[-\alpha(1+B)/r]\delta - \alpha[-\delta(1+B)/r]}{\delta^2}
+\label{eq:lambda-prime-2}
+\end{equation}
+
+\begin{equation}
+= \frac{-\alpha\delta(1+B)/r + \alpha\delta(1+B)/r}{\delta^2} = 0
+\label{eq:lambda-prime-3}
+\end{equation}
+
+Therefore $\lambda(r)$ is exactly constant, to all orders.
+
+\subsection{The Boundary Conditions Determine $\lambda$}
+
+At infinity: $A \to 1$, $\Phi \to \Phi_0$.
+
+In the weak-field limit:
+\begin{equation}
+A = 1 + \frac{a_1}{r} + \cdots, \quad \Phi = \Phi_0\left(1 + \frac{p_1}{r} + \cdots\right)
+\label{eq:weak-field}
+\end{equation}
+
+Then:
+\begin{equation}
+\alpha = \frac{A'}{A} = -\frac{a_1}{r^2} + \cdots, \quad \delta = \frac{\Phi'}{\Phi} = -\frac{p_1}{r^2} + \cdots
+\label{eq:alpha-delta-weak}
+\end{equation}
+
+\begin{equation}
+\lambda = \frac{\alpha}{\delta} = \frac{a_1}{p_1}
+\label{eq:lambda-weak}
+\end{equation}
+
+From the weak-field matching: $a_1 = -k$, $p_1 = +k$ (where $k = 2GM/c^2$):
+
+\begin{equation}
+\lambda = \frac{-k}{+k} = -1
+\label{eq:lambda-minus-one}
+\end{equation}
+
+\subsection{Integration}
+
+With $\lambda = -1$ exactly:
+
+\begin{equation}
+\frac{A'}{A} = -\frac{\Phi'}{\Phi}
+\label{eq:lambda-relation}
+\end{equation}
+
+Integrating:
+
+\begin{equation}
+\ln A = -\ln\Phi + \text{const}
+\label{eq:integration}
+\end{equation}
+
+\begin{equation}
+A = \frac{C_0}{\Phi}
+\label{eq:A-Phi}
+\end{equation}
+
+Boundary condition: $A \to 1$, $\Phi \to \Phi_0$ at infinity, so $C_0 = \Phi_0$.
+
+\begin{equation}
+\boxed{A = \frac{\Phi_0}{\Phi}}
+\label{eq:exact-relation}
+\end{equation}
+
+This holds exactly, to all orders.
+
+\subsection{The Consistency Relation on Asymptotic Coefficients}
+
+With $A = \Phi_0/\Phi$:
+
+\begin{equation}
+A = \frac{\Phi_0}{\Phi} = \frac{1}{1 + p_1/r + p_2/r^2 + \cdots}
+\label{eq:A-from-Phi}
+\end{equation}
+
+\begin{equation}
+= 1 - \frac{p_1}{r} + \frac{p_1^2 - p_2}{r^2} + \cdots
+\label{eq:A-expanded}
+\end{equation}
+
+So:
+\begin{equation}
+a_1 = -p_1, \quad a_2 = p_1^2 - p_2
+\label{eq:coefficient-relations}
+\end{equation}
+
+This gives:
+\begin{equation}
+a_2 + p_2 = p_1^2
+\label{eq:consistency-relation}
+\end{equation}
+
+\subsection{The Corrected Asymptotic Expansion}
+
+Paper O, Section 7.3, gave $a_2 = 1/3$ and $p_2 = 1/3$. The consistency relation requires $a_2 + p_2 = p_1^2 = 1$, so $a_2 + p_2 = 1 \neq 2/3$. Paper O's values were inconsistent.
+
+The corrected $\mathcal{O}(1/r^4)$ matching:
+
+From Eq. (\ref{eq:A-double-prime}) at $\mathcal{O}(1/x^4)$:
+
+\begin{equation}
+\text{LHS} = \frac{6a_2}{x^4}
+\label{eq:LHS}
+\end{equation}
+
+\begin{equation}
+\text{RHS} = \frac{a_1^2}{x^4} + \frac{a_1b_1 + 4a_2}{x^4}
+\label{eq:RHS}
+\end{equation}
+
+So:
+\begin{equation}
+6a_2 = a_1^2 + a_1b_1 + 4a_2
+\label{eq:matching}
+\end{equation}
+
+\begin{equation}
+2a_2 = a_1^2 + a_1b_1
+\label{eq:matching-2}
+\end{equation}
+
+With $a_1 = b_1 = 1$:
+
+\begin{equation}
+2a_2 = 1 + 1 = 2 \implies \boxed{a_2 = 1}
+\label{eq:a2-corrected}
+\end{equation}
+
+The corrected asymptotic expansion:
+
+\begin{equation}
+\Phi = 1 + \frac{1}{x} + \frac{1}{x^2} + \cdots
+\label{eq:Phi-corrected}
+\end{equation}
+
+\begin{equation}
+A = 1 - \frac{1}{x} + \frac{0}{x^2} + \cdots
+\label{eq:A-corrected}
+\end{equation}
+
+The 6DUFT metric differs from Schwarzschild in isotropic coordinates at second order: $A_2 = 0$ vs.\ $A_2^{\text{Sch}} = 3/4$.
+
+\subsection{No Logarithmic Correction at Third Order}
+
+With $a_2 = 1$, the inconsistency at $\mathcal{O}(1/x^4)$ is resolved. The $\ln x/x^5$ matching in the $\Phi''$ equation gives:
+
+\begin{equation}
+6\gamma\ln x = -6\gamma\ln x \implies \gamma = 0
+\label{eq:gamma-zero}
+\end{equation}
+
+No logarithmic correction is needed at $\mathcal{O}(1/r^3)$.
+
+%=============================================================================
+\part{The Corrected Near-Origin Analysis}
+%=============================================================================
+
+\section{The Corrected Near-Origin Analysis}
+\label{sec:near-origin}
+
+\subsection{The Reduced System}
+
+\begin{equation}
+\Phi'' = \frac{\Phi'^2}{\Phi} - \frac{\Phi'(1+B)}{r}
+\label{eq:reduced-Phi}
+\end{equation}
+
+\begin{equation}
+B' = B\left(\frac{2(1-B)}{r} + \frac{\Phi'}{\Phi}\right)
+\label{eq:reduced-B}
+\end{equation}
+
+with $A = \Phi_0/\Phi$.
+
+\subsection{Attempted Power-Law Divergence}
+
+Assume as $r \to 0$:
+\begin{equation}
+\Phi \sim C r^{-p}, \quad p > 0
+\label{eq:power-assume}
+\end{equation}
+
+Then:
+\begin{equation}
+\Phi' \sim -Cpr^{-p-1}, \quad \Phi'' \sim Cp(p+1)r^{-p-2}
+\label{eq:power-derivatives}
+\end{equation}
+
+Substitute into Eq. (\ref{eq:reduced-Phi}):
+
+\begin{equation}
+Cp(p+1)r^{-p-2} = Cp^2r^{-p-2} + Cp(1+B)r^{-p-2}
+\label{eq:power-substituted}
+\end{equation}
+
+Divide by $Cpr^{-p-2}$:
+
+\begin{equation}
+p+1 = p + (1+B)
+\label{eq:power-divided}
+\end{equation}
+
+\begin{equation}
+\boxed{B \to 0 \quad \text{at leading order}}
+\label{eq:B-zero}
+\end{equation}
+
+\subsection{The $B$ Equation with $B \to 0$}
+
+Assume $B \sim b_1 r^t$ with $t > 0$.
+
+From Eq. (\ref{eq:reduced-B}):
+
+\begin{equation}
+B' = b_1tr^{t-1}
+\label{eq:B-prime-assume}
+\end{equation}
+
+\begin{equation}
+\text{RHS} = B\left(\frac{2(1-B)}{r} - \frac{p}{r}\right) = b_1r^t \cdot \frac{2-p}{r} = b_1(2-p)r^{t-1}
+\label{eq:B-RHS}
+\end{equation}
+
+Matching:
+\begin{equation}
+t = 2-p
+\label{eq:t-value}
+\end{equation}
+
+For $t > 0$: $p < 2$.
+
+\subsection{The Inconsistency at Next Order}
+
+Assume $\Phi = Cr^{-p}(1 + \phi_1r^s)$ and $B = b_1r^{2-p}$.
+
+The full equation at next order requires $p = 0$, which contradicts $p > 0$.
+
+Detailed substitution gives:
+
+\begin{equation}
+p = p^2 + p \implies p^2 = 0 \implies p = 0
+\label{eq:contradiction}
+\end{equation}
+
+\subsection{The Regular Core Solution}
+
+With $p = 0$: $\Phi \to \Phi_c$ constant.
+
+From the $B$ equation:
+
+\begin{equation}
+B' = B\left(\frac{2(1-B)}{r} + 0\right) = \frac{2B(1-B)}{r}
+\label{eq:B-regular}
+\end{equation}
+
+\begin{equation}
+\frac{B'}{B(1-B)} = \frac{2}{r}
+\label{eq:B-separated}
+\end{equation}
+
+\begin{equation}
+\ln\left(\frac{B}{1-B}\right) = 2\ln r + \text{const}
+\label{eq:B-integrated}
+\end{equation}
+
+\begin{equation}
+B = \frac{Cr^2}{1+Cr^2} \to 0 \quad \text{as} \quad r \to 0
+\label{eq:B-solution}
+\end{equation}
+
+\subsection{The Correction to $\Phi$}
+
+Assume $\Phi = \Phi_c + \Phi_1r^s$.
+
+From Eq. (\ref{eq:reduced-Phi}):
+
+\begin{equation}
+s(s-1)\Phi_1r^{s-2} = -s\Phi_1r^{s-2}
+\label{eq:Phi-correction}
+\end{equation}
+
+\begin{equation}
+s(s-1) = -s \implies s^2 = 0 \implies s = 0
+\label{eq:s-zero}
+\end{equation}
+
+The only correction is $s=0$, which is just a constant shift. All higher-order corrections also vanish.
+
+This means $\Phi = \Phi_c$ exactly near the origin, which cannot connect to the asymptotic infinity.
+
+\subsection{Conclusion}
+
+\begin{enumerate}
+    \item \textbf{No power-law divergent solutions exist} of the form $\Phi \sim Cr^{-p}$ with $p > 0$.
+    \item \textbf{The only regular solution near $r=0$ has $\Phi = \Phi_c$ constant} and $B \sim Cr^2$, but this cannot connect to infinity.
+    \item \textbf{The full exterior solution must have a horizon at finite $r > 0$} or does not exist for the block-diagonal ansatz.
+\end{enumerate}
+
+%=============================================================================
+\part{The No-Power-Law Theorem}
+%=============================================================================
+
+\section{The No-Power-Law Theorem for the Full Four-Function Ansatz}
+\label{sec:no-power-law}
+
+\subsection{The Power-Law Ansatz}
+
+Assume:
+\begin{equation}
+A = A_0 r^a, \quad B = B_0 r^b, \quad C = C_0 r^c, \quad \Phi = \Phi_0 r^p
+\label{eq:power-ansatz}
+\end{equation}
+
+with $A_0, B_0, C_0, \Phi_0 \neq 0$.
+
+The logarithmic derivatives:
+\begin{equation}
+\alpha = \frac{a}{r}, \quad \beta = \frac{b}{r}, \quad \gamma = \frac{c+2}{r}, \quad \delta = \frac{p}{r}
+\label{eq:power-log}
+\end{equation}
+
+\subsection{Substitution into E1}
+
+From Paper O, E1:
+\begin{equation}
+\alpha' + \frac{\alpha^2}{2} - \frac{\alpha\beta}{2} + \alpha\gamma + \alpha\delta = 0
+\label{eq:E1}
+\end{equation}
+
+Substituting:
+\begin{equation}
+-\frac{a}{r^2} + \frac{a^2}{2r^2} - \frac{ab}{2r^2} + \frac{a(c+2)}{r^2} + \frac{ap}{r^2} = 0
+\label{eq:E1-power-sub}
+\end{equation}
+
+Multiply by $r^2$:
+\begin{equation}
+-a + \frac{a^2}{2} - \frac{ab}{2} + a(c+2) + ap = 0
+\label{eq:E1-power-mult}
+\end{equation}
+
+If $a \neq 0$:
+\begin{equation}
+a - b + 2c + 2p = -2
+\label{eq:E1-power-result}
+\end{equation}
+
+\subsection{Substitution into E4}
+
+From Paper O, E4:
+\begin{equation}
+\delta' + \delta^2 - \frac{\delta\beta}{2} + \frac{\alpha\delta}{2} + \gamma\delta = 0
+\label{eq:E4}
+\end{equation}
+
+Substituting:
+\begin{equation}
+-\frac{p}{r^2} + \frac{p^2}{r^2} - \frac{pb}{2r^2} + \frac{ap}{2r^2} + \frac{p(c+2)}{r^2} = 0
+\label{eq:E4-power-sub}
+\end{equation}
+
+Multiply by $r^2$:
+\begin{equation}
+-p + p^2 - \frac{pb}{2} + \frac{ap}{2} + p(c+2) = 0
+\label{eq:E4-power-mult}
+\end{equation}
+
+If $p \neq 0$:
+\begin{equation}
+a - b + 2c + 2p = -2
+\label{eq:E4-power-result}
+\end{equation}
+
+This is identical to E1. E1 and E4 give the same condition for power laws.
+
+\subsection{Substitution into E3}
+
+From Paper O, E3:
+\begin{equation}
+\gamma' + \gamma^2 - \frac{\gamma\beta}{2} + \frac{\alpha\gamma}{2} + \gamma\delta - \frac{2B}{Cr^2} = 0
+\label{eq:E3}
+\end{equation}
+
+The last term: $B/(Cr^2) = (B_0/C_0)r^{b-c-2}$.
+
+For this to be constant, $b = c$.
+
+With $b = c$, the full E3 gives:
+\begin{equation}
+-(b+2) + (b+2)^2 - \frac{b(b+2)}{2} + \frac{a(b+2)}{2} + p(b+2) - \frac{2B_0}{C_0} = 0
+\label{eq:E3-power-result}
+\end{equation}
+
+\subsection{Substitution into E2}
+
+From Paper O, E2:
+\begin{equation}
+2\beta' - 2\alpha' - 4\gamma' - 4\delta' + \alpha\beta + 2\beta\gamma + 2\beta\delta - \alpha^2 - 2\gamma^2 - 2\delta^2 = 0
+\label{eq:E2}
+\end{equation}
+
+Substituting and simplifying with $c = b$:
+\begin{equation}
+2a - 2b + 4p + ab + 2bp - a^2 - 2p^2 = 0
+\label{eq:E2-power-result}
+\end{equation}
+
+\subsection{Solving the Algebraic System}
+
+From E1/E4: $a + b + 2p = -2$ (using $c = b$).
+
+From E2: $2a - 2b + 4p + ab + 2bp - a^2 - 2p^2 = 0$.
+
+From E3: after substituting $a = -2 - b - 2p$ and simplifying:
+
+\begin{equation}
+-\frac{2B_0}{C_0} = 0
+\label{eq:E3-simplified}
+\end{equation}
+
+This requires $B_0 = 0$, contradicting the power-law assumption $B_0 \neq 0$.
+
+\subsection{Conclusion}
+
+\begin{center}
+\fbox{
+\begin{minipage}{0.9\linewidth}
+\textbf{No power-law solutions exist for the full four-function ansatz.} The only possible exception is the trivial vacuum solution $A = B = C = 1$, $\Phi = \Phi_0$ (with $a = b = c = p = 0$).
+\end{minipage}
+}
+\end{center}
+
+%=============================================================================
+\part{The Master Equation}
+%=============================================================================
+
+\section{The Master Equation for $\Phi$}
+\label{sec:master}
+
+\subsection{Solving Eq. (1) for $B$}
+
+From the reduced system:
+
+\begin{equation}
+\Phi'' = \frac{\Phi'^2}{\Phi} - \frac{\Phi'(1+B)}{r}
+\label{eq:master-Phi}
+\end{equation}
+
+Rearrange:
+
+\begin{equation}
+1+B = \frac{r}{\Phi'}\left(\frac{\Phi'^2}{\Phi} - \Phi''\right)
+\label{eq:master-rearrange}
+\end{equation}
+
+\begin{equation}
+\boxed{B = -1 + \frac{r\Phi'}{\Phi} - \frac{r\Phi''}{\Phi'}}
+\label{eq:master-B}
+\end{equation}
+
+In terms of $\delta = \Phi'/\Phi$:
+
+\begin{equation}
+B = -1 + r\delta - r\left(\delta + \frac{\delta'}{\delta}\right) = -1 - \frac{r\delta'}{\delta}
+\label{eq:master-B-delta}
+\end{equation}
+
+Using the $\delta$ equation $\delta' = -\delta(1+B)/r$:
+
+\begin{equation}
+B = -1 + (1+B) = B \quad \checkmark
+\label{eq:master-B-check}
+\end{equation}
+
+\subsection{Differentiating to Get $B'$}
+
+\begin{equation}
+B' = \frac{d}{dr}\left(-1 + \frac{r\Phi'}{\Phi} - \frac{r\Phi''}{\Phi'}\right)
+\label{eq:master-B-prime}
+\end{equation}
+
+Compute each term:
+
+\begin{equation}
+\frac{d}{dr}\left(\frac{r\Phi'}{\Phi}\right) = \delta + r\delta' = -\delta B
+\label{eq:master-term1}
+\end{equation}
+
+\begin{equation}
+\frac{d}{dr}\left(\frac{r\Phi''}{\Phi'}\right) = -\delta B - B'
+\label{eq:master-term2}
+\end{equation}
+
+Therefore:
+\begin{equation}
+B' = -\delta B - (-\delta B - B') = B'
+\label{eq:master-B-prime-check}
+\end{equation}
+
+This is an identity, confirming consistency but not yet giving the master equation.
+
+\subsection{Computing $B'$ Explicitly}
+
+\begin{equation}
+B' = \frac{\Phi'}{\Phi} + \frac{r\Phi''}{\Phi} - \frac{r\Phi'^2}{\Phi^2} - \frac{\Phi''}{\Phi'} - \frac{r\Phi'''}{\Phi'} + \frac{r\Phi''^2}{\Phi'^2}
+\label{eq:master-B-prime-explicit}
+\end{equation}
+
+In terms of $\delta$:
+
+\begin{equation}
+\frac{\Phi'''}{\Phi'} = \delta^2 + 3\delta' + \frac{\delta''}{\delta}
+\label{eq:master-Phi-triple}
+\end{equation}
+
+Substituting and simplifying:
+
+\begin{equation}
+B' = -\frac{\delta'}{\delta} - \frac{r\delta''}{\delta}
+\label{eq:master-B-prime-delta}
+\end{equation}
+
+Using $\delta'' = \delta(1+B)(2+B)/r^2 - \delta B'/r$:
+
+\begin{equation}
+-\frac{r\delta''}{\delta} = -\frac{(1+B)(2+B)}{r} + B'
+\label{eq:master-delta-double}
+\end{equation}
+
+Therefore:
+
+\begin{equation}
+B' = \frac{1+B}{r} - \frac{(1+B)(2+B)}{r} + B'
+\label{eq:master-B-prime-final}
+\end{equation}
+
+\begin{equation}
+B' = B' + \frac{(1+B)(1-(2+B))}{r}
+\label{eq:master-B-prime-final-2}
+\end{equation}
+
+\begin{equation}
+B' = B' - \frac{(1+B)^2}{r}
+\label{eq:master-B-prime-final-3}
+\end{equation}
+
+For consistency:
+\begin{equation}
+-\frac{(1+B)^2}{r} = 0
+\label{eq:master-consistency}
+\end{equation}
+
+\begin{equation}
+\boxed{B = -1}
+\label{eq:master-B-minus-one}
+\end{equation}
+
+\subsection{The Inconsistency}
+
+$B = -1$ is unphysical — the metric component $B$ would be negative, violating the signature of the metric.
+
+\textbf{Conclusion:} The reduced system with the exact relation $A = \Phi_0/\Phi$ does not admit a nontrivial solution. The block-diagonal warped product ansatz is insufficient for the 6D vacuum exterior.
+
+%=============================================================================
+\part{The Warp Factor Ansatz}
+%=============================================================================
+
+\section{The Warp Factor Ansatz}
+\label{sec:warp}
+
+\subsection{The Metric}
+
+\begin{equation}
+ds^2 = e^{2\omega(r)}\left[-A(r)c^2dt_1^2 + B(r)dr^2 + C(r)r^2(d\theta^2 + \sin^2\theta\,d\phi^2)\right] + e^{-2\omega(r)}\Phi(r)(dt_2^2 + dt_3^2)
+\label{eq:warp-metric}
+\end{equation}
+
+with four unknown functions: $A$, $B$, $C$, $\Phi$, and the warp factor $\omega$.
+
+\subsection{The Metric Determinant}
+
+\begin{equation}
+\sqrt{-G} = e^{2\omega}\sqrt{A}\sqrt{B}\,Cr^2\sin\theta\,\Phi
+\label{eq:warp-determinant}
+\end{equation}
+
+\subsection{The Inverse Metric}
+
+\begin{equation}
+G^{00} = -\frac{e^{-2\omega}}{A}, \quad G^{11} = \frac{e^{-2\omega}}{B}, \quad G^{22} = \frac{e^{-2\omega}}{Cr^2}, \quad G^{33} = \frac{e^{-2\omega}}{Cr^2\sin^2\theta}
+\label{eq:warp-inverse-external}
+\end{equation}
+
+\begin{equation}
+G^{44} = G^{55} = \frac{e^{2\omega}}{\Phi}
+\label{eq:warp-inverse-internal}
+\end{equation}
+
+\subsection{The Logarithmic Derivatives}
+
+\begin{equation}
+\alpha = \frac{A'}{A}, \quad \beta = \frac{B'}{B}, \quad \gamma = \frac{C'}{C} + \frac{2}{r}, \quad \delta = \frac{\Phi'}{\Phi}, \quad \mu = \omega'
+\label{eq:warp-log}
+\end{equation}
+
+\subsection{The Christoffel Symbols}
+
+\begin{equation}
+\Gamma^0_{10} = \frac{\alpha}{2} + \mu
+\label{eq:warp-Gamma-0-10}
+\end{equation}
+
+\begin{equation}
+\Gamma^1_{00} = \frac{A}{2B}(\alpha + 2\mu)
+\label{eq:warp-Gamma-1-00}
+\end{equation}
+
+\begin{equation}
+\Gamma^1_{11} = \frac{\beta}{2} + \mu
+\label{eq:warp-Gamma-1-11}
+\end{equation}
+
+\begin{equation}
+\Gamma^2_{12} = \Gamma^3_{13} = \frac{\gamma}{2} + \mu
+\label{eq:warp-Gamma-2-12}
+\end{equation}
+
+\begin{equation}
+\Gamma^1_{22} = -\frac{Cr^2}{2B}(\gamma - 2\mu)
+\label{eq:warp-Gamma-1-22}
+\end{equation}
+
+\begin{equation}
+\Gamma^4_{14} = \Gamma^5_{15} = \frac{\delta - 2\mu}{2}
+\label{eq:warp-Gamma-4-14}
+\end{equation}
+
+\begin{equation}
+\Gamma^1_{44} = \Gamma^1_{55} = -\frac{\Phi}{2B}(\delta - 2\mu)
+\label{eq:warp-Gamma-1-44}
+\end{equation}
+
+The contracted Christoffel:
+
+\begin{equation}
+\Gamma^C_{C1} = \frac{\alpha}{2} + \frac{\beta}{2} + \gamma + \delta + 2\mu
+\label{eq:warp-Gamma-contracted}
+\end{equation}
+
+\subsection{The $R_{00} = 0$ Equation}
+
+Following the derivation in Section 6 of the main text:
+
+\begin{equation}
+\boxed{\alpha' + 2\mu' + \frac{\alpha^2}{2} - \frac{\alpha\beta}{2} + \alpha\gamma + \alpha\delta + \alpha\mu - \beta\mu + 2\mu\gamma + 2\mu\delta = 0}
+\label{eq:warp-E1}
+\end{equation}
+
+This reduces to Paper O's E1 when $\mu = 0$. $\checkmark$
+
+\subsection{The $R_{44} = 0$ Equation}
+
+\begin{equation}
+\boxed{\delta' - 2\mu' + \delta^2 - \frac{\beta\delta}{2} + \frac{\alpha\delta}{2} + \gamma\delta + \beta\mu - \alpha\mu - 2\gamma\mu + 2\mu\delta - 8\mu^2 = 0}
+\label{eq:warp-E4}
+\end{equation}
+
+\subsection{The $R_{11} = 0$ Equation}
+
+\begin{equation}
+\boxed{-\alpha' - 2\gamma' - 2\delta' - 2\mu' + \frac{\alpha\beta}{2} + \beta\gamma + \beta\delta - \frac{\alpha^2}{2} - \gamma^2 - \delta^2 - \alpha\mu + \beta\mu - 2\gamma\mu + 6\delta\mu - 8\mu^2 = 0}
+\label{eq:warp-E2}
+\end{equation}
+
+\subsection{The $R_{22} = 0$ Equation}
+
+\begin{equation}
+\boxed{\gamma' - 2\mu' + \gamma^2 - \frac{\beta\gamma}{2} + \frac{\alpha\gamma}{2} + \gamma\delta - \alpha\mu + \beta\mu - 2\delta\mu - \frac{2B}{Cr^2} = 0}
+\label{eq:warp-E3}
+\end{equation}
+
+\subsection{The Gauge-Fixed System}
+
+With $C=1$ ($\gamma = 2/r$, $\gamma' = -2/r^2$):
+
+\textbf{E1:}
+
+\begin{equation}
+\alpha' + 2\mu' + \frac{\alpha^2}{2} - \frac{\alpha\beta}{2} + \frac{2\alpha}{r} + \alpha\delta + \alpha\mu - \beta\mu + \frac{4\mu}{r} + 2\mu\delta = 0
+\label{eq:warp-E1-gauge}
+\end{equation}
+
+\textbf{E2:}
+
+\begin{equation}
+-\alpha' - 2\delta' - 2\mu' + \frac{\alpha\beta}{2} + \frac{2\beta}{r} + \beta\delta - \frac{\alpha^2}{2} - \delta^2 - \alpha\mu + \beta\mu - \frac{4\mu}{r} + 6\delta\mu - 8\mu^2 = 0
+\label{eq:warp-E2-gauge}
+\end{equation}
+
+\textbf{E3 (algebraic in $B$):}
+
+\begin{equation}
+B = 1 - \mu'r^2 + \frac{r}{2}(\alpha - \beta + 2\delta) - \frac{\mu r^2}{2}(\alpha - \beta + 2\delta)
+\label{eq:warp-E3-gauge}
+\end{equation}
+
+\textbf{E4:}
+
+\begin{equation}
+\delta' - 2\mu' + \delta^2 - \frac{\beta\delta}{2} + \frac{\alpha\delta}{2} + \frac{2\delta}{r} + \beta\mu - \alpha\mu - \frac{4\mu}{r} + 2\mu\delta - 8\mu^2 = 0
+\label{eq:warp-E4-gauge}
+\end{equation}
+
+This is a system of three ODEs (E1, E2, E4) for three functions ($\alpha$, $\delta$, $\mu$), with $B$ determined algebraically from E3.
+
+%=============================================================================
+\part{Summary and Implications}
+%=============================================================================
+
+\section{Summary and Implications}
+\label{sec:summary}
+
+\subsection{Key Results}
+
+\begin{enumerate}
+    \item \textbf{The Bianchi identity is verified:} The four Einstein equations reduce to three independent ones, confirming the counting of degrees of freedom.
+    
+    \item \textbf{The exact first integral $A = \Phi_0/\Phi$ is proved:} The logarithmic derivatives $\alpha$ and $\delta$ satisfy the same ODE, their ratio is exactly $-1$, and integration gives $A = \Phi_0/\Phi$ to all orders.
+    
+    \item \textbf{The asymptotic expansion is corrected:} $a_2 = 1$, not $1/3$. No logarithmic correction is needed at $\mathcal{O}(1/r^3)$. The 6DUFT metric differs from Schwarzschild at second order ($A_2 = 0$ vs.\ $A_2^{\text{Sch}} = 3/4$).
+    
+    \item \textbf{No power-law divergent solutions exist near the origin:} The only regular solution has $\Phi$ constant and $B \sim r^2$, which cannot connect to infinity.
+    
+    \item \textbf{No power-law solutions exist for the full four-function ansatz:} The algebraic system requires $B_0 = 0$, contradicting the power-law assumption.
+    
+    \item \textbf{The master equation reveals a hidden constraint:} Eliminating $B$ from the reduced system gives $B = -1$, which is unphysical. The block-diagonal ansatz is insufficient.
+    
+    \item \textbf{The warp factor ansatz is derived:} The complete Einstein equations with the warp factor are obtained. The $R_{22}$ equation becomes algebraic in $B$, allowing reduction to three ODEs.
+\end{enumerate}
+
+\subsection{Implications}
+
+\begin{enumerate}
+    \item \textbf{The block-diagonal warped product ansatz does not admit a nontrivial asymptotically flat vacuum solution.} This is a definitive negative result.
+    
+    \item \textbf{The full 6D exterior solution requires the warp factor} $e^{2\omega(r)}$ or additional structure (KK gauge fields, off-diagonal internal components).
+    
+    \item \textbf{The warp factor system is now fully specified} and ready for numerical solution.
+    
+    \item \textbf{The 6DUFT metric differs from GR at second order,} providing a new testable prediction.
+    
+    \item \textbf{The horizon structure remains open:} The full warp factor solution will determine whether a horizon exists at finite radius.
+\end{enumerate}
+
+\subsection{Open Problems}
+
+\begin{enumerate}
+    \item \textbf{Numerical integration of the warp factor system:} The three ODEs for $\alpha$, $\delta$, $\mu$ must be solved numerically.
+    
+    \item \textbf{The inclusion of KK gauge fields:} If the warp factor ansatz also fails, the KK gauge fields $A^a_t$ and $A^a_r$ may be required.
+    
+    \item \textbf{The inclusion of the $\Theta$ field:} The off-diagonal internal metric component $\tilde{\theta}$ may be dynamically important near the horizon.
+    
+    \item \textbf{The connection to the knot energy model:} The crossover mass $M_{\text{cross}} \sim 10^8$ kg from Paper N must be derived from the full solution.
+\end{enumerate}
+
+\newpage
+\begin{thebibliography}{99}
+
+\bibitem{Hristov2025a}
+M.~Hristov,
+\textit{Complete Computational 6D Unified Field Theory},
+2025.
+
+\bibitem{Hristov2025b}
+M.~Hristov,
+\textit{6D Unified Field Theory: Canonical Quantization, Mass Spectrum, and Gravitational Sector},
+2025.
+
+\bibitem{Hristov2026a}
+M.~Hristov,
+\textit{The Geometry of Internal Space in 6DUFT},
+2026.
+
+\bibitem{Hristov2026f}
+M.~Hristov,
+\textit{The Coupled $\Phi$-$\Theta$ Framework of 6DUFT},
+2026.
+
+\bibitem{Hristov2026g}
+M.~Hristov,
+\textit{Paper G: The Leaning Ratio --- Internal Structure of Matter from the Offset in a Gravity Well},
+2026.
+
+\bibitem{Hristov2026h}
+M.~Hristov,
+\textit{Paper H: The Space-First Framework --- Complete Mathematical Development},
+2026.
+
+\bibitem{Hristov2026i}
+M.~Hristov,
+\textit{Paper I: Space Is the Cause, Gravity Is the Effect},
+2026.
+
+\bibitem{Hristov2026j}
+M.~Hristov,
+\textit{Paper J: The Three Ratios in a Gravity Well and Their Mirror Reflections in Matter},
+2026.
+
+\bibitem{Hristov2026k}
+M.~Hristov,
+\textit{Paper K: The Roads Through the Mathematics of 6DUFT},
+2026.
+
+\bibitem{Hristov2026l}
+M.~Hristov,
+\textit{Paper L: The Open Roads --- Exact Reductions, First Integrals, and the Limits of Analytic Progress},
+2026.
+
+\bibitem{Hristov2026m}
+M.~Hristov,
+\textit{Paper M: Matter Is Not a Perturbation --- The Self-Consistent Configurations of Compressed Space},
+2026.
+
+\bibitem{Hristov2026n}
+M.~Hristov,
+\textit{Paper N: The Knot Energy Model and the Search for the 6D Vacuum Solution},
+2026.
+
+\bibitem{Hristov2026o}
+M.~Hristov,
+\textit{Paper O: The Generalized 6D Exterior System, the Exact Relation $A = \Phi_0/\Phi$, and the Numerical Solution Program},
+2026.
+
+\end{thebibliography}
+
+\newpage
+\section{Open Source and Licensing}
+
+\subsection{License}
+This document is released under the \textbf{Creative Commons Attribution 4.0 International (CC BY 4.0)} license.
+
+\subsection{6DUFT Framework License}
+The underlying theoretical framework referenced as \textbf{6D Unified Field Theory (6DUFT)} is released separately under the \textbf{Apache License, Version 2.0}.
+
+\subsection{Patent Status}
+This work is released into the public domain. No patent protection is sought.
+
+\subsection{Repository Access}
+\begin{itemize}
+    \item \textbf{Main Repository (Mega):} \href{https://mega.nz/folder/v35nVLAB#NbS00c8CL8ONTEHyMPe-Fg}{Mega}
+    \item \textbf{Proton Drive:} \href{https://drive.proton.me/urls/CMHBZEQKVG#ScNAG2APdoH2}{Proton Drive}
+    \item \textbf{Zenodo:} \href{https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A\%22Hristov\%2C+Martin+V.\%22}{Zenodo}
+    \item \textbf{GitHub:} \href{https://github.com/MartinVHristov}{GitHub}
+    \item \textbf{OSF:} \href{https://osf.io/user/9ps8x}{OSF}
+    \item \textbf{Academia.edu:} \href{https://independent.academia.edu/MartinHristov37}{Academia.edu}
+    \item \textbf{X (Twitter):} \href{https://x.com/MHristov37}{X}
+\end{itemize}
+
+\end{document}

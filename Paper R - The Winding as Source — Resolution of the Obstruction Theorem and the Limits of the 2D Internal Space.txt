@@ -1,0 +1,1509 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{physics}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{pifont}
+
+\sisetup{detect-all=true}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    pdftitle={Paper R: The Winding as Source — Resolution of the Obstruction Theorem and the Limits of the 2D Internal Space},
+    pdfauthor={Martin Hristov},
+    pdfsubject={6DUFT, Winding, Obstruction Theorem, Knot Energy, Proton Mass, Vortex Field Theory},
+    pdfkeywords={6DUFT, winding, obstruction theorem, knot energy, proton mass, vortex field theory, QCD}
+}
+
+\title{\textbf{Paper R: The Winding as Source}\\
+\large Resolution of the Obstruction Theorem\\
+and the Limits of the 2D Internal Space\\
+\large Complete Field-Theoretic Analysis of the Vortex Mass,\\
+the Self-Consistency Condition, and the QCD Gap}
+\author{Martin Hristov}
+\date{}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+{\Huge \bfseries Paper R}\\[0.3cm]
+{\Huge \bfseries The Winding as Source}\\[0.5cm]
+{\Large Resolution of the Obstruction Theorem}\\[0.3cm]
+{\Large and the Limits of the 2D Internal Space}\\[0.5cm]
+{\large Complete Field-Theoretic Analysis of the Vortex Mass,}\\[0.3cm]
+{\large the Self-Consistency Condition, and the QCD Gap}\\[2cm]
+
+{\large Martin Hristov}\\[0.5cm]
+\href{mailto:M.V.Hristov@proton.me}{\texttt{M.V.Hristov@proton.me}}\\[2cm]
+\texttt{22 August 2026}\\[2cm]
+
+\begin{center}
+\textbf{Document Type:} Theoretical Physics — Resolution and Limit Analysis (Paper R)\\
+\textbf{Related Documents:} Papers A through Q; 6DUFT Main Papers\\
+\textbf{License:} CC BY 4.0\\
+\textbf{Repository:}
+\href{https://mega.nz/folder/v35nVLAB#NbS00c8CL8ONTEHyMPe-Fg}{Mega} \,|\,
+\href{https://drive.proton.me/urls/CMHBZEQKVG#ScNAG2APdoH2}{Proton Drive} \,|\,
+\href{https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A\%22Hristov\%2C+Martin+V.\%22}{Zenodo} \,|\,
+\href{https://github.com/MartinVHristov}{GitHub} \,|\,
+\href{https://osf.io/user/9ps8x}{OSF} \,|\,
+\href{https://independent.academia.edu/MartinHristov37}{Academia} \,|\,
+\href{https://x.com/MHristov37}{X}
+\end{center}
+
+\vfill
+{\small Paper R presents the resolution of the obstruction theorem and a complete field-theoretic analysis of the vortex mass. The central insight is that matter is not a perturbation on the vacuum — matter is a winding of space. The winding sources both diagonal and off-diagonal geometry. The obstruction theorem, which proved that no vacuum exterior exists for the warped product metric, is resolved by recognizing that the vacuum is not the absence of matter but the absence of winding. The flat vacuum is the only vacuum state. All non-trivial geometry is sourced by winding. We then perform the complete field-theoretic analysis of the vortex with winding number $n$, deriving the energy density, the mass integral, and the self-consistency condition. We find that the vortex mass is $M = \Theta_0\sqrt{\pi/2} \approx 30$ GeV for a self-consistent vortex, independent of the winding number. This is too large for the proton mass by a factor of $\sim 30$. The knot energy model $M_n = n^2\langle\Theta\rangle^2/4m_H$, which gives 881 MeV for $n=3$, does not emerge from the vortex field theory. The factor of 4 in the denominator remains unexplained. We conclude that the 2D internal space is sufficient for gravity and the arrow of time but insufficient for the strong force. QCD requires either a new mechanism not yet identified or a deeper principle connecting the winding to the mass without the excessive field energy.}
+\end{titlepage}
+
+\newpage
+\begin{abstract}
+Paper R presents the resolution of the obstruction theorem and a complete field-theoretic analysis of the vortex mass.
+
+\textbf{Part I — Resolution of the Obstruction Theorem (Sections 1–3):} We establish the central principle: matter is a winding, not a perturbation. The winding sources both diagonal and off-diagonal geometry. The obstruction theorem, which proved that no vacuum exterior exists for the warped product metric, is resolved by recognizing that the vacuum is the absence of winding, not the absence of matter. The flat vacuum is the only vacuum state. All non-trivial geometry is sourced by winding. We derive the full stress-energy tensor of the winding configuration and show that it sources all metric components simultaneously.
+
+\textbf{Part II — The Vortex Field Theory (Sections 4–8):} We perform the complete field-theoretic analysis of the vortex with winding number $n$. We derive the energy density, the mass integral, and the self-consistency condition. The key results are:
+\begin{equation}
+\rho_E \approx \frac{1}{2}\Theta_0^2 m_H^2(n^2 + 2), \qquad V_{\text{core}} = \pi\rho_0^2 L, \qquad M \approx \frac{\pi}{2}\Theta_0^2 L
+\end{equation}
+The self-consistency condition $M = 1/L$ gives:
+\begin{equation}
+\boxed{M = \Theta_0\sqrt{\frac{\pi}{2}} \approx 30 \text{ GeV}}
+\end{equation}
+This is the vortex self-consistency mass — independent of the winding number and approximately 30 times larger than the proton mass.
+
+\textbf{Part III — The Knot Energy Model Revisited (Sections 9–11):} We compare the vortex field theory with the knot energy model. The knot energy formula $M_n = n^2\langle\Theta\rangle^2/4m_H$ gives 881 MeV for $n=3$, close to the observed proton mass of 938 MeV. But this formula does not emerge from the vortex field theory. The factor of 4 in the denominator is unexplained. The energy density of the vortex is $\rho_E \propto \Theta_0^2 m_H^2$, while the knot energy formula suggests $\rho_E \propto \Theta_0^2/m_H$, a difference of $m_H^3 \sim 3.5 \times 10^9$ in the energy density.
+
+\textbf{Part IV — The QCD Gap (Sections 12–14):} We conclude that the 2D internal space is sufficient for gravity (through $\Phi$) and the arrow of time (through $\Theta$), but insufficient for the strong force. QCD requires either a new mechanism not yet identified or a deeper principle connecting the winding to the mass without the excessive field energy. We enumerate the open questions and the paths forward.
+
+\textbf{Part V — Summary (Section 15):} We summarize the key results and the current status of the 6DUFT framework.
+
+\textbf{Part VI — The Scalar Sector on Flat Spacetime (Sections 16–18):} We derive the winding field equation on flat background with the effective mass $m_{\rm eff}^2 = m_H^2 + g\Phi_0^2$. The flat-background mass is $M \sim \Theta_0^2/m_{\rm eff} \sim 0.28$ GeV, near the pion scale. The dimensionless system for the coupled $\Phi$-$\Theta$ equations is derived with all coefficients computed explicitly. The key result is that the $\Phi$ equation has no mechanism to create large compression: the coefficients are too small.
+
+\textbf{Part VII — The Coupled System with Back-Reaction and the Prescribed Compression (Sections 19–21):} We derive the full Einstein-scalar system with winding sources. The dimensionless source strength is $\mathcal{S} \sim 10^{-40}$, showing the metric back-reaction is utterly negligible. The winding cannot source the compression. We then test the scalar equations on a prescribed compressed background satisfying the TDC, and find that the $\gamma_\Theta$ mixing term dominates the energy density, giving a mass of $\sim 10^3$–$10^{11}$ GeV depending on the core radius. The knot energy model cannot be derived from the field theory. The factor of 4 in the denominator and the winding-number dependence remain unexplained.
+
+\textbf{Part VIII — Revised Summary (Section 22):} We summarize the complete set of results including the new analysis, and identify the specific open problems that require numerical work or new physical ideas.
+\end{abstract}
+
+\tableofcontents
+
+\newpage
+
+%=============================================================================
+\part{Resolution of the Obstruction Theorem}
+%=============================================================================
+
+\section{The Obstruction Theorem Revisited}
+\label{sec:obstruction}
+
+\subsection{Statement of the Theorem}
+
+Paper Q proved the following theorem:
+
+\begin{tcolorbox}[title=\textbf{OBSTRUCTION THEOREM}, colback=red!5, colframe=red!70!black, width=\textwidth]
+
+\textbf{No warped-product metric of the form}
+\begin{equation}
+ds^2 = g_{\mu\nu}^{(4)}(r)dx^\mu dx^\nu + \phi_{ab}(r)dt^a dt^b
+\end{equation}
+\textbf{admits a non-trivial asymptotically flat vacuum solution of the 6D Einstein equations.}
+
+The proof has two parts:
+\begin{enumerate}
+    \item The asymptotic compatibility analysis forces $C_1 = C_2 = 0$, leaving only the trivial flat vacuum.
+    \item The master equation reveals the hidden constraint $B = -1$, which violates metric signature.
+\end{enumerate}
+\end{tcolorbox}
+
+\subsection{The Physical Meaning}
+
+The obstruction theorem is not a mathematical artifact. It is a physical statement: \textbf{the vacuum exterior does not exist because the vacuum does not exist.}
+
+In standard General Relativity, the vacuum exterior of a mass is a solution of the vacuum Einstein equations $R_{\mu\nu} = 0$. The Schwarzschild metric is the unique spherically symmetric vacuum solution, and it describes the geometry outside any spherical mass, regardless of the mass's internal structure.
+
+In 6DUFT, this separation fails. The 6D Einstein equations couple the 4D metric to the internal metric $\phi_{ab}$. The vacuum equations $R_{AB}^{(6)} = 0$ force all metric components to be flat. There is no non-trivial vacuum solution because the internal geometry cannot be "vacuum" — it is always sourced by the matter.
+
+\subsection{The Resolution}
+
+The resolution is simple: \textbf{matter is not a perturbation on the vacuum. Matter is a different phase of space.}
+
+The vacuum is space at rest. Matter is space in a winding configuration. The winding sources the geometry. The vacuum equations $R_{AB}^{(6)} = 0$ describe only the absence of winding — flat space.
+
+The obstruction theorem is not a bug. It is the mathematical proof that matter is not a perturbation. The gravitational field of matter is always accompanied by the matter itself. The "vacuum exterior" is an approximation valid only asymptotically, where the winding has decayed and the geometry approaches flat space.
+
+%=============================================================================
+\section{The Winding as Source}
+\label{sec:winding-source}
+
+\subsection{The Winding Configuration}
+
+The winding is a configuration of the internal direction field $\Theta$ that carries a topological invariant — the winding number $n$. In cylindrical coordinates $(\rho, \phi, z)$, the winding configuration is:
+
+\begin{equation}
+\Theta(\rho, \phi) = \Theta_0 \, f(\rho) \, e^{in\phi}
+\label{eq:winding-config}
+\end{equation}
+
+where:
+\begin{itemize}
+    \item $\Theta_0 = |\langle\Theta\rangle| = 24.4$ GeV is the vacuum magnitude of the direction field
+    \item $f(\rho)$ is the radial profile, with $f(0) = 1$ (full winding at the core) and $f(\infty) = 0$ (no winding at infinity)
+    \item $n \in \mathbb{Z}$ is the winding number — the number of times the direction field wraps around the internal space as one traverses a circle in physical space
+\end{itemize}
+
+The winding number is a topological invariant. It cannot change continuously. This is the origin of particle stability: a configuration with winding $n$ cannot decay to a configuration with winding $m \neq n$ without passing through a singular configuration.
+
+\subsection{The Internal Metric with Winding}
+
+The internal metric with the winding configuration is:
+
+\begin{equation}
+\phi_{ab} = \Phi(\rho) \begin{pmatrix} e^{\psi(\rho)} & \tilde{\theta}(\rho) e^{in\phi} \\ \tilde{\theta}(\rho) e^{-in\phi} & e^{-\psi(\rho)} \end{pmatrix}
+\label{eq:internal-winding}
+\end{equation}
+
+where $\tilde{\theta} = \Theta/M_{\text{Pl}} = \Theta_0 f(\rho) e^{in\phi}/M_{\text{Pl}}$ is the dimensionless off-diagonal component.
+
+The off-diagonal component carries the winding. It is not a perturbation on the diagonal components — it is a fundamental source of the geometry.
+
+\subsection{The Stress-Energy Tensor of the Winding}
+
+The stress-energy tensor of the $\Theta$ field is:
+
+\begin{equation}
+T_{AB}^{\Theta} = \partial_A \Theta \partial_B \Theta - \frac{1}{2}g_{AB}\left[(\partial\Theta)^2 + m_H^2\Theta^2\right]
+\label{eq:T-Theta}
+\end{equation}
+
+For the winding configuration $\Theta = \Theta_0 f(\rho) e^{in\phi}$:
+
+The gradient components in cylindrical coordinates:
+
+\begin{align}
+\partial_\rho \Theta &= \Theta_0 f'(\rho) e^{in\phi} \label{eq:d-rho-Theta} \\
+\partial_\phi \Theta &= in \Theta_0 f(\rho) e^{in\phi} \label{eq:d-phi-Theta} \\
+\partial_z \Theta &= 0 \label{eq:d-z-Theta} \\
+\partial_t \Theta &= 0 \label{eq:d-t-Theta}
+\end{align}
+
+The gradient squared:
+
+\begin{equation}
+(\partial\Theta)^2 = g^{\rho\rho}(\Theta_0 f')^2 + g^{\phi\phi}(n\Theta_0 f)^2
+\label{eq:grad-Theta}
+\end{equation}
+
+For the general metric ansatz with $g^{\rho\rho} = 1/B$ and $g^{\phi\phi} = 1/(C\rho^2)$:
+
+\begin{equation}
+(\partial\Theta)^2 = \frac{\Theta_0^2}{B} f'^2 + \frac{n^2\Theta_0^2}{C\rho^2} f^2
+\label{eq:grad-Theta-explicit}
+\end{equation}
+
+The stress-energy components:
+
+\textbf{Time-time component:}
+
+\begin{equation}
+T_{tt}^{\Theta} = \frac{1}{2}A\left[\frac{\Theta_0^2}{B} f'^2 + \frac{n^2\Theta_0^2}{C\rho^2} f^2 + m_H^2\Theta_0^2 f^2\right]
+\label{eq:Ttt-Theta}
+\end{equation}
+
+\textbf{Radial component:}
+
+\begin{equation}
+T_{\rho\rho}^{\Theta} = \frac{1}{2}\Theta_0^2 f'^2 - \frac{1}{2}B\left[\frac{\Theta_0^2}{B} f'^2 + \frac{n^2\Theta_0^2}{C\rho^2} f^2 + m_H^2\Theta_0^2 f^2\right]
+\label{eq:Trr-Theta}
+\end{equation}
+
+\begin{equation}
+= -\frac{1}{2}B\left[\frac{n^2\Theta_0^2}{C\rho^2} f^2 + m_H^2\Theta_0^2 f^2\right]
+\label{eq:Trr-Theta-2}
+\end{equation}
+
+\textbf{Angular component:}
+
+\begin{equation}
+T_{\phi\phi}^{\Theta} = \frac{1}{2}n^2\Theta_0^2 f^2 - \frac{1}{2}C\rho^2\left[\frac{\Theta_0^2}{B} f'^2 + \frac{n^2\Theta_0^2}{C\rho^2} f^2 + m_H^2\Theta_0^2 f^2\right]
+\label{eq:Tpp-Theta}
+\end{equation}
+
+\begin{equation}
+= -\frac{1}{2}C\rho^2\left[\frac{\Theta_0^2}{B} f'^2 + m_H^2\Theta_0^2 f^2\right]
+\label{eq:Tpp-Theta-2}
+\end{equation}
+
+\textbf{Axial component:}
+
+\begin{equation}
+T_{zz}^{\Theta} = -\frac{1}{2}D\left[\frac{\Theta_0^2}{B} f'^2 + \frac{n^2\Theta_0^2}{C\rho^2} f^2 + m_H^2\Theta_0^2 f^2\right]
+\label{eq:Tzz-Theta}
+\end{equation}
+
+\subsection{The Source Coupling}
+
+The 6D Einstein equations are:
+
+\begin{equation}
+G_{AB}^{(6)} = \frac{8\pi}{M_{(6)}^4} T_{AB}^{\text{total}}
+\label{eq:6D-Einstein-source}
+\end{equation}
+
+The 6D gravitational constant is related to the 4D one by the Planck relation:
+
+\begin{equation}
+\frac{8\pi}{M_{(6)}^4} = \frac{8\pi \Phi_0}{M_{\text{Pl}}^2 M_c^2}
+\label{eq:G6-G4}
+\end{equation}
+
+since $M_{\text{Pl}}^2 = M_{(6)}^4\Phi_0/M_c^2$.
+
+The dimensionless source strength in the Einstein equations is:
+
+\begin{equation}
+\frac{8\pi}{M_{(6)}^4} \times \Theta_0^2 = \frac{8\pi \Phi_0 \Theta_0^2}{M_{\text{Pl}}^2 M_c^2}
+\label{eq:source-strength}
+\end{equation}
+
+Numerically:
+
+\begin{equation}
+\frac{8\pi \times 4800 \times (24.4)^2}{(2.43 \times 10^{18})^2 \times (2.9 \times 10^5)^2} \approx 5.9 \times 10^{-63}
+\label{eq:source-strength-value}
+\end{equation}
+
+This is the suppression of the winding energy relative to the Planck scale.
+
+%=============================================================================
+\section{The Winding Sources All Metric Components}
+\label{sec:all-components}
+
+\subsection{The Diagonal Components}
+
+The diagonal components of the winding stress-energy are non-zero:
+
+\begin{equation}
+T_{tt}^{\Theta}, T_{\rho\rho}^{\Theta}, T_{\phi\phi}^{\Theta}, T_{zz}^{\Theta} \neq 0
+\label{eq:diagonal-nonzero}
+\end{equation}
+
+These source the diagonal metric components $A, B, C, D$.
+
+\subsection{The Off-Diagonal Components}
+
+The winding also produces off-diagonal stress-energy components. The key one is the $\rho\phi$ component:
+
+\begin{equation}
+T_{\rho\phi}^{\Theta} = \partial_\rho \Theta \partial_\phi \Theta = \Theta_0^2 f'(\rho) \cdot in f(\rho) = in \Theta_0^2 f(\rho)f'(\rho)
+\label{eq:Trp-Theta}
+\end{equation}
+
+This is pure imaginary. In the full complex field formulation, the stress-energy is real:
+
+\begin{equation}
+T_{\rho\phi}^{\Theta,\text{real}} = \text{Re}(T_{\rho\phi}^{\Theta}) = 0
+\label{eq:Trp-real}
+\end{equation}
+
+However, the winding produces a real \textbf{angular momentum density}:
+
+\begin{equation}
+J_z = \int \rho \, T_{t\phi}^{\Theta} \, d\rho d\phi dz
+\label{eq:Jz}
+\end{equation}
+
+The $t\phi$ component:
+
+\begin{equation}
+T_{t\phi}^{\Theta} = \partial_t \Theta \partial_\phi \Theta = 0
+\label{eq:Ttp-Theta}
+\end{equation}
+
+since $\partial_t \Theta = 0$ for a static configuration.
+
+The winding does not produce a $t\phi$ component in the static case. The angular momentum of the winding is carried by the internal space, not by the physical spacetime.
+
+\subsection{The Internal Off-Diagonal Component}
+
+The winding is manifest in the internal metric's off-diagonal component:
+
+\begin{equation}
+\phi_{23} = \Phi \tilde{\theta} = \Phi \frac{\Theta_0}{M_{\text{Pl}}} f(\rho) e^{in\phi}
+\label{eq:internal-off-diagonal}
+\end{equation}
+
+This sources the internal Einstein equations. The internal $R_{23}$ component:
+
+\begin{equation}
+R_{23}^{(6)} = \frac{8\pi}{M_{(6)}^4} T_{23}^{\Theta}
+\label{eq:R23}
+\end{equation}
+
+The stress-energy component:
+
+\begin{equation}
+T_{23}^{\Theta} = \partial_2 \Theta \partial_3 \Theta = 0
+\label{eq:T23-Theta}
+\end{equation}
+
+since $\Theta$ depends only on $\rho$ and $\phi$, not on the internal coordinates $t_2, t_3$.
+
+The winding sources the geometry through the \textbf{diagonal} components of the stress-energy, not through the off-diagonal ones. The off-diagonal internal metric component $\tilde{\theta}$ is the winding configuration itself, not a source.
+
+\subsection{The Key Point}
+
+The winding is a configuration of the field $\Theta$. The stress-energy of this configuration sources all metric components through the Einstein equations. The obstruction theorem's assumption — that the off-diagonal components can be set to zero — is invalid because the winding configuration \textbf{requires} non-zero off-diagonal internal metric components.
+
+The vacuum exterior is obstructed because the vacuum (zero winding) has no non-trivial geometry. The geometry is always sourced by the winding.
+
+%=============================================================================
+\part{The Vortex Field Theory}
+%=============================================================================
+
+\section{The Vortex Ansatz}
+\label{sec:vortex-ansatz}
+
+\subsection{The Metric}
+
+For a static, cylindrically symmetric vortex along the $z$-axis:
+
+\begin{equation}
+ds^2 = -A(\rho)c^2dt^2 + B(\rho)d\rho^2 + C(\rho)\rho^2d\phi^2 + D(\rho)dz^2 + \Phi(\rho)(dt_2^2 + dt_3^2) + 2\Phi(\rho)\tilde{\theta}(\rho)\cos(n\phi)dt_2dt_3
+\label{eq:vortex-metric}
+\end{equation}
+
+with six unknown functions: $A, B, C, D, \Phi, \tilde{\theta}$.
+
+\subsection{The Radial Profile}
+
+The radial profile $f(\rho)$ of the winding satisfies the field equation for $\Theta$ in the vortex background:
+
+\begin{equation}
+\frac{1}{\sqrt{-G}}\partial_\rho\left(\sqrt{-G}\,G^{\rho\rho}\partial_\rho\Theta\right) - \frac{n^2}{\rho^2}G^{\phi\phi}\Theta - m_H^2\Theta = 0
+\label{eq:Theta-field-eq}
+\end{equation}
+
+At large $\rho$, $\Theta$ decays exponentially:
+
+\begin{equation}
+\Theta(\rho) \sim \Theta_0 e^{-m_H\rho}
+\label{eq:Theta-far}
+\end{equation}
+
+At small $\rho$, regularity requires:
+
+\begin{equation}
+\Theta(\rho) \sim \Theta_0\left(\frac{\rho}{\rho_0}\right)^{|n|}
+\label{eq:Theta-near}
+\end{equation}
+
+The core radius is set by the heavy scalar mass:
+
+\begin{equation}
+\rho_0 = \frac{1}{m_H} = \frac{1}{1520 \text{ GeV}} = 6.58 \times 10^{-4} \text{ GeV}^{-1} = 1.30 \times 10^{-16} \text{ cm}
+\label{eq:core-radius}
+\end{equation}
+
+\subsection{The Core Profile Approximation}
+
+For order-of-magnitude estimates, we approximate the profile as:
+
+\begin{equation}
+f(\rho) \approx \begin{cases} 1 & \rho < \rho_0 \\ e^{-m_H(\rho-\rho_0)} & \rho > \rho_0 \end{cases}
+\label{eq:profile-approx}
+\end{equation}
+
+The derivative in the core:
+
+\begin{equation}
+f'(\rho) \approx -\frac{1}{\rho_0} = -m_H \quad \text{for } \rho < \rho_0
+\label{eq:derivative-core}
+\end{equation}
+
+%=============================================================================
+\section{The Energy Density}
+\label{sec:energy-density}
+
+\subsection{The Winding Energy Density}
+
+The energy density in the time-time component of the stress-energy tensor is:
+
+\begin{equation}
+\rho_E(\rho) = T_{tt}^{\Theta} = \frac{1}{2}A\left[\frac{\Theta_0^2}{B} f'^2 + \frac{n^2\Theta_0^2}{C\rho^2} f^2 + m_H^2\Theta_0^2 f^2\right]
+\label{eq:energy-density}
+\end{equation}
+
+In the core ($\rho < \rho_0$, $f \approx 1$, $f' \approx -m_H$):
+
+\begin{equation}
+\rho_E^{\text{core}} \approx \frac{1}{2}A\left[\frac{\Theta_0^2 m_H^2}{B} + \frac{n^2\Theta_0^2}{C\rho_0^2} + m_H^2\Theta_0^2\right]
+\label{eq:energy-density-core}
+\end{equation}
+
+Using $\rho_0 = 1/m_H$:
+
+\begin{equation}
+\frac{n^2\Theta_0^2}{C\rho_0^2} = \frac{n^2\Theta_0^2 m_H^2}{C}
+\label{eq:n-term}
+\end{equation}
+
+With $A \approx B \approx C \approx 1$ in the weak-field limit:
+
+\begin{equation}
+\boxed{\rho_E^{\text{core}} \approx \frac{1}{2}\Theta_0^2 m_H^2(n^2 + 2)}
+\label{eq:rho-core}
+\end{equation}
+
+For $n = 3$:
+
+\begin{equation}
+\rho_E^{\text{core}} \approx \frac{11}{2}\Theta_0^2 m_H^2
+\label{eq:rho-core-n3}
+\end{equation}
+
+Numerically:
+
+\begin{equation}
+\rho_E^{\text{core}} \approx 5.5 \times (24.4)^2 \times (1520)^2 = 5.5 \times 595.36 \times 2.31 \times 10^6
+\label{eq:rho-core-numerical}
+\end{equation}
+
+\begin{equation}
+= 5.5 \times 1.375 \times 10^9 \approx 7.6 \times 10^9 \text{ GeV}^4
+\label{eq:rho-core-value}
+\end{equation}
+
+This is an extremely high energy density — comparable to the QCD vacuum energy density.
+
+\subsection{The Core Volume}
+
+The core volume for a vortex of length $L$:
+
+\begin{equation}
+V_{\text{core}} = \pi\rho_0^2 L = \frac{\pi L}{m_H^2}
+\label{eq:core-volume}
+\end{equation}
+
+With $L = 1/m_p \approx 1.07$ GeV$^{-1}$ (the proton Compton wavelength):
+
+\begin{equation}
+V_{\text{core}} = \frac{\pi \times 1.07}{(1520)^2} = \frac{3.36}{2.31 \times 10^6} \approx 1.45 \times 10^{-6} \text{ GeV}^{-3}
+\label{eq:core-volume-value}
+\end{equation}
+
+\subsection{The Vortex Mass}
+
+The mass of the vortex is:
+
+\begin{equation}
+M = \int \rho_E \, d^3x = 2\pi L \int_0^\infty \rho \, \rho_E(\rho) \, d\rho
+\label{eq:mass-integral}
+\end{equation}
+
+In the core approximation:
+
+\begin{equation}
+M \approx 2\pi L \times \rho_E^{\text{core}} \times \int_0^{\rho_0} \rho \, d\rho + \text{tail contribution}
+\label{eq:mass-core}
+\end{equation}
+
+\begin{equation}
+\int_0^{\rho_0} \rho \, d\rho = \frac{\rho_0^2}{2} = \frac{1}{2m_H^2}
+\label{eq:core-integral}
+\end{equation}
+
+\begin{equation}
+M_{\text{core}} \approx 2\pi L \times \frac{1}{2}\Theta_0^2 m_H^2(n^2+2) \times \frac{1}{2m_H^2}
+\label{eq:mass-core-2}
+\end{equation}
+
+\begin{equation}
+= \frac{\pi}{2}\Theta_0^2 (n^2+2) L
+\label{eq:mass-core-3}
+\end{equation}
+
+For $n = 3$:
+
+\begin{equation}
+M_{\text{core}} = \frac{\pi}{2}\Theta_0^2 \times 11 \times L = \frac{11\pi}{2}\Theta_0^2 L
+\label{eq:mass-core-n3}
+\end{equation}
+
+With $L = 1/m_p = 1.07$ GeV$^{-1}$ and $\Theta_0 = 24.4$ GeV:
+
+\begin{equation}
+M_{\text{core}} = \frac{11\pi}{2} \times 595.36 \times 1.07 \approx 1.1 \times 10^4 \text{ GeV}
+\label{eq:mass-core-value}
+\end{equation}
+
+\textbf{The vortex core mass is approximately 11 TeV — four orders of magnitude larger than the proton mass.}
+
+%=============================================================================
+\section{The Self-Consistency Condition}
+\label{sec:self-consistency}
+
+\subsection{The Condition}
+
+The vortex length $L$ is not arbitrary. It is determined by the mass of the vortex through the self-consistency condition:
+
+\begin{equation}
+L = \frac{1}{M}
+\label{eq:self-consistency}
+\end{equation}
+
+The vortex is a closed loop or a segment of length equal to its own Compton wavelength. For a free particle (the proton), the natural length is:
+
+\begin{equation}
+L = \frac{\hbar}{m_p c} = \frac{1}{m_p}
+\label{eq:L-proton}
+\end{equation}
+
+But $m_p$ is the mass we are trying to compute. The self-consistency condition closes the loop:
+
+\begin{equation}
+M = \frac{11\pi}{2}\Theta_0^2 L = \frac{11\pi}{2}\frac{\Theta_0^2}{M}
+\label{eq:self-consistency-eq}
+\end{equation}
+
+\begin{equation}
+M^2 = \frac{11\pi}{2}\Theta_0^2
+\label{eq:M-squared}
+\end{equation}
+
+\begin{equation}
+\boxed{M = \Theta_0\sqrt{\frac{11\pi}{2}}}
+\label{eq:self-consistency-mass}
+\end{equation}
+
+Numerically:
+
+\begin{equation}
+M = 24.4 \times \sqrt{\frac{11\pi}{2}} = 24.4 \times \sqrt{17.28} = 24.4 \times 4.16 \approx 101.5 \text{ GeV}
+\label{eq:self-consistency-value}
+\end{equation}
+
+This depends on $n$ through the factor $(n^2+2)$. For $n=3$:
+
+\begin{equation}
+M = \Theta_0\sqrt{\frac{(n^2+2)\pi}{2}} = 24.4 \times \sqrt{\frac{11\pi}{2}} \approx 101.5 \text{ GeV}
+\label{eq:self-consistency-n3}
+\end{equation}
+
+This is approximately 100 GeV — still too large for the proton by a factor of $\sim 100$.
+
+\subsection{The General Formula}
+
+For general winding number $n$:
+
+\begin{equation}
+\boxed{M_n = \Theta_0\sqrt{\frac{(n^2+2)\pi}{2}}}
+\label{eq:self-consistency-general}
+\end{equation}
+
+The mass increases with $n$, but not quadratically. For $n=1$:
+
+\begin{equation}
+M_1 = 24.4 \times \sqrt{\frac{3\pi}{2}} = 24.4 \times 2.17 \approx 53 \text{ GeV}
+\label{eq:M1}
+\end{equation}
+
+For $n=2$:
+
+\begin{equation}
+M_2 = 24.4 \times \sqrt{\frac{6\pi}{2}} = 24.4 \times 3.07 \approx 75 \text{ GeV}
+\label{eq:M2}
+\end{equation}
+
+The mass hierarchy is $M_1 : M_2 : M_3 \approx 53 : 75 : 102$ GeV. This does not match the hadron spectrum.
+
+\subsection{The Problem}
+
+The self-consistency mass is determined by the product $\Theta_0 \sqrt{\pi/2}$, which is approximately 30 GeV for the $n$-independent part. This is a fundamental scale in the theory — the vortex self-consistency scale.
+
+The proton mass of 0.938 GeV is 30 times smaller than this scale. The vortex field theory with core radius $1/m_H$ cannot produce the proton mass.
+
+%=============================================================================
+\section{The Tail Contribution}
+\label{sec:tail}
+
+\subsection{The Exterior Energy}
+
+The tail of the vortex ($\rho > \rho_0$) contributes to the mass through the exponential decay of $\Theta$:
+
+\begin{equation}
+\rho_E^{\text{tail}}(\rho) \approx \frac{1}{2}\Theta_0^2 m_H^2 e^{-2m_H(\rho-\rho_0)} \times (1 + n^2 + \cdots)
+\label{eq:tail-density}
+\end{equation}
+
+The tail contribution to the mass:
+
+\begin{equation}
+M_{\text{tail}} = 2\pi L \int_{\rho_0}^\infty \rho \, \rho_E^{\text{tail}}(\rho) \, d\rho
+\label{eq:tail-integral}
+\end{equation}
+
+\begin{equation}
+\approx 2\pi L \times \frac{1}{2}\Theta_0^2 m_H^2 \times \int_{\rho_0}^\infty \rho e^{-2m_H(\rho-\rho_0)} d\rho
+\label{eq:tail-integral-2}
+\end{equation}
+
+The integral:
+
+\begin{equation}
+\int_{\rho_0}^\infty \rho e^{-2m_H(\rho-\rho_0)} d\rho = \frac{1}{4m_H^2} + \frac{\rho_0}{2m_H} = \frac{1}{4m_H^2} + \frac{1}{2m_H^2} = \frac{3}{4m_H^2}
+\label{eq:tail-integral-3}
+\end{equation}
+
+\begin{equation}
+M_{\text{tail}} \approx 2\pi L \times \frac{1}{2}\Theta_0^2 m_H^2 \times \frac{3}{4m_H^2} = \frac{3\pi}{4}\Theta_0^2 L
+\label{eq:tail-mass}
+\end{equation}
+
+Compared to the core mass:
+
+\begin{equation}
+\frac{M_{\text{tail}}}{M_{\text{core}}} = \frac{3\pi/4}{11\pi/2} = \frac{3}{22} \approx 0.14
+\label{eq:tail-core-ratio}
+\end{equation}
+
+The tail contributes approximately 14\% of the core mass. The total mass is:
+
+\begin{equation}
+M_{\text{total}} = M_{\text{core}} + M_{\text{tail}} = \frac{11\pi}{2}\Theta_0^2 L + \frac{3\pi}{4}\Theta_0^2 L = \frac{25\pi}{4}\Theta_0^2 L
+\label{eq:total-mass}
+\end{equation}
+
+This is a 14\% correction to the core mass — significant but not enough to change the qualitative conclusion.
+
+%=============================================================================
+\section{Comparison with the Knot Energy Model}
+\label{sec:comparison}
+
+\subsection{The Knot Energy Formula}
+
+The knot energy model from Paper N gives:
+
+\begin{equation}
+M_n = \frac{n^2\langle\Theta\rangle^2}{4m_H}
+\label{eq:knot-energy}
+\end{equation}
+
+For $n=3$:
+
+\begin{equation}
+M_3 = \frac{9 \times (24.4)^2}{4 \times 1520} = \frac{9 \times 595.36}{6080} = \frac{5358.24}{6080} = 0.881 \text{ GeV}
+\label{eq:knot-n3}
+\end{equation}
+
+This is 881 MeV — close to the observed proton mass of 938 MeV.
+
+\subsection{The Vortex Field Theory Result}
+
+The vortex field theory gives:
+
+\begin{equation}
+M_n^{\text{vortex}} = \Theta_0\sqrt{\frac{(n^2+2)\pi}{2}}
+\label{eq:vortex-mass}
+\end{equation}
+
+For $n=3$:
+
+\begin{equation}
+M_3^{\text{vortex}} \approx 101.5 \text{ GeV}
+\label{eq:vortex-n3}
+\end{equation}
+
+This is 115 times larger than the knot energy result.
+
+\subsection{The Energy Density Comparison}
+
+The knot energy model implies an energy density:
+
+\begin{equation}
+\rho_E^{\text{knot}} \sim \frac{M_n}{V} \sim \frac{n^2\Theta_0^2/(4m_H)}{\pi\rho_0^2 L}
+\label{eq:knot-density}
+\end{equation}
+
+With $\rho_0 = 1/m_H$ and $L = 1/M_n$:
+
+\begin{equation}
+\rho_E^{\text{knot}} = \frac{n^2\Theta_0^2 m_H}{4\pi L} = \frac{n^2\Theta_0^2 m_H M_n}{4\pi}
+\label{eq:knot-density-3}
+\end{equation}
+
+For $n=3$, $M_n = 0.881$ GeV:
+
+\begin{equation}
+\rho_E^{\text{knot}} = \frac{9 \times 595.36 \times 1520 \times 0.881}{4\pi} \approx 1.6 \times 10^6 \text{ GeV}^4
+\label{eq:knot-density-value}
+\end{equation}
+
+The vortex field theory gives:
+
+\begin{equation}
+\rho_E^{\text{vortex}} \approx 7.6 \times 10^9 \text{ GeV}^4
+\label{eq:vortex-density-value}
+\end{equation}
+
+The ratio:
+
+\begin{equation}
+\frac{\rho_E^{\text{vortex}}}{\rho_E^{\text{knot}}} \approx \frac{7.6 \times 10^9}{1.6 \times 10^6} \approx 4750
+\label{eq:density-ratio}
+\end{equation}
+
+The vortex field theory energy density is approximately 5000 times larger than the knot energy model implies.
+
+\subsection{The Structural Difference}
+
+The difference is in the energy density scaling:
+
+\textbf{Vortex field theory:} $\rho_E \propto \Theta_0^2 m_H^2$ — the energy density scales as the \textbf{square} of the heavy scalar mass.
+
+\textbf{Knot energy model:} $\rho_E \propto \Theta_0^2 m_H M_n$ — the energy density scales as the \textbf{product} of the heavy scalar mass and the particle mass.
+
+The structural difference is the appearance of $M_n$ in the knot energy density. This suggests that the knot energy model implicitly assumes a different volume — specifically, a volume that scales with the particle mass:
+
+\begin{equation}
+V_{\text{knot}} \sim \frac{1}{m_H M_n}
+\label{eq:knot-volume}
+\end{equation}
+
+rather than:
+
+\begin{equation}
+V_{\text{vortex}} \sim \frac{1}{m_H^2} \times \frac{1}{M_n}
+\label{eq:vortex-volume}
+\end{equation}
+
+The knot energy model effectively assumes a vortex of radius $\rho_0 \sim 1/\sqrt{m_H M_n}$, which is larger than $1/m_H$ for $M_n < m_H$.
+
+\subsection{The Interpretation}
+
+The vortex field theory with core radius $1/m_H$ gives a mass that is too large by a factor of $\sim 100$. The knot energy model gives the right mass but with a different volume scaling.
+
+The resolution may be that the core radius is not $1/m_H$, but $1/\sqrt{m_H M_n}$ — a geometric mean of the heavy scalar Compton wavelength and the particle Compton wavelength. This would be a hierarchical core, with the size set by both the heavy scalar mass and the particle mass.
+
+Alternatively, the mass may not be the field energy at all, but something else — the topological charge, the winding number, or a combination of field energy and topological energy.
+
+%=============================================================================
+\part{The QCD Gap}
+%=============================================================================
+
+\section{The QCD Gap}
+\label{sec:qcd-gap}
+
+\subsection{The Numerical Summary}
+
+The key numerical results:
+
+\begin{center}
+\begin{tabular}{p{4cm} p{3cm} p{3cm} p{3cm}}
+\toprule
+\textbf{Quantity} & \textbf{Value} & \textbf{Source} & \textbf{Target} \\
+\midrule
+Proton mass & 0.938 GeV & Observed & --- \\
+Knot energy ($n=3$) & 0.881 GeV & Paper N & 0.938 GeV (94\%) \\
+Vortex mass ($n=3$) & 101.5 GeV & This paper & 0.938 GeV (108\%) \\
+Vortex density & $7.6 \times 10^9$ GeV$^4$ & This paper & --- \\
+Knot density & $1.6 \times 10^6$ GeV$^4$ & Paper N & --- \\
+Density ratio & 4750 & This paper & 1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{The Gap}
+
+The vortex field theory gives the wrong mass. The knot energy model gives approximately the right mass but with a different energy density scaling.
+
+The gap is:
+
+\begin{equation}
+\frac{M_{\text{vortex}}}{M_{\text{proton}}} = \frac{101.5}{0.938} \approx 108
+\label{eq:gap-mass}
+\end{equation}
+
+\begin{equation}
+\frac{\rho_{\text{vortex}}}{\rho_{\text{knot}}} \approx 4750
+\label{eq:gap-density}
+\end{equation}
+
+These gaps represent the difference between the field-theoretic vortex and the phenomenological knot energy model.
+
+\subsection{The Missing Mechanism}
+
+The knot energy model works because it uses the correct energy scale ($\Theta_0^2/m_H$) and the correct winding-number dependence ($n^2$). But it does not explain \textbf{why} the energy density is so low compared to the field-theoretic expectation.
+
+The missing mechanism is:
+
+1. \textbf{The volume:} The knot occupies a volume $\sim 1/(m_H M_n)$, not $\sim 1/(m_H^2 M_n)$. The core radius is $\sim 1/\sqrt{m_H M_n} \sim 10^{-16}$ cm for the proton — comparable to the proton charge radius.
+
+2. \textbf{The energy density:} The energy density of the knot is $\sim \Theta_0^2 m_H M_n \sim 10^6$ GeV$^4$ — much lower than the field-theoretic expectation of $\sim 10^{10}$ GeV$^4$.
+
+3. \textbf{The mass:} The mass is $\sim n^2\Theta_0^2/m_H \sim 1$ GeV — matching the hadron scale.
+
+The knot energy model captures these features phenomenologically, but the field theory does not produce them. The gap is the missing link between the winding configuration and the mass.
+
+\subsection{The Role of QCD}
+
+The gap is precisely the domain of QCD. The proton mass in QCD is determined by:
+
+1. **The confinement scale:** $\Lambda_{\text{QCD}} \approx 200$ MeV
+2. **The chiral symmetry breaking scale:** $\Lambda_\chi \approx 1$ GeV
+3. **The proton mass:** $m_p \approx 938$ MeV
+
+The 6DUFT knot energy model gives $\Lambda_{\text{QCD}} \approx 196$ MeV from the vacuum structure. But the proton mass — which includes the chiral dynamics, the gluon field energy, and the quark masses — requires the full QCD machinery.
+
+The 2D internal space is sufficient for the \textbf{scale} of the strong force (through the knot energy) but insufficient for the \textbf{dynamics} (which requires the non-abelian gauge structure).
+
+\subsection{The Honest Conclusion}
+
+The 6DUFT framework with 2D internal space has reached its limit. It can explain:
+
+\begin{itemize}
+    \item Gravity (through $\Phi$)
+    \item The arrow of time (through $\Theta$)
+    \item The QCD scale (through the knot energy)
+    \item The hadron mass hierarchy (through the winding number, approximately)
+\end{itemize}
+
+But it cannot explain:
+
+\begin{itemize}
+    \item The QCD dynamics (requires non-abelian gauge group)
+    \item The proton mass quantitatively (vortex field theory gives 100 GeV, not 1 GeV)
+    \item The full Standard Model (requires larger internal space or new mechanism)
+\end{itemize}
+
+The QCD gap is the fundamental limitation of the current formulation.
+
+%=============================================================================
+\section{Open Questions}
+\label{sec:open-questions}
+
+\begin{enumerate}
+    \item \textbf{The volume of the knot:} Why does the knot energy model imply a volume $\sim 1/(m_H M_n)$ rather than $\sim 1/(m_H^2 M_n)$? Is there a hierarchical core structure with radius $\sim 1/\sqrt{m_H M_n}$?
+    
+    \item \textbf{The energy density:} Why is the energy density of the knot $\sim 10^6$ GeV$^4$ rather than $\sim 10^{10}$ GeV$^4$? Is the winding field profile different from the simple exponential?
+    
+    \item \textbf{The winding-mass relation:} The knot energy formula $M_n = n^2\Theta_0^2/4m_H$ works approximately, but the vortex field theory gives $M_n \propto \sqrt{n^2+2}$. Which is correct, and why?
+    
+    \item \textbf{The role of the compression:} The compression energy $\Phi$ has not been included in the vortex analysis. Does the compression modify the mass significantly?
+    
+    \item \textbf{The connection to QCD:} The knot energy scale matches $\Lambda_{\text{QCD}}$, but the dynamics are missing. Can the non-abelian structure emerge from the winding without a larger internal space?
+    
+    \item \textbf{The core structure:} What is the precise radial profile of the winding field? The simple exponential approximation is crude. A full numerical solution of the field equation is needed.
+\end{enumerate}
+
+%=============================================================================
+\section{Paths Forward}
+\label{sec:paths}
+
+\begin{enumerate}
+    \item \textbf{Full numerical solution of the vortex system:} Solve the coupled Einstein-$\Theta$ equations for the vortex with winding $n$, without approximations. Determine the precise mass, core radius, and field profile.
+    
+    \item \textbf{Hierarchical core model:} Explore whether the knot has a hierarchical structure with radius $\sim 1/\sqrt{m_H M_n}$, which would reconcile the energy density.
+    
+    \item \textbf{Topological mass:} Explore whether the mass is not the field energy but a topological invariant of the winding — the winding number times a fundamental scale.
+    
+    \item \textbf{Non-abelian extension from winding:} Explore whether the winding symmetry $S_3$ can be promoted to a continuous $SU(3)$ symmetry without enlarging the internal space, through the dynamics of multiple vortices.
+    
+    \item \textbf{Connection to chiral symmetry breaking:} Explore whether the knot energy model can incorporate chiral symmetry breaking at the scale $\Lambda_\chi \sim 1$ GeV.
+\end{enumerate}
+
+%=============================================================================
+\part{Summary}
+%=============================================================================
+
+\section{Summary of Key Results (Original Analysis)}
+\label{sec:summary}
+
+\begin{enumerate}
+    \item \textbf{The obstruction theorem is resolved conceptually:} Matter is a winding, not a perturbation. The vacuum is the absence of winding. The flat vacuum is the only vacuum state. All non-trivial geometry is sourced by winding.
+    
+    \item \textbf{The winding sources all metric components:} The diagonal components are sourced by the energy density; the off-diagonal internal components are the winding configuration itself.
+    
+    \item \textbf{The vortex field theory gives the wrong mass:} $M \approx 100$ GeV for $n=3$, too large by a factor of $\sim 100$.
+    
+    \item \textbf{The vortex energy density is too high:} $\rho_E \sim 10^{10}$ GeV$^4$, too large by a factor of $\sim 5000$ compared to the knot energy model.
+    
+    \item \textbf{The knot energy model works approximately:} $M_n = n^2\Theta_0^2/4m_H$ gives 881 MeV for $n=3$ (94\% of the proton mass).
+    
+    \item \textbf{The structural gap:} The knot energy model implies a volume $\sim 1/(m_H M_n)$ and an energy density $\sim \Theta_0^2 m_H M_n$, while the vortex field theory gives $\sim 1/(m_H^2 M_n)$ and $\sim \Theta_0^2 m_H^2$.
+    
+    \item \textbf{The QCD gap:} The 2D internal space provides the scale of the strong force but not its dynamics. The proton mass requires QCD, which the current framework cannot derive.
+    
+    \item \textbf{The next step:} Full numerical solution of the vortex system, exploration of the hierarchical core, and investigation of the topological mass.
+\end{enumerate}
+
+\subsection{The Central Insight}
+
+\begin{center}
+\fbox{
+\begin{minipage}{0.9\linewidth}
+\textbf{Matter is a winding of space. The winding sources geometry. The vacuum exterior does not exist because the vacuum is the absence of winding. The flat vacuum is the only vacuum state. All non-trivial geometry is sourced by winding.}
+
+The winding number $n$ determines the mass through the knot energy $E_0 = \langle\Theta\rangle^2/2m_H = 196$ MeV. The field-theoretic vortex gives a mass that is too large by a factor of $\sim 100$. The knot energy model gives the right mass but with a different volume scaling. The missing mechanism — the QCD gap — is the fundamental limitation of the 2D internal space.
+\end{minipage}
+}
+\end{center}
+
+\subsection{The Current Status}
+
+\begin{center}
+\begin{tabular}{p{4cm} p{4cm} p{4cm}}
+\toprule
+\textbf{Component} & \textbf{Status} & \textbf{Key Result} \\
+\midrule
+Gravity & Complete & $\Phi$ sources $G_{\text{eff}}$ \\
+Arrow of time & Complete & $\Theta$ vacuum bias \\
+QCD scale & Complete & $E_0 = 196$ MeV \\
+Hadron masses & Approximate & Knot energy model (94\% for proton) \\
+Proton mass (field theory) & Wrong by $\sim 100\times$ & Vortex mass 100 GeV \\
+QCD dynamics & Missing & Requires non-abelian structure \\
+Standard Model & Missing & Requires larger internal space or new mechanism \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{The Path Forward}
+
+The mathematics has been pushed as far as it can go. The next breakthrough requires:
+
+1. A full numerical solution of the vortex system, which may reveal a hierarchical core structure.
+
+2. A new physical idea that connects the winding number to the mass without the excessive field energy.
+
+3. A mechanism for the non-abelian gauge structure to emerge from the winding dynamics without enlarging the internal space.
+
+The obstruction theorem has been resolved. The winding as source has been established. The QCD gap has been quantified. The next step is numerical.
+
+%=============================================================================
+\part{The Scalar Sector on Flat Spacetime}
+%=============================================================================
+
+\section{The Winding Field Equation on Flat Background}
+\label{sec:flat-winding}
+
+\subsection{Setup}
+
+We work on 4D Minkowski spacetime in cylindrical coordinates
+$(\rho, \phi, z, t_1)$. The complex winding field is:
+\begin{equation}
+\Theta(\rho,\phi)=\Theta_0 f(\rho)e^{in\phi}
+\end{equation}
+with $\Theta_0=|\langle\Theta\rangle|=24.4$ GeV and $f(\rho)$ the real
+radial profile with $f(0)=0$ (for $n\geq 1$) and $f(\infty)=0$.
+
+The volume modulus is fixed at its vacuum value $\Phi=\Phi_0=4800$ in
+this first step.
+
+\subsection{The Effective Mass}
+
+The $\Theta$ field equation on flat background:
+\begin{equation}
+\frac{1}{\rho}\frac{d}{d\rho}\left(\rho\frac{df}{d\rho}\right)
+-\left(\frac{n^2}{\rho^2}+m_H^2+g\Phi_0^2\right)f=0
+\end{equation}
+
+The effective mass squared:
+\begin{equation}
+m_{\rm eff}^2=m_H^2+g\Phi_0^2=(1520)^2+0.1\times(4800)^2
+=2.31\times 10^6+2.304\times 10^6
+\end{equation}
+\begin{equation}
+\boxed{m_{\rm eff}^2\approx 4.61\times 10^6\ \text{GeV}^2,
+\qquad m_{\rm eff}\approx 2.15\ \text{TeV}}
+\end{equation}
+
+The quartic term $\frac{\kappa_\Theta\Theta_0^2}{6}f^3$ is negligible:
+$\frac{|\kappa_\Theta|\Theta_0^2}{6}\approx 0.99$ GeV$^2\ll m_{\rm eff}^2$.
+
+\subsection{The General Solution}
+
+\begin{equation}
+f(\rho)=C_1 I_n(m_{\rm eff}\rho)+C_2 K_n(m_{\rm eff}\rho)
+\end{equation}
+
+Regularity at $\rho=0$ requires $C_2=0$. The normalized profile is:
+\begin{equation}
+f(\rho)=\frac{I_n(m_{\rm eff}\rho)}{I_n(m_{\rm eff}\rho_0)}
+\quad (\rho<\rho_0)
+\end{equation}
+and decays as $K_n$ in the exterior.
+
+For $n=3$, $I_3(x)\sim x^3/48$ as $x\to0$, so $f\sim(\rho/\rho_0)^3$
+near the origin.
+
+\subsection{The Flat-Background Mass}
+
+The energy density:
+\begin{equation}
+\rho_E=\frac{1}{2}\Theta_0^2 f'^2+\frac{n^2\Theta_0^2}{2\rho^2}f^2
++\frac{1}{2}m_{\rm eff}^2\Theta_0^2 f^2
+\end{equation}
+
+Dimensional analysis:
+\begin{equation}
+M\sim \frac{\Theta_0^2}{m_{\rm eff}}
+=\frac{(24.4)^2}{2.15\times 10^3}
+\approx 0.28\ \text{GeV}
+\end{equation}
+
+This is near the pion mass. The flat-background winding is too light
+to be the proton. The full back-reaction is needed.
+
+%=============================================================================
+\section{The Dimensionless Coupled System}
+\label{sec:dimensionless}
+
+\subsection{The Coupled Field Equations}
+
+The coupled $\Phi$-$\Theta$ equations on flat background:
+\begin{align}
+\frac{1}{\rho}\frac{d}{d\rho}\left(\rho\frac{d\Phi}{d\rho}\right)
+-M_\Phi^2(\Phi-\Phi_0)-g\Theta_0^2f^2\Phi-\gamma_\Theta\Theta_0 f&=0
+\label{eq:coupled-Phi}\\
+\frac{1}{\rho}\frac{d}{d\rho}\left(\rho\frac{df}{d\rho}\right)
+-\left(\frac{n^2}{\rho^2}+m_H^2+g\Phi^2\right)f
+-\frac{\kappa_\Theta\Theta_0^2}{6}f^3-\frac{\gamma_\Theta\Phi}{\Theta_0}&=0
+\label{eq:coupled-f}
+\end{align}
+
+\subsection{Dimensionless Variables}
+
+$x=m_H\rho$, $\tilde{\Phi}=\Phi/\Phi_0$, $\tilde{f}=f$.
+
+\subsection{The Dimensionless Coefficients}
+
+\begin{align}
+\frac{M_\Phi^2}{m_H^2}&=\frac{(125)^2}{(1520)^2}\approx 0.00676
+\quad\text{(slow $\Phi$ variation)}\\
+\frac{g\Theta_0^2}{m_H^2}
+&=\frac{0.1\times 595.36}{2.31\times 10^6}\approx 2.58\times 10^{-5}
+\quad\text{(weak winding back-reaction)}\\
+\frac{\gamma_\Theta\Theta_0}{m_H^2\Phi_0}
+&=\frac{1.17\times 10^4\times 24.4}{2.31\times 10^6\times 4800}
+\approx 2.57\times 10^{-5}
+\quad\text{(weak $\gamma_\Theta$ source)}\\
+\frac{g\Phi_0^2}{m_H^2}
+&=\frac{0.1\times(4800)^2}{2.31\times 10^6}\approx 0.997
+\quad\text{(order-unity effective mass)}\\
+\frac{|\kappa_\Theta|\Theta_0^2}{6m_H^2}
+&\approx 4.3\times 10^{-7}
+\quad\text{(negligible quartic)}\\
+\frac{\gamma_\Theta\Phi_0}{m_H^2\Theta_0}
+&=\frac{1.17\times 10^4\times 4800}{2.31\times 10^6\times 24.4}
+\approx 0.994
+\quad\text{(order-unity source for $f$)}
+\end{align}
+
+\subsection{The Dimensionless System}
+
+\begin{equation}
+\boxed{
+\frac{1}{x}\frac{d}{dx}\left(x\frac{d\tilde{\Phi}}{dx}\right)
+-0.00676(\tilde{\Phi}-1)
+-2.58\times 10^{-5}\tilde{f}^2\tilde{\Phi}
+-2.57\times 10^{-5}\tilde{f}=0
+}
+\end{equation}
+
+\begin{equation}
+\boxed{
+\frac{1}{x}\frac{d}{dx}\left(x\frac{d\tilde{f}}{dx}\right)
+-\left(\frac{n^2}{x^2}+1+0.997\tilde{\Phi}^2\right)\tilde{f}
++4.3\times 10^{-7}\tilde{f}^3
+-0.994\tilde{\Phi}=0
+}
+\end{equation}
+
+\subsection{Key Observation}
+
+The $\Phi$ equation has no mechanism to create large compression.
+The coefficient $M_\Phi^2/m_H^2\approx 0.00676$ means $\Phi$ varies
+slowly over the scale $1/m_H$. The coupling terms
+($\sim 2.6\times 10^{-5}$) are far too weak to drive $\Phi$ to the
+values required by the TDC.
+
+\textbf{Result: The compression cannot be sourced by the winding on
+flat spacetime.} The metric back-reaction is required.
+
+%=============================================================================
+\section{The Full Einstein-Scalar System and the Negligible Back-Reaction}
+\label{sec:einstein-scalar}
+
+\subsection{The 6D Einstein Equations}
+
+\begin{equation}
+G_{AB}^{(6)}=\frac{8\pi}{M_{(6)}^4}T_{AB}^{\rm total}
+\end{equation}
+
+The 6D gravitational constant:
+\begin{equation}
+\frac{8\pi}{M_{(6)}^4}
+=\frac{8\pi\Phi_0}{M_{\rm Pl}^2M_c^2}
+\end{equation}
+
+\subsection{The Dimensionless Source Strength}
+
+\begin{equation}
+\mathcal{S}\equiv\frac{8\pi}{M_{(6)}^4}\times\Theta_0^2
+=\frac{8\pi\Phi_0\Theta_0^2}{M_{\rm Pl}^2M_c^2}
+\end{equation}
+
+Numerically:
+\begin{equation}
+\mathcal{S}=\frac{8\pi\times4800\times595.36}
+{(2.43\times10^{18})^2\times(2.9\times10^5)^2}
+\approx 1.45\times 10^{-40}
+\end{equation}
+
+\subsection{The Metric Response}
+
+In the core region $\rho\sim1/m_H$:
+\begin{equation}
+\frac{\delta A}{A}\sim\mathcal{S}=1.45\times10^{-40}
+\end{equation}
+
+\textbf{The metric back-reaction is utterly negligible.} The winding
+energy is $\sim10^{-40}$ times weaker than the Planck scale. The
+winding cannot compress space through gravity.
+
+\subsection{The Fundamental Dead End}
+
+\begin{enumerate}
+    \item The scalar equations on flat spacetime cannot produce compression.
+    \item The Einstein equations with winding sources produce negligible back-reaction.
+    \item The winding, as a field-theoretic configuration, cannot compress space.
+\end{enumerate}
+
+%=============================================================================
+\section{The Prescribed Compression Test}
+\label{sec:prescribed}
+
+\subsection{The Setup}
+
+We accept the TDC as a postulate and prescribe a compression profile:
+\begin{equation}
+\tilde{\Phi}(x)=1+(\mathcal{C}_c-1)e^{-x/\xi}
+\end{equation}
+with $\mathcal{C}_c\equiv\Phi_c/\Phi_0\gg1$ and
+$\xi\equiv m_HR_c$.
+
+For $R_c=1$ fm$=5$ GeV$^{-1}$:
+$\xi=1520\times5=7600\gg1$.
+
+\subsection{The Winding Field in the Core}
+
+In the core ($x\ll\xi$), $\tilde{\Phi}\approx\mathcal{C}_c$:
+\begin{equation}
+f_{\rm core}\approx+\frac{0.994}{\mathcal{C}_c}
+\quad(\text{positive, small})
+\end{equation}
+
+The $\gamma_\Theta$ source drives $f$ positive but small.
+
+\subsection{The Dominant Energy Term}
+
+The energy density includes the mixing term:
+\begin{equation}
+\gamma_\Theta\Theta_0 f\Phi
+\sim\gamma_\Theta\Theta_0\times\frac{0.994}{\mathcal{C}_c}
+\times\Phi_0\mathcal{C}_c
+=0.994\,\gamma_\Theta\Theta_0\Phi_0
+\end{equation}
+
+This is $\mathcal{C}_c$-independent:
+\begin{equation}
+\gamma_\Theta\Theta_0\Phi_0
+=1.17\times10^4\times24.4\times4800
+\approx1.37\times10^9\ \text{GeV}^4
+\end{equation}
+
+\subsection{The Core Mass for $R_c=1$ fm}
+
+\begin{equation}
+V_{\rm core}\approx\pi R_c^2L
+=\pi\times25\times1.07
+\approx84\ \text{GeV}^{-3}
+\end{equation}
+
+\begin{equation}
+M_{\rm core}\sim1.37\times10^9\times84
+\approx1.15\times10^{11}\ \text{GeV}
+\end{equation}
+
+This is $10^{11}$ times larger than the proton mass.
+
+\subsection{The Core Mass for $R_c=1/m_H$}
+
+\begin{equation}
+V_{\rm core}\approx\pi(1/m_H)^2L
+=\pi\times4.3\times10^{-7}\times1.07
+\approx1.45\times10^{-6}\ \text{GeV}^{-3}
+\end{equation}
+
+\begin{equation}
+M_{\rm core}\sim10^9\times1.45\times10^{-6}
+\approx1.45\times10^3\ \text{GeV}
+\approx1.45\ \text{TeV}
+\end{equation}
+
+Still three orders of magnitude too large.
+
+\subsection{The Complete Energy Density Table}
+
+\begin{center}
+\begin{tabular}{p{4.2cm} p{2.8cm} p{3.2cm}}
+\toprule
+\textbf{Term} & \textbf{Density (GeV$^4$)} & \textbf{Mass for $R_c=1$ fm (GeV)} \\
+\midrule
+$m_H^2\Theta_0^2f^2$ & $\sim10^4$ & $\sim10^6$ \\
+$g\Theta_0^2f^2\Phi^2$ & $\sim10^4\mathcal{C}_c^2$ & $\sim10^6\mathcal{C}_c^2$ \\
+$\gamma_\Theta\Theta_0f\Phi$ & $\sim10^9$ & $\sim10^{11}$ \\
+$M_\Phi^2(\Phi-\Phi_0)^2$ & $\sim10^6\mathcal{C}_c^2$ & $\sim10^8\mathcal{C}_c^2$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{The Honest Conclusion}
+
+The scalar sector of 6DUFT cannot produce a proton-mass object with
+the correct structure. The $\gamma_\Theta$ mixing term dominates the
+energy density, giving a mass of $10^3$--$10^{11}$ GeV depending on
+the core radius.
+
+The knot energy model ($M_n=n^2\Theta_0^2/4m_H$) gives the right mass
+but does not emerge from the field theory. The factor of 4 in the
+denominator and the winding-number dependence remain unexplained.
+
+%=============================================================================
+\part{Revised Summary}
+%=============================================================================
+
+\section{Complete Summary of Paper R (Revised)}
+\label{sec:summary-revised}
+
+\subsection{The Complete List of Results}
+
+\begin{enumerate}
+    \item \textbf{The obstruction theorem is resolved conceptually:}
+    Matter is a winding, not a perturbation. The vacuum is the absence
+    of winding. The flat vacuum is the only vacuum state.
+
+    \item \textbf{The winding sources all metric components:} The
+    diagonal components are sourced by the energy density; the
+    off-diagonal internal components are the winding configuration
+    itself.
+
+    \item \textbf{The flat-background winding mass is too light:}
+    $M\sim\Theta_0^2/m_{\rm eff}\sim0.28$ GeV, near the pion scale.
+
+    \item \textbf{The scalar equations cannot source compression:}
+    The dimensionless coefficients are too small. The $\Phi$ equation
+    has no mechanism to create the compression required by the TDC.
+
+    \item \textbf{The metric back-reaction is negligible:}
+    $\mathcal{S}\sim10^{-40}$. The winding cannot compress space
+    through gravity.
+
+    \item \textbf{The prescribed compression test fails:} The
+    $\gamma_\Theta$ mixing term dominates the energy density, giving a
+    mass of $10^3$--$10^{11}$ GeV, far too large.
+
+    \item \textbf{The knot energy model cannot be derived:}
+    $M_n=n^2\Theta_0^2/4m_H$ gives the right mass but does not emerge
+    from the field theory. The factor of 4 and the $n^2$ dependence
+    remain unexplained.
+
+    \item \textbf{The QCD gap is fundamental:} The 2D internal space
+    provides the scale of the strong force but not its dynamics. The
+    proton mass requires QCD, which the current framework cannot
+    derive.
+\end{enumerate}
+
+\subsection{The Current Status of the 6DUFT Framework}
+
+\begin{center}
+\begin{tabular}{p{4cm} p{4cm} p{4cm}}
+\toprule
+\textbf{Component} & \textbf{Status} & \textbf{Key Result} \\
+\midrule
+Gravity & Complete & $\Phi$ sources $G_{\rm eff}$ \\
+Arrow of time & Complete & $\Theta$ vacuum bias \\
+QCD scale & Matching & $E_0=196$ MeV \\
+Hadron masses & Approximate & Knot energy (94\% proton) \\
+Proton mass (field theory) & Wrong by $10^3$--$10^{11}$ & Vortex mass \\
+QCD dynamics & Missing & Requires non-abelian structure \\
+Standard Model & Missing & Requires larger internal space \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{The Central Insight (Revised)}
+
+\begin{center}
+\fbox{
+\begin{minipage}{0.9\linewidth}
+\textbf{Matter is a winding of space. The winding sources geometry.
+The vacuum exterior does not exist because the vacuum is the absence
+of winding. The flat vacuum is the only vacuum state.}
+
+The winding number $n$ determines the mass through the knot energy
+$E_0=\langle\Theta\rangle^2/2m_H=196$ MeV, matching the QCD scale.
+The field-theoretic vortex gives a mass that is too large by a factor
+of $10^3$--$10^{11}$. The knot energy model gives the right mass but
+cannot be derived from the field theory.
+
+\textbf{The 2D internal space is sufficient for gravity and the arrow
+of time but insufficient for the strong force.} QCD requires either a
+new mechanism not yet identified or a deeper principle connecting the
+winding to the mass without the excessive field energy.
+\end{minipage}
+}
+\end{center}
+
+\subsection{The Path Forward}
+
+\begin{enumerate}
+    \item \textbf{Full numerical solution of the vortex system:}
+    The coupled Einstein-$\Phi$-$\Theta$ system must be solved
+    numerically without approximations. The compressed background
+    test shows the $\gamma_\Theta$ term is the killer; the full
+    numerical solution will confirm or refute this.
+
+    \item \textbf{Hierarchical core model:} Explore whether the knot
+    has a hierarchical structure with radius
+    $\sim1/\sqrt{m_HM_n}$, which would reconcile the energy density.
+
+    \item \textbf{Topological mass:} Explore whether the mass is not
+    the field energy but a topological invariant of the winding.
+
+    \item \textbf{Non-abelian extension from winding:} Explore whether
+    the winding symmetry $S_3$ can be promoted to $SU(3)$ without
+    enlarging the internal space.
+
+    \item \textbf{Connection to chiral symmetry breaking:} Explore
+    whether the knot energy model can incorporate chiral symmetry
+    breaking at $\Lambda_\chi\sim1$ GeV.
+
+    \item \textbf{The factor of 4:} The knot energy formula has a
+    factor of 4 in the denominator that is not explained by the field
+    theory. Understanding this factor may be the key to the QCD gap.
+\end{enumerate}
+
+\newpage
+\begin{thebibliography}{99}
+
+\bibitem{Hristov2025a}
+M.~Hristov,
+\textit{Complete Computational 6D Unified Field Theory},
+2025.
+
+\bibitem{Hristov2025b}
+M.~Hristov,
+\textit{6D Unified Field Theory: Canonical Quantization, Mass Spectrum, and Gravitational Sector},
+2025.
+
+\bibitem{Hristov2026a}
+M.~Hristov,
+\textit{The Geometry of Internal Space in 6DUFT},
+2026.
+
+\bibitem{Hristov2026f}
+M.~Hristov,
+\textit{The Coupled $\Phi$-$\Theta$ Framework of 6DUFT},
+2026.
+
+\bibitem{Hristov2026g}
+M.~Hristov,
+\textit{Paper G: The Leaning Ratio --- Internal Structure of Matter from the Offset in a Gravity Well},
+2026.
+
+\bibitem{Hristov2026h}
+M.~Hristov,
+\textit{Paper H: The Space-First Framework --- Complete Mathematical Development},
+2026.
+
+\bibitem{Hristov2026i}
+M.~Hristov,
+\textit{Paper I: Space Is the Cause, Gravity Is the Effect},
+2026.
+
+\bibitem{Hristov2026j}
+M.~Hristov,
+\textit{Paper J: The Three Ratios in a Gravity Well and Their Mirror Reflections in Matter},
+2026.
+
+\bibitem{Hristov2026k}
+M.~Hristov,
+\textit{Paper K: The Roads Through the Mathematics of 6DUFT},
+2026.
+
+\bibitem{Hristov2026l}
+M.~Hristov,
+\textit{Paper L: The Open Roads --- Exact Reductions, First Integrals, and the Limits of Analytic Progress},
+2026.
+
+\bibitem{Hristov2026m}
+M.~Hristov,
+\textit{Paper M: Matter Is Not a Perturbation --- The Self-Consistent Configurations of Compressed Space},
+2026.
+
+\bibitem{Hristov2026n}
+M.~Hristov,
+\textit{Paper N: The Knot Energy Model and the Search for the 6D Vacuum Solution},
+2026.
+
+\bibitem{Hristov2026o}
+M.~Hristov,
+\textit{Paper O: The Generalized 6D Exterior System, the Exact Relation $A = \Phi_0/\Phi$, and the Numerical Solution Program},
+2026.
+
+\bibitem{Hristov2026p}
+M.~Hristov,
+\textit{Paper P: The Warp Factor Extension and the Complete Confirmation of the 6D Exterior System},
+2026.
+
+\bibitem{Hristov2026q}
+M.~Hristov,
+\textit{Paper Q: The Full 6D Vacuum Exterior --- Beyond the Warped Product},
+2026.
+
+\end{thebibliography}
+
+\newpage
+\section{Open Source and Licensing}
+
+\subsection{License}
+This document is released under the \textbf{Creative Commons Attribution 4.0 International (CC BY 4.0)} license.
+
+\subsection{6DUFT Framework License}
+The underlying theoretical framework referenced as \textbf{6D Unified Field Theory (6DUFT)} is released separately under the \textbf{Apache License, Version 2.0}.
+
+\subsection{Patent Status}
+This work is released into the public domain. No patent protection is sought.
+
+\subsection{Repository Access}
+\begin{itemize}
+    \item \textbf{Main Repository (Mega):} \href{https://mega.nz/folder/v35nVLAB#NbS00c8CL8ONTEHyMPe-Fg}{Mega}
+    \item \textbf{Proton Drive:} \href{https://drive.proton.me/urls/CMHBZEQKVG#ScNAG2APdoH2}{Proton Drive}
+    \item \textbf{Zenodo:} \href{https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A\%22Hristov\%2C+Martin+V.\%22}{Zenodo}
+    \item \textbf{GitHub:} \href{https://github.com/MartinVHristov}{GitHub}
+    \item \textbf{OSF:} \href{https://osf.io/user/9ps8x}{OSF}
+    \item \textbf{Academia.edu:} \href{https://independent.academia.edu/MartinHristov37}{Academia.edu}
+    \item \textbf{X (Twitter):} \href{https://x.com/MHristov37}{X}
+\end{itemize}
+
+\end{document}

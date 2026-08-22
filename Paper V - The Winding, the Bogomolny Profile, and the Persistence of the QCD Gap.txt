@@ -1,0 +1,1100 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{physics}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{pifont}
+
+\sisetup{detect-all=true}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    pdftitle={Paper V: The Winding, the Bogomolny Profile, and the Persistence of the QCD Gap},
+    pdfauthor={Martin Hristov},
+    pdfsubject={6DUFT, Winding, Bogomolny Profile, QCD Gap, Topological Mass, Field-Theoretic Mass, TDC Revision},
+    pdfkeywords={6DUFT, winding, Bogomolny profile, QCD gap, topological mass, field-theoretic mass, TDC revision, structural verdict}
+}
+
+\title{\textbf{Paper V: The Winding, the Bogomolny Profile, and the Persistence of the QCD Gap}\\
+\large The Complete Bogomolny Calculation, the Revised TDC,\\
+and the Structural Verdict on the 2D Internal Space}
+\author{Martin Hristov}
+\date{}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+{\Huge \bfseries Paper V}\\[0.3cm]
+{\Huge \bfseries The Winding, the Bogomolny Profile,}\\[0.3cm]
+{\Huge \bfseries and the Persistence of the QCD Gap}\\[0.5cm]
+{\Large The Complete Bogomolny Calculation, the Revised TDC,}\\[0.3cm]
+{\Large and the Structural Verdict on the 2D Internal Space}\\[2cm]
+
+{\large Martin Hristov}\\[0.5cm]
+\href{mailto:M.V.Hristov@proton.me}{\texttt{M.V.Hristov@proton.me}}\\[2cm]
+\texttt{22 August 2026}\\[2cm]
+
+\begin{center}
+\textbf{Document Type:} Theoretical Physics — Structural Verdict (Paper V)\\
+\textbf{Related Documents:} Papers A through U; 6DUFT Main Papers\\
+\textbf{License:} CC BY 4.0\\
+\textbf{Repository:}
+\href{https://mega.nz/folder/v35nVLAB#NbS00c8CL8ONTEHyMPe-Fg}{Mega} \,|\,
+\href{https://drive.proton.me/urls/CMHBZEQKVG#ScNAG2APdoH2}{Proton Drive} \,|\,
+\href{https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A\%22Hristov\%2C+Martin+V.\%22}{Zenodo} \,|\,
+\href{https://github.com/MartinVHristov}{GitHub} \,|\,
+\href{https://osf.io/user/9ps8x}{OSF} \,|\,
+\href{https://independent.academia.edu/MartinHristov37}{Academia} \,|\,
+\href{https://x.com/MHristov37}{X}
+\end{center}
+
+\vfill
+{\small Paper V presents the complete Bogomolny profile calculation for the winding configuration in 6DUFT and the structural verdict on the 2D internal space. The central results are: (1) the Temporal Dominance Condition is revised: matter is characterized by winding, not by compression; the compression is a consequence in some regimes but not the definition of matter; (2) the Bogomolny profile is computed with all energy terms included, giving a mass of $M_3 = 122$ GeV for winding number $n=3$ --- approximately 130 times larger than the proton mass; (3) the QCD gap persists: the field-theoretic mass is $\sim 10^2$ GeV, the topological mass formula gives $\sim 1$ GeV, and the ratio is $m_H/\Theta_0 \sim 62$; (4) the topological mass formula $M_n = n^2\Theta_0^2/4m_H$ is a postulate that works empirically but cannot be derived from any field-theoretic profile; (5) the 2D internal space provides the structure of the Standard Model --- gauge group, chirality, topology --- but not the dynamics --- mass, couplings, flavor. The paper includes all derivations, all numerical evaluations, and the complete structural assessment.}
+\end{titlepage}
+
+\newpage
+\begin{abstract}
+Paper V presents the complete Bogomolny profile calculation for the winding configuration in 6DUFT and the structural verdict on the 2D internal space.
+
+\textbf{Part I — The Revised TDC (Sections 1--3):} We present the revised interpretation of the Temporal Dominance Condition. The original TDC states $\mathcal{R} \equiv \sqrt{\gamma}/(\Phi\sqrt{1-\tilde{\theta}^2}) \ll 1$ in matter, implying internal dominance over external space. We show that the winding configuration has $\Phi \approx \Phi_0$ (no compression) but $\Theta \neq 0$ (non-trivial direction), and that matter is characterized by the winding, not the compression. The revised TDC states: matter is a non-trivial winding of the direction field $\Theta$ around physical space. The compression $\Phi > \Phi_0$ may be a consequence in some regimes but is not the definition of matter.
+
+\textbf{Part II — The Bogomolny Profile (Sections 4--8):} We present the complete Bogomolny profile calculation with all energy terms included. The Bogomolny profile $f = (\rho/\rho_0)^n$ for $\rho < \rho_0$ and $f = (\rho_0/\rho)^n$ for $\rho > \rho_0$ saturates the topological bound. The complete energy integral is computed analytically term by term. The dimensionless integral for $n=3$ is $I_3 = 7.943$, giving a mass of $M_3 = 122$ GeV. This is approximately 130 times larger than the proton mass of 0.938 GeV.
+
+\textbf{Part III — The Persistence of the QCD Gap (Sections 9--12):} We quantify the gap between the field-theoretic mass and the topological mass. The field-theoretic mass is $\sim 100$ GeV, set by the energy density $\Theta_0^2 m_H^2 \sim 10^9$ GeV$^4$ integrated over the core volume $1/(m_H^2 M)$. The topological mass is $\sim 1$ GeV, set by the knot energy $E_0 = \Theta_0^2/2m_H = 196$ MeV. The ratio is $m_H/\Theta_0 \sim 62$. The heavy scalar mass $m_H = 1.52$ TeV is the source of the gap.
+
+\textbf{Part IV — The Structural Verdict (Sections 13--16):} We present the complete structural verdict on the 2D internal space. The framework has achieved: gravity from $\Phi$, the arrow of time from $\Theta$, the gauge group from winding, the chiral structure from winding orientation, the QCD scale from the knot energy, and the topological mass formula matching hadron masses. The framework has not achieved: the derivation of the topological mass from field theory, the gauge coupling hierarchy, the Yukawa couplings, and the flavor structure.
+
+\textbf{Part V — The Path Forward (Sections 17--19):} We identify the specific open problems and the options for moving forward. The topological mass is a postulate. The remaining problems require new mechanisms not yet identified in the framework.
+\end{abstract}
+
+\tableofcontents
+
+\newpage
+
+%=============================================================================
+\part{The Revised TDC}
+%=============================================================================
+
+\section{The Original TDC and Its Problem}
+\label{sec:original-tdc}
+
+\subsection{The Original Statement}
+
+The Temporal Dominance Condition from Paper A states:
+
+\begin{equation}
+\mathcal{R} \equiv \frac{\sqrt{\gamma}}{\Phi\sqrt{1-\tilde{\theta}^2}} \ll 1 \quad \text{(in matter regions)}
+\label{eq:original-TDC}
+\end{equation}
+
+where:
+\begin{itemize}
+    \item $\sqrt{\gamma}$ is the external spatial volume element
+    \item $\Phi$ is the internal volume modulus (magnitude of leaning)
+    \item $\tilde{\theta}$ is the off-diagonal internal metric component (direction of leaning)
+\end{itemize}
+
+The physical interpretation was: matter is where the internal spatial volume dominates over the external spatial extension.
+
+\subsection{The Problem}
+
+Papers R, T, and U attempted to derive the compression $\Phi \gg \Phi_0$ from the winding dynamics. The results were:
+
+\begin{enumerate}
+    \item \textbf{The metric back-reaction is negligible:} $\mathcal{S} \sim 10^{-40}$ (Paper R, Section 20)
+    
+    \item \textbf{The scalar coefficients are too small:} $b \sim c \sim 2.6 \times 10^{-5}$ (Paper R, Section 19.2)
+    
+    \item \textbf{The geometric constraint is ill-posed:} no regular solution for $n \geq 1$ (Paper U, Section 3)
+    
+    \item \textbf{The full coupled system gives $\tilde{\Phi} \approx 1$:} no significant compression (Paper U, Section 8)
+\end{enumerate}
+
+The winding does not compress space. The TDC, as a compression condition, cannot be satisfied by the winding dynamics.
+
+\subsection{The Resolution}
+
+The TDC was treating the wrong quantity. Matter is characterized by the winding — the non-trivial configuration of $\Theta$ — not by the compression of $\Phi$.
+
+The winding has:
+- $\Theta \neq 0$ in the core (direction of leaning is non-trivial)
+- $\Phi \approx \Phi_0$ (magnitude of leaning is at vacuum)
+
+The compression $\Phi > \Phi_0$ is a consequence of matter in some regimes (gravitational collapse), but it is not the definition of matter.
+
+%=============================================================================
+\section{The Revised TDC}
+\label{sec:revised-tdc}
+
+\subsection{The Revised Statement}
+
+\begin{tcolorbox}[title=\textbf{REVISED TDC}, colback=green!5, colframe=green!70!black, width=\textwidth]
+
+\textbf{Matter is characterized by a non-trivial winding of the direction field $\Theta$ around physical space.}
+
+The winding number $n$ is the topological charge of matter.
+
+The winding configuration has:
+\begin{itemize}
+    \item $\Theta = \Theta_0 f(\rho) e^{in\phi}$ with $n \neq 0$
+    \item $\Phi \approx \Phi_0$ (no compression required)
+    \item $\tilde{\theta} \neq 0$ in the core (non-trivial internal orientation)
+\end{itemize}
+
+The compression $\Phi > \Phi_0$ may occur in some regimes (gravitational collapse, black holes), but it is not a necessary condition for matter.
+\end{tcolorbox}
+
+\subsection{What the Revised TDC Changes}
+
+\begin{enumerate}
+    \item \textbf{The compression paradox disappears.} No one needs to explain why $\Phi \gg \Phi_0$ because that was never the right condition.
+    
+    \item \textbf{The field-theoretic mass problem remains.} The field-theoretic mass is $\sim 100$ GeV regardless of the TDC interpretation.
+    
+    \item \textbf{The gauge group emergence (Paper S) is unaffected.} It depends on the winding, not the compression.
+    
+    \item \textbf{The chiral structure (Paper T) is unaffected.} It depends on the winding orientation.
+    
+    \item \textbf{The QCD gap remains.} The mass problem is independent of the TDC interpretation.
+\end{enumerate}
+
+\subsection{The Physical Meaning}
+
+The revised TDC states that matter is a winding of space. The direction of leaning rotates around the matter. This is a topological statement, not a compression statement.
+
+The leaning is not larger in matter; it is oriented differently. The matter is in the orientation, not the scale.
+
+This is consistent with the leaning interpretation:
+\begin{itemize}
+    \item $\Phi$ is the magnitude of the leaning — how strongly space is inclined
+    \item $\Theta$ is the direction of the leaning — which way space is inclined
+    \item Matter is a specific direction of leaning, not a larger leaning
+\end{itemize}
+
+%=============================================================================
+\section{Implications of the Revised TDC}
+\label{sec:implications}
+
+\subsection{For the Conservation Law}
+
+The conservation law:
+\begin{equation}
+\frac{d}{dt_1}\left(t_1\Phi\sqrt{1-\tilde{\theta}^2}\right) = 0
+\label{eq:conservation}
+\end{equation}
+
+is unaffected by the revised TDC. The conservation law is about the total leaning — magnitude times direction factor — not about the compression alone.
+
+\subsection{For the Leaning Ratio}
+
+The leaning ratio from Paper G:
+\begin{equation}
+\mathcal{L} = \frac{\Phi_0}{M_{\text{Pl}}} \approx 2 \times 10^{-15} \text{ GeV}^{-1}
+\label{eq:leaning-ratio}
+\end{equation}
+
+is unaffected. The leaning ratio compares the matter-induced perturbations of $\Phi$ and $\Theta$, not the vacuum values.
+
+\subsection{For the Knot Energy}
+
+The knot energy:
+\begin{equation}
+E_0 = \frac{\Theta_0^2}{2m_H} = 196 \text{ MeV}
+\label{eq:knot-energy}
+\end{equation}
+
+is unaffected. The knot energy is set by the vacuum structure, not by the compression.
+
+\subsection{For the Gauge Group}
+
+The gauge group emergence from Paper S is unaffected. The winding-selected diffeomorphism algebra gives $su(3) \oplus su(2) \oplus u(1)$ regardless of the compression.
+
+\subsection{For the Mass}
+
+The mass problem is unaffected. The field-theoretic mass is $\sim 100$ GeV, and the topological mass is $\sim 1$ GeV. The revised TDC does not close this gap.
+
+%=============================================================================
+\part{The Bogomolny Profile}
+%=============================================================================
+
+\section{The Bogomolny Bound}
+\label{sec:bogomolny-bound}
+
+\subsection{The Topological Bound}
+
+A vortex with winding number $n$ has a topological charge. The energy is bounded below by the Bogomolny bound:
+
+\begin{equation}
+M \geq |Q_{\text{top}}| \cdot T_0
+\label{eq:bogomolny-bound}
+\end{equation}
+
+where $Q_{\text{top}} = n$ is the topological charge and $T_0$ is the fundamental tension scale.
+
+The Bogomolny bound is saturated by the Bogomolny profile, which minimizes the energy for fixed topological charge.
+
+\subsection{The Knot Energy as Tension}
+
+The fundamental tension scale is the knot energy:
+
+\begin{equation}
+T_0 = E_0 = \frac{\Theta_0^2}{2m_H} = 196 \text{ MeV}
+\label{eq:tension-scale}
+\end{equation}
+
+This gives the topological mass:
+
+\begin{equation}
+M_n^{\text{topo}} = \frac{n^2 E_0}{2} = \frac{n^2\Theta_0^2}{4m_H}
+\label{eq:topological-mass}
+\end{equation}
+
+For $n=3$:
+
+\begin{equation}
+M_3^{\text{topo}} = \frac{9 \times 595.36}{4 \times 1520} = 0.881 \text{ GeV}
+\label{eq:topological-mass-n3}
+\end{equation}
+
+This matches the observed proton mass of 0.938 GeV to 94\% accuracy.
+
+\subsection{The Question}
+
+The question is whether the Bogomolny profile, when used to compute the field-theoretic energy, gives the topological mass.
+
+If it does, the QCD gap is closed. If it does not, the topological mass is a separate postulate.
+
+%=============================================================================
+\section{The Bogomolny Profile}
+\label{sec:bogomolny-profile}
+
+\subsection{The Profile}
+
+The Bogomolny profile for a vortex with winding number $n$ is:
+
+\begin{equation}
+f(\rho) = \begin{cases}
+(\rho/\rho_0)^n & \rho < \rho_0 \\
+(\rho_0/\rho)^n & \rho > \rho_0
+\end{cases}
+\label{eq:bogomolny-profile}
+\end{equation}
+
+where $\rho_0$ is the core radius.
+
+The derivative:
+
+\begin{equation}
+f'(\rho) = \begin{cases}
+\frac{n}{\rho_0}(\rho/\rho_0)^{n-1} & \rho < \rho_0 \\
+-\frac{n}{\rho_0}(\rho_0/\rho)^{n+1} & \rho > \rho_0
+\end{cases}
+\label{eq:bogomolny-derivative}
+\end{equation}
+
+\subsection{The Core Radius}
+
+The core radius is set by the effective mass:
+
+\begin{equation}
+\rho_0 = \frac{1}{m_{\text{eff}}}
+\label{eq:core-radius}
+\end{equation}
+
+where:
+
+\begin{equation}
+m_{\text{eff}}^2 = m_H^2 + g\Phi_0^2
+\label{eq:meff2}
+\end{equation}
+
+For the Bogomolny calculation, we use the simpler scale:
+
+\begin{equation}
+\rho_0 = \frac{1}{m_H}
+\label{eq:core-radius-simple}
+\end{equation}
+
+since $m_H = 1520$ GeV dominates over $M_\Phi = 125$ GeV.
+
+\subsection{Dimensionless Form}
+
+Define:
+\begin{equation}
+x = m_H\rho, \qquad x_0 = m_H\rho_0 = 1
+\label{eq:dimensionless}
+\end{equation}
+
+The Bogomolny profile in dimensionless form:
+
+\begin{equation}
+\tilde{f}(x) = \begin{cases}
+x^n & x < 1 \\
+x^{-n} & x > 1
+\end{cases}
+\label{eq:bogomolny-dimless}
+\end{equation}
+
+with derivative:
+
+\begin{equation}
+\tilde{q}(x) = \frac{d\tilde{f}}{dx} = \begin{cases}
+n x^{n-1} & x < 1 \\
+-n x^{-n-1} & x > 1
+\end{cases}
+\label{eq:bogomolny-derivative-dimless}
+\end{equation}
+
+%=============================================================================
+\section{The Complete Energy Density}
+\label{sec:energy-density}
+
+\subsection{All Energy Terms}
+
+The complete energy density of the winding configuration, with $\tilde{\Phi} \approx 1$ (no compression, from the revised TDC):
+
+\begin{equation}
+\rho_E = \frac{1}{2}\Theta_0^2 m_H^2\left[\tilde{q}^2 + \frac{n^2}{x^2}\tilde{f}^2 + \tilde{f}^2\right] + \frac{g}{2}\Theta_0^2\Phi_0^2\tilde{f}^2 + \gamma_\Theta\Theta_0\Phi_0\tilde{f}
+\label{eq:energy-density-full}
+\end{equation}
+
+The $\kappa_\Theta$ quartic term is negligible (Paper R, Section 19.2: $e = 4.3 \times 10^{-7}$).
+
+The compression potential term is negligible because $\tilde{\Phi} \approx 1$:
+\begin{equation}
+\frac{1}{2}M_\Phi^2\Phi_0^2(\tilde{\Phi}-1)^2 \approx 0
+\label{eq:compression-negligible}
+\end{equation}
+
+\subsection{The Dimensionless Coefficients}
+
+\begin{equation}
+d = \frac{g\Phi_0^2}{m_H^2} = \frac{0.1 \times (4800)^2}{2.31 \times 10^6} \approx 0.997
+\label{eq:d}
+\end{equation}
+
+\begin{equation}
+g_s = \frac{\gamma_\Theta\Phi_0}{m_H^2\Theta_0} = \frac{1.17 \times 10^4 \times 4800}{2.31 \times 10^6 \times 24.4} \approx 0.994
+\label{eq:gs}
+\end{equation}
+
+The dimensionless energy density:
+
+\begin{equation}
+\tilde{\rho}_E = \frac{\rho_E}{\frac{1}{2}\Theta_0^2 m_H^2} = \tilde{q}^2 + \frac{n^2}{x^2}\tilde{f}^2 + \tilde{f}^2 + d\tilde{f}^2 + g_s\tilde{f}
+\label{eq:dimless-energy-density}
+\end{equation}
+
+Since $d \approx 1$:
+
+\begin{equation}
+\tilde{\rho}_E = \tilde{q}^2 + \frac{n^2}{x^2}\tilde{f}^2 + 2\tilde{f}^2 + g_s\tilde{f}
+\label{eq:dimless-energy-density-2}
+\end{equation}
+
+\subsection{The Mass Integral}
+
+\begin{equation}
+M = \int d^3x\,\rho_E = 2\pi L\int_0^\infty \rho\,d\rho\,\rho_E(\rho)
+\label{eq:mass-integral}
+\end{equation}
+
+In dimensionless form:
+
+\begin{equation}
+M = \frac{2\pi L}{m_H^2} \times \frac{1}{2}\Theta_0^2 m_H^2 \times I_n
+\label{eq:mass-integral-dim}
+\end{equation}
+
+\begin{equation}
+M = \pi L \Theta_0^2 I_n
+\label{eq:mass-integral-dim-2}
+\end{equation}
+
+where:
+
+\begin{equation}
+I_n = \int_0^\infty x\,dx\left[\tilde{q}^2 + \frac{n^2}{x^2}\tilde{f}^2 + 2\tilde{f}^2 + g_s\tilde{f}\right]
+\label{eq:I-n}
+\end{equation}
+
+%=============================================================================
+\section{The Complete Energy Integral}
+\label{sec:energy-integral}
+
+\subsection{The Core Contribution ($x < 1$)}
+
+For $x < 1$, $\tilde{f} = x^n$, $\tilde{q} = n x^{n-1}$:
+
+\textbf{Gradient term:}
+\begin{equation}
+I_{\text{grad,core}} = \int_0^1 x\,dx\,n^2 x^{2n-2}
+\label{eq:grad-core-setup}
+\end{equation}
+\begin{equation}
+= n^2\int_0^1 x^{2n-1}\,dx = n^2\cdot\frac{1}{2n} = \frac{n}{2}
+\label{eq:grad-core}
+\end{equation}
+
+\textbf{Angular momentum term:}
+\begin{equation}
+I_{\text{ang,core}} = \int_0^1 x\,dx\,n^2 x^{2n-2} = \frac{n}{2}
+\label{eq:ang-core}
+\end{equation}
+
+\textbf{Mass term:}
+\begin{equation}
+I_{\text{mass,core}} = \int_0^1 x\,dx\,2x^{2n}
+\label{eq:mass-core-setup}
+\end{equation}
+\begin{equation}
+= 2\int_0^1 x^{2n+1}\,dx = \frac{2}{2n+2} = \frac{1}{n+1}
+\label{eq:mass-core}
+\end{equation}
+
+\textbf{Mixing term:}
+\begin{equation}
+I_{\text{mix,core}} = \int_0^1 x\,dx\,g_s x^n
+\label{eq:mix-core-setup}
+\end{equation}
+\begin{equation}
+= g_s\int_0^1 x^{n+1}\,dx = \frac{g_s}{n+2}
+\label{eq:mix-core}
+\end{equation}
+
+\subsection{The Tail Contribution ($x > 1$)}
+
+For $x > 1$, $\tilde{f} = x^{-n}$, $\tilde{q} = -n x^{-n-1}$:
+
+\textbf{Gradient term:}
+\begin{equation}
+I_{\text{grad,tail}} = \int_1^\infty x\,dx\,n^2 x^{-2n-2}
+\label{eq:grad-tail-setup}
+\end{equation}
+\begin{equation}
+= n^2\int_1^\infty x^{-2n-1}\,dx = n^2\cdot\frac{1}{2n} = \frac{n}{2}
+\label{eq:grad-tail}
+\end{equation}
+
+\textbf{Angular momentum term:}
+\begin{equation}
+I_{\text{ang,tail}} = \int_1^\infty x\,dx\,n^2 x^{-2n-2} = \frac{n}{2}
+\label{eq:ang-tail}
+\end{equation}
+
+\textbf{Mass term:}
+\begin{equation}
+I_{\text{mass,tail}} = \int_1^\infty x\,dx\,2x^{-2n}
+\label{eq:mass-tail-setup}
+\end{equation}
+\begin{equation}
+= 2\int_1^\infty x^{1-2n}\,dx
+\label{eq:mass-tail-integral}
+\end{equation}
+
+For $n \geq 2$:
+\begin{equation}
+= 2\cdot\frac{1}{2n-2} = \frac{1}{n-1}
+\label{eq:mass-tail}
+\end{equation}
+
+For $n = 1$: the integral diverges logarithmically. The Bogomolny profile is marginal for $n=1$.
+
+\textbf{Mixing term:}
+\begin{equation}
+I_{\text{mix,tail}} = \int_1^\infty x\,dx\,g_s x^{-n}
+\label{eq:mix-tail-setup}
+\end{equation}
+\begin{equation}
+= g_s\int_1^\infty x^{1-n}\,dx
+\label{eq:mix-tail-integral}
+\end{equation}
+
+For $n \geq 3$:
+\begin{equation}
+= \frac{g_s}{n-2}
+\label{eq:mix-tail}
+\end{equation}
+
+For $n = 2$: the integral diverges logarithmically.
+
+For $n = 1$: the integral diverges linearly.
+
+\subsection{The Total Integral for $n = 3$}
+
+\begin{align}
+I_3 &= I_{\text{grad,core}} + I_{\text{ang,core}} + I_{\text{mass,core}} + I_{\text{mix,core}} \nonumber\\
+&\quad + I_{\text{grad,tail}} + I_{\text{ang,tail}} + I_{\text{mass,tail}} + I_{\text{mix,tail}}
+\label{eq:I3-total-setup}
+\end{align}
+
+\begin{align}
+I_3 &= \frac{3}{2} + \frac{3}{2} + \frac{1}{3+1} + \frac{0.994}{3+2} \nonumber\\
+&\quad + \frac{3}{2} + \frac{3}{2} + \frac{1}{3-1} + \frac{0.994}{3-2}
+\label{eq:I3-total-explicit}
+\end{align}
+
+\begin{align}
+I_3 &= 1.5 + 1.5 + 0.25 + 0.1988 \nonumber\\
+&\quad + 1.5 + 1.5 + 0.5 + 0.994
+\label{eq:I3-total-values}
+\end{align}
+
+\begin{equation}
+\boxed{I_3 = 7.943}
+\label{eq:I3-final}
+\end{equation}
+
+\subsection{The Mass}
+
+\begin{equation}
+M = \pi L \Theta_0^2 I_3
+\label{eq:mass-from-I}
+\end{equation}
+
+With the self-consistency condition $L = 1/M$:
+
+\begin{equation}
+M^2 = \pi \Theta_0^2 I_3
+\label{eq:mass-squared}
+\end{equation}
+
+\begin{equation}
+M_3 = \Theta_0\sqrt{\pi I_3}
+\label{eq:mass-n3}
+\end{equation}
+
+\begin{equation}
+M_3 = 24.4 \times \sqrt{\pi \times 7.943}
+\label{eq:mass-n3-numerical}
+\end{equation}
+
+\begin{equation}
+M_3 = 24.4 \times \sqrt{24.95}
+\label{eq:mass-n3-numerical-2}
+\end{equation}
+
+\begin{equation}
+M_3 = 24.4 \times 4.995
+\label{eq:mass-n3-numerical-3}
+\end{equation}
+
+\begin{equation}
+\boxed{M_3 = 121.9 \text{ GeV}}
+\label{eq:mass-n3-final}
+\end{equation}
+
+%=============================================================================
+\section{The Mass for General $n$}
+\label{sec:general-n}
+
+\subsection{The Complete Formula}
+
+For $n \geq 3$:
+
+\begin{equation}
+I_n = n + \frac{1}{n+1} + \frac{g_s}{n+2} + \frac{1}{n-1} + \frac{g_s}{n-2}
+\label{eq:In-general}
+\end{equation}
+
+The mass:
+
+\begin{equation}
+M_n = \Theta_0\sqrt{\pi I_n}
+\label{eq:mass-general}
+\end{equation}
+
+\subsection{Numerical Values}
+
+\begin{center}
+\begin{tabular}{p{2.5cm} p{3cm} p{3cm} p{3cm} p{2.5cm}}
+\toprule
+\textbf{$n$} & \textbf{$I_n$} & \textbf{$M_n$ (GeV)} & \textbf{Knot (GeV)} & \textbf{Observed (GeV)} \\
+\midrule
+1 & Diverges & — & 0.098 & 0.140 (pion) \\
+2 & Diverges & — & 0.392 & 0.494 (kaon) \\
+3 & 7.943 & 121.9 & 0.881 & 0.938 (proton) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{The Divergence for $n = 1, 2$}
+
+The Bogomolny profile gives divergent mass integrals for $n = 1$ and $n = 2$ because the tail contributions to the mass and mixing terms do not fall off fast enough.
+
+This is a known feature of the Bogomolny profile: it is marginal for $n=1$ and $n=2$. The physical profile must have a steeper falloff than $x^{-n}$ in the tail.
+
+For $n=3$, the tail contributions converge, and the mass is finite.
+
+\subsection{The Structural Result}
+
+The Bogomolny profile gives a mass of $122$ GeV for $n=3$. This is:
+
+\begin{itemize}
+    \item $\sim 130$ times larger than the proton mass
+    \item $\sim 138$ times larger than the topological mass formula
+    \item Consistent with the field-theoretic estimates from Papers R, T, and U
+\end{itemize}
+
+The Bogomolny profile does not close the QCD gap.
+
+%=============================================================================
+\part{The Persistence of the QCD Gap}
+%=============================================================================
+
+\section{The Quantification of the Gap}
+\label{sec:gap-quantification}
+
+\subsection{The Field-Theoretic Mass}
+
+The field-theoretic mass with the Bogomolny profile is:
+
+\begin{equation}
+M_{\text{field}} = \Theta_0\sqrt{\pi I_n}
+\label{eq:field-mass}
+\end{equation}
+
+For $n=3$:
+
+\begin{equation}
+M_{\text{field}} \sim 100 \text{ GeV}
+\label{eq:field-mass-n3}
+\end{equation}
+
+\subsection{The Topological Mass}
+
+The topological mass from the knot energy is:
+
+\begin{equation}
+M_{\text{topo}} = \frac{n^2\Theta_0^2}{4m_H}
+\label{eq:topo-mass}
+\end{equation}
+
+For $n=3$:
+
+\begin{equation}
+M_{\text{topo}} = 0.881 \text{ GeV}
+\label{eq:topo-mass-n3}
+\end{equation}
+
+\subsection{The Ratio}
+
+\begin{equation}
+\frac{M_{\text{field}}}{M_{\text{topo}}} = \frac{\Theta_0\sqrt{\pi I_n}}{n^2\Theta_0^2/(4m_H)}
+\label{eq:gap-ratio-setup}
+\end{equation}
+
+\begin{equation}
+= \frac{4m_H\sqrt{\pi I_n}}{n^2\Theta_0}
+\label{eq:gap-ratio}
+\end{equation}
+
+For $n=3$:
+
+\begin{equation}
+\frac{M_{\text{field}}}{M_{\text{topo}}} = \frac{4 \times 1520 \times \sqrt{\pi \times 7.943}}{9 \times 24.4}
+\label{eq:gap-ratio-n3}
+\end{equation}
+
+\begin{equation}
+= \frac{6080 \times 4.995}{219.6}
+\label{eq:gap-ratio-n3-2}
+\end{equation}
+
+\begin{equation}
+= \frac{30370}{219.6}
+\label{eq:gap-ratio-n3-3}
+\end{equation}
+
+\begin{equation}
+\boxed{\frac{M_{\text{field}}}{M_{\text{topo}}} \approx 138}
+\label{eq:gap-ratio-final}
+\end{equation}
+
+\subsection{The Source of the Gap}
+
+The gap ratio is proportional to $m_H/\Theta_0$:
+
+\begin{equation}
+\frac{M_{\text{field}}}{M_{\text{topo}}} \sim \frac{m_H}{\Theta_0} = \frac{1520}{24.4} \approx 62
+\label{eq:gap-source}
+\end{equation}
+
+The heavy scalar mass $m_H = 1.52$ TeV is the source of the gap. The field-theoretic energy density is set by $m_H^2$, while the topological mass is suppressed by $1/m_H$.
+
+%=============================================================================
+\section{Why the Topological Mass Cannot Be Derived}
+\label{sec:why-no-derivation}
+
+\subsection{The Energy Density Scale}
+
+The field-theoretic energy density is:
+
+\begin{equation}
+\rho_E^{\text{field}} \sim \Theta_0^2 m_H^2 \sim 7.6 \times 10^9 \text{ GeV}^4
+\label{eq:rho-field}
+\end{equation}
+
+The topological energy density (implied by the knot energy) is:
+
+\begin{equation}
+\rho_E^{\text{topo}} \sim \Theta_0^2 m_H M_n \sim 1.6 \times 10^6 \text{ GeV}^4
+\label{eq:rho-topo}
+\end{equation}
+
+The ratio:
+
+\begin{equation}
+\frac{\rho_E^{\text{field}}}{\rho_E^{\text{topo}}} = \frac{m_H}{M_n}
+\label{eq:rho-ratio}
+\end{equation}
+
+For $n=3$, $M_n = 0.881$ GeV:
+
+\begin{equation}
+\frac{\rho_E^{\text{field}}}{\rho_E^{\text{topo}}} = \frac{1520}{0.881} \approx 1725
+\label{eq:rho-ratio-n3}
+\end{equation}
+
+The field-theoretic energy density is $\sim 10^3$ times larger than the topological energy density.
+
+\subsection{The Volume Scale}
+
+The field-theoretic volume is:
+
+\begin{equation}
+V_{\text{field}} \sim \frac{\pi}{m_H^2 M_n}
+\label{eq:volume-field}
+\end{equation}
+
+The topological volume is:
+
+\begin{equation}
+V_{\text{topo}} \sim \frac{\pi}{m_H M_n^2}
+\label{eq:volume-topo}
+\end{equation}
+
+The ratio:
+
+\begin{equation}
+\frac{V_{\text{field}}}{V_{\text{topo}}} = \frac{M_n}{m_H}
+\label{eq:volume-ratio}
+\end{equation}
+
+For $n=3$:
+
+\begin{equation}
+\frac{V_{\text{field}}}{V_{\text{topo}}} = \frac{0.881}{1520} \approx 5.8 \times 10^{-4}
+\label{eq:volume-ratio-n3}
+\end{equation}
+
+The topological volume is $\sim 10^3$ times larger than the field-theoretic volume.
+
+\subsection{The Structural Difference}
+
+The field-theoretic calculation uses the core radius $\rho_0 = 1/m_H$. The topological mass formula implies a core radius $\rho_0^{\text{topo}} = 1/\sqrt{m_H M_n}$.
+
+For $n=3$, $M_n = 0.881$ GeV:
+
+\begin{equation}
+\rho_0^{\text{topo}} = \frac{1}{\sqrt{1520 \times 0.881}} = \frac{1}{\sqrt{1339}} = \frac{1}{36.6} = 0.0273 \text{ GeV}^{-1}
+\label{eq:topo-core-radius}
+\end{equation}
+
+\begin{equation}
+\rho_0^{\text{field}} = \frac{1}{m_H} = \frac{1}{1520} = 6.58 \times 10^{-4} \text{ GeV}^{-1}
+\label{eq:field-core-radius}
+\end{equation}
+
+The topological core radius is $\sim 41$ times larger than the field-theoretic core radius.
+
+The physical core radius — if the topological mass is correct — is the geometric mean of the heavy scalar Compton wavelength and the particle Compton wavelength. This is a hierarchical core structure that the field theory does not produce.
+
+%=============================================================================
+\section{The Chiral Structure Is Unaffected}
+\label{sec:chiral-unaffected}
+
+\subsection{The Winding Orientation}
+
+The chiral structure from Paper T depends only on the winding orientation:
+\begin{itemize}
+    \item $n > 0$ (counterclockwise): left-handed fermions
+    \item $n < 0$ (clockwise): right-handed fermions
+\end{itemize}
+
+This is a topological statement, not a dynamical one. It does not depend on the mass mechanism.
+
+\subsection{The Gauge Algebra}
+
+The gauge algebra from Paper S depends only on the winding number:
+\begin{itemize}
+    \item $n = 3$: $su(3)$
+    \item $n = 2$: $su(2) \oplus u(1)$
+    \item $n = 1$: $u(1) \oplus u(1)$
+\end{itemize}
+
+This is also topological, not dynamical.
+
+\subsection{The QCD Scale}
+
+The QCD scale:
+\begin{equation}
+E_0 = \frac{\Theta_0^2}{2m_H} = 196 \text{ MeV} \approx \Lambda_{\text{QCD}}
+\label{eq:qcd-scale}
+\end{equation}
+
+This is set by the vacuum structure, not by the winding dynamics. It is unaffected by the mass gap.
+
+%=============================================================================
+\part{The Structural Verdict}
+%=============================================================================
+
+\section{What the 2D Internal Space Provides}
+\label{sec:what-provides}
+
+\begin{center}
+\begin{tabular}{p{4.5cm} p{4cm} p{4cm}}
+\toprule
+\textbf{Component} & \textbf{Status} & \textbf{Key Result} \\
+\midrule
+Gravity & Complete & $\Phi$ sources $G_{\text{eff}}$ \\
+Arrow of time & Complete & $\Theta$ vacuum bias \\
+Gauge group & Established & $su(3) \oplus su(2) \oplus u(1)$ from winding \\
+Chirality & Established & Left/right from winding orientation \\
+QCD scale & Matched & $E_0 = 196$ MeV \\
+Topological mass & Postulated & $M_n = n^2\Theta_0^2/4m_H$ works \\
+Confinement & Established & Topological, string tension computed \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{What the 2D Internal Space Does Not Provide}
+\label{sec:what-not-provides}
+
+\begin{center}
+\begin{tabular}{p{4.5cm} p{4cm} p{4cm}}
+\toprule
+\textbf{Problem} & \textbf{Status} & \textbf{Gap} \\
+\midrule
+Field-theoretic mass & Wrong & Factor $\sim 130$ \\
+Gauge couplings & Open & Factor $2$--$17$ too small \\
+Yukawa couplings & Open & Factor $\sim 6 \times 10^4$ too large \\
+Flavor structure & Open & No mechanism identified \\
+Core correction & Open & To be determined \\
+Near-cancellation & Open & Sign error identified \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{The Complete Structural Chain}
+\label{sec:structural-chain}
+
+\begin{enumerate}
+    \item \textbf{Winding number $n$} — topological invariant of the $\Theta$ configuration
+    \item \textbf{$\mathbb{Z}_n$ symmetry} — invariance of the winding
+    \item \textbf{Gauge algebra} — $su(3)$ for $n=3$, $su(2) \oplus u(1)$ for $n=2$, $u(1) \oplus u(1)$ for $n=1$
+    \item \textbf{Chiral structure} — left/right from winding orientation
+    \item \textbf{Knot energy} — $E_0 = \Theta_0^2/2m_H = 196$ MeV
+    \item \textbf{Topological mass} — $M_n = n^2\Theta_0^2/4m_H$ (postulate)
+    \item \textbf{Hadron spectrum} — approximately matching
+    \item \textbf{Confinement} — topological, string tension computed
+    \item \textbf{Open:} field-theoretic mass, gauge couplings, Yukawa couplings, flavor
+\end{enumerate}
+
+%=============================================================================
+\part{The Path Forward}
+%=============================================================================
+
+\section{The Specific Open Problems}
+\label{sec:open-problems}
+
+\begin{enumerate}
+    \item \textbf{The topological mass as a postulate:} The formula $M_n = n^2\Theta_0^2/4m_H$ works empirically but cannot be derived from the field theory. The physical core radius $\rho_0^{\text{topo}} = 1/\sqrt{m_H M_n}$ is the geometric mean of the heavy scalar and particle Compton wavelengths. This hierarchical structure is not produced by any field-theoretic profile.
+    
+    \item \textbf{The gauge coupling hierarchy:} The KK reduction gives couplings 2--17 times too small. The winding deformation of the internal metric may enhance the couplings, but this requires the full vortex solution.
+    
+    \item \textbf{The Yukawa couplings:} The naive overlap gives couplings $6 \times 10^4$ times too large. The phase cancellation and internal integration may suppress the couplings, but this requires the full vortex solution.
+    
+    \item \textbf{The flavor structure:} The three generations have no identified mechanism. The mass hierarchy is multiplicative, not additive or quadratic. New topological invariants may be required.
+    
+    \item \textbf{The core correction:} The function $\mathcal{F}(n)$ that modifies the topological mass formula for small $n$ has not been determined.
+\end{enumerate}
+
+\section{The Options}
+\label{sec:options}
+
+\begin{enumerate}
+    \item \textbf{The topological path:} Treat the topological mass as the fundamental mass and seek a new mechanism that connects the winding to the mass without the field energy. The Bogomolny bound gives a lower bound, but the physical state may not saturate it.
+    
+    \item \textbf{The geometric path:} Explore modifications to the internal space that preserve the 2D structure but change the couplings. Warped internal metrics, non-trivial curvature, and discrete symmetries may resolve the coupling problems.
+    
+    \item \textbf{The emergent path:} Treat the internal space as emergent from a more fundamental structure, with the 2D geometry as a low-energy limit.
+    
+    \item \textbf{The scope-reduction path:} Accept that 6DUFT is a theory of gravity, time, and the QCD scale, not a complete theory of particle physics.
+\end{enumerate}
+
+\section{The Recommendation}
+\label{sec:recommendation}
+
+The numerical execution of the full coupled system (without the constraint) remains the highest-priority next step. The precise radial profile will provide the input for the gauge and Yukawa coupling computations.
+
+The topological mass formula should be treated as a postulate, analogous to the TDC and the conservation law. It works empirically with zero free parameters and should be used as a constraint on any future derivation.
+
+The remaining open problems — gauge couplings, Yukawa couplings, flavor — require new mechanisms not yet identified in the framework. The 2D internal space is sufficient for the structure of the Standard Model, but the dynamics require additional input.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+The Bogomolny profile calculation is complete. The mass is $M_3 = 122$ GeV, approximately 130 times larger than the proton mass. The QCD gap persists.
+
+The revised TDC — matter as winding, not compression — resolves the conceptual tension but not the numerical gap. The topological mass formula remains a postulate that works empirically but cannot be derived from the field theory.
+
+The 6DUFT framework has achieved significant results:
+\begin{itemize}
+    \item Gravity from $\Phi$ (Papers A--H)
+    \item Arrow of time from $\Theta$ (Paper A)
+    \item Gauge group from winding (Paper S)
+    \item Chiral structure from winding orientation (Paper T)
+    \item QCD scale $E_0 = 196$ MeV (Paper N)
+    \item Topological mass formula matching hadron masses (Paper N)
+\end{itemize}
+
+But the QCD dynamics — the mechanism that connects the winding to the mass — remains open. The topological mass formula works empirically but lacks a field-theoretic derivation.
+
+The 2D internal space is sufficient for the structure of the Standard Model. The dynamics require a new mechanism.
+
+\newpage
+\begin{thebibliography}{99}
+
+\bibitem{Hristov2025a}
+M.~Hristov,
+\textit{Complete Computational 6D Unified Field Theory},
+2025.
+
+\bibitem{Hristov2025b}
+M.~Hristov,
+\textit{6D Unified Field Theory: Canonical Quantization, Mass Spectrum, and Gravitational Sector},
+2025.
+
+\bibitem{Hristov2026a}
+M.~Hristov,
+\textit{The Geometry of Internal Space in 6DUFT},
+2026.
+
+\bibitem{Hristov2026f}
+M.~Hristov,
+\textit{The Coupled $\Phi$-$\Theta$ Framework of 6DUFT},
+2026.
+
+\bibitem{Hristov2026g}
+M.~Hristov,
+\textit{Paper G: The Leaning Ratio --- Internal Structure of Matter from the Offset in a Gravity Well},
+2026.
+
+\bibitem{Hristov2026h}
+M.~Hristov,
+\textit{Paper H: The Space-First Framework --- Complete Mathematical Development},
+2026.
+
+\bibitem{Hristov2026i}
+M.~Hristov,
+\textit{Paper I: Space Is the Cause, Gravity Is the Effect},
+2026.
+
+\bibitem{Hristov2026j}
+M.~Hristov,
+\textit{Paper J: The Three Ratios in a Gravity Well and Their Mirror Reflections in Matter},
+2026.
+
+\bibitem{Hristov2026k}
+M.~Hristov,
+\textit{Paper K: The Roads Through the Mathematics of 6DUFT},
+2026.
+
+\bibitem{Hristov2026l}
+M.~Hristov,
+\textit{Paper L: The Open Roads --- Exact Reductions, First Integrals, and the Limits of Analytic Progress},
+2026.
+
+\bibitem{Hristov2026m}
+M.~Hristov,
+\textit{Paper M: Matter Is Not a Perturbation --- The Self-Consistent Configurations of Compressed Space},
+2026.
+
+\bibitem{Hristov2026n}
+M.~Hristov,
+\textit{Paper N: The Knot Energy Model and the Search for the 6D Vacuum Solution},
+2026.
+
+\bibitem{Hristov2026o}
+M.~Hristov,
+\textit{Paper O: The Generalized 6D Exterior System, the Exact Relation $A = \Phi_0/\Phi$, and the Numerical Solution Program},
+2026.
+
+\bibitem{Hristov2026p}
+M.~Hristov,
+\textit{Paper P: The Warp Factor Extension and the Complete Confirmation of the 6D Exterior System},
+2026.
+
+\bibitem{Hristov2026q}
+M.~Hristov,
+\textit{Paper Q: The Full 6D Vacuum Exterior --- Beyond the Warped Product},
+2026.
+
+\bibitem{Hristov2026r}
+M.~Hristov,
+\textit{Paper R: The Winding as Source --- Resolution of the Obstruction Theorem and the Limits of the 2D Internal Space},
+2026.
+
+\bibitem{Hristov2026s}
+M.~Hristov,
+\textit{Paper S: The Winding as Gauge Group --- Emergence of the Standard Model Gauge Symmetries from the Diffeomorphism Group of the 2D Internal Space},
+2026.
+
+\bibitem{Hristov2026t}
+M.~Hristov,
+\textit{Paper T: The Winding, the Mass, and the Couplings},
+2026.
+
+\bibitem{Hristov2026u}
+M.~Hristov,
+\textit{Paper U: The Numerical Verdict --- The Winding, the Mass, and the QCD Gap},
+2026.
+
+\end{thebibliography}
+
+\newpage
+\section{Open Source and Licensing}
+
+\subsection{License}
+This document is released under the \textbf{Creative Commons Attribution 4.0 International (CC BY 4.0)} license.
+
+\subsection{6DUFT Framework License}
+The underlying theoretical framework referenced as \textbf{6D Unified Field Theory (6DUFT)} is released separately under the \textbf{Apache License, Version 2.0}.
+
+\subsection{Patent Status}
+This work is released into the public domain. No patent protection is sought.
+
+\subsection{Repository Access}
+\begin{itemize}
+    \item \textbf{Main Repository (Mega):} \href{https://mega.nz/folder/v35nVLAB#NbS00c8CL8ONTEHyMPe-Fg}{Mega}
+    \item \textbf{Proton Drive:} \href{https://drive.proton.me/urls/CMHBZEQKVG#ScNAG2APdoH2}{Proton Drive}
+    \item \textbf{Zenodo:} \href{https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A\%22Hristov\%2C+Martin+V.\%22}{Zenodo}
+    \item \textbf{GitHub:} \href{https://github.com/MartinVHristov}{GitHub}
+    \item \textbf{OSF:} \href{https://osf.io/user/9ps8x}{OSF}
+    \item \textbf{Academia.edu:} \href{https://independent.academia.edu/MartinHristov37}{Academia.edu}
+    \item \textbf{X (Twitter):} \href{https://x.com/MHristov37}{X}
+\end{itemize}
+
+\end{document}

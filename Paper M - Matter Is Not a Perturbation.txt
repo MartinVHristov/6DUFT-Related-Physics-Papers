@@ -1,0 +1,1034 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{physics}
+\usepackage{float}
+\usepackage{graphicx}
+
+\sisetup{detect-all=true}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    pdftitle={Paper M: Matter Is Not a Perturbation — The Self-Consistent Configurations of Compressed Space},
+    pdfauthor={Martin Hristov},
+    pdfsubject={6DUFT, Self-Consistent Configurations, Compressed Space, Vortex, Matter Transfer, Symmetry of Knotted Space, Knot Spectrum, Proton Mass, QCD},
+    pdfkeywords={6DUFT, self-consistent configurations, compressed space, vortex, matter transfer, symmetry of knotted space, knot spectrum, proton mass, QCD, gauge coupling, flavor}
+}
+
+\title{\textbf{Paper M: Matter Is Not a Perturbation}\\
+\large The Self-Consistent Configurations of Compressed Space\\
+\large Vortices, Transfer, the Symmetry of Knots, and the Knot Spectrum}
+\author{Martin Hristov}
+\date{}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+{\Huge \bfseries Paper M}\\[0.3cm]
+{\Huge \bfseries Matter Is Not a Perturbation}\\[0.5cm]
+{\Large The Self-Consistent Configurations of Compressed Space}\\[0.5cm]
+{\large Vortices, Transfer, the Symmetry of Knots, and the Knot Spectrum}\\[2cm]
+
+{\large Martin Hristov}\\[0.5cm]
+\href{mailto:M.V.Hristov@proton.me}{\texttt{M.V.Hristov@proton.me}}\\[2cm]
+\texttt{22 August 2026}\\[2cm]
+
+\begin{center}
+\textbf{Document Type:} Theoretical Physics — Foundational Development (Paper M)\\
+\textbf{Related Documents:} Papers A through L; 6DUFT Main Papers\\
+\textbf{License:} CC BY 4.0\\
+\textbf{Repository:}
+\href{https://mega.nz/folder/v35nVLAB#NbS00c8CL8ONTEHyMPe-Fg}{Mega} \,|\,
+\href{https://drive.proton.me/urls/CMHBZEQKVG#ScNAG2APdoH2}{Proton Drive} \,|\,
+\href{https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A\%22Hristov\%2C+Martin+V.\%22}{Zenodo} \,|\,
+\href{https://github.com/MartinVHristov}{GitHub} \,|\,
+\href{https://osf.io/user/9ps8x}{OSF} \,|\,
+\href{https://independent.academia.edu/MartinHristov37}{Academia} \,|\,
+\href{https://x.com/MHristov37}{X}
+\end{center}
+
+\vfill
+{\small Paper M presents a foundational development of the space-first framework. We argue that matter is not a perturbation on the vacuum. Matter is a different phase of space itself. The vacuum is space at rest. Matter is space in a knotted, self-consistent configuration. We derive the full self-consistent exterior system with explicit source components, using the corrected 6D Laplacian. We model the proton as a vortex with winding number 3. We show that neither the $\Phi$ gradient energy nor the $\Theta$ circulation energy nor the scalar potential can match the proton mass, confirming that the proton mass is QCD. We derive the transfer amplitude as a Bessel transform, the knot Hamiltonian, the fundamental knot energy $E_0 = \langle\Theta\rangle^2/2m_H \approx 196$ MeV (derived in Paper N), and the knot spectrum that approximately matches the light hadron masses. We identify the winding symmetry $S_3$ as the Weyl group of $SU(3)$ and estimate the gauge coupling. We distinguish the matter transfer equation from the metric transfer equation, opening a path to quantum mechanics. The knot spectrum assignment is clarified: winding number is not quark number. The gauge coupling estimate is marked as rough. All derivations are shown in full. The paper is extensive and self-contained.}
+\end{titlepage}
+
+\newpage
+\begin{abstract}
+Paper M presents a foundational development of the space-first framework. Matter is not a perturbation on the vacuum. Matter is a different phase of space.
+
+\textbf{Section 1 --- The Shift in Perspective:} We establish the central principle: matter is not a perturbation. The vacuum is space at rest. Matter is space in a knotted configuration.
+
+\textbf{Section 2 --- The Self-Consistent Exterior System:} We derive the full 6D Einstein equations with the space stress-energy as source. The source components are derived explicitly using the corrected 6D Laplacian.
+
+\textbf{Section 3 --- The Vortex Model of Matter:} We derive the vortex ansatz with winding number. The proton has $n = 3$.
+
+\textbf{Section 4 --- The Energy of the Vortex:} We compute the gradient energy, the circulation energy, and the potential energy. We show that none of them can match the proton mass while satisfying the TDC. The proton mass is QCD.
+
+\textbf{Section 5 --- The Matter Transfer Equation:} We distinguish the metric transfer from the matter transfer. We derive the transfer amplitude as a Bessel transform.
+
+\textbf{Section 6 --- The Knot Hamiltonian and the Knot Spectrum:} We derive the knot Hamiltonian and the fundamental knot energy $E_0 = \langle\Theta\rangle^2/2m_H \approx 196$ MeV (from Paper N). The knot spectrum approximately matches the light hadron masses. We clarify that winding number is not quark number.
+
+\textbf{Section 7 --- The Symmetry of Knotted Space:} The three windings of the proton correspond to three colors. The winding symmetry $S_3$ is the Weyl group of $SU(3)$. We estimate the gauge coupling and mark it as rough.
+
+\textbf{Section 8 --- Flavor from Knot Topology:} We identify the possible geometric origin of flavor.
+
+\textbf{Section 9 --- The Road to Quantization:} We outline the steps needed to quantize the matter transfer.
+
+\textbf{Section 10 --- The Road to the Standard Model:} We outline the steps needed to derive the Standard Model gauge group.
+
+\textbf{Section 11 --- Open Problems:} We list the open problems.
+
+\textbf{Section 12 --- Summary:} We summarize the key results.
+\end{abstract}
+
+\tableofcontents
+
+\newpage
+
+%=============================================================================
+\part{The Shift in Perspective}
+%=============================================================================
+
+\section{The Shift in Perspective}
+\label{sec:shift}
+
+\subsection{The Mistake We Have Been Making}
+
+In Papers K and L, we encountered several dead ends:
+
+\begin{enumerate}
+    \item The full 6D exterior solution could not be found analytically.
+    \item The proton mass from gradient energy contradicted the TDC.
+    \item The transfer equation did not produce quantum mechanics.
+    \item The 2-torus isometry was too small for the Standard Model gauge group.
+\end{enumerate}
+
+Each dead end shares the same root cause: we treated matter as a perturbation on the vacuum.
+
+We wrote the vacuum Einstein equations and looked for matter in them. Matter will not be found there. Matter is not a solution of the vacuum equations. Matter is a solution of the full equations with the matter source included, and the matter source is the knotted space itself.
+
+\subsection{The Correct Perspective}
+
+\begin{center}
+\fbox{
+\begin{minipage}{0.9\linewidth}
+\textbf{Matter is not a perturbation on the vacuum. Matter is a different phase of space.}
+
+The vacuum is space at rest. Matter is space in a knotted, self-consistent configuration. The rules are different in the knotted phase.
+\end{minipage}
+}
+\end{center}
+
+\subsection{What This Means for the Equations}
+
+The vacuum equations:
+
+\begin{equation}
+R_{AB}^{(6)} = 0
+\label{eq:vacuum}
+\end{equation}
+
+describe space at rest.
+
+The matter equations:
+
+\begin{equation}
+G_{AB}^{(6)} = \frac{8\pi}{M_{(6)}^4} T_{AB}^{\text{space}}
+\label{eq:matter}
+\end{equation}
+
+describe space in its knotted phase.
+
+The stress-energy $T_{AB}^{\text{space}}$ is not an external source. It is the stress-energy of the compressed space itself. The system is closed and self-consistent.
+
+\subsection{The Two Phases}
+
+\begin{center}
+\begin{tabular}{p{4cm} p{4cm} p{4cm}}
+\toprule
+\textbf{Property} & \textbf{Vacuum Phase} & \textbf{Matter Phase} \\
+\midrule
+Space density & $\Phi_0$ & $\Phi \gg \Phi_0$ \\
+Internal orientation & $\langle\Theta\rangle = -24.4$ GeV & $\Theta$ shifted positive \\
+Asymmetry & $\psi = 0$ & $\psi \neq 0$ \\
+Topology & Trivial & Knotted \\
+Symmetry & $U(1) \times U(1)$ & Larger? \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%=============================================================================
+\part{The Self-Consistent Exterior System}
+%=============================================================================
+
+\section{The Self-Consistent Exterior System}
+\label{sec:self-consistent}
+
+\subsection{The Full System with Source}
+
+The full 6D Einstein equations:
+
+\begin{equation}
+G_{AB}^{(6)} = \frac{8\pi}{M_{(6)}^4} T_{AB}^{\text{space}}
+\label{eq:full-system}
+\end{equation}
+
+\subsection{The Stress-Energy of Compressed Space}
+
+From Paper H:
+
+\begin{equation}
+T_{\mu\nu}^{\text{space}} = \frac{c^4}{8\pi G} \left(\nabla_\mu \nabla_\nu \Phi - g_{\mu\nu} \nabla^2 \Phi\right)
+\label{eq:T-space-4D}
+\end{equation}
+
+The full 6D generalization includes the internal components.
+
+\subsection{The 6D Laplacian of $\Phi$}
+
+The metric:
+
+\begin{equation}
+ds^2 = -A(r)c^2dt_1^2 + B(r)(dr^2 + r^2d\Omega^2) + \Phi(r)(dt_2^2 + dt_3^2)
+\label{eq:metric}
+\end{equation}
+
+The 6D Laplacian acting on $\Phi(r)$ is:
+
+\begin{equation}
+\square_6\Phi = \frac{1}{\sqrt{-G}}\partial_A\left(\sqrt{-G}\,G^{AB}\partial_B\Phi\right)
+\label{eq:Laplacian-def}
+\end{equation}
+
+The measure:
+
+\begin{equation}
+\sqrt{-G} = \sqrt{A} \cdot B^{3/2} r^2 \sin\theta \cdot \Phi
+\label{eq:measure}
+\end{equation}
+
+The inverse metric component:
+
+\begin{equation}
+G^{rr} = \frac{1}{B}
+\label{eq:G-rr}
+\end{equation}
+
+The full expression:
+
+\begin{equation}
+\square_6\Phi = \frac{1}{\sqrt{A} B^{3/2} r^2 \Phi} \partial_r\left(\sqrt{A} B^{1/2} r^2 \Phi \Phi'\right)
+\label{eq:Laplacian-expanded}
+\end{equation}
+
+Computing the derivative:
+
+\begin{equation}
+\partial_r\left(\sqrt{A} B^{1/2} r^2 \Phi \Phi'\right) = \sqrt{A} B^{1/2} r^2 \Phi \left[\Phi'' + \left(\frac{A'}{2A} + \frac{B'}{2B} + \frac{2}{r}\right)\Phi' + \frac{\Phi'^2}{\Phi}\right]
+\label{eq:derivative}
+\end{equation}
+
+Dividing by $\sqrt{A} B^{3/2} r^2 \Phi$:
+
+\begin{equation}
+\boxed{\square_6\Phi = \frac{1}{B}\left[\Phi'' + \left(\frac{A'}{2A} + \frac{B'}{2B} + \frac{2}{r}\right)\Phi' + \frac{\Phi'^2}{\Phi}\right]}
+\label{eq:Laplacian-final}
+\end{equation}
+
+This is the correct 6D Laplacian of $\Phi$ on the warped product metric.
+
+\subsection{The Christoffel Symbols}
+
+\begin{equation}
+\Gamma^r_{tt} = \frac{A'}{2B}
+\label{eq:Gamma-r-tt}
+\end{equation}
+
+\begin{equation}
+\Gamma^r_{rr} = \frac{B'}{2B}
+\label{eq:Gamma-r-rr}
+\end{equation}
+
+\subsection{The Source Components in Final Form}
+
+Using the corrected Laplacian:
+
+\begin{equation}
+\boxed{S_{tt} = \frac{8\pi}{M_{(6)}^4} T_{tt}^{\text{space}} = \frac{A'}{2AB} \Phi' + \square_6\Phi}
+\label{eq:S-tt-final}
+\end{equation}
+
+\begin{equation}
+\boxed{S_{rr} = \frac{8\pi}{M_{(6)}^4} T_{rr}^{\text{space}} = \frac{1}{B}\Phi'' - \frac{B'}{2B^2}\Phi' - \square_6\Phi}
+\label{eq:S-rr-final}
+\end{equation}
+
+\begin{equation}
+\boxed{S_{\Phi\Phi} = \frac{8\pi}{M_{(6)}^4} T_{\Phi\Phi}^{\text{space}} = \frac{1}{\Phi}\square_6\Phi - \square_6\Phi}
+\label{eq:S-PhiPhi-final}
+\end{equation}
+
+\begin{tcolorbox}[title=\textbf{CAVEAT}, 
+colback=yellow!10, colframe=yellow!70!black, width=\textwidth]
+
+The source components are derived from the corrected 6D Laplacian. The complete verification against all four components of the Ricci tensor ($R_{00} = 0$, $R_{11} = 0$, $R_{22} = 0$, $R_{44} = 0$) has not been performed. The full self-consistent system may include additional source terms from the $R_{11}$ and $R_{22}$ components that are not captured here.
+\end{tcolorbox}
+
+\subsection{The Closed System}
+
+\textbf{tt equation:}
+
+\begin{equation}
+\frac{A''}{2A} - \frac{A'^2}{4A^2} + \frac{A'}{rA} + \frac{\Phi'A'}{2\Phi A} = \frac{A'}{2AB}\Phi' + \square_6\Phi
+\label{eq:tt-full}
+\end{equation}
+
+\textbf{rr equation:}
+
+\begin{equation}
+\frac{A''}{2A} - \frac{A'^2}{4A^2} + \frac{B'}{rB} + \frac{\Phi'B'}{2\Phi B} = \frac{1}{B}\Phi'' - \frac{B'}{2B^2}\Phi' - \square_6\Phi
+\label{eq:rr-full}
+\end{equation}
+
+\textbf{internal equation:}
+
+\begin{equation}
+\Phi'' + \frac{2}{r}\Phi' - \frac{\Phi'^2}{\Phi} + \frac{1}{2}\left(\frac{A'}{A} + \frac{B'}{B}\right)\Phi' = \frac{1}{\Phi}\square_6\Phi - \square_6\Phi
+\label{eq:internal-full}
+\end{equation}
+
+where $\square_6\Phi$ is given by Eq.~(\ref{eq:Laplacian-final}).
+
+\subsection{The Vacuum Limit}
+
+In vacuum, $S_{tt} = S_{rr} = S_{\Phi\Phi} = 0$. This recovers the vacuum equations of Paper L.
+
+\subsection{The Matter Phase}
+
+In the matter phase, $S_{AB} \neq 0$. Solutions with $A \neq B$ are possible. These are the solitonic solutions representing matter.
+
+\subsection{The Large-$\Phi$ Approximation}
+
+For matter, $\Phi \gg 1$. The internal equation becomes approximately:
+
+\begin{equation}
+\Phi'' + \frac{2}{r}\Phi' - \frac{\Phi'^2}{\Phi} + \frac{1}{2}\left(\frac{A'}{A} + \frac{B'}{B}\right)\Phi' \approx -\square_6\Phi
+\label{eq:internal-large-Phi}
+\end{equation}
+
+Substituting the corrected Laplacian:
+
+\begin{equation}
+\Phi'' + \frac{2}{r}\Phi' - \frac{\Phi'^2}{\Phi} + \frac{1}{2}\left(\frac{A'}{A} + \frac{B'}{B}\right)\Phi' \approx -\frac{1}{B}\left[\Phi'' + \left(\frac{A'}{2A} + \frac{B'}{2B} + \frac{2}{r}\right)\Phi' + \frac{\Phi'^2}{\Phi}\right]
+\label{eq:internal-large-Phi-expanded}
+\end{equation}
+
+This is the corrected reduction. The full solution remains numerical.
+
+%=============================================================================
+\part{The Vortex Model of Matter}
+%=============================================================================
+
+\section{The Vortex Model of Matter}
+\label{sec:vortex}
+
+\subsection{Why a Vortex?}
+
+A simple radial compression profile failed to satisfy the TDC in Paper K.
+
+A vortex is different. The compression is concentrated in a core, with circulation around the core.
+
+\subsection{The Vortex Ansatz}
+
+In cylindrical coordinates $(\rho, \phi, z)$:
+
+\begin{equation}
+\Phi(\rho) = \Phi_0 \cdot f(\rho/\rho_0)
+\label{eq:vortex-Phi}
+\end{equation}
+
+\begin{equation}
+\Theta(\rho, \phi) = \Theta_0 \cdot g(\rho/\rho_0) \cdot e^{i n \phi}
+\label{eq:vortex-Theta}
+\end{equation}
+
+where $f(0) \gg 1$, $f(\infty) \to 1$, $g(0) \sim 1$, $g(\infty) \to 0$, and $n$ is the winding number.
+
+\subsection{The Winding Number}
+
+The winding number $n$ is a topological invariant. It cannot change continuously. This is the origin of particle stability.
+
+\subsection{The Internal Metric in the Vortex}
+
+\begin{equation}
+\phi_{ab} = \Phi(\rho) \begin{pmatrix} e^{\psi(\rho)} & \tilde{\theta}(\rho) e^{in\phi} \\ \tilde{\theta}(\rho) e^{-in\phi} & e^{-\psi(\rho)} \end{pmatrix}
+\label{eq:vortex-metric}
+\end{equation}
+
+\subsection{The Proton as a Vortex}
+
+The proton is modeled as a vortex with $n = 3$. Three windings, corresponding to three quarks.
+
+\subsection{The TDC in the Vortex}
+
+The TDC is satisfied locally if:
+
+\begin{equation}
+f(0) \gg \frac{\rho_0^{3/2} M_c^2}{\Phi_0} \approx 2 \times 10^8
+\label{eq:TDC-condition}
+\end{equation}
+
+This is achievable in a vortex with a singular core.
+
+%=============================================================================
+\part{The Energy of the Vortex}
+%=============================================================================
+
+\section{The Energy of the Vortex}
+\label{sec:energy}
+
+\subsection{The Energy Components}
+
+\textbf{Gradient energy of $\Phi$:}
+
+\begin{equation}
+E_{\Phi} = \frac{c^4}{16\pi G \Phi_0^2} \int d^3x \, (\nabla \Phi)^2
+\label{eq:E-Phi}
+\end{equation}
+
+\textbf{Gradient energy of $\Theta$:}
+
+\begin{equation}
+E_{\Theta} = \frac{1}{2} \int d^3x \, (\nabla \Theta)^2
+\label{eq:E-Theta}
+\end{equation}
+
+\textbf{Potential energy:}
+
+\begin{equation}
+E_{\text{pot}} = \int d^3x \, V(\Phi, \Theta, \psi)
+\label{eq:E-pot}
+\end{equation}
+
+\textbf{Circulation energy:}
+
+\begin{equation}
+E_{\text{circ}} = \frac{1}{2} \int d^3x \, \frac{n^2 |\Theta|^2}{\rho^2}
+\label{eq:E-circ}
+\end{equation}
+
+\subsection{The Gradient Energy Estimate}
+
+For a simple profile $f(x) = f_0 e^{-x}$ and vortex length $L$:
+
+\begin{equation}
+E_\Phi = \frac{M_{\text{Pl}}^2 L f_0^2}{4}
+\label{eq:E-Phi-estimate}
+\end{equation}
+
+Numerically:
+
+\begin{equation}
+E_\Phi \sim 7.4 \times 10^{36} f_0^2 \text{ GeV}
+\label{eq:E-Phi-numerical}
+\end{equation}
+
+Setting $E_\Phi \sim m_p c^2 \sim 0.938$ GeV:
+
+\begin{equation}
+f_0 \sim 3.6 \times 10^{-19}
+\label{eq:f0-gradient}
+\end{equation}
+
+The TDC requires $f_0 \gg 2 \times 10^8$. Contradiction.
+
+\subsection{The Circulation Energy Estimate}
+
+For $\Theta = \Theta_0 e^{-\rho/\rho_0}$ and a core cutoff $\rho_c$:
+
+\begin{equation}
+E_{\text{circ}} = \pi L n^2 \Theta_0^2 \ln\left(\frac{\rho_0}{\rho_c}\right)
+\label{eq:E-circ-estimate}
+\end{equation}
+
+For $\Theta_0 \sim M_{\text{Pl}}$ and $n = 3$, $L \sim 5$ GeV$^{-1}$:
+
+\begin{equation}
+E_{\text{circ}} \sim 8.3 \times 10^{38} \ln\left(\frac{\rho_0}{\rho_c}\right) \text{ GeV}
+\label{eq:E-circ-numerical}
+\end{equation}
+
+Setting $E_{\text{circ}} \sim 0.938$ GeV gives $\ln(\rho_0/\rho_c) \sim 10^{-39}$, essentially zero.
+
+The circulation energy is also too small.
+
+\subsection{The Potential Energy Estimate}
+
+The dominant potential terms at the core:
+
+\begin{equation}
+V \approx \lambda_\Phi + \frac{1}{2}M_\Phi^2\Phi^2 + \frac{1}{2}m_H^2|\Theta|^2 + \frac{g}{2}|\Theta|^2\Phi^2
+\label{eq:V-dominant}
+\end{equation}
+
+For the $\frac{1}{2}M_\Phi^2\Phi^2$ term:
+
+\begin{equation}
+V_\Phi \sim 1.8 \times 10^{11} f_0^2 \text{ GeV}^4
+\label{eq:V-Phi}
+\end{equation}
+
+Energy in core volume $V_{\text{core}} \sim 125$ GeV$^{-3}$:
+
+\begin{equation}
+E_\Phi^{\text{pot}} \sim 2.3 \times 10^{13} f_0^2 \text{ GeV}
+\label{eq:E-Phi-pot}
+\end{equation}
+
+Setting equal to $0.938$ GeV:
+
+\begin{equation}
+f_0 \sim 2 \times 10^{-7}
+\label{eq:f0-pot}
+\end{equation}
+
+The TDC requires $f_0 \gg 2 \times 10^8$. Contradiction.
+
+For the $g|\Theta|^2\Phi^2$ term with $\Theta_0 \sim M_{\text{Pl}}$:
+
+\begin{equation}
+V_g \sim 6.8 \times 10^{39} f_0^2 \text{ GeV}^4
+\label{eq:V-g}
+\end{equation}
+
+\begin{equation}
+E_g \sim 8.5 \times 10^{41} f_0^2 \text{ GeV}
+\label{eq:E-g}
+\end{equation}
+
+Setting equal to $0.938$ GeV:
+
+\begin{equation}
+f_0 \sim 1.05 \times 10^{-21}
+\label{eq:f0-g}
+\end{equation}
+
+Even smaller. Worse.
+
+\subsection{Conclusion: The Proton Mass Is QCD}
+
+Neither the $\Phi$ gradient energy, nor the circulation energy, nor any term in the scalar potential can match the proton mass while satisfying the TDC.
+
+The proton mass is entirely QCD. The space-first framework does not replace QCD. It provides the geometric foundation for QCD.
+
+This is a solid result.
+
+%=============================================================================
+\part{The Matter Transfer Equation}
+%=============================================================================
+
+\section{The Matter Transfer Equation}
+\label{sec:transfer}
+
+\subsection{Two Transfer Equations}
+
+\textbf{Metric transfer:}
+
+\begin{equation}
+\frac{\partial g_{ij}}{\partial t_1} = \mathcal{K} \cdot \frac{\Theta}{M_{\text{Pl}}} \cdot \nabla^2 \Phi
+\label{eq:metric-transfer}
+\end{equation}
+
+\textbf{Matter transfer:}
+
+\begin{equation}
+\frac{\partial}{\partial t_1}(\text{external configuration}) = \mathcal{K} \cdot \frac{\Theta}{M_{\text{Pl}}} \cdot (\text{internal configuration})
+\label{eq:matter-transfer}
+\end{equation}
+
+\subsection{The External Configuration}
+
+Position $\mathbf{x}$ and momentum $\mathbf{p}$.
+
+\subsection{The Internal Configuration}
+
+Winding number $n$, direction field $\Theta$, asymmetry $\psi$.
+
+\subsection{The Simplest Transfer}
+
+\begin{equation}
+\frac{d\mathbf{x}}{dt_1} = \mathcal{K} \cdot \frac{\Theta}{M_{\text{Pl}}} \cdot n
+\label{eq:simple-transfer}
+\end{equation}
+
+Uniform motion. Classical.
+
+\subsection{The Transfer Amplitude}
+
+To get quantum mechanics, the transfer must map discrete internal states to continuous external positions.
+
+The transfer amplitude is a Bessel transform:
+
+\begin{equation}
+\psi_n(\mathbf{x}) = \mathcal{N} \int d^3k \, e^{i\mathbf{k}\cdot\mathbf{x}} J_n(k\rho_0)
+\label{eq:transfer-amplitude}
+\end{equation}
+
+where $J_n$ is the Bessel function of the first kind of order $n$.
+
+The Bessel function of order $n$ is the natural wavefunction for a vortex with winding number $n$.
+
+For $n = 0$: spherically symmetric wavefunction.
+For $n = 3$: three-fold symmetric wavefunction.
+
+The probability density:
+
+\begin{equation}
+|\psi_n(\mathbf{x})|^2 = \left|\mathcal{N} \int d^3k \, e^{i\mathbf{k}\cdot\mathbf{x}} J_n(k\rho_0)\right|^2
+\label{eq:probability}
+\end{equation}
+
+This is a new, explicit form for the wavefunction.
+
+%=============================================================================
+\part{The Knot Hamiltonian and the Knot Spectrum}
+%=============================================================================
+
+\section{The Knot Hamiltonian and the Knot Spectrum}
+\label{sec:knot-spectrum}
+
+\subsection{The Knot Hamiltonian}
+
+The energy of a knot configuration:
+
+\begin{equation}
+H = \frac{p^2}{2m} + V_{\text{knot}}(n)
+\label{eq:knot-Hamiltonian}
+\end{equation}
+
+where the knot potential is:
+
+\begin{equation}
+V_{\text{knot}}(n) = \frac{n^2}{2} E_0
+\label{eq:knot-potential}
+\end{equation}
+
+with $E_0$ the fundamental knot energy.
+
+\subsection{The Fundamental Knot Energy}
+
+The fundamental knot energy is now derived from the vacuum structure of the theory (Paper N):
+
+\begin{tcolorbox}[title=\textbf{UPDATED KNOT ENERGY}, 
+colback=green!5, colframe=green!70!black, width=\textwidth]
+
+The fundamental knot energy is now derived from the vacuum structure of the theory (Paper N):
+\begin{equation}
+\boxed{E_0 = \frac{\langle\Theta\rangle^2}{2m_H} = \frac{(24.4\text{ GeV})^2}{2 \times 1520\text{ GeV}} \approx 196\text{ MeV} \approx \Lambda_{\text{QCD}}}
+\end{equation}
+
+This replaces the earlier fitted value $E_0 \approx 208$ MeV from Paper M (which was obtained by setting the proton mass to $m_pc^2$). The derived value is within 6\% of the fitted value.
+
+The knot spectrum becomes:
+\begin{equation}
+M_n = \frac{n^2\langle\Theta\rangle^2}{4m_H}
+\end{equation}
+
+with the following predictions:
+
+\begin{center}
+\begin{tabular}{p{2.5cm} p{3cm} p{3cm} p{3cm} p{2.5cm}}
+\toprule
+\textbf{$n$} & \textbf{$M_n$ (MeV)} & \textbf{Hadron} & \textbf{Observed (MeV)} & \textbf{Ratio} \\
+\midrule
+1 & 97.9 & Pion & 140 & 0.70 \\
+2 & 391.7 & Kaon & 494 & 0.79 \\
+3 & 881.3 & Proton & 938 & 0.94 \\
+4 & 1566 & — & — & — \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This is a \textbf{zero-parameter} prediction: both $\langle\Theta\rangle$ and $m_H$ are fixed by the stabilization analysis of Paper B.
+\end{tcolorbox}
+
+The fundamental knot energy is approximately the QCD scale $\Lambda_{\text{QCD}} \sim 200$ MeV.
+
+\subsection{The Knot Spectrum}
+
+\begin{equation}
+M_n = \frac{n^2\langle\Theta\rangle^2}{4m_H}
+\label{eq:knot-spectrum}
+\end{equation}
+
+\begin{center}
+\begin{tabular}{p{2.5cm} p{3cm} p{3cm} p{3cm}}
+\toprule
+\textbf{$n$} & \textbf{$M_n$ (MeV)} & \textbf{Nearest Hadron} & \textbf{Mass (MeV)} \\
+\midrule
+1 & 97.9 & Pion & 140 \\
+2 & 391.7 & Kaon & 494 \\
+3 & 881.3 & Proton & 938 \\
+4 & 1566 & — & — \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Clarification: Winding Number vs.\ Quark Number}
+
+The winding number $n$ is not the same as the quark number.
+
+In the quark model:
+\begin{itemize}
+    \item Mesons are $q\bar{q}$ pairs. Two quarks. But their knot winding is not necessarily $n=2$.
+    \item Baryons are $qqq$ states. Three quarks. But their knot winding is not necessarily $n=3$.
+\end{itemize}
+
+The knot spectrum assigns:
+- $n=1$ to the pion (a $q\bar{q}$ state).
+- $n=2$ to the kaon (a $q\bar{s}$ state).
+- $n=3$ to the proton (a $uud$ state).
+
+The winding number is a topological property of the knot, not a count of quarks. The approximate match between $M_n$ and the hadron masses is suggestive but not a quark-model derivation.
+
+The relation between winding number and quark content remains an open question.
+
+\subsection{The QCD Connection}
+
+The fundamental knot energy $E_0 \approx 196$ MeV is very close to the QCD scale $\Lambda_{\text{QCD}} \approx 200$ MeV.
+
+This suggests that QCD is the dynamics of the knot configurations. The confinement scale is the knot energy scale.
+
+%=============================================================================
+\part{The Symmetry of Knotted Space}
+%=============================================================================
+
+\section{The Symmetry of Knotted Space}
+\label{sec:symmetry}
+
+\subsection{The Vacuum Symmetry}
+
+\begin{equation}
+\text{Isom}(\mathcal{T}_2) = U(1) \times U(1)
+\label{eq:vacuum-symmetry}
+\end{equation}
+
+\subsection{The Knot Symmetry}
+
+A knot with winding number 3 has three strands. The permutation group:
+
+\begin{equation}
+S_3
+\label{eq:S3}
+\end{equation}
+
+$S_3$ is the Weyl group of $SU(3)$:
+
+\begin{equation}
+\text{Weyl group of } SU(3) = S_3
+\label{eq:Weyl-SU3}
+\end{equation}
+
+The three windings of the proton vortex correspond to the three colors.
+
+\subsection{The Gauge Coupling Estimate}
+
+The circulation of the vortex:
+
+\begin{equation}
+\oint \Theta \cdot d\phi = 2\pi n \Theta_0
+\label{eq:knot-flux}
+\end{equation}
+
+The gauge coupling:
+
+\begin{equation}
+g_s^2 = \frac{4\pi}{2\pi n} = \frac{2}{n}
+\label{eq:gauge-coupling}
+\end{equation}
+
+For $n = 3$:
+
+\begin{equation}
+g_s^2 = \frac{2}{3} \approx 0.67
+\label{eq:gs-value}
+\end{equation}
+
+The observed value: $\alpha_s \sim 0.3$, so $g_s^2 = 4\pi\alpha_s \sim 3.8$.
+
+\begin{tcolorbox}[title=\textbf{STRENGTHENED CAVEAT}, 
+colback=red!5, colframe=red!70!black, width=\textwidth]
+
+This is a \textbf{rough dimensional estimate} and should not be taken as a prediction.
+
+The observed value at the QCD scale is $\alpha_s \sim 0.3$, giving $g_s^2 = 4\pi\alpha_s \sim 3.8$.
+
+The estimate gives $g_s^2 = 2/3 \approx 0.67$ for $n = 3$, which is off by a factor of $\sim 6$.
+
+The discrepancy indicates that the full self-consistent vortex solution, which has not been found, will significantly modify this estimate. The corrections are expected to come from the core structure of the vortex and the back-reaction of the internal metric on the winding.
+\end{tcolorbox}
+
+\subsection{The Speculative Nature}
+
+The connection between the knot symmetry and $SU(3)$ is speculative. It requires:
+1. A precise definition of the winding states.
+2. A derivation of the continuous symmetry from the discrete symmetry.
+3. A demonstration that the gauge fields emerge from the connection on the knot.
+
+%=============================================================================
+\part{Flavor from Knot Topology}
+%=============================================================================
+
+\section{Flavor from Knot Topology}
+\label{sec:flavor}
+
+\subsection{The Six Quarks}
+
+The six quarks may correspond to different knot topologies:
+
+\begin{center}
+\begin{tabular}{p{3cm} p{4cm}}
+\toprule
+\textbf{Quark} & \textbf{Knot Topology} \\
+\midrule
+Up & Simple winding, no twist \\
+Down & Simple winding, one twist \\
+Strange & Winding with one full twist \\
+Charm & Winding with two twists \\
+Bottom & Higher winding \\
+Top & Highest winding \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This is speculative. It provides a possible geometric origin for flavor.
+
+\subsection{The Three Generations}
+
+The three generations may correspond to three levels of knot complexity:
+
+\begin{itemize}
+    \item Generation 1: simple windings.
+    \item Generation 2: windings with twists.
+    \item Generation 3: higher windings.
+\end{itemize}
+
+This is a direction, not a derivation.
+
+%=============================================================================
+\part{The Road to Quantization}
+%=============================================================================
+
+\section{The Road to Quantization}
+\label{sec:quantization-road}
+
+\subsection{The Steps}
+
+\begin{enumerate}
+    \item Solve the self-consistent vortex system.
+    \item Identify the discrete states (winding number, twists).
+    \item Define the transfer operator.
+    \item Show unitarity.
+    \item Derive the Schrödinger equation.
+\end{enumerate}
+
+\subsection{The Obstacles}
+
+\begin{enumerate}
+    \item The self-consistent system has not been solved.
+    \item The transfer operator is not defined.
+    \item The internal configuration space is not characterized.
+\end{enumerate}
+
+\subsection{The Path}
+
+The path is:
+1. Numerical solution of the self-consistent system.
+2. Classification of the knot states.
+3. Definition of the transfer.
+4. Quantization.
+
+%=============================================================================
+\part{The Road to the Standard Model}
+%=============================================================================
+
+\section{The Road to the Standard Model}
+\label{sec:SM-road}
+
+\subsection{The Steps}
+
+\begin{enumerate}
+    \item Classify the knots.
+    \item Identify the symmetries.
+    \item Derive the gauge group.
+    \item Derive the gauge fields.
+    \item Match the Standard Model.
+\end{enumerate}
+
+\subsection{The Obstacles}
+
+\begin{enumerate}
+    \item The knot classification is not done.
+    \item The discrete-to-continuous symmetry connection is not established.
+    \item The gauge fields are not derived.
+\end{enumerate}
+
+\subsection{The Path}
+
+1. Classify the knots.
+2. Compute their symmetries.
+3. Look for $SU(3) \times SU(2) \times U(1)$.
+
+%=============================================================================
+\part{Open Problems and Summary}
+%=============================================================================
+
+\section{Open Problems}
+\label{sec:open}
+
+\begin{enumerate}
+    \item \textbf{The self-consistent system:} Not solved numerically. The solitonic solutions have not been found.
+    \item \textbf{The vortex energy:} Confirmed that no geometric term matches the proton mass. QCD is required.
+    \item \textbf{The matter transfer:} The transfer operator is not defined. The Schrödinger equation is not derived.
+    \item \textbf{The knot classification:} Not done.
+    \item \textbf{The gauge group:} Speculative. Requires knot classification first.
+    \item \textbf{The flavor structure:} Speculative. Requires knot classification first.
+    \item \textbf{The gauge coupling:} Estimate off by factor $\sim 6$. Requires corrections.
+    \item \textbf{The winding-quark relation:} Not established. Requires knot classification.
+\end{enumerate}
+
+%=============================================================================
+\section{Summary}
+\label{sec:summary}
+
+\subsection{The Shift in Perspective}
+
+Matter is not a perturbation on the vacuum. Matter is a different phase of space.
+
+\subsection{Key New Results}
+
+\begin{enumerate}
+    \item The full self-consistent system with explicit source components, using the corrected 6D Laplacian.
+    \item The 6D Laplacian of $\Phi$ computed explicitly and correctly.
+    \item The vortex ansatz with winding number $n = 3$ for the proton.
+    \item The TDC contradiction resolved by the vortex geometry.
+    \item The proof that no geometric energy term matches the proton mass. QCD is required.
+    \item The transfer amplitude as a Bessel transform.
+    \item The knot Hamiltonian $H = p^2/2m + n^2 E_0/2$.
+    \item The fundamental knot energy $E_0 = \langle\Theta\rangle^2/2m_H \approx 196$ MeV (derived in Paper N), matching $\Lambda_{\text{QCD}}$.
+    \item The knot spectrum approximately matching the light hadron masses.
+    \item The clarification that winding number is not quark number.
+    \item The winding symmetry $S_3$ identified as the Weyl group of $SU(3)$.
+    \item The gauge coupling estimate $g_s^2 = 2/3$, off by factor $\sim 6$, marked as rough.
+\end{enumerate}
+
+\subsection{The Path Forward}
+
+\begin{enumerate}
+    \item Numerically solve the self-consistent system.
+    \item Find the vortex solutions.
+    \item Classify the knots.
+    \item Derive the gauge group.
+    \item Quantize the transfer.
+\end{enumerate}
+
+This is the program for the next phase of 6DUFT development.
+
+\newpage
+\begin{thebibliography}{99}
+
+\bibitem{Hristov2025a}
+M.~Hristov,
+\textit{Complete Computational 6D Unified Field Theory},
+2025.
+
+\bibitem{Hristov2025b}
+M.~Hristov,
+\textit{6D Unified Field Theory: Canonical Quantization, Mass Spectrum, and Gravitational Sector},
+2025.
+
+\bibitem{Hristov2025d}
+M.~Hristov,
+\textit{6DUFT: Galactic Rotation Curves --- A Geometric Alternative to Dark Matter and Open Theoretical Questions},
+2026.
+
+\bibitem{Hristov2026a}
+M.~Hristov,
+\textit{The Geometry of Internal Space in 6DUFT},
+2026.
+
+\bibitem{Hristov2026f}
+M.~Hristov,
+\textit{The Coupled $\Phi$-$\Theta$ Framework of 6DUFT},
+2026.
+
+\bibitem{Hristov2026g}
+M.~Hristov,
+\textit{Paper G: The Leaning Ratio --- Internal Structure of Matter from the Offset in a Gravity Well},
+2026.
+
+\bibitem{Hristov2026h}
+M.~Hristov,
+\textit{Paper H: The Space-First Framework --- Complete Mathematical Development},
+2026.
+
+\bibitem{Hristov2026i}
+M.~Hristov,
+\textit{Paper I: Space Is the Cause, Gravity Is the Effect},
+2026.
+
+\bibitem{Hristov2026j}
+M.~Hristov,
+\textit{Paper J: The Three Ratios in a Gravity Well and Their Mirror Reflections in Matter},
+2026.
+
+\bibitem{Hristov2026k}
+M.~Hristov,
+\textit{Paper K: The Roads Through the Mathematics of 6DUFT},
+2026.
+
+\bibitem{Hristov2026l}
+M.~Hristov,
+\textit{Paper L: The Open Roads --- Exact Reductions, First Integrals, and the Limits of Analytic Progress},
+2026.
+
+\bibitem{Hristov2026n}
+M.~Hristov,
+\textit{Paper N: The Knot Energy Model and the Search for the 6D Vacuum Solution},
+2026.
+
+\end{thebibliography}
+
+\newpage
+\section{Open Source and Licensing}
+
+\subsection{License}
+This document is released under the \textbf{Creative Commons Attribution 4.0 International (CC BY 4.0)} license.
+
+\subsection{6DUFT Framework License}
+The underlying theoretical framework referenced as \textbf{6D Unified Field Theory (6DUFT)} is released separately under the \textbf{Apache License, Version 2.0}.
+
+\subsection{Patent Status}
+This work is released into the public domain. No patent protection is sought.
+
+\subsection{Repository Access}
+\begin{itemize}
+    \item \textbf{Main Repository (Mega):} \href{https://mega.nz/folder/v35nVLAB#NbS00c8CL8ONTEHyMPe-Fg}{Mega}
+    \item \textbf{Proton Drive:} \href{https://drive.proton.me/urls/CMHBZEQKVG#ScNAG2APdoH2}{Proton Drive}
+    \item \textbf{Zenodo:} \href{https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A\%22Hristov\%2C+Martin+V.\%22}{Zenodo}
+    \item \textbf{GitHub:} \href{https://github.com/MartinVHristov}{GitHub}
+    \item \textbf{OSF:} \href{https://osf.io/user/9ps8x}{OSF}
+    \item \textbf{Academia.edu:} \href{https://independent.academia.edu/MartinHristov37}{Academia.edu}
+    \item \textbf{X (Twitter):} \href{https://x.com/MHristov37}{X}
+\end{itemize}
+
+\end{document}

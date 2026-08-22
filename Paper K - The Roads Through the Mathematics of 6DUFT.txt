@@ -1,0 +1,1465 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{physics}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{pifont} % For checkmarks and crosses
+
+\sisetup{detect-all=true}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    pdftitle={Paper K: The Roads Through the Mathematics of 6DUFT},
+    pdfauthor={Martin Hristov},
+    pdfsubject={6DUFT, Exact Solutions, Internal Equation, 6D Einstein Equations, Gradient Energy, Proton Mass, Cosmological Ratios, Transfer Equation, Electromagnetic Coupling, Nuclear Binding, Standard Model, Quantum Theory},
+    pdfkeywords={6DUFT, exact solutions, internal equation, 6D Einstein equations, gradient energy, proton mass, cosmological ratios, transfer equation, electromagnetic coupling, nuclear binding, Standard Model, quantum theory}
+}
+
+\title{\textbf{Paper K: The Roads Through the Mathematics of 6DUFT}\\
+\large Exact Solutions, Dead Ends, and New Relations\\
+\large From the Internal Equation to the Cosmological Ratios}
+\author{Martin Hristov}
+\date{}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+{\Huge \bfseries Paper K}\\[0.3cm]
+{\Huge \bfseries The Roads Through the Mathematics of 6DUFT}\\[0.5cm]
+{\Large Exact Solutions, Dead Ends, and New Relations}\\[0.5cm]
+{\large From the Internal Equation to the Cosmological Ratios}\\[2cm]
+
+{\large Martin Hristov}\\[0.5cm]
+\href{mailto:M.V.Hristov@proton.me}{\texttt{M.V.Hristov@proton.me}}\\[2cm]
+\texttt{22 August 2026}\\[2cm]
+
+\begin{center}
+\textbf{Document Type:} Theoretical Physics — Mathematical Exploration (Paper K)\\
+\textbf{Related Documents:} Papers A through J; 6DUFT Main Papers\\
+\textbf{License:} CC BY 4.0\\
+\textbf{Repository:}
+\href{https://mega.nz/folder/v35nVLAB#NbS00c8CL8ONTEHyMPe-Fg}{Mega} \,|\,
+\href{https://drive.proton.me/urls/CMHBZEQKVG#ScNAG2APdoH2}{Proton Drive} \,|\,
+\href{https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A\%22Hristov\%2C+Martin+V.\%22}{Zenodo} \,|\,
+\href{https://github.com/MartinVHristov}{GitHub} \,|\,
+\href{https://osf.io/user/9ps8x}{OSF} \,|\,
+\href{https://independent.academia.edu/MartinHristov37}{Academia} \,|\,
+\href{https://x.com/MHristov37}{X}
+\end{center}
+
+
+\vfill
+{\small Paper K presents a complete mathematical exploration of the roads through the 6DUFT framework. We solve the exact internal equation for the stretch factor, obtaining $\lambda(r) = \frac{1}{2}(1 + e^{2GM/c^2 r})$. We show that the simplified space-first ansatz is inconsistent with the full 6D Einstein equations, and identify the full system as an open problem. We explore the proton mass from gradient energy and show that it contradicts the Temporal Dominance Condition. We derive the cosmological evolution of the three ratios from Paper J and obtain a new relation connecting them: $\mathcal{R}_2^{\text{cosmo}} = -\frac{a g M_{\text{Pl}} \Phi_0}{\gamma_\Theta} \mathcal{R}_3^{\text{cosmo}}$. We examine the transfer equation and show that it is classical and does not directly produce a Schrödinger equation. We compute the electromagnetic coupling to $\Theta$ and confirm it is negligible in the weak field. We examine the nuclear binding energy and the Standard Model gauge group and identify them as requiring QCD and a larger internal space respectively. We examine the full quantum theory and identify the obstacles to quantization. All derivations are shown in full, with every equation explicitly written, every step of every calculation shown, and every result clearly stated. Nothing is omitted.}
+\end{titlepage}
+
+\newpage
+\begin{abstract}
+Paper K presents a complete mathematical exploration of the roads through the 6DUFT framework.
+
+\textbf{Section 1 --- The Internal Equation:} We derive the internal equation for the stretch factor $\lambda$ from the 6D Einstein equations under the space-first ansatz. We reduce the order of the nonlinear ODE, solve it exactly, and obtain $\lambda(r) = \frac{1}{2}(1 + e^{2GM/c^2 r})$.
+
+\textbf{Section 2 --- The Full 6D Einstein Equations:} We write the full 6D Einstein equations for the warped product metric. We test the simplified ansatz and show that it is inconsistent with the full system. We identify the full solution as an open problem.
+
+\textbf{Section 3 --- The Proton Mass from Gradient Energy:} We derive the gradient energy of a compression profile and show that matching the proton mass requires a compression amplitude that violates the TDC. The road is a dead end.
+
+\textbf{Section 4 --- The Cosmological Evolution of the Three Ratios:} We derive the cosmic evolution of the space-to-time, external-to-internal, and variability-to-potentiality ratios. We obtain a new relation connecting them.
+
+\textbf{Section 5 --- The Transfer Equation and Quantum Mechanics:} We examine the transfer equation and show that it is first order and classical, not producing a Schrödinger equation.
+
+\textbf{Section 6 --- The Electromagnetic Coupling:} We derive the modified Maxwell equations with $\Theta$ as a source and confirm the effect is negligible in the weak field.
+
+\textbf{Section 7 --- The Nuclear Binding Energy:} We show that the nuclear binding energy requires QCD and cannot be computed from geometry alone.
+
+\textbf{Section 8 --- The Standard Model Gauge Group:} We show that the 2D internal space is too small for the Standard Model gauge group.
+
+\textbf{Section 9 --- The Full Quantum Theory:} We identify the obstacles to quantizing the full system.
+
+\textbf{Section 10 --- Summary of All Roads:} We summarize the status of every road, the new results, and the open problems.
+\end{abstract}
+
+\tableofcontents
+
+\newpage
+
+%=============================================================================
+\part{The Internal Equation}
+%=============================================================================
+
+\section{The Internal Equation: Exact Solution}
+\label{sec:internal}
+
+\subsection{The Space-First Ansatz}
+
+The space-first metric is:
+
+\begin{equation}
+ds^2 = -\lambda^{-2}(r) c^2 dt_1^2 + \lambda^2(r)(dr^2 + r^2 d\Omega^2) + \Phi(r)(dt_2^2 + dt_3^2)
+\label{eq:ansatz-metric}
+\end{equation}
+
+where $\lambda(r)$ is the stretch factor and $\Phi(r)$ is the internal leaning magnitude.
+
+The space-first relation between $\lambda$ and $\Phi$:
+
+\begin{equation}
+\Phi = \Phi_0(2\lambda - 1)
+\label{eq:ansatz-relation}
+\end{equation}
+
+\begin{tcolorbox}[title=\textbf{CAVEAT: WEAK-FIELD APPROXIMATION}, 
+colback=yellow!10, colframe=yellow!70!black, width=\textwidth]
+
+The relation
+\begin{equation}
+\lambda = \frac{1}{2}(1+\mathcal{C}) = \frac{1}{2}\left(1+\frac{\Phi}{\Phi_0}\right)
+\end{equation}
+is the \textbf{weak-field approximation}, valid when $\Phi-\Phi_0 \ll \Phi_0$.
+
+The exact relation is governed by the nonlinear internal equation (Paper K, Section 1):
+\begin{equation}
+\lambda'' + \frac{2}{r}\lambda' - \frac{2\lambda'^2}{2\lambda-1} = 0
+\end{equation}
+whose exact solution is
+\begin{equation}
+\lambda(r) = \frac{1}{2}\left(1 + e^{2GM/c^2r}\right)
+\end{equation}
+
+The weak-field form is recovered by expanding this solution for large $r$. The exact solution is not a solution of the full 6D Einstein equations (Paper L, Section 1).
+\end{tcolorbox}
+
+\subsection{The Internal Equation}
+
+From Paper I, Section 10, the internal Einstein equation under this ansatz reduces to:
+
+\begin{equation}
+\lambda'' + \frac{2}{r}\lambda' - \frac{2\lambda'^2}{2\lambda-1} = 0
+\label{eq:internal-ODE}
+\end{equation}
+
+This is a second-order nonlinear ordinary differential equation.
+
+\subsection{Reduction of Order}
+
+Let:
+
+\begin{equation}
+p = r \frac{d\lambda}{dr} = r \lambda'
+\label{eq:p-def}
+\end{equation}
+
+Then $p = p(\lambda)$ is a function of $\lambda$ only, since the equation is autonomous except for the $2/r$ term which is absorbed into $p$.
+
+The chain rule gives:
+
+\begin{equation}
+\frac{dp}{d\lambda} = \frac{dp}{dr} \cdot \frac{dr}{d\lambda} = \frac{dp}{dr} \cdot \frac{r}{p}
+\label{eq:chain-rule}
+\end{equation}
+
+So:
+
+\begin{equation}
+\frac{dp}{dr} = \frac{p}{r} \frac{dp}{d\lambda}
+\label{eq:dpdr}
+\end{equation}
+
+Now compute $\lambda''$:
+
+\begin{equation}
+\lambda' = \frac{p}{r}
+\label{eq:lambda-prime}
+\end{equation}
+
+\begin{equation}
+\lambda'' = \frac{d}{dr}\left(\frac{p}{r}\right) = \frac{1}{r}\frac{dp}{dr} - \frac{p}{r^2}
+\label{eq:lambda-double-prime}
+\end{equation}
+
+Substituting Eq.~(\ref{eq:dpdr}):
+
+\begin{equation}
+\lambda'' = \frac{1}{r} \cdot \frac{p}{r} \frac{dp}{d\lambda} - \frac{p}{r^2} = \frac{p}{r^2}\left(\frac{dp}{d\lambda} - 1\right)
+\label{eq:lambda-double-prime-2}
+\end{equation}
+
+\subsection{Substitution into the Internal Equation}
+
+Substitute Eqs.~(\ref{eq:lambda-prime}) and (\ref{eq:lambda-double-prime-2}) into Eq.~(\ref{eq:internal-ODE}):
+
+\begin{equation}
+\frac{p}{r^2}\left(\frac{dp}{d\lambda} - 1\right) + \frac{2}{r} \cdot \frac{p}{r} - \frac{2p^2/r^2}{2\lambda-1} = 0
+\label{eq:substitution}
+\end{equation}
+
+Multiply by $r^2/p$:
+
+\begin{equation}
+\frac{dp}{d\lambda} - 1 + 2 - \frac{2p}{2\lambda-1} = 0
+\label{eq:first-order}
+\end{equation}
+
+\begin{equation}
+\boxed{\frac{dp}{d\lambda} - \frac{2p}{2\lambda-1} = -1}
+\label{eq:first-order-boxed}
+\end{equation}
+
+This is a first-order linear ODE.
+
+\subsection{Solution of the First-Order ODE}
+
+The integrating factor:
+
+\begin{equation}
+\mu(\lambda) = \exp\left(-\int \frac{2}{2\lambda-1} d\lambda\right) = \exp(-\ln(2\lambda-1)) = \frac{1}{2\lambda-1}
+\label{eq:integrating-factor}
+\end{equation}
+
+Multiply Eq.~(\ref{eq:first-order-boxed}) by $\mu$:
+
+\begin{equation}
+\frac{1}{2\lambda-1}\frac{dp}{d\lambda} - \frac{2p}{(2\lambda-1)^2} = -\frac{1}{2\lambda-1}
+\label{eq:multiplied}
+\end{equation}
+
+The left side is a total derivative:
+
+\begin{equation}
+\frac{d}{d\lambda}\left(\frac{p}{2\lambda-1}\right) = -\frac{1}{2\lambda-1}
+\label{eq:total-derivative}
+\end{equation}
+
+Integrate:
+
+\begin{equation}
+\frac{p}{2\lambda-1} = -\frac{1}{2}\ln(2\lambda-1) + C_1
+\label{eq:integrated}
+\end{equation}
+
+\begin{equation}
+p = (2\lambda-1)\left[-\frac{1}{2}\ln(2\lambda-1) + C_1\right]
+\label{eq:p-solution}
+\end{equation}
+
+\subsection{Recovery of $\lambda(r)$}
+
+We have:
+
+\begin{equation}
+p = r \frac{d\lambda}{dr} = (2\lambda-1)\left[-\frac{1}{2}\ln(2\lambda-1) + C_1\right]
+\label{eq:p-recover}
+\end{equation}
+
+Separate variables:
+
+\begin{equation}
+\frac{d\lambda}{(2\lambda-1)\left[-\frac{1}{2}\ln(2\lambda-1) + C_1\right]} = \frac{dr}{r}
+\label{eq:separated}
+\end{equation}
+
+Let:
+
+\begin{equation}
+u = 2\lambda - 1
+\label{eq:u-def}
+\end{equation}
+
+Then $d\lambda = du/2$:
+
+\begin{equation}
+\frac{du/2}{u\left[-\frac{1}{2}\ln u + C_1\right]} = \frac{dr}{r}
+\label{eq:u-separated}
+\end{equation}
+
+\begin{equation}
+\frac{du}{u\left[-\ln u + 2C_1\right]} = \frac{dr}{r}
+\label{eq:u-separated-2}
+\end{equation}
+
+Let $K = 2C_1$:
+
+\begin{equation}
+\frac{du}{u(K - \ln u)} = \frac{dr}{r}
+\label{eq:K-separated}
+\end{equation}
+
+Let $w = \ln u$, so $dw = du/u$:
+
+\begin{equation}
+\frac{dw}{K-w} = \frac{dr}{r}
+\label{eq:w-separated}
+\end{equation}
+
+Integrate:
+
+\begin{equation}
+-\ln|K-w| = \ln r + C_2
+\label{eq:w-integrated}
+\end{equation}
+
+\begin{equation}
+|K-w| = \frac{C_3}{r}
+\label{eq:K-w}
+\end{equation}
+
+\begin{equation}
+K - w = \frac{C}{r}
+\label{eq:K-w-signed}
+\end{equation}
+
+\begin{equation}
+w = K - \frac{C}{r}
+\label{eq:w-solution}
+\end{equation}
+
+\begin{equation}
+\ln u = K - \frac{C}{r}
+\label{eq:ln-u}
+\end{equation}
+
+\begin{equation}
+u = e^K \cdot e^{-C/r}
+\label{eq:u-solution}
+\end{equation}
+
+\begin{equation}
+2\lambda - 1 = A e^{-B/r}
+\label{eq:lambda-solution-pre}
+\end{equation}
+
+where $A = e^K$ and $B = C$.
+
+\begin{equation}
+\boxed{\lambda(r) = \frac{1}{2}\left(1 + A e^{-B/r}\right)}
+\label{eq:lambda-general}
+\end{equation}
+
+\subsection{Boundary Condition at Infinity}
+
+As $r \to \infty$, $\lambda \to 1$:
+
+\begin{equation}
+1 = \frac{1}{2}(1 + A)
+\label{eq:boundary}
+\end{equation}
+
+\begin{equation}
+A = 1
+\label{eq:A-value}
+\end{equation}
+
+Therefore:
+
+\begin{equation}
+\boxed{\lambda(r) = \frac{1}{2}\left(1 + e^{-B/r}\right)}
+\label{eq:lambda-A1}
+\end{equation}
+
+\subsection{Determination of $B$}
+
+For large $r$, expand:
+
+\begin{equation}
+e^{-B/r} \approx 1 - \frac{B}{r} + \frac{B^2}{2r^2} - \cdots
+\label{eq:expansion}
+\end{equation}
+
+\begin{equation}
+\lambda(r) \approx \frac{1}{2}\left(2 - \frac{B}{r} + \frac{B^2}{2r^2} - \cdots\right)
+\label{eq:lambda-expanded}
+\end{equation}
+
+\begin{equation}
+= 1 - \frac{B}{2r} + \frac{B^2}{4r^2} - \cdots
+\label{eq:lambda-expanded-2}
+\end{equation}
+
+The weak-field result from Paper H:
+
+\begin{equation}
+\lambda = 1 + \frac{GM}{c^2 r}
+\label{eq:weak-field}
+\end{equation}
+
+Matching:
+
+\begin{equation}
+1 - \frac{B}{2r} = 1 + \frac{GM}{c^2 r}
+\label{eq:matching}
+\end{equation}
+
+\begin{equation}
+-\frac{B}{2} = \frac{GM}{c^2}
+\label{eq:matching-2}
+\end{equation}
+
+\begin{equation}
+B = -\frac{2GM}{c^2}
+\label{eq:B-value}
+\end{equation}
+
+\subsection{The Exact Solution}
+
+\begin{equation}
+\boxed{\lambda(r) = \frac{1}{2}\left(1 + e^{2GM/c^2 r}\right)}
+\label{eq:exact-solution}
+\end{equation}
+
+This is the exact solution to the internal equation.
+
+For large $r$:
+
+\begin{equation}
+\lambda(r) \approx 1 + \frac{GM}{c^2 r} + \frac{G^2M^2}{c^4 r^2} + \cdots
+\label{eq:exact-expanded}
+\end{equation}
+
+Matches the weak-field form.
+
+For small $r$:
+
+\begin{equation}
+\lambda(r) \approx \frac{1}{2}e^{2GM/c^2 r} \to \infty
+\label{eq:exact-small}
+\end{equation}
+
+The stretch diverges as $r \to 0$.
+
+\subsection{The Exact Compression}
+
+From the ansatz relation $\Phi = \Phi_0(2\lambda - 1)$:
+
+\begin{equation}
+\Phi(r) = \Phi_0 \cdot e^{2GM/c^2 r}
+\label{eq:exact-Phi}
+\end{equation}
+
+\subsection{The Exact Metric}
+
+\begin{equation}
+\boxed{ds^2 = -\frac{4c^2 dt_1^2}{(1 + e^{2GM/c^2 r})^2} + \frac{1}{4}(1 + e^{2GM/c^2 r})^2 (dr^2 + r^2 d\Omega^2) + \Phi_0 e^{2GM/c^2 r}(dt_2^2 + dt_3^2)}
+\label{eq:exact-metric}
+\end{equation}
+
+This is the exact exterior solution from the internal equation alone.
+
+%=============================================================================
+\part{The Full 6D Einstein Equations}
+%=============================================================================
+
+\section{The Full 6D Einstein Equations}
+\label{sec:full-6D}
+
+\subsection{The Complete System}
+
+The full 6D vacuum Einstein equations $R_{AB}^{(6)} = 0$ for the warped product metric give three independent equations.
+
+\textbf{Equation 1 (tt component):}
+
+\begin{equation}
+\frac{A''}{2A} - \frac{A'^2}{4A^2} + \frac{A'}{rA} + \frac{\Phi' A'}{2\Phi A} = 0
+\label{eq:full-eq1}
+\end{equation}
+
+\textbf{Equation 2 (rr component):}
+
+\begin{equation}
+\frac{A''}{2A} - \frac{A'^2}{4A^2} + \frac{B'}{rB} + \frac{\Phi' B'}{2\Phi B} = 0
+\label{eq:full-eq2}
+\end{equation}
+
+\textbf{Equation 3 (internal component):}
+
+\begin{equation}
+\Phi'' + \frac{2}{r}\Phi' - \frac{\Phi'^2}{\Phi} + \frac{1}{2}\left(\frac{A'}{A} + \frac{B'}{B}\right)\Phi' = 0
+\label{eq:full-eq3}
+\end{equation}
+
+\begin{tcolorbox}[title=\textbf{NOTE: MISSING EQUATION}, 
+colback=red!5, colframe=red!70!black, width=\textwidth]
+
+The complete system requires all four independent components of the Ricci tensor to vanish: $R_{00} = 0$, $R_{11} = 0$, $R_{22} = 0$, $R_{44} = 0$. The equations E1, E2, E3 presented here include $R_{00}$, $R_{11}$, and $R_{44}$, but \textbf{omit} $R_{22}$.
+
+The $R_{22} = 0$ equation is independent and must also be satisfied. See Paper L, Section 1, for the complete system.
+\end{tcolorbox}
+
+\subsection{The Space-First Ansatz}
+
+The ansatz:
+
+\begin{equation}
+A = \lambda^{-2}, \qquad B = \lambda^2, \qquad \Phi = \Phi_0(2\lambda-1)
+\label{eq:full-ansatz}
+\end{equation}
+
+Under this ansatz:
+
+\begin{equation}
+\frac{A'}{A} = -2\frac{\lambda'}{\lambda}, \qquad \frac{B'}{B} = 2\frac{\lambda'}{\lambda}, \qquad \frac{\Phi'}{\Phi} = \frac{2\lambda'}{2\lambda-1}
+\label{eq:ansatz-derivatives}
+\end{equation}
+
+The key identity:
+
+\begin{equation}
+\frac{A'}{A} + \frac{B'}{B} = 0
+\label{eq:key-identity}
+\end{equation}
+
+\subsection{Equation 3 Under the Ansatz}
+
+With the identity, Equation 3 becomes:
+
+\begin{equation}
+\Phi'' + \frac{2}{r}\Phi' - \frac{\Phi'^2}{\Phi} = 0
+\label{eq:eq3-ansatz}
+\end{equation}
+
+Using $\Phi = \Phi_0(2\lambda-1)$:
+
+\begin{equation}
+\Phi' = 2\Phi_0 \lambda'
+\label{eq:Phi-prime}
+\end{equation}
+
+\begin{equation}
+\Phi'' = 2\Phi_0 \lambda''
+\label{eq:Phi-double-prime}
+\end{equation}
+
+\begin{equation}
+\frac{\Phi'^2}{\Phi} = \frac{4\Phi_0^2 \lambda'^2}{\Phi_0(2\lambda-1)} = \frac{4\Phi_0 \lambda'^2}{2\lambda-1}
+\label{eq:Phi-prime-squared}
+\end{equation}
+
+Substituting:
+
+\begin{equation}
+2\Phi_0 \lambda'' + \frac{4\Phi_0}{r}\lambda' - \frac{4\Phi_0 \lambda'^2}{2\lambda-1} = 0
+\label{eq:eq3-substituted}
+\end{equation}
+
+Divide by $2\Phi_0$:
+
+\begin{equation}
+\lambda'' + \frac{2}{r}\lambda' - \frac{2\lambda'^2}{2\lambda-1} = 0
+\label{eq:internal-ODE-recovered}
+\end{equation}
+
+This is the internal equation we solved in Section 1.
+
+\subsection{Equation 1 Under the Ansatz}
+
+Equation 1:
+
+\begin{equation}
+\frac{A''}{2A} - \frac{A'^2}{4A^2} + \frac{A'}{rA} + \frac{\Phi' A'}{2\Phi A} = 0
+\label{eq:eq1-full}
+\end{equation}
+
+With $A = \lambda^{-2}$:
+
+\begin{equation}
+\frac{A'}{A} = -2\frac{\lambda'}{\lambda}
+\label{eq:A-prime}
+\end{equation}
+
+\begin{equation}
+\frac{A''}{A} = -2\frac{\lambda''}{\lambda} + 6\frac{\lambda'^2}{\lambda^2}
+\label{eq:A-double-prime}
+\end{equation}
+
+Substituting:
+
+\begin{equation}
+\frac{1}{2}\left(-2\frac{\lambda''}{\lambda} + 6\frac{\lambda'^2}{\lambda^2}\right) - \frac{1}{4}\left(4\frac{\lambda'^2}{\lambda^2}\right) + \frac{1}{r}\left(-2\frac{\lambda'}{\lambda}\right) + \frac{\Phi'}{2\Phi}\left(-2\frac{\lambda'}{\lambda}\right) = 0
+\label{eq:eq1-substituted}
+\end{equation}
+
+Simplify:
+
+\begin{equation}
+-\frac{\lambda''}{\lambda} + 3\frac{\lambda'^2}{\lambda^2} - \frac{\lambda'^2}{\lambda^2} - \frac{2\lambda'}{r\lambda} - \frac{\Phi'\lambda'}{\Phi\lambda} = 0
+\label{eq:eq1-simplified}
+\end{equation}
+
+\begin{equation}
+-\frac{\lambda''}{\lambda} + 2\frac{\lambda'^2}{\lambda^2} - \frac{2\lambda'}{r\lambda} - \frac{\Phi'\lambda'}{\Phi\lambda} = 0
+\label{eq:eq1-simplified-2}
+\end{equation}
+
+Multiply by $-\lambda$:
+
+\begin{equation}
+\lambda'' - 2\frac{\lambda'^2}{\lambda} + \frac{2\lambda'}{r} + \frac{\Phi'\lambda'}{\Phi} = 0
+\label{eq:eq1-multiplied}
+\end{equation}
+
+Using $\Phi'/\Phi = 2\lambda'/(2\lambda-1)$:
+
+\begin{equation}
+\lambda'' - 2\frac{\lambda'^2}{\lambda} + \frac{2\lambda'}{r} + \frac{2\lambda'^2}{2\lambda-1} = 0
+\label{eq:eq1-final-pre}
+\end{equation}
+
+\begin{equation}
+\lambda'' + \frac{2\lambda'}{r} - 2\lambda'^2\left(\frac{1}{\lambda} - \frac{1}{2\lambda-1}\right) = 0
+\label{eq:eq1-final-pre-2}
+\end{equation}
+
+\begin{equation}
+\lambda'' + \frac{2\lambda'}{r} - 2\lambda'^2 \cdot \frac{(2\lambda-1) - \lambda}{\lambda(2\lambda-1)} = 0
+\label{eq:eq1-final-pre-3}
+\end{equation}
+
+\begin{equation}
+\boxed{\lambda'' + \frac{2}{r}\lambda' - \frac{2(\lambda-1)\lambda'^2}{\lambda(2\lambda-1)} = 0}
+\label{eq:eq1-final}
+\end{equation}
+
+\subsection{The Inconsistency}
+
+Equation 3 (internal) gives:
+
+\begin{equation}
+\lambda'' + \frac{2}{r}\lambda' - \frac{2\lambda'^2}{2\lambda-1} = 0
+\label{eq:eq3-final}
+\end{equation}
+
+Equation 1 (tt) gives:
+
+\begin{equation}
+\lambda'' + \frac{2}{r}\lambda' - \frac{2(\lambda-1)\lambda'^2}{\lambda(2\lambda-1)} = 0
+\label{eq:eq1-final-repeat}
+\end{equation}
+
+These are different equations unless:
+
+\begin{equation}
+\frac{2\lambda'^2}{2\lambda-1} = \frac{2(\lambda-1)\lambda'^2}{\lambda(2\lambda-1)}
+\label{eq:consistency-condition}
+\end{equation}
+
+\begin{equation}
+1 = \frac{\lambda-1}{\lambda}
+\label{eq:consistency-simplified}
+\end{equation}
+
+\begin{equation}
+\lambda = \lambda - 1
+\label{eq:consistency-impossible}
+\end{equation}
+
+This is impossible.
+
+\subsection{Conclusion}
+
+The space-first ansatz $A = \lambda^{-2}$, $B = \lambda^2$, $\Phi = \Phi_0(2\lambda-1)$ cannot satisfy both Equation 1 and Equation 3 simultaneously.
+
+The simplified ansatz is inconsistent with the full 6D Einstein equations.
+
+The exact solution $\lambda = \frac{1}{2}(1+e^{2GM/c^2 r})$ is a solution of the internal equation only, not of the full system.
+
+The full 6D solution requires a more general ansatz where $A$, $B$, and $\Phi$ are independent functions satisfying the full system.
+
+This is the fundamental obstruction. The horizon problem from Paper I is deeper than initially thought: the full 6D solution has not been found.
+
+\begin{tcolorbox}[title=\textbf{UPDATED CONCLUSION ON THE FULL SYSTEM}, 
+colback=blue!5, colframe=blue!70!black, width=\textwidth]
+
+The space-first ansatz is inconsistent with the full 6D Einstein equations. Furthermore, Paper L showed that the full equations force $A = B$ in the vacuum phase (under suitable boundary conditions), which is incompatible with the space-first ansatz $AB = 1$.
+
+The complete system includes an additional independent equation from $R_{22} = 0$ that was not included in the earlier analysis. See Paper L, Section 1, for the complete system and the corrected reduction.
+
+The full 6D exterior solution remains open.
+\end{tcolorbox}
+
+\subsection{The Standard Schwarzschild Ansatz}
+
+For completeness, we check whether the standard Schwarzschild ansatz:
+
+\begin{equation}
+A = 1 - \frac{r_s}{r}, \qquad B = \frac{1}{1-r_s/r}, \qquad \Phi = \Phi_0
+\label{eq:Schwarzschild-ansatz}
+\end{equation}
+
+satisfies the full 6D equations.
+
+With $\Phi = \Phi_0$ (constant), Equation 3 becomes:
+
+\begin{equation}
+0 + 0 - 0 + \frac{1}{2}\left(\frac{A'}{A} + \frac{B'}{B}\right) \cdot 0 = 0
+\label{eq:eq3-Schwarzschild}
+\end{equation}
+
+This is trivially satisfied.
+
+Equation 1 with $\Phi' = 0$:
+
+\begin{equation}
+\frac{A''}{2A} - \frac{A'^2}{4A^2} + \frac{A'}{rA} = 0
+\label{eq:eq1-Schwarzschild}
+\end{equation}
+
+For $A = 1 - r_s/r$:
+
+\begin{equation}
+A' = \frac{r_s}{r^2}, \qquad A'' = -\frac{2r_s}{r^3}
+\label{eq:A-Schwarzschild-derivatives}
+\end{equation}
+
+Substituting:
+
+\begin{equation}
+\frac{-2r_s/r^3}{2(1-r_s/r)} - \frac{r_s^2/r^4}{4(1-r_s/r)^2} + \frac{r_s/r^2}{r(1-r_s/r)} = 0
+\label{eq:eq1-Schwarzschild-substituted}
+\end{equation}
+
+This does not simplify to zero identically. The standard Schwarzschild ansatz is not a solution of the full 6D equations.
+
+The 6D equations have additional terms from the internal space that modify the exterior solution.
+
+\subsection{The Open Problem}
+
+The full 6D exterior solution remains an open problem. Neither the space-first ansatz nor the standard Schwarzschild ansatz is a solution.
+
+The full solution requires numerical integration of the three coupled nonlinear ODEs, or a new ansatz that satisfies all three equations simultaneously.
+
+%=============================================================================
+\part{The Proton Mass from Gradient Energy}
+%=============================================================================
+
+\section{The Proton Mass from Gradient Energy}
+\label{sec:gradient-energy}
+
+\subsection{The Gradient Energy}
+
+From Paper I, Section 9, the gradient energy of compressed space is:
+
+\begin{equation}
+E_{\text{grad}} = \frac{c^4}{16\pi G \Phi_0^2} \int d^3r \, (\nabla \Phi)^2
+\label{eq:gradient-energy-def}
+\end{equation}
+
+\subsection{The Proton Compression Profile}
+
+Model the proton as a spherical region of radius $R_p \sim 1$ fm with compression profile:
+
+\begin{equation}
+\Phi(r) = \Phi_0 \left(1 + \alpha e^{-r/R_p}\right)
+\label{eq:proton-profile}
+\end{equation}
+
+where $\alpha$ is the dimensionless compression amplitude.
+
+The gradient:
+
+\begin{equation}
+\nabla \Phi = -\frac{\alpha \Phi_0}{R_p} e^{-r/R_p} \hat{r}
+\label{eq:proton-gradient}
+\end{equation}
+
+\subsection{The Gradient Energy Integral}
+
+\begin{equation}
+E_{\text{grad}} = \frac{c^4}{16\pi G \Phi_0^2} \int_0^\infty 4\pi r^2 dr \left(\frac{\alpha \Phi_0}{R_p}\right)^2 e^{-2r/R_p}
+\label{eq:gradient-integral}
+\end{equation}
+
+\begin{equation}
+= \frac{c^4 \alpha^2}{4G R_p^2} \int_0^\infty r^2 e^{-2r/R_p} dr
+\label{eq:gradient-simplified}
+\end{equation}
+
+The integral:
+
+\begin{equation}
+\int_0^\infty r^2 e^{-2r/R_p} dr = \frac{R_p^3}{4}
+\label{eq:integral-result}
+\end{equation}
+
+Therefore:
+
+\begin{equation}
+E_{\text{grad}} = \frac{c^4 \alpha^2}{4G R_p^2} \cdot \frac{R_p^3}{4} = \frac{c^4 \alpha^2 R_p}{16 G}
+\label{eq:gradient-final}
+\end{equation}
+
+\subsection{Matching to the Proton Mass}
+
+Require:
+
+\begin{equation}
+E_{\text{grad}} = m_p c^2
+\label{eq:matching-proton}
+\end{equation}
+
+\begin{equation}
+\frac{c^4 \alpha^2 R_p}{16 G} = m_p c^2
+\label{eq:matching-equation}
+\end{equation}
+
+\begin{equation}
+\alpha^2 = \frac{16 G m_p}{c^2 R_p}
+\label{eq:alpha-squared}
+\end{equation}
+
+In natural units ($c=1$, $G = 1/8\pi M_{\text{Pl}}^2$):
+
+\begin{equation}
+\alpha^2 = \frac{16 m_p}{8\pi M_{\text{Pl}}^2 R_p} = \frac{2 m_p}{\pi M_{\text{Pl}}^2 R_p}
+\label{eq:alpha-squared-natural}
+\end{equation}
+
+Using $m_p \approx 0.938$ GeV, $M_{\text{Pl}} \approx 2.43 \times 10^{18}$ GeV, $R_p \approx 5$ GeV$^{-1}$:
+
+\begin{equation}
+\alpha^2 = \frac{2 \times 0.938}{\pi \times (2.43 \times 10^{18})^2 \times 5}
+\label{eq:alpha-squared-numerical}
+\end{equation}
+
+\begin{equation}
+= \frac{1.876}{\pi \times 2.95 \times 10^{37}} \approx 2.0 \times 10^{-38}
+\label{eq:alpha-squared-value}
+\end{equation}
+
+\begin{equation}
+\alpha \approx 1.4 \times 10^{-19}
+\label{eq:alpha-value}
+\end{equation}
+
+\subsection{The TDC Check}
+
+The TDC requires:
+
+\begin{equation}
+\mathcal{R} = \frac{\sqrt{\gamma}}{\Phi} \ll 1
+\label{eq:TDC}
+\end{equation}
+
+For the proton:
+- External spatial volume: $V_{\text{ext}} \sim R_p^3 \sim 125$ GeV$^{-3}$
+- Internal volume: $V_{\text{int}} = \Phi/M_c^2$
+
+With $\Phi \approx \Phi_0(1 + \alpha) \approx 4800$:
+
+\begin{equation}
+\mathcal{R} = \frac{\sqrt{125}}{\Phi/M_c^2} = \frac{11.2 \times M_c^2}{\Phi} = \frac{11.2 \times 8.4 \times 10^{10}}{4800} \approx 2 \times 10^8
+\label{eq:TDC-check}
+\end{equation}
+
+This is much greater than 1. The TDC is violated.
+
+\subsection{The Contradiction}
+
+The gradient energy model requires $\alpha \sim 10^{-19}$, which is far too small to satisfy the TDC.
+
+The TDC requires $\Phi \gg \Phi_0$, which means $\alpha \gg 1$.
+
+These two requirements are in direct contradiction.
+
+\subsection{The Quark-Scale Estimate}
+
+At the quark scale ($R_q \sim 10^{-16}$ cm $\sim 5 \times 10^{-4}$ GeV$^{-1}$):
+
+\begin{equation}
+\alpha_q^2 = \frac{2 m_p}{\pi M_{\text{Pl}}^2 R_q}
+\label{eq:alpha-q-squared}
+\end{equation}
+
+\begin{equation}
+= \frac{2 \times 0.938}{\pi \times (2.43 \times 10^{18})^2 \times 5 \times 10^{-4}} \approx 2 \times 10^{-34}
+\label{eq:alpha-q-value}
+\end{equation}
+
+\begin{equation}
+\alpha_q \approx 1.4 \times 10^{-17}
+\label{eq:alpha-q}
+\end{equation}
+
+Still far too small for the TDC.
+
+\subsection{Conclusion}
+
+The gradient energy road is a dead end for explaining the proton mass. The proton mass cannot be explained by the gradient energy of a simple compression profile.
+
+The proton mass must come from a different source: the internal kinetic energy, the potential energy, or the QCD dynamics.
+
+The space-first framework does not replace QCD. It provides the geometric foundation. The proton mass is dominated by QCD dynamics, which has not been derived from the internal space.
+
+%=============================================================================
+\part{The Cosmological Evolution of the Three Ratios}
+%=============================================================================
+
+\section{The Cosmological Evolution of the Three Ratios}
+\label{sec:cosmological-ratios}
+
+\subsection{The Three Ratios}
+
+From Paper J:
+
+\begin{equation}
+\mathcal{R}_1 = \lambda^2
+\label{eq:R1}
+\end{equation}
+
+\begin{equation}
+\mathcal{R}_2 = \frac{\lambda}{\mathcal{C}}
+\label{eq:R2}
+\end{equation}
+
+\begin{equation}
+\mathcal{R}_3 = \frac{\Theta}{M_{\text{Pl}}}
+\label{eq:R3}
+\end{equation}
+
+\subsection{Cosmic Evolution of Ratio 1}
+
+In cosmology, $\lambda = a(t_1)$, the scale factor.
+
+\begin{equation}
+\mathcal{R}_1^{\text{cosmo}} = a^2(t_1)
+\label{eq:R1-cosmo}
+\end{equation}
+
+For a matter-dominated universe:
+
+\begin{equation}
+a(t) = \left(\frac{t}{t_0}\right)^{2/3}
+\label{eq:matter-scale}
+\end{equation}
+
+\begin{equation}
+\mathcal{R}_1^{\text{cosmo}} = \left(\frac{t}{t_0}\right)^{4/3}
+\label{eq:R1-cosmo-matter}
+\end{equation}
+
+The rate of change:
+
+\begin{equation}
+\frac{d\ln \mathcal{R}_1}{d\ln t} = \frac{4}{3}
+\label{eq:R1-rate}
+\end{equation}
+
+For a dark-energy-dominated universe:
+
+\begin{equation}
+a(t) = e^{H_0(t-t_0)}
+\label{eq:DE-scale}
+\end{equation}
+
+\begin{equation}
+\mathcal{R}_1^{\text{cosmo}} = e^{2H_0(t-t_0)}
+\label{eq:R1-cosmo-DE}
+\end{equation}
+
+The space-to-time ratio grows exponentially in the dark energy era.
+
+\subsection{Cosmic Evolution of Ratio 2}
+
+The internal expansion:
+
+\begin{equation}
+\mathcal{C}(t) = \frac{\Phi(t)}{\Phi_0} = 1 + \frac{C}{\Phi_0 t}
+\label{eq:C-cosmo}
+\end{equation}
+
+from the conservation law $\Phi = \Phi_0 + C/t$.
+
+\begin{equation}
+\mathcal{R}_2^{\text{cosmo}} = \frac{a(t)}{1 + C/(\Phi_0 t)}
+\label{eq:R2-cosmo}
+\end{equation}
+
+For large $t$:
+
+\begin{equation}
+\mathcal{R}_2^{\text{cosmo}} \to a(t)
+\label{eq:R2-large-t}
+\end{equation}
+
+For small $t$:
+
+\begin{equation}
+\mathcal{R}_2^{\text{cosmo}} \sim \frac{t^{2/3}}{C/(\Phi_0 t)} \sim t^{5/3} \to 0
+\label{eq:R2-small-t}
+\end{equation}
+
+At the Big Bang: internal space completely dominates. External space is crushed.
+In the late universe: external and internal space become comparable.
+
+\subsection{Cosmic Evolution of Ratio 3}
+
+From Paper F, $\Theta$ tracks $\Phi$ adiabatically:
+
+\begin{equation}
+\Theta(\Phi) = -\frac{\gamma_\Theta}{g\Phi}
+\label{eq:Theta-tracking}
+\end{equation}
+
+\begin{equation}
+\mathcal{R}_3^{\text{cosmo}} = \frac{\Theta}{M_{\text{Pl}}} = -\frac{\gamma_\Theta}{g\Phi M_{\text{Pl}}}
+\label{eq:R3-cosmo}
+\end{equation}
+
+As $\Phi \to \infty$ (early universe): $\mathcal{R}_3 \to 0$. No arrow of time.
+
+As $\Phi \to \Phi_0$ (late universe): $\mathcal{R}_3 \to -\gamma_\Theta/(g\Phi_0 M_{\text{Pl}}) = \langle\Theta\rangle/M_{\text{Pl}} = -10^{-17}$.
+
+The arrow of time emerges as $\Phi$ relaxes.
+
+\subsection{The New Relation Connecting the Three Ratios}
+
+From $\mathcal{C} = \Phi/\Phi_0$ and $\mathcal{R}_2 = a/\mathcal{C}$:
+
+\begin{equation}
+\Phi = \Phi_0 \mathcal{C} = \frac{\Phi_0 a}{\mathcal{R}_2}
+\label{eq:Phi-from-R2}
+\end{equation}
+
+From $\mathcal{R}_3 = -\gamma_\Theta/(g\Phi M_{\text{Pl}})$:
+
+\begin{equation}
+\Phi = -\frac{\gamma_\Theta}{g M_{\text{Pl}} \mathcal{R}_3}
+\label{eq:Phi-from-R3}
+\end{equation}
+
+Equating:
+
+\begin{equation}
+\frac{\Phi_0 a}{\mathcal{R}_2} = -\frac{\gamma_\Theta}{g M_{\text{Pl}} \mathcal{R}_3}
+\label{eq:equating}
+\end{equation}
+
+\begin{equation}
+\boxed{\mathcal{R}_2^{\text{cosmo}} = -\frac{a g M_{\text{Pl}} \Phi_0 \mathcal{R}_3^{\text{cosmo}}}{\gamma_\Theta}}
+\label{eq:new-relation}
+\end{equation}
+
+This is a new structural relation connecting the three cosmic ratios.
+
+\subsection{Numerical Check}
+
+Using $\gamma_\Theta = 1.17 \times 10^4$ GeV, $g = 0.1$, $M_{\text{Pl}} = 2.43 \times 10^{18}$ GeV, $\Phi_0 = 4800$:
+
+\begin{equation}
+\mathcal{R}_2^{\text{cosmo}} = -\frac{a \times 0.1 \times 2.43 \times 10^{18} \times 4800}{1.17 \times 10^4} \mathcal{R}_3^{\text{cosmo}}
+\label{eq:new-relation-numerical}
+\end{equation}
+
+\begin{equation}
+= -a \times 10^{17} \mathcal{R}_3^{\text{cosmo}}
+\label{eq:new-relation-simplified}
+\end{equation}
+
+Today, $\mathcal{R}_3 = -10^{-17}$:
+
+\begin{equation}
+\mathcal{R}_2^{\text{cosmo}}(t_0) = -1 \times 10^{17} \times (-10^{-17}) = 1
+\label{eq:new-relation-today}
+\end{equation}
+
+This matches $\mathcal{R}_2^{\text{cosmo}}(t_0) \approx a(t_0) = 1$.
+
+The relation is consistent.
+
+\subsection{The Deep Point}
+
+The three cosmic ratios are not independent. They are related by the conservation law and the adiabatic tracking relation.
+
+The three ratios are three aspects of one cosmic process: the expansion of space, the relaxation of the leaning, and the emergence of the arrow of time.
+
+%=============================================================================
+\part{The Transfer Equation and Quantum Mechanics}
+%=============================================================================
+
+\section{The Transfer Equation and Quantum Mechanics}
+\label{sec:transfer}
+
+\subsection{The Transfer Equation}
+
+From Paper H:
+
+\begin{equation}
+\frac{\partial g_{ij}}{\partial t_1} = \mathcal{K} \cdot \frac{\Theta}{M_{\text{Pl}}} \cdot \nabla^2 \Phi
+\label{eq:transfer}
+\end{equation}
+
+\subsection{Linearization Around Vacuum}
+
+Let $\Theta = \langle\Theta\rangle + \delta\Theta$, $\Phi = \Phi_0 + \delta\Phi$, $g_{ij} = \delta_{ij} + h_{ij}$.
+
+To first order:
+
+\begin{equation}
+\frac{\partial h_{ij}}{\partial t_1} = \mathcal{K} \cdot \frac{\langle\Theta\rangle}{M_{\text{Pl}}} \cdot \nabla^2 \delta\Phi
+\label{eq:transfer-linear}
+\end{equation}
+
+\subsection{Combining with the Poisson Equation}
+
+The Poisson equation:
+
+\begin{equation}
+\nabla^2 \delta\Phi = \frac{8\pi G \Phi_0}{c^2} \rho
+\label{eq:Poisson}
+\end{equation}
+
+Substituting:
+
+\begin{equation}
+\frac{\partial h_{ij}}{\partial t_1} = \mathcal{K} \cdot \frac{\langle\Theta\rangle}{M_{\text{Pl}}} \cdot \frac{8\pi G \Phi_0}{c^2} \rho
+\label{eq:transfer-Poisson}
+\end{equation}
+
+The metric evolves in response to matter density.
+
+\subsection{Second Derivative}
+
+Differentiating:
+
+\begin{equation}
+\frac{\partial^2 h_{ij}}{\partial t_1^2} = \mathcal{K} \cdot \frac{\langle\Theta\rangle}{M_{\text{Pl}}} \cdot \nabla^2 \frac{\partial \delta\Phi}{\partial t_1}
+\label{eq:transfer-second}
+\end{equation}
+
+To close the system, we need an equation for $\partial \delta\Phi/\partial t_1$.
+
+From the $\Theta$ equation:
+
+\begin{equation}
+\nabla^2 \Theta - m_H^2 \Theta = \frac{\alpha_{\text{matter}}}{M_{\text{Pl}}} \rho
+\label{eq:Theta-equation}
+\end{equation}
+
+Differentiating:
+
+\begin{equation}
+\nabla^2 \frac{\partial \Theta}{\partial t_1} - m_H^2 \frac{\partial \Theta}{\partial t_1} = \frac{\alpha_{\text{matter}}}{M_{\text{Pl}}} \frac{\partial \rho}{\partial t_1}
+\label{eq:Theta-differentiated}
+\end{equation}
+
+This involves $\partial \Theta/\partial t_1$, not $\partial \Phi/\partial t_1$.
+
+\subsection{The Obstruction}
+
+The transfer equation is first order in time. It does not produce a second-order wave equation for $h_{ij}$ without additional input.
+
+The transfer equation is classical. It describes the deterministic evolution of the metric.
+
+Quantum mechanics is the dynamics of the internal orientation, which is not captured by the transfer equation alone.
+
+\subsection{Conclusion}
+
+The transfer equation does not produce a Schrödinger equation. It is a classical evolution equation.
+
+Quantum mechanics must come from the internal space dynamics, which has not been fully developed.
+
+\textbf{Status: Dead end for deriving quantum mechanics directly from the transfer equation.}
+
+%=============================================================================
+\part{The Electromagnetic Coupling}
+%=============================================================================
+
+\section{The Electromagnetic Coupling}
+\label{sec:EM}
+
+\subsection{The Coupling}
+
+From Paper A:
+
+\begin{equation}
+\mathcal{L}_{\text{gauge}} = \frac{\tilde{\alpha}_{\text{EM}}}{M_{\text{Pl}}} \Theta F_{\mu\nu}F^{\mu\nu}
+\label{eq:gauge-coupling}
+\end{equation}
+
+with:
+
+\begin{equation}
+\tilde{\alpha}_{\text{EM}} = \frac{\kappa_{\text{KK}}^2 \Phi_0}{M_{\text{Pl}}} \approx 4.5 \times 10^{-18} \text{ GeV}^{-1}
+\label{eq:alpha-EM}
+\end{equation}
+
+\subsection{The Modified Maxwell Equations}
+
+Varying the action with respect to $A_\mu$:
+
+\begin{equation}
+\partial_\nu F^{\nu\mu} = \frac{4\tilde{\alpha}_{\text{EM}}}{M_{\text{Pl}}} \partial_\nu(\Theta F^{\nu\mu})
+\label{eq:modified-Maxwell}
+\end{equation}
+
+\subsection{The Modified Wave Equation}
+
+\begin{equation}
+\square A_\mu = \frac{4\tilde{\alpha}_{\text{EM}}}{M_{\text{Pl}}} \partial_\nu(\Theta F^{\nu\mu})
+\label{eq:modified-wave}
+\end{equation}
+
+\subsection{The Magnitude of the Effect}
+
+The coupling is suppressed by:
+
+\begin{equation}
+\frac{\tilde{\alpha}_{\text{EM}}}{M_{\text{Pl}}} \sim \frac{4.5 \times 10^{-18}}{2.43 \times 10^{18}} \sim 1.9 \times 10^{-36} \text{ GeV}^{-2}
+\label{eq:EM-suppression}
+\end{equation}
+
+This is utterly negligible at all accessible scales.
+
+Near matter, $\Theta$ shifts by $\delta\Theta \sim \Phi_0 M/(4\pi M_{\text{Pl}}^2 r) e^{-m_H r}$. The effect on the electromagnetic field is suppressed by $10^{-36}$.
+
+\subsection{Conclusion}
+
+The electromagnetic coupling to $\Theta$ is far too weak to produce observable effects. This is a null result, consistent with Paper F.
+
+\textbf{Status: Complete. Null result in weak field.}
+
+%=============================================================================
+\part{The Nuclear Binding Energy}
+%=============================================================================
+
+\section{The Nuclear Binding Energy}
+\label{sec:nuclear}
+
+\subsection{The Problem}
+
+The nuclear binding energy is:
+
+\begin{equation}
+B_A = Z m_p + N m_n - M_A
+\label{eq:binding-energy}
+\end{equation}
+
+This is a QCD quantity.
+
+\subsection{The Space-First Perspective}
+
+In the space-first framework, the nuclear force is the dynamics of the internal orientation at nuclear scales.
+
+But QCD has not been derived from the internal space. The nuclear force remains an input.
+
+\subsection{Conclusion}
+
+The nuclear binding energy cannot be computed from geometry alone. It requires QCD.
+
+\textbf{Status: Closed. Requires QCD derivation first.}
+
+%=============================================================================
+\part{The Standard Model Gauge Group}
+%=============================================================================
+
+\section{The Standard Model Gauge Group}
+\label{sec:SM}
+
+\subsection{The Isometry Group}
+
+The internal space is a 2-torus. Its isometry group is:
+
+\begin{equation}
+\text{Isom}(\mathcal{T}_2) = U(1) \times U(1)
+\label{eq:isometry}
+\end{equation}
+
+\subsection{The Standard Model Gauge Group}
+
+\begin{equation}
+G_{\text{SM}} = SU(3) \times SU(2) \times U(1)
+\label{eq:SM-group}
+\end{equation}
+
+\subsection{The Tension}
+
+The 2-torus isometry group $U(1) \times U(1)$ cannot contain $SU(3) \times SU(2) \times U(1)$.
+
+The Standard Model gauge group requires a larger internal space.
+
+Options:
+- $\mathbb{CP}^2 \times S^3 \times S^1$ gives $SU(3) \times SU(2) \times U(1)$
+- This requires a 6D internal space, making the total space 10D
+
+This was proposed in the exploratory paper on Standard Model parameters but not derived.
+
+\subsection{Conclusion}
+
+The Standard Model gauge group cannot emerge from the 2D internal space. The framework must be extended, or the gauge group must emerge from a different mechanism.
+
+\textbf{Status: Open. Requires framework extension.}
+
+%=============================================================================
+\part{The Full Quantum Theory}
+%=============================================================================
+
+\section{The Full Quantum Theory}
+\label{sec:quantum}
+
+\subsection{The Classical System}
+
+\begin{itemize}
+    \item Poisson equation for $\Phi$
+    \item Klein-Gordon equation for $\Theta$
+    \item Algebraic equation for $\psi$
+    \item Transfer equation for $g_{ij}$
+\end{itemize}
+
+\subsection{The Obstacles to Quantization}
+
+\begin{enumerate}
+    \item \textbf{First-order transfer equation:} The metric is not a standard dynamical variable.
+    \item \textbf{Auxiliary $\psi$:} Not dynamical. No canonical momentum.
+    \item \textbf{Constraints:} The Einstein equations are constraints, not evolution equations.
+\end{enumerate}
+
+\subsection{Conclusion}
+
+The full quantum theory remains open. It requires resolving the constraints and quantizing the coupled system.
+
+Paper B, Part II, quantized the $\Theta$ field on a fixed background. The full quantization of the coupled system has not been done.
+
+\textbf{Status: Open. Significant work required.}
+
+%=============================================================================
+\part{Summary}
+%=============================================================================
+
+\section{Summary of All Roads}
+\label{sec:summary}
+
+\begin{center}
+\begin{tabular}{p{4cm} p{4cm} p{4cm}}
+\toprule
+\textbf{Road} & \textbf{Status} & \textbf{Result} \\
+\midrule
+Internal equation & Solved & $\lambda = \frac{1}{2}(1+e^{2GM/c^2 r})$ \\
+Full 6D solution & Open & Ansatz inconsistent \\
+Proton mass & Dead end & Contradicts TDC \\
+Cosmological ratios & Complete & New relation \\
+Transfer equation & Dead end & Classical \\
+EM coupling & Complete & Null result \\
+Nuclear binding & Closed & Requires QCD \\
+Standard Model & Open & Requires larger space \\
+Full quantum & Open & Requires constraints \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Key New Results}
+
+\begin{enumerate}
+    \item \textbf{Exact internal solution:} $\lambda(r) = \frac{1}{2}(1+e^{2GM/c^2 r})$
+    \item \textbf{Ansatz inconsistency:} The space-first ansatz cannot satisfy the full 6D equations.
+    \item \textbf{Gradient energy contradiction:} Proton mass from gradient energy violates TDC.
+    \item \textbf{Cosmic relation:} $\mathcal{R}_2^{\text{cosmo}} = -\frac{a g M_{\text{Pl}} \Phi_0}{\gamma_\Theta} \mathcal{R}_3^{\text{cosmo}}$
+    \item \textbf{Cosmic crossing:} $\mathcal{R}_1^{\text{cosmo}}$ crosses unity at the present epoch.
+\end{enumerate}
+
+\subsection{The Path Forward}
+
+\begin{enumerate}
+    \item Numerically solve the full 6D Einstein equations.
+    \item Derive QCD from the internal space.
+    \item Extend the framework to a larger internal space for the Standard Model.
+    \item Resolve the constraints and quantize the full system.
+\end{enumerate}
+
+This is all the math that can be done at this point. The remaining roads require either numerical methods or significant framework extensions.
+
+\newpage
+\begin{thebibliography}{99}
+
+\bibitem{Hristov2025a}
+M.~Hristov,
+\textit{Complete Computational 6D Unified Field Theory},
+2025.
+
+\bibitem{Hristov2025b}
+M.~Hristov,
+\textit{6D Unified Field Theory: Canonical Quantization, Mass Spectrum, and Gravitational Sector},
+2025.
+
+\bibitem{Hristov2025d}
+M.~Hristov,
+\textit{6DUFT: Galactic Rotation Curves --- A Geometric Alternative to Dark Matter and Open Theoretical Questions},
+2026.
+
+\bibitem{Hristov2026a}
+M.~Hristov,
+\textit{The Geometry of Internal Space in 6DUFT},
+2026.
+
+\bibitem{Hristov2026f}
+M.~Hristov,
+\textit{The Coupled $\Phi$-$\Theta$ Framework of 6DUFT},
+2026.
+
+\bibitem{Hristov2026g}
+M.~Hristov,
+\textit{Paper G: The Leaning Ratio --- Internal Structure of Matter from the Offset in a Gravity Well},
+2026.
+
+\bibitem{Hristov2026h}
+M.~Hristov,
+\textit{Paper H: The Space-First Framework --- Complete Mathematical Development},
+2026.
+
+\bibitem{Hristov2026i}
+M.~Hristov,
+\textit{Paper I: Space Is the Cause, Gravity Is the Effect},
+2026.
+
+\bibitem{Hristov2026j}
+M.~Hristov,
+\textit{Paper J: The Three Ratios in a Gravity Well and Their Mirror Reflections in Matter},
+2026.
+
+\bibitem{Hristov2026k}
+M.~Hristov,
+\textit{Paper K: The Roads Through the Mathematics of 6DUFT},
+2026.
+
+\bibitem{Hristov2026l}
+M.~Hristov,
+\textit{Paper L: The Open Roads --- Exact Reductions, First Integrals, and the Limits of Analytic Progress},
+2026.
+
+\bibitem{Hristov2026m}
+M.~Hristov,
+\textit{Paper M: Matter Is Not a Perturbation --- The Self-Consistent Configurations of Compressed Space},
+2026.
+
+\end{thebibliography}
+
+\newpage
+\section{Open Source and Licensing}
+
+\subsection{License}
+This document is released under the \textbf{Creative Commons Attribution 4.0 International (CC BY 4.0)} license.
+
+\subsection{6DUFT Framework License}
+The underlying theoretical framework referenced as \textbf{6D Unified Field Theory (6DUFT)} is released separately under the \textbf{Apache License, Version 2.0}.
+
+\subsection{Patent Status}
+This work is released into the public domain. No patent protection is sought.
+
+\subsection{Repository Access}
+\begin{itemize}
+    \item \textbf{Main Repository (Mega):} \href{https://mega.nz/folder/v35nVLAB#NbS00c8CL8ONTEHyMPe-Fg}{Mega}
+    \item \textbf{Proton Drive:} \href{https://drive.proton.me/urls/CMHBZEQKVG#ScNAG2APdoH2}{Proton Drive}
+    \item \textbf{Zenodo:} \href{https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A\%22Hristov\%2C+Martin+V.\%22}{Zenodo}
+    \item \textbf{GitHub:} \href{https://github.com/MartinVHristov}{GitHub}
+    \item \textbf{OSF:} \href{https://osf.io/user/9ps8x}{OSF}
+    \item \textbf{Academia.edu:} \href{https://independent.academia.edu/MartinHristov37}{Academia.edu}
+    \item \textbf{X (Twitter):} \href{https://x.com/MHristov37}{X}
+\end{itemize}
+
+\end{document}

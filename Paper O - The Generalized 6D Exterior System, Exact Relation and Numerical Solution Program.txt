@@ -1,0 +1,2047 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{physics}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{pifont}
+
+\sisetup{detect-all=true}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    pdftitle={Paper O: The Generalized 6D Exterior System, the Exact Relation $A = \Phi_0/\Phi$, and the Numerical Solution Program},
+    pdfauthor={Martin Hristov},
+    pdfsubject={6DUFT, Generalized 6D Exterior, Exact Relation, Numerical Solution, A = Phi0/Phi},
+    pdfkeywords={6DUFT, generalized 6D exterior, exact relation, numerical solution, A equals Phi0 over Phi, horizon, compatibility check}
+}
+
+\title{\textbf{Paper O: The Generalized 6D Exterior System, the Exact Relation $A = \Phi_0/\Phi$, and the Numerical Solution Program}\\
+\large Exhaustive Derivation of the Four-Component Einstein Equations,\\
+the Compatibility Proof, the First Integral $\lambda = -1$,\\
+and the Reduced Two-ODE System}
+\author{Martin Hristov}
+\date{}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+{\Huge \bfseries Paper O}\\[0.3cm]
+{\Huge \bfseries The Generalized 6D Exterior System}\\[0.3cm]
+{\Huge \bfseries and the Exact Relation $A = \Phi_0/\Phi$}\\[0.5cm]
+{\Large Exhaustive Derivation of the Four-Component Einstein Equations,}\\[0.3cm]
+{\Large the Compatibility Proof, the First Integral $\lambda = -1$,}\\[0.3cm]
+{\Large and the Reduced Two-ODE System}\\[2cm]
+
+{\large Martin Hristov}\\[0.5cm]
+\href{mailto:M.V.Hristov@proton.me}{\texttt{M.V.Hristov@proton.me}}\\[2cm]
+\texttt{22 August 2026}\\[2cm]
+
+\begin{center}
+\textbf{Document Type:} Theoretical Physics — Exterior Solution and Numerical Program (Paper O)\\
+\textbf{Related Documents:} Papers A through N; 6DUFT Main Papers\\
+\textbf{License:} CC BY 4.0\\
+\textbf{Repository:}
+\href{https://mega.nz/folder/v35nVLAB#NbS00c8CL8ONTEHyMPe-Fg}{Mega} \,|\,
+\href{https://drive.proton.me/urls/CMHBZEQKVG#ScNAG2APdoH2}{Proton Drive} \,|\,
+\href{https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A\%22Hristov\%2C+Martin+V.\%22}{Zenodo} \,|\,
+\href{https://github.com/MartinVHristov}{GitHub} \,|\,
+\href{https://osf.io/user/9ps8x}{OSF} \,|\,
+\href{https://independent.academia.edu/MartinHristov37}{Academia} \,|\,
+\href{https://x.com/MHristov37}{X}
+\end{center}
+
+\vfill
+{\small Paper O presents the complete mathematical analysis of the generalized 6D vacuum exterior system following Paper N. We derive the full four-component Einstein equations for the generalized warped product metric with four unknown functions. We provide the complete compatibility check proving that the $A=B$ ansatz cannot support a nontrivial solution approaching the vacuum at infinity. We then generalize to the ansatz with independent $A$, $B$, $C$, and $\Phi$, derive all four Einstein equations explicitly, fix the gauge to $C=1$, and discover the exact first integral $A = \Phi_0/\Phi$ with $\lambda = -1$. We reduce the system to two coupled ODEs for $\Phi$ and $B$, prove that no power-law solutions exist, derive the asymptotic expansion including logarithmic corrections at third order, analyze the near-origin behavior, and set up the complete numerical shooting problem with the algorithm, initial conditions, and classification criteria. The paper includes all derivations in full.}
+\end{titlepage}
+
+\newpage
+\begin{abstract}
+Paper O presents the complete mathematical analysis of the generalized 6D vacuum exterior system.
+
+\textbf{Section 1 --- The Compatibility Check for the $A=B$ Ansatz:} We substitute the two first integrals from $R_{00}=0$ and $R_{44}=0$ into the $R_{11}=0$ and $R_{22}=0$ equations and obtain two algebraic relations. Evaluating these in the limit $r\to\infty$ proves that no nontrivial solution with $A=B$ exists that approaches the vacuum at infinity. The only solution is the trivial flat vacuum with $C_1=C_2=0$.
+
+\textbf{Section 2 --- The Generalized Metric Ansatz:} We generalize the metric to four unknown functions $A(r)$, $B(r)$, $C(r)$, and $\Phi(r)$, making the system exactly determined (four equations for four unknowns). We compute all non-zero Christoffel symbols in terms of logarithmic derivatives $\alpha$, $\beta$, $\gamma$, $\delta$.
+
+\textbf{Section 3 --- The Ricci Tensor Components:} We derive the complete expressions for $R_{00}$, $R_{11}$, $R_{22}$, and $R_{44}$ for the generalized ansatz, showing every step of the Christoffel contraction.
+
+\textbf{Section 4 --- The Gauge Fixing $C=1$ and the $R_{22}$ Reduction:} We fix the gauge $C=1$ (equivalent to $\gamma = 2/r$) and show that $R_{22}=0$ becomes an algebraic equation for $B$, expressible as a first-order ODE for $B'$.
+
+\textbf{Section 5 --- The Reduced First-Order System:} We substitute the $B'$ expression into the $A''$ and $\Phi''$ equations, obtaining the remarkably symmetric first-order system for $A$, $A'$, $\Phi$, $\Phi'$, and $B$. The vacuum is verified as a fixed point. The weak-field limit is checked and found to require $b_1 = a_1 + 2p_1$, which is satisfied by $a_1 = -k$, $b_1 = +k$, $p_1 = +k$.
+
+\textbf{Section 6 --- The Exact First Integral $A = \Phi_0/\Phi$:} We prove that the logarithmic derivatives $\alpha = A'/A$ and $\delta = \Phi'/\Phi$ satisfy the same first-order equation, implying that their ratio is constant. The boundary conditions fix $\lambda = -1$, giving $A = \Phi_0/\Phi$ exactly.
+
+\textbf{Section 7 --- The Reduced Two-ODE System:} With $A = \Phi_0/\Phi$, the system reduces to two coupled ODEs for $\Phi$ and $B$. We prove that no power-law solutions exist, derive the asymptotic expansion with logarithmic corrections at third order, and analyze the near-origin behavior (Case 1: $B \to 0$, Case 2: $B \to 1/3$).
+
+\textbf{Section 8 --- The Bianchi Identity, the Counting of Degrees of Freedom, and the Horizon Structure:} We prove that the Bianchi identity reduces the four Einstein equations to three independent ones, matching the three unknown functions after gauge fixing. We then derive the complete horizon analysis including the proper distance condition, the surface gravity formula in terms of the near-horizon expansion parameters, the Hawking temperature for both degenerate and non-degenerate cases, and the specific divergence requirements on $B$ for a finite surface gravity. The weak-field sign consistency check is also performed.
+
+\textbf{Section 9 --- The Numerical Solution Program:} We specify the complete numerical algorithm: dimensionless variables, initial conditions from the asymptotic expansion, RK4 integration with adaptive step size, and the classification criteria for horizon vs. naked singularity vs. regular core.
+
+\textbf{Section 10 --- Summary and Implications:} We summarize the key results and their implications for the 6DUFT framework.
+\end{abstract}
+
+\tableofcontents
+
+\newpage
+
+%=============================================================================
+\part{The Compatibility Check for the $A=B$ Ansatz}
+%=============================================================================
+
+\section{The Compatibility Check for the $A=B$ Ansatz}
+\label{sec:compatibility}
+
+\subsection{Setup}
+
+From Paper L, with $A = B$, the reduced system consists of two first integrals and two second-order equations.
+
+The metric:
+
+\begin{equation}
+ds^2 = -A(r)c^2dt_1^2 + A(r)(dr^2 + r^2d\Omega^2) + \Phi(r)(dt_2^2 + dt_3^2)
+\label{eq:AB-metric}
+\end{equation}
+
+The first integrals:
+
+\begin{equation}
+\frac{A'r^2\Phi}{\sqrt{A}} = C_1
+\label{eq:FI-1}
+\end{equation}
+
+\begin{equation}
+\Phi'Ar^2 = C_2
+\label{eq:FI-2}
+\end{equation}
+
+The $R_{11} = 0$ equation:
+
+\begin{equation}
+-\frac{3A''}{2A} + \frac{A'^2}{A^2} - \frac{\Phi''}{\Phi} + \frac{\Phi'^2}{2\Phi^2} - \frac{A'}{rA} + \frac{A'\Phi'}{2A\Phi} = 0
+\label{eq:R11-AB}
+\end{equation}
+
+The $R_{22} = 0$ equation:
+
+\begin{equation}
+A'' - \frac{A'^2}{A} + \frac{2A'}{r} + \frac{2A}{r^2} + \frac{A'\Phi'}{\Phi} + \frac{2A\Phi'}{r^2\Phi} = 0
+\label{eq:R22-AB}
+\end{equation}
+
+\subsection{Computing $A''$}
+
+From FI-1:
+
+\begin{equation}
+A' = \frac{C_1\sqrt{A}}{\Phi r^2}
+\label{eq:A-prime-FI}
+\end{equation}
+
+Differentiating:
+
+\begin{equation}
+A'' = \frac{d}{dr}\left(\frac{C_1\sqrt{A}}{\Phi r^2}\right)
+\label{eq:A-double-prime-setup}
+\end{equation}
+
+$$= C_1\left[\frac{1}{\Phi r^2}\cdot\frac{d}{dr}(\sqrt{A}) + \sqrt{A}\cdot\frac{d}{dr}\left(\frac{1}{\Phi r^2}\right)\right]$$
+
+First term:
+
+\begin{equation}
+\frac{d}{dr}(\sqrt{A}) = \frac{A'}{2\sqrt{A}} = \frac{C_1}{2\Phi r^2}
+\label{eq:d-sqrt-A}
+\end{equation}
+
+\begin{equation}
+C_1\cdot\frac{1}{\Phi r^2}\cdot\frac{C_1}{2\Phi r^2} = \frac{C_1^2}{2\Phi^2 r^4}
+\label{eq:first-term}
+\end{equation}
+
+Second term:
+
+\begin{equation}
+\frac{d}{dr}\left(\frac{1}{\Phi r^2}\right) = -\frac{\Phi'}{\Phi^2 r^2} - \frac{2}{\Phi r^3}
+\label{eq:d-inverse}
+\end{equation}
+
+Using $\Phi' = C_2/(Ar^2)$ from FI-2:
+
+\begin{equation}
+\frac{d}{dr}\left(\frac{1}{\Phi r^2}\right) = -\frac{C_2}{A\Phi^2 r^4} - \frac{2}{\Phi r^3}
+\label{eq:d-inverse-substituted}
+\end{equation}
+
+\begin{equation}
+C_1\sqrt{A}\cdot\left(-\frac{C_2}{A\Phi^2 r^4} - \frac{2}{\Phi r^3}\right) = -\frac{C_1C_2}{A^{1/2}\Phi^2 r^4} - \frac{2C_1}{\sqrt{A}\Phi r^3}
+\label{eq:second-term}
+\end{equation}
+
+Therefore:
+
+\begin{equation}
+\boxed{A'' = \frac{C_1^2}{2\Phi^2 r^4} - \frac{C_1C_2}{A^{1/2}\Phi^2 r^4} - \frac{2C_1}{\sqrt{A}\Phi r^3}}
+\label{eq:A-double-prime-final}
+\end{equation}
+
+\subsection{Computing $\Phi''$}
+
+\begin{equation}
+\Phi'' = \frac{d}{dr}\left(\frac{C_2}{Ar^2}\right) = C_2\left[-\frac{A'}{A^2 r^2} - \frac{2}{Ar^3}\right]
+\label{eq:Phi-double-prime-setup}
+\end{equation}
+
+Using $A' = C_1\sqrt{A}/(\Phi r^2)$:
+
+\begin{equation}
+-\frac{A'}{A^2 r^2} = -\frac{C_1\sqrt{A}}{\Phi A^2 r^4} = -\frac{C_1}{A^{3/2}\Phi r^4}
+\label{eq:Phi-double-prime-term1}
+\end{equation}
+
+\begin{equation}
+\boxed{\Phi'' = -\frac{C_1C_2}{A^{3/2}\Phi r^4} - \frac{2C_2}{Ar^3}}
+\label{eq:Phi-double-prime-final}
+\end{equation}
+
+\subsection{Quadratic Derivative Terms}
+
+\begin{equation}
+\frac{A'^2}{A^2} = \frac{C_1^2 A}{\Phi^2 r^4 A^2} = \frac{C_1^2}{A\Phi^2 r^4}
+\label{eq:A-prime-squared}
+\end{equation}
+
+\begin{equation}
+\frac{A'}{rA} = \frac{C_1\sqrt{A}}{\Phi r^2 \cdot r \cdot A} = \frac{C_1}{A^{1/2}\Phi r^3}
+\label{eq:A-prime-rA}
+\end{equation}
+
+\begin{equation}
+\frac{A'\Phi'}{A\Phi} = \frac{C_1\sqrt{A}}{\Phi r^2}\cdot\frac{C_2}{Ar^2}\cdot\frac{1}{A\Phi} = \frac{C_1C_2}{A^{3/2}\Phi^2 r^4}
+\label{eq:A-prime-Phi-prime}
+\end{equation}
+
+\begin{equation}
+\frac{\Phi'^2}{\Phi^2} = \frac{C_2^2}{A^2 r^4 \Phi^2}
+\label{eq:Phi-prime-squared}
+\end{equation}
+
+\subsection{Substitution into $R_{11} = 0$}
+
+Substituting all terms into Eq.~(\ref{eq:R11-AB}):
+
+\textbf{Term 1:} $-\frac{3A''}{2A}$
+
+\begin{equation}
+-\frac{3}{2A}\left(\frac{C_1^2}{2\Phi^2 r^4} - \frac{C_1C_2}{A^{1/2}\Phi^2 r^4} - \frac{2C_1}{\sqrt{A}\Phi r^3}\right)
+\label{eq:R11-term1}
+\end{equation}
+
+\begin{equation}
+= -\frac{3C_1^2}{4A\Phi^2 r^4} + \frac{3C_1C_2}{2A^{3/2}\Phi^2 r^4} + \frac{3C_1}{A^{3/2}\Phi r^3}
+\label{eq:R11-term1-expanded}
+\end{equation}
+
+\textbf{Term 2:} $\frac{A'^2}{A^2} = \frac{C_1^2}{A\Phi^2 r^4}$
+
+\textbf{Term 3:} $-\frac{\Phi''}{\Phi}$
+
+\begin{equation}
+-\frac{1}{\Phi}\left(-\frac{C_1C_2}{A^{3/2}\Phi r^4} - \frac{2C_2}{Ar^3}\right) = \frac{C_1C_2}{A^{3/2}\Phi^2 r^4} + \frac{2C_2}{A\Phi r^3}
+\label{eq:R11-term3}
+\end{equation}
+
+\textbf{Term 4:} $\frac{\Phi'^2}{2\Phi^2} = \frac{C_2^2}{2A^2\Phi^2 r^4}$
+
+\textbf{Term 5:} $-\frac{A'}{rA} = -\frac{C_1}{A^{1/2}\Phi r^3}$
+
+\textbf{Term 6:} $\frac{A'\Phi'}{2A\Phi} = \frac{C_1C_2}{2A^{3/2}\Phi^2 r^4}$
+
+\subsection{Collecting Terms in $R_{11}$}
+
+$1/r^4$ terms with $C_1^2$:
+
+\begin{equation}
+-\frac{3C_1^2}{4A\Phi^2} + \frac{C_1^2}{A\Phi^2} = \frac{C_1^2}{4A\Phi^2}
+\label{eq:R11-C1-squared}
+\end{equation}
+
+$1/r^4$ terms with $C_1C_2$:
+
+\begin{equation}
+\frac{3C_1C_2}{2A^{3/2}\Phi^2} + \frac{C_1C_2}{A^{3/2}\Phi^2} + \frac{C_1C_2}{2A^{3/2}\Phi^2} = \frac{(3+2+1)C_1C_2}{2A^{3/2}\Phi^2} = \frac{3C_1C_2}{A^{3/2}\Phi^2}
+\label{eq:R11-C1C2}
+\end{equation}
+
+$1/r^4$ terms with $C_2^2$:
+
+\begin{equation}
+\frac{C_2^2}{2A^2\Phi^2}
+\label{eq:R11-C2-squared}
+\end{equation}
+
+$1/r^3$ terms:
+
+\begin{equation}
+\frac{3C_1}{A^{3/2}\Phi r^3} + \frac{2C_2}{A\Phi r^3} - \frac{C_1}{A^{1/2}\Phi r^3}
+\label{eq:R11-r3}
+\end{equation}
+
+The full $R_{11} = 0$ equation:
+
+\begin{equation}
+\boxed{\frac{C_1^2}{4A\Phi^2 r^4} + \frac{3C_1C_2}{A^{3/2}\Phi^2 r^4} + \frac{C_2^2}{2A^2\Phi^2 r^4} + \frac{3C_1}{A^{3/2}\Phi r^3} + \frac{2C_2}{A\Phi r^3} - \frac{C_1}{A^{1/2}\Phi r^3} = 0}
+\label{eq:R11-full}
+\end{equation}
+
+Multiply through by $A^2\Phi^2 r^4$:
+
+\begin{equation}
+\boxed{\frac{C_1^2 A}{4} + 3C_1C_2 A^{1/2} + \frac{C_2^2}{2} + C_1\Phi r(3A^{1/2} - A^{3/2}) + 2C_2 A\Phi r = 0}
+\label{eq:R11-multiplied}
+\end{equation}
+
+\subsection{Substitution into $R_{22} = 0$}
+
+Substituting into Eq.~(\ref{eq:R22-AB}):
+
+\textbf{Term 1:} $A'' = \frac{C_1^2}{2\Phi^2 r^4} - \frac{C_1C_2}{A^{1/2}\Phi^2 r^4} - \frac{2C_1}{\sqrt{A}\Phi r^3}$
+
+\textbf{Term 2:} $-\frac{A'^2}{A} = -\frac{C_1^2}{A\Phi^2 r^4}$
+
+\textbf{Term 3:} $\frac{2A'}{r} = \frac{2C_1\sqrt{A}}{\Phi r^3}$
+
+\textbf{Term 4:} $\frac{2A}{r^2}$
+
+\textbf{Term 5:} $\frac{A'\Phi'}{\Phi} = \frac{C_1C_2}{A^{1/2}\Phi^2 r^4}$
+
+\textbf{Term 6:} $\frac{2A\Phi'}{r^2\Phi} = \frac{2C_2}{r^4}$
+
+$1/r^4$ terms with $C_1^2$:
+
+\begin{equation}
+\frac{C_1^2}{2\Phi^2} - \frac{C_1^2}{A\Phi^2}
+\label{eq:R22-C1-squared}
+\end{equation}
+
+$1/r^4$ terms with $C_1C_2$:
+
+\begin{equation}
+-\frac{C_1C_2}{A^{1/2}\Phi^2} + \frac{C_1C_2}{A^{1/2}\Phi^2} = 0
+\label{eq:R22-C1C2-cancel}
+\end{equation}
+
+The $C_1C_2$ terms cancel identically.
+
+$1/r^4$ terms with $C_2$:
+
+\begin{equation}
+\frac{2C_2}{r^4}
+\label{eq:R22-C2}
+\end{equation}
+
+$1/r^3$ terms:
+
+\begin{equation}
+-\frac{2C_1}{\sqrt{A}\Phi r^3} + \frac{2C_1\sqrt{A}}{\Phi r^3}
+\label{eq:R22-r3}
+\end{equation}
+
+$1/r^2$ term:
+
+\begin{equation}
+\frac{2A}{r^2}
+\label{eq:R22-r2}
+\end{equation}
+
+The full $R_{22} = 0$ equation:
+
+\begin{equation}
+\boxed{\frac{C_1^2}{2\Phi^2 r^4} - \frac{C_1^2}{A\Phi^2 r^4} + \frac{2C_2}{r^4} - \frac{2C_1}{\sqrt{A}\Phi r^3} + \frac{2C_1\sqrt{A}}{\Phi r^3} + \frac{2A}{r^2} = 0}
+\label{eq:R22-full}
+\end{equation}
+
+Multiply through by $A\Phi^2 r^4/2$:
+
+\begin{equation}
+\boxed{\frac{C_1^2 A}{4} - \frac{C_1^2}{2} + C_2 A\Phi^2 - C_1\sqrt{A}\Phi r + C_1 A^{3/2}\Phi r + A^2\Phi^2 r^2 = 0}
+\label{eq:R22-multiplied}
+\end{equation}
+
+\subsection{The Asymptotic Compatibility Analysis}
+
+As $r \to \infty$, we require $A \to 1$ and $\Phi \to \Phi_0$.
+
+In Eq.~(\ref{eq:R11-multiplied}), the terms proportional to $r$ must vanish:
+
+\begin{equation}
+C_1\Phi_0 r(3 \cdot 1 - 1) + 2C_2 \cdot 1 \cdot \Phi_0 r = 0
+\label{eq:R11-asymptotic-r}
+\end{equation}
+
+\begin{equation}
+2C_1\Phi_0 r + 2C_2\Phi_0 r = 0
+\label{eq:R11-asymptotic-r-2}
+\end{equation}
+
+\begin{equation}
+\boxed{C_1 + C_2 = 0}
+\label{eq:C1-plus-C2}
+\end{equation}
+
+The constant terms:
+
+\begin{equation}
+\frac{C_1^2}{4} + 3C_1C_2 + \frac{C_2^2}{2} = 0
+\label{eq:R11-constant}
+\end{equation}
+
+Using $C_2 = -C_1$:
+
+\begin{equation}
+\frac{C_1^2}{4} - 3C_1^2 + \frac{C_1^2}{2} = C_1^2\left(\frac{1}{4} - 3 + \frac{1}{2}\right) = C_1^2\left(-\frac{9}{4}\right) = 0
+\label{eq:C1-squared-zero}
+\end{equation}
+
+This requires:
+
+\begin{equation}
+\boxed{C_1 = 0, \quad C_2 = 0}
+\label{eq:C1-C2-zero}
+\end{equation}
+
+With $C_1 = C_2 = 0$, the first integrals give $A' = 0$ and $\Phi' = 0$, so $A = 1$ and $\Phi = \Phi_0$ — the trivial vacuum solution.
+
+\textbf{Conclusion: No nontrivial solution with $A = B$ exists that approaches the vacuum at infinity.}
+
+This proves that the full 6D vacuum exterior solution requires $A \neq B$.
+
+%=============================================================================
+\part{The Generalized Metric Ansatz}
+%=============================================================================
+
+\section{The Generalized Metric Ansatz}
+\label{sec:generalized}
+
+\subsection{The Four-Function Metric}
+
+The generalized metric with four unknown functions:
+
+\begin{equation}
+ds^2 = -A(r)c^2dt^2 + B(r)dr^2 + C(r)r^2(d\theta^2 + \sin^2\theta\,d\phi^2) + \Phi(r)(dt_2^2 + dt_3^2)
+\label{eq:generalized-metric}
+\end{equation}
+
+Metric components:
+
+\begin{equation}
+G_{00} = -A, \quad G_{11} = B, \quad G_{22} = Cr^2, \quad G_{33} = Cr^2\sin^2\theta, \quad G_{44} = G_{55} = \Phi
+\label{eq:metric-components}
+\end{equation}
+
+\subsection{The Metric Determinant}
+
+\begin{equation}
+\det G = (-A) \cdot B \cdot (Cr^2) \cdot (Cr^2\sin^2\theta) \cdot \Phi \cdot \Phi
+\label{eq:det-G}
+\end{equation}
+
+\begin{equation}
+\det G = -ABC^2r^4\sin^2\theta\,\Phi^2
+\label{eq:det-G-2}
+\end{equation}
+
+\begin{equation}
+\boxed{\sqrt{-G} = \sqrt{A}\sqrt{B}\,Cr^2\sin\theta\,\Phi}
+\label{eq:sqrt-G}
+\end{equation}
+
+\subsection{The Inverse Metric}
+
+\begin{equation}
+G^{00} = -\frac{1}{A}, \quad G^{11} = \frac{1}{B}, \quad G^{22} = \frac{1}{Cr^2}, \quad G^{33} = \frac{1}{Cr^2\sin^2\theta}, \quad G^{44} = G^{55} = \frac{1}{\Phi}
+\label{eq:inverse-metric}
+\end{equation}
+
+\subsection{The Logarithmic Derivatives}
+
+Define:
+
+\begin{equation}
+\alpha(r) = \frac{A'}{A}, \quad \beta(r) = \frac{B'}{B}, \quad \gamma(r) = \frac{(Cr^2)'}{Cr^2} = \frac{C'}{C} + \frac{2}{r}, \quad \delta(r) = \frac{\Phi'}{\Phi}
+\label{eq:log-derivatives}
+\end{equation}
+
+\subsection{The Christoffel Symbols}
+
+Using the general formula:
+
+\begin{equation}
+\Gamma^A_{BC} = \frac{1}{2}G^{AD}(\partial_B G_{DC} + \partial_C G_{DB} - \partial_D G_{BC})
+\label{eq:Christoffel-formula}
+\end{equation}
+
+We compute all non-zero Christoffel symbols:
+
+\textbf{Time index (0):}
+
+\begin{equation}
+\Gamma^0_{10} = \Gamma^0_{01} = \frac{1}{2}G^{00}\partial_1 G_{00} = \frac{1}{2}\left(-\frac{1}{A}\right)(-A') = \frac{A'}{2A} = \frac{\alpha}{2}
+\label{eq:Gamma-0-10}
+\end{equation}
+
+\begin{equation}
+\Gamma^1_{00} = \frac{1}{2}G^{11}(-\partial_1 G_{00}) = \frac{1}{2}\cdot\frac{1}{B}\cdot A' = \frac{A'}{2B}
+\label{eq:Gamma-1-00}
+\end{equation}
+
+\textbf{Radial index (1):}
+
+\begin{equation}
+\Gamma^1_{11} = \frac{1}{2}G^{11}\partial_1 G_{11} = \frac{B'}{2B} = \frac{\beta}{2}
+\label{eq:Gamma-1-11}
+\end{equation}
+
+\textbf{Angular index (2):}
+
+\begin{equation}
+\Gamma^2_{12} = \Gamma^2_{21} = \frac{1}{2}G^{22}\partial_1 G_{22} = \frac{1}{2}\cdot\frac{1}{Cr^2}\cdot(Cr^2)' = \frac{\gamma}{2}
+\label{eq:Gamma-2-12}
+\end{equation}
+
+\begin{equation}
+\Gamma^1_{22} = -\frac{1}{2}G^{11}\partial_1 G_{22} = -\frac{(Cr^2)'}{2B} = -\frac{Cr^2\gamma}{2B}
+\label{eq:Gamma-1-22}
+\end{equation}
+
+\textbf{Azimuthal index (3):}
+
+\begin{equation}
+\Gamma^3_{13} = \Gamma^3_{31} = \frac{1}{2}G^{33}\partial_1 G_{33} = \frac{\gamma}{2}
+\label{eq:Gamma-3-13}
+\end{equation}
+
+\begin{equation}
+\Gamma^1_{33} = -\frac{1}{2}G^{11}\partial_1 G_{33} = -\frac{Cr^2\sin^2\theta\,\gamma}{2B}
+\label{eq:Gamma-1-33}
+\end{equation}
+
+\begin{equation}
+\Gamma^2_{33} = -\sin\theta\cos\theta
+\label{eq:Gamma-2-33}
+\end{equation}
+
+\begin{equation}
+\Gamma^3_{23} = \Gamma^3_{32} = \cot\theta
+\label{eq:Gamma-3-23}
+\end{equation}
+
+\textbf{Internal indices (4,5):}
+
+For $a \in \{4,5\}$:
+
+\begin{equation}
+\Gamma^a_{1a} = \Gamma^a_{a1} = \frac{1}{2}G^{aa}\partial_1 G_{aa} = \frac{\Phi'}{2\Phi} = \frac{\delta}{2}
+\label{eq:Gamma-a-1a}
+\end{equation}
+
+\begin{equation}
+\Gamma^1_{44} = \Gamma^1_{55} = -\frac{1}{2}G^{11}\partial_1 G_{44} = -\frac{\Phi'}{2B}
+\label{eq:Gamma-1-44}
+\end{equation}
+
+\subsection{The Contracted Christoffel Symbol}
+
+\begin{equation}
+\Gamma^C_{C1} = \Gamma^0_{01} + \Gamma^1_{11} + \Gamma^2_{21} + \Gamma^3_{31} + \Gamma^4_{41} + \Gamma^5_{51}
+\label{eq:Gamma-contracted}
+\end{equation}
+
+\begin{equation}
+= \frac{\alpha}{2} + \frac{\beta}{2} + \frac{\gamma}{2} + \frac{\gamma}{2} + \frac{\delta}{2} + \frac{\delta}{2}
+\label{eq:Gamma-contracted-2}
+\end{equation}
+
+\begin{equation}
+\boxed{\Gamma^C_{C1} = \frac{\alpha}{2} + \frac{\beta}{2} + \gamma + \delta}
+\label{eq:Gamma-contracted-3}
+\end{equation}
+
+%=============================================================================
+\part{The Ricci Tensor Components}
+%=============================================================================
+
+\section{The Ricci Tensor Components for the Generalized Ansatz}
+\label{sec:ricci}
+
+\subsection{Computing $R_{00}$}
+
+\begin{equation}
+R_{00} = \partial_C\Gamma^C_{00} - \partial_0\Gamma^C_{0C} + \Gamma^C_{CD}\Gamma^D_{00} - \Gamma^C_{0D}\Gamma^D_{0C}
+\label{eq:R00-formula}
+\end{equation}
+
+The only nonzero $\Gamma^C_{00}$ is $\Gamma^1_{00} = A'/(2B)$.
+
+The second term vanishes since the metric is static: $\partial_0\Gamma^C_{0C} = 0$.
+
+\textbf{Third term:}
+
+\begin{equation}
+\Gamma^C_{CD}\Gamma^D_{00} = \Gamma^C_{C1}\Gamma^1_{00} = \left(\frac{\alpha}{2} + \frac{\beta}{2} + \gamma + \delta\right)\cdot\frac{A'}{2B}
+\label{eq:R00-term3}
+\end{equation}
+
+\textbf{Fourth term:}
+
+\begin{equation}
+-\Gamma^C_{0D}\Gamma^D_{0C} = -\left(\Gamma^0_{10}\Gamma^1_{00} + \Gamma^1_{00}\Gamma^0_{10}\right)
+\label{eq:R00-term4}
+\end{equation}
+
+\begin{equation}
+= -2\cdot\frac{\alpha}{2}\cdot\frac{A'}{2B} = -\frac{\alpha A'}{2B}
+\label{eq:R00-term4-2}
+\end{equation}
+
+\textbf{First term:}
+
+\begin{equation}
+\partial_C\Gamma^C_{00} = \partial_1\Gamma^1_{00} = \frac{A''}{2B} - \frac{A'B'}{2B^2}
+\label{eq:R00-term1}
+\end{equation}
+
+Combining all terms:
+
+\begin{equation}
+R_{00} = \frac{A''}{2B} - \frac{A'B'}{2B^2} + \left(\frac{A'}{2A} + \frac{B'}{2B} + \gamma + \delta\right)\frac{A'}{2B} - \frac{A'^2}{2AB}
+\label{eq:R00-combined}
+\end{equation}
+
+\begin{equation}
+= \frac{A''}{2B} - \frac{A'B'}{2B^2} + \frac{A'^2}{4AB} + \frac{A'B'}{4B^2} + \frac{A'\gamma}{2B} + \frac{A'\delta}{2B} - \frac{A'^2}{2AB}
+\label{eq:R00-combined-2}
+\end{equation}
+
+Collecting like terms:
+
+\begin{equation}
+= \frac{A''}{2B} - \frac{A'B'}{2B^2} + \frac{A'B'}{4B^2} + \frac{A'^2}{4AB} - \frac{A'^2}{2AB} + \frac{A'\gamma}{2B} + \frac{A'\delta}{2B}
+\label{eq:R00-combined-3}
+\end{equation}
+
+\begin{equation}
+= \frac{A''}{2B} - \frac{A'B'}{4B^2} - \frac{A'^2}{4AB} + \frac{A'}{2B}(\gamma + \delta)
+\label{eq:R00-combined-4}
+\end{equation}
+
+Expressing in terms of $\alpha$, $\beta$:
+
+$A' = A\alpha$, $A'' = A\alpha' + A'\alpha = A\alpha' + A\alpha^2$
+
+$B' = B\beta$
+
+\begin{equation}
+R_{00} = \frac{A\alpha' + A\alpha^2}{2B} - \frac{A\alpha \cdot B\beta}{4B^2} - \frac{A^2\alpha^2}{4AB} + \frac{A\alpha}{2B}(\gamma + \delta)
+\label{eq:R00-log}
+\end{equation}
+
+\begin{equation}
+= \frac{A}{B}\left[\frac{\alpha'}{2} + \frac{\alpha^2}{2} - \frac{\alpha\beta}{4} - \frac{\alpha^2}{4} + \frac{\alpha\gamma}{2} + \frac{\alpha\delta}{2}\right]
+\label{eq:R00-log-2}
+\end{equation}
+
+\begin{equation}
+= \frac{A}{B}\left[\frac{\alpha'}{2} + \frac{\alpha^2}{4} - \frac{\alpha\beta}{4} + \frac{\alpha\gamma}{2} + \frac{\alpha\delta}{2}\right]
+\label{eq:R00-log-3}
+\end{equation}
+
+Setting $R_{00} = 0$ and dividing by $A/(2B)$:
+
+\begin{equation}
+\boxed{\alpha' + \frac{\alpha^2}{2} - \frac{\alpha\beta}{2} + \alpha\gamma + \alpha\delta = 0}
+\label{eq:E1}
+\end{equation}
+
+This is \textbf{E1}, the $R_{00} = 0$ equation.
+
+\subsection{Computing $R_{11}$}
+
+\begin{equation}
+R_{11} = \partial_C\Gamma^C_{11} - \partial_1\Gamma^C_{1C} + \Gamma^C_{CD}\Gamma^D_{11} - \Gamma^C_{1D}\Gamma^D_{1C}
+\label{eq:R11-formula}
+\end{equation}
+
+The only nonzero $\Gamma^C_{11}$ is $\Gamma^1_{11} = \beta/2$.
+
+\textbf{First term:}
+
+\begin{equation}
+\partial_C\Gamma^C_{11} = \partial_1\Gamma^1_{11} = \frac{\beta'}{2}
+\label{eq:R11-term1}
+\end{equation}
+
+\textbf{Second term:}
+
+\begin{equation}
+\partial_1\Gamma^C_{1C} = \partial_1\left(\frac{\alpha}{2} + \gamma + \delta\right) = \frac{\alpha'}{2} + \gamma' + \delta'
+\label{eq:R11-term2}
+\end{equation}
+
+\textbf{Third term:}
+
+\begin{equation}
+\Gamma^C_{CD}\Gamma^D_{11} = \Gamma^C_{C1}\Gamma^1_{11} = \left(\frac{\alpha}{2} + \frac{\beta}{2} + \gamma + \delta\right)\frac{\beta}{2}
+\label{eq:R11-term3}
+\end{equation}
+
+\textbf{Fourth term:}
+
+\begin{equation}
+-\Gamma^C_{1D}\Gamma^D_{1C} = -\left[\left(\frac{\alpha}{2}\right)^2 + \left(\frac{\beta}{2}\right)^2 + \left(\frac{\gamma}{2}\right)^2 + \left(\frac{\gamma}{2}\right)^2 + \left(\frac{\delta}{2}\right)^2 + \left(\frac{\delta}{2}\right)^2\right]
+\label{eq:R11-term4}
+\end{equation}
+
+\begin{equation}
+= -\frac{\alpha^2}{4} - \frac{\beta^2}{4} - \frac{\gamma^2}{2} - \frac{\delta^2}{2}
+\label{eq:R11-term4-2}
+\end{equation}
+
+Combining:
+
+\begin{equation}
+R_{11} = \frac{\beta'}{2} - \frac{\alpha'}{2} - \gamma' - \delta' + \frac{\alpha\beta}{4} + \frac{\beta^2}{4} + \frac{\beta\gamma}{2} + \frac{\beta\delta}{2} - \frac{\alpha^2}{4} - \frac{\beta^2}{4} - \frac{\gamma^2}{2} - \frac{\delta^2}{2}
+\label{eq:R11-combined}
+\end{equation}
+
+The $\beta^2/4$ terms cancel:
+
+\begin{equation}
+R_{11} = \frac{\beta'}{2} - \frac{\alpha'}{2} - \gamma' - \delta' + \frac{\alpha\beta}{4} + \frac{\beta\gamma}{2} + \frac{\beta\delta}{2} - \frac{\alpha^2}{4} - \frac{\gamma^2}{2} - \frac{\delta^2}{2}
+\label{eq:R11-combined-2}
+\end{equation}
+
+Setting $R_{11} = 0$ and multiplying by 4:
+
+\begin{equation}
+\boxed{2\beta' - 2\alpha' - 4\gamma' - 4\delta' + \alpha\beta + 2\beta\gamma + 2\beta\delta - \alpha^2 - 2\gamma^2 - 2\delta^2 = 0}
+\label{eq:E2}
+\end{equation}
+
+This is \textbf{E2}, the $R_{11} = 0$ equation.
+
+\subsection{Computing $R_{22}$}
+
+\begin{equation}
+R_{22} = \partial_C\Gamma^C_{22} - \partial_2\Gamma^C_{2C} + \Gamma^C_{CD}\Gamma^D_{22} - \Gamma^C_{2D}\Gamma^D_{2C}
+\label{eq:R22-formula}
+\end{equation}
+
+The nonzero $\Gamma^C_{22}$ is $\Gamma^1_{22} = -Cr^2\gamma/(2B)$.
+
+\textbf{First term:}
+
+\begin{equation}
+\partial_C\Gamma^C_{22} = \partial_1\Gamma^1_{22}
+\label{eq:R22-term1}
+\end{equation}
+
+\begin{equation}
+\Gamma^1_{22} = -\frac{(Cr^2)'}{2B} = -\frac{Cr^2\gamma}{2B}
+\label{eq:Gamma-1-22-expanded}
+\end{equation}
+
+\begin{equation}
+\partial_1\Gamma^1_{22} = -\frac{(Cr^2\gamma)'}{2B} + \frac{Cr^2\gamma B'}{2B^2}
+\label{eq:R22-term1-2}
+\end{equation}
+
+\begin{equation}
+= -\frac{Cr^2\gamma' + \gamma(Cr^2)'}{2B} + \frac{Cr^2\gamma\beta}{2B}
+\label{eq:R22-term1-3}
+\end{equation}
+
+\begin{equation}
+= -\frac{Cr^2}{2B}[\gamma' + \gamma^2 - \gamma\beta]
+\label{eq:R22-term1-4}
+\end{equation}
+
+\textbf{Second term:}
+
+The only $\Gamma^C_{2C}$ with $\partial_2$ dependence is $\Gamma^3_{23} = \cot\theta$:
+
+\begin{equation}
+\partial_2\Gamma^C_{2C} = \partial_\theta(\cot\theta) = -\csc^2\theta
+\label{eq:R22-term2}
+\end{equation}
+
+So $-\partial_2\Gamma^C_{2C} = +\csc^2\theta$.
+
+\textbf{Third term:}
+
+\begin{equation}
+\Gamma^C_{CD}\Gamma^D_{22} = \Gamma^C_{C1}\Gamma^1_{22} = \left(\frac{\alpha}{2} + \frac{\beta}{2} + \gamma + \delta\right)\left(-\frac{Cr^2\gamma}{2B}\right)
+\label{eq:R22-term3}
+\end{equation}
+
+\textbf{Fourth term:}
+
+\begin{equation}
+-\Gamma^C_{2D}\Gamma^D_{2C} = -\left(\Gamma^1_{22}\Gamma^2_{12} + \Gamma^2_{12}\Gamma^1_{22} + \Gamma^3_{23}\Gamma^3_{23}\right)
+\label{eq:R22-term4}
+\end{equation}
+
+\begin{equation}
+= -2\cdot\left(-\frac{Cr^2\gamma}{2B}\right)\cdot\frac{\gamma}{2} - \cot^2\theta
+\label{eq:R22-term4-2}
+\end{equation}
+
+\begin{equation}
+= \frac{Cr^2\gamma^2}{2B} - \cot^2\theta
+\label{eq:R22-term4-3}
+\end{equation}
+
+Combining:
+
+\begin{equation}
+R_{22} = -\frac{Cr^2}{2B}[\gamma' + \gamma^2 - \gamma\beta] + \csc^2\theta - \frac{Cr^2\gamma}{2B}\left(\frac{\alpha}{2} + \frac{\beta}{2} + \gamma + \delta\right) + \frac{Cr^2\gamma^2}{2B} - \cot^2\theta
+\label{eq:R22-combined}
+\end{equation}
+
+The $\gamma^2$ terms:
+
+\begin{equation}
+-\frac{Cr^2\gamma^2}{2B} - \frac{Cr^2\gamma^2}{2B} + \frac{Cr^2\gamma^2}{2B} = -\frac{Cr^2\gamma^2}{2B}
+\label{eq:R22-gamma-squared}
+\end{equation}
+
+The $\gamma\beta$ terms:
+
+\begin{equation}
++\frac{Cr^2\gamma\beta}{2B} - \frac{Cr^2\beta\gamma}{4B} = \frac{Cr^2\gamma\beta}{4B}
+\label{eq:R22-gamma-beta}
+\end{equation}
+
+Using $\csc^2\theta - \cot^2\theta = 1$:
+
+\begin{equation}
+R_{22} = 1 - \frac{Cr^2}{2B}\left[\gamma' + \gamma^2 - \frac{\gamma\beta}{2} + \frac{\alpha\gamma}{2} + \gamma\delta\right]
+\label{eq:R22-combined-2}
+\end{equation}
+
+Setting $R_{22} = 0$ and multiplying by $2B/(Cr^2)$:
+
+\begin{equation}
+\boxed{\gamma' + \gamma^2 - \frac{\gamma\beta}{2} + \frac{\alpha\gamma}{2} + \gamma\delta - \frac{2B}{Cr^2} = 0}
+\label{eq:E3}
+\end{equation}
+
+This is \textbf{E3}, the $R_{22} = 0$ equation.
+
+\subsection{Computing $R_{44}$}
+
+\begin{equation}
+R_{44} = \partial_C\Gamma^C_{44} - \partial_4\Gamma^C_{4C} + \Gamma^C_{CD}\Gamma^D_{44} - \Gamma^C_{4D}\Gamma^D_{4C}
+\label{eq:R44-formula}
+\end{equation}
+
+The nonzero $\Gamma^C_{44}$ is $\Gamma^1_{44} = -\Phi'/(2B) = -\Phi\delta/(2B)$.
+
+\textbf{First term:}
+
+\begin{equation}
+\partial_C\Gamma^C_{44} = \partial_1\Gamma^1_{44} = -\frac{(\Phi')'}{2B} + \frac{\Phi'B'}{2B^2}
+\label{eq:R44-term1}
+\end{equation}
+
+\begin{equation}
+= -\frac{\Phi''}{2B} + \frac{\Phi'\beta}{2B}
+\label{eq:R44-term1-2}
+\end{equation}
+
+\textbf{Second term:} vanishes (static).
+
+\textbf{Third term:}
+
+\begin{equation}
+\Gamma^C_{CD}\Gamma^D_{44} = \Gamma^C_{C1}\Gamma^1_{44} = \left(\frac{\alpha}{2} + \frac{\beta}{2} + \gamma + \delta\right)\left(-\frac{\Phi\delta}{2B}\right)
+\label{eq:R44-term3}
+\end{equation}
+
+\textbf{Fourth term:}
+
+\begin{equation}
+-\Gamma^C_{4D}\Gamma^D_{4C} = -\left(\Gamma^1_{44}\Gamma^4_{14} + \Gamma^4_{14}\Gamma^1_{44}\right)
+\label{eq:R44-term4}
+\end{equation}
+
+\begin{equation}
+= -2\cdot\left(-\frac{\Phi\delta}{2B}\right)\cdot\frac{\delta}{2} = \frac{\Phi\delta^2}{2B}
+\label{eq:R44-term4-2}
+\end{equation}
+
+Combining:
+
+\begin{equation}
+R_{44} = -\frac{\Phi''}{2B} + \frac{\Phi'\beta}{2B} - \frac{\Phi\alpha\delta}{4B} - \frac{\Phi\beta\delta}{4B} - \frac{\Phi\gamma\delta}{2B} - \frac{\Phi\delta^2}{2B} + \frac{\Phi\delta^2}{2B}
+\label{eq:R44-combined}
+\end{equation}
+
+The $\delta^2$ terms cancel:
+
+\begin{equation}
+R_{44} = -\frac{\Phi''}{2B} + \frac{\Phi'\beta}{2B} - \frac{\Phi\alpha\delta}{4B} - \frac{\Phi\beta\delta}{4B} - \frac{\Phi\gamma\delta}{2B}
+\label{eq:R44-combined-2}
+\end{equation}
+
+Using $\Phi' = \Phi\delta$ and $\Phi'' = \Phi(\delta' + \delta^2)$:
+
+\begin{equation}
+R_{44} = -\frac{\Phi(\delta' + \delta^2)}{2B} + \frac{\Phi\delta\beta}{2B} - \frac{\Phi\alpha\delta}{4B} - \frac{\Phi\beta\delta}{4B} - \frac{\Phi\gamma\delta}{2B}
+\label{eq:R44-log}
+\end{equation}
+
+\begin{equation}
+= -\frac{\Phi}{2B}\left[\delta' + \delta^2 - \delta\beta + \frac{\alpha\delta}{2} + \frac{\beta\delta}{2} + \gamma\delta\right]
+\label{eq:R44-log-2}
+\end{equation}
+
+Collecting $\delta\beta$ terms: $-\delta\beta + \beta\delta/2 = -\delta\beta/2$
+
+\begin{equation}
+R_{44} = -\frac{\Phi}{2B}\left[\delta' + \delta^2 - \frac{\delta\beta}{2} + \frac{\alpha\delta}{2} + \gamma\delta\right]
+\label{eq:R44-log-3}
+\end{equation}
+
+Setting $R_{44} = 0$ and dividing by $-\Phi/(2B)$:
+
+\begin{equation}
+\boxed{\delta' + \delta^2 - \frac{\delta\beta}{2} + \frac{\alpha\delta}{2} + \gamma\delta = 0}
+\label{eq:E4}
+\end{equation}
+
+This is \textbf{E4}, the $R_{44} = 0$ equation.
+
+\subsection{Summary of the Full System}
+
+\begin{equation}
+\boxed{\alpha' + \frac{\alpha^2}{2} - \frac{\alpha\beta}{2} + \alpha\gamma + \alpha\delta = 0}
+\label{eq:E1-summary}
+\end{equation}
+
+\begin{equation}
+\boxed{2\beta' - 2\alpha' - 4\gamma' - 4\delta' + \alpha\beta + 2\beta\gamma + 2\beta\delta - \alpha^2 - 2\gamma^2 - 2\delta^2 = 0}
+\label{eq:E2-summary}
+\end{equation}
+
+\begin{equation}
+\boxed{\gamma' + \gamma^2 - \frac{\gamma\beta}{2} + \frac{\alpha\gamma}{2} + \gamma\delta - \frac{2B}{Cr^2} = 0}
+\label{eq:E3-summary}
+\end{equation}
+
+\begin{equation}
+\boxed{\delta' + \delta^2 - \frac{\delta\beta}{2} + \frac{\alpha\delta}{2} + \gamma\delta = 0}
+\label{eq:E4-summary}
+\end{equation}
+
+%=============================================================================
+\part{The Gauge Fixing and the Reduced First-Order System}
+%=============================================================================
+
+\section{The Gauge Fixing $C=1$ and the $R_{22}$ Reduction}
+\label{sec:gauge}
+
+\subsection{The Gauge Freedom}
+
+The metric has a residual gauge freedom: we can rescale the radial coordinate $r \to \tilde{r} = f(r)$. In the isotropic-like ansatz, the natural gauge choice is $C = 1$.
+
+With $C = 1$:
+
+\begin{equation}
+\gamma = \frac{(r^2)'}{r^2} = \frac{2}{r}, \qquad \gamma' = -\frac{2}{r^2}
+\label{eq:gamma-gauge}
+\end{equation}
+
+The system now has three unknown functions ($A$, $B$, $\Phi$) and four equations. The contracted Bianchi identity $\nabla^A G_{AB} = 0$ ensures that one equation is redundant, so the system is effectively three equations for three unknowns.
+
+\subsection{The $R_{22} = 0$ Equation with $C=1$}
+
+Substituting $\gamma = 2/r$ into E3:
+
+\begin{equation}
+-\frac{2}{r^2} + \frac{4}{r^2} - \frac{1}{2}\cdot\frac{2}{r}\cdot\frac{B'}{B} + \frac{1}{2}\cdot\frac{2}{r}\cdot\frac{A'}{A} + \frac{2}{r}\cdot\frac{\Phi'}{\Phi} - \frac{2B}{r^2} = 0
+\label{eq:E3-gauge}
+\end{equation}
+
+\begin{equation}
+\frac{2}{r^2} - \frac{B'}{rB} + \frac{A'}{rA} + \frac{2\Phi'}{r\Phi} - \frac{2B}{r^2} = 0
+\label{eq:E3-gauge-2}
+\end{equation}
+
+Multiply by $r^2$:
+
+\begin{equation}
+2 - \frac{rB'}{B} + \frac{rA'}{A} + \frac{2r\Phi'}{\Phi} - 2B = 0
+\label{eq:E3-gauge-3}
+\end{equation}
+
+\begin{equation}
+\boxed{2 - r\beta + r\alpha + 2r\delta - 2B = 0}
+\label{eq:E3-algebraic}
+\end{equation}
+
+Solving for $B$:
+
+\begin{equation}
+2B = 2 - r\beta + r\alpha + 2r\delta
+\label{eq:solve-B}
+\end{equation}
+
+\begin{equation}
+B = 1 - \frac{r\beta}{2} + \frac{r\alpha}{2} + r\delta
+\label{eq:B-solution}
+\end{equation}
+
+This is algebraic in $B$. Multiplying by $2B$:
+
+\begin{equation}
+2B^2 = 2B - rB' + \frac{rBA'}{A} + \frac{2rB\Phi'}{\Phi}
+\label{eq:B-times-2B}
+\end{equation}
+
+\begin{equation}
+rB' = 2B - 2B^2 + \frac{rBA'}{A} + \frac{2rB\Phi'}{\Phi}
+\label{eq:solve-B-prime}
+\end{equation}
+
+Divide by $rB$:
+
+\begin{equation}
+\frac{B'}{B} = \frac{2}{r} - \frac{2B}{r} + \frac{A'}{A} + \frac{2\Phi'}{\Phi}
+\label{eq:B-prime-explicit}
+\end{equation}
+
+\begin{equation}
+\boxed{\beta = \frac{2(1-B)}{r} + \alpha + 2\delta}
+\label{eq:beta-solution}
+\end{equation}
+
+This expresses $B'$ in terms of $B$, $A$, $\Phi$, and their first derivatives.
+
+\subsection{The $A''$ Equation with the $B'$ Substitution}
+
+From E1 with $C=1$ ($\gamma = 2/r$):
+
+\begin{equation}
+\frac{A''}{A} - \frac{A'^2}{2A^2} - \frac{A'B'}{2AB} + \frac{2A'}{Ar} + \frac{A'\Phi'}{A\Phi} = 0
+\label{eq:E1-gauge}
+\end{equation}
+
+Multiply by $A$:
+
+\begin{equation}
+A'' - \frac{A'^2}{2A} - \frac{A'B'}{2B} + \frac{2A'}{r} + \frac{A'\Phi'}{\Phi} = 0
+\label{eq:E1-gauge-2}
+\end{equation}
+
+\begin{equation}
+A'' = \frac{A'^2}{2A} + \frac{A'B'}{2B} - \frac{2A'}{r} - \frac{A'\Phi'}{\Phi}
+\label{eq:A-double-prime-explicit}
+\end{equation}
+
+Using the $B'$ expression:
+
+\begin{equation}
+\frac{B'}{B} = \frac{2(1-B)}{r} + \frac{A'}{A} + \frac{2\Phi'}{\Phi}
+\label{eq:B-prime-B}
+\end{equation}
+
+Substituting:
+
+\begin{equation}
+A'' = \frac{A'^2}{2A} + \frac{A'}{2}\left(\frac{2(1-B)}{r} + \frac{A'}{A} + \frac{2\Phi'}{\Phi}\right) - \frac{2A'}{r} - \frac{A'\Phi'}{\Phi}
+\label{eq:A-double-prime-substituted}
+\end{equation}
+
+\begin{equation}
+= \frac{A'^2}{2A} + \frac{A'(1-B)}{r} + \frac{A'^2}{2A} + \frac{A'\Phi'}{\Phi} - \frac{2A'}{r} - \frac{A'\Phi'}{\Phi}
+\label{eq:A-double-prime-expanded}
+\end{equation}
+
+The $A'\Phi'/\Phi$ terms cancel:
+
+\begin{equation}
+A'' = \frac{A'^2}{A} + \frac{A'(1-B)}{r} - \frac{2A'}{r}
+\label{eq:A-double-prime-cancelled}
+\end{equation}
+
+\begin{equation}
+= \frac{A'^2}{A} + \frac{A'(1-B-2)}{r}
+\label{eq:A-double-prime-final-2}
+\end{equation}
+
+\begin{equation}
+\boxed{A'' = \frac{A'^2}{A} - \frac{A'(1+B)}{r}}
+\label{eq:A-double-prime-final-boxed}
+\end{equation}
+
+\subsection{The $\Phi''$ Equation with the $B'$ Substitution}
+
+From E4 with $C=1$ ($\gamma = 2/r$):
+
+\begin{equation}
+\frac{\Phi''}{\Phi} - \frac{\Phi'B'}{2\Phi B} + \frac{A'\Phi'}{2A\Phi} + \frac{2\Phi'}{\Phi r} = 0
+\label{eq:E4-gauge}
+\end{equation}
+
+Multiply by $\Phi$:
+
+\begin{equation}
+\Phi'' - \frac{\Phi'B'}{2B} + \frac{A'\Phi'}{2A} + \frac{2\Phi'}{r} = 0
+\label{eq:E4-gauge-2}
+\end{equation}
+
+\begin{equation}
+\Phi'' = \frac{\Phi'B'}{2B} - \frac{A'\Phi'}{2A} - \frac{2\Phi'}{r}
+\label{eq:Phi-double-prime-explicit}
+\end{equation}
+
+Using the $B'$ expression:
+
+\begin{equation}
+\frac{B'}{2B} = \frac{1}{2}\left(\frac{2(1-B)}{r} + \frac{A'}{A} + \frac{2\Phi'}{\Phi}\right) = \frac{1-B}{r} + \frac{A'}{2A} + \frac{\Phi'}{\Phi}
+\label{eq:B-prime-half}
+\end{equation}
+
+Substituting:
+
+\begin{equation}
+\Phi'' = \Phi'\left(\frac{1-B}{r} + \frac{A'}{2A} + \frac{\Phi'}{\Phi}\right) - \frac{A'\Phi'}{2A} - \frac{2\Phi'}{r}
+\label{eq:Phi-double-prime-substituted}
+\end{equation}
+
+\begin{equation}
+= \frac{\Phi'(1-B)}{r} + \frac{A'\Phi'}{2A} + \frac{\Phi'^2}{\Phi} - \frac{A'\Phi'}{2A} - \frac{2\Phi'}{r}
+\label{eq:Phi-double-prime-expanded}
+\end{equation}
+
+The $A'\Phi'/(2A)$ terms cancel:
+
+\begin{equation}
+\Phi'' = \frac{\Phi'^2}{\Phi} + \frac{\Phi'(1-B)}{r} - \frac{2\Phi'}{r}
+\label{eq:Phi-double-prime-cancelled}
+\end{equation}
+
+\begin{equation}
+= \frac{\Phi'^2}{\Phi} + \frac{\Phi'(1-B-2)}{r}
+\label{eq:Phi-double-prime-final-2}
+\end{equation}
+
+\begin{equation}
+\boxed{\Phi'' = \frac{\Phi'^2}{\Phi} - \frac{\Phi'(1+B)}{r}}
+\label{eq:Phi-double-prime-final-boxed}
+\end{equation}
+
+\subsection{The Final First-Order System}
+
+Define:
+
+\begin{equation}
+u = A, \quad v = A', \quad w = \Phi, \quad x = \Phi', \quad y = B
+\label{eq:variables}
+\end{equation}
+
+\begin{equation}
+\boxed{\begin{aligned}
+u' &= v \\
+v' &= \frac{v^2}{u} - \frac{v(1+y)}{r} \\
+w' &= x \\
+x' &= \frac{x^2}{w} - \frac{x(1+y)}{r} \\
+y' &= y\left(\frac{2(1-y)}{r} + \frac{v}{u} + \frac{2x}{w}\right)
+\end{aligned}}
+\label{eq:first-order-system}
+\end{equation}
+
+This is a beautiful, symmetric system of five first-order ODEs.
+
+\subsection{The Vacuum Check}
+
+In vacuum, $A = B = 1$, $\Phi = \Phi_0$:
+
+- $u' = v = 0$: $\checkmark$
+- $v' = 0/u - 0(1+1)/r = 0$: $\checkmark$
+- $w' = x = 0$: $\checkmark$
+- $x' = 0/w - 0(1+1)/r = 0$: $\checkmark$
+- $y' = 1(2(1-1)/r + 0 + 0) = 0$: $\checkmark$
+
+The vacuum is a fixed point. $\checkmark$
+
+\subsection{The Weak-Field Limit}
+
+For large $r$, expand:
+
+\begin{equation}
+A = 1 + \frac{a_1}{r} + \cdots, \quad B = 1 + \frac{b_1}{r} + \cdots, \quad \Phi = \Phi_0\left(1 + \frac{p_1}{r}\right) + \cdots
+\label{eq:weak-field-expansion}
+\end{equation}
+
+From the $B'$ equation at leading order:
+
+\begin{equation}
+B' = -\frac{b_1}{r^2}
+\label{eq:B-prime-weak}
+\end{equation}
+
+\begin{equation}
+\frac{2(1-B)}{r} = \frac{2(-b_1/r)}{r} = -\frac{2b_1}{r^2}
+\label{eq:2(1-B)/r}
+\end{equation}
+
+\begin{equation}
+\frac{A'}{A} = \frac{-a_1/r^2}{1} = -\frac{a_1}{r^2}
+\label{eq:A-prime-A}
+\end{equation}
+
+\begin{equation}
+\frac{2\Phi'}{\Phi} = \frac{2(-\Phi_0 p_1/r^2)}{\Phi_0} = -\frac{2p_1}{r^2}
+\label{eq:2Phi-prime-Phi}
+\end{equation}
+
+So:
+
+\begin{equation}
+-\frac{b_1}{r^2} = 1\cdot\left(-\frac{2b_1}{r^2} - \frac{a_1}{r^2} - \frac{2p_1}{r^2}\right)
+\label{eq:weak-B-prime}
+\end{equation}
+
+\begin{equation}
+-b_1 = -2b_1 - a_1 - 2p_1
+\label{eq:weak-B-prime-2}
+\end{equation}
+
+\begin{equation}
+\boxed{b_1 = a_1 + 2p_1}
+\label{eq:weak-relation}
+\end{equation}
+
+For the Schwarzschild-like solution: $a_1 = -k$, $b_1 = +k$, $p_1 = +k$ where $k = 2GM/c^2$:
+
+\begin{equation}
+b_1 = a_1 + 2p_1 \implies k = -k + 2k = k \quad \checkmark
+\label{eq:weak-check}
+\end{equation}
+
+This works.
+
+%=============================================================================
+\part{The Exact First Integral $A = \Phi_0/\Phi$}
+%=============================================================================
+
+\section{The Exact First Integral $A = \Phi_0/\Phi$}
+\label{sec:first-integral}
+
+\subsection{The Structural Identity of the $A$ and $\Phi$ Equations}
+
+The $A''$ equation:
+
+\begin{equation}
+\frac{A''}{A} - \frac{A'^2}{A^2} + \frac{A'(1+B)}{Ar} = 0
+\label{eq:A-equation-log}
+\end{equation}
+
+The $\Phi''$ equation:
+
+\begin{equation}
+\frac{\Phi''}{\Phi} - \frac{\Phi'^2}{\Phi^2} + \frac{\Phi'(1+B)}{\Phi r} = 0
+\label{eq:Phi-equation-log}
+\end{equation}
+
+In terms of the logarithmic derivatives $\alpha = A'/A$ and $\delta = \Phi'/\Phi$:
+
+\begin{equation}
+\alpha' + \frac{\alpha(1+B)}{r} = 0
+\label{eq:alpha-equation}
+\end{equation}
+
+\begin{equation}
+\delta' + \frac{\delta(1+B)}{r} = 0
+\label{eq:delta-equation}
+\end{equation}
+
+These are identical equations.
+
+\subsection{The First Integral}
+
+Since $\alpha$ and $\delta$ satisfy the same first-order equation:
+
+\begin{equation}
+\frac{\alpha'}{\alpha} = \frac{\delta'}{\delta} = -\frac{1+B}{r}
+\label{eq:alpha-delta-ratio}
+\end{equation}
+
+Integrating:
+
+\begin{equation}
+\ln\left|\frac{\alpha}{\delta}\right| = \text{constant}
+\label{eq:alpha-delta-integral}
+\end{equation}
+
+\begin{equation}
+\boxed{\frac{\alpha}{\delta} = \frac{A'/A}{\Phi'/\Phi} = \lambda}
+\label{eq:lambda-definition}
+\end{equation}
+
+This is a new first integral. The ratio of the logarithmic derivatives of $A$ and $\Phi$ is constant.
+
+Integrating:
+
+\begin{equation}
+\int\frac{dA}{A} = \lambda\int\frac{d\Phi}{\Phi}
+\label{eq:lambda-integral}
+\end{equation}
+
+\begin{equation}
+\ln A = \lambda\ln\Phi + C
+\label{eq:lambda-integral-2}
+\end{equation}
+
+\begin{equation}
+\boxed{A = C_0\Phi^\lambda}
+\label{eq:A-Phi-power}
+\end{equation}
+
+\subsection{Boundary Conditions Determine $\lambda$ and $C_0$}
+
+At infinity: $A \to 1$, $\Phi \to \Phi_0$. Therefore:
+
+\begin{equation}
+1 = C_0\Phi_0^\lambda \implies C_0 = \Phi_0^{-\lambda}
+\label{eq:C0-determination}
+\end{equation}
+
+\begin{equation}
+A = \left(\frac{\Phi}{\Phi_0}\right)^\lambda
+\label{eq:A-Phi-relation}
+\end{equation}
+
+In the weak-field limit:
+
+\begin{equation}
+A = 1 - \frac{k}{r}, \qquad \Phi = \Phi_0\left(1 + \frac{k}{r}\right)
+\label{eq:weak-field-A-Phi}
+\end{equation}
+
+Expanding:
+
+\begin{equation}
+A = 1 + \lambda\frac{\delta\Phi}{\Phi_0} = 1 + \lambda\frac{k}{r}
+\label{eq:A-Phi-weak}
+\end{equation}
+
+Comparing with $A = 1 - k/r$:
+
+\begin{equation}
+\lambda k = -k \implies \boxed{\lambda = -1}
+\label{eq:lambda-minus-one}
+\end{equation}
+
+Therefore:
+
+\begin{equation}
+\boxed{A = \frac{\Phi_0}{\Phi}}
+\label{eq:A-Phi-final}
+\end{equation}
+
+This is a profound result: \textbf{the time-time component is the inverse of the internal volume.} The stretch of time is inversely proportional to the expansion of internal space. Time dilation is exactly the inverse of the internal expansion.
+
+\subsection{Implications}
+
+\begin{enumerate}
+    \item \textbf{The horizon condition is $\Phi \to \infty$} at finite $r$. If $\Phi$ diverges, $A = \Phi_0/\Phi \to 0$, and a horizon forms.
+    
+    \item \textbf{The horizon and the internal singularity are the same surface.} There is no separate horizon at finite $r$ distinct from the internal divergence.
+    
+    \item \textbf{The leaning interpretation is quantitatively confirmed:} time contracts exactly as much as internal space expands.
+    
+    \item \textbf{The full exterior solution requires only two unknowns} ($\Phi$ and $B$), reducing the numerical problem significantly.
+\end{enumerate}
+
+%=============================================================================
+\part{The Reduced Two-ODE System}
+%=============================================================================
+
+\section{The Reduced Two-ODE System}
+\label{sec:reduced-two}
+
+\subsection{The System}
+
+With $A = \Phi_0/\Phi$, we have:
+
+\begin{equation}
+\alpha = \frac{A'}{A} = -\frac{\Phi'}{\Phi} = -\delta
+\label{eq:alpha-minus-delta}
+\end{equation}
+
+The $B'$ equation becomes:
+
+\begin{equation}
+B' = B\left(\frac{2(1-B)}{r} + \frac{A'}{A} + \frac{2\Phi'}{\Phi}\right)
+\label{eq:B-prime-reduced}
+\end{equation}
+
+\begin{equation}
+= B\left(\frac{2(1-B)}{r} - \frac{\Phi'}{\Phi} + \frac{2\Phi'}{\Phi}\right)
+\label{eq:B-prime-reduced-2}
+\end{equation}
+
+\begin{equation}
+= B\left(\frac{2(1-B)}{r} + \frac{\Phi'}{\Phi}\right)
+\label{eq:B-prime-reduced-3}
+\end{equation}
+
+The $\Phi''$ equation remains:
+
+\begin{equation}
+\Phi'' = \frac{\Phi'^2}{\Phi} - \frac{\Phi'(1+B)}{r}
+\label{eq:Phi-prime-reduced}
+\end{equation}
+
+The reduced system:
+
+\begin{equation}
+\boxed{\Phi'' = \frac{\Phi'^2}{\Phi} - \frac{\Phi'(1+B)}{r}}
+\label{eq:reduced-Phi}
+\end{equation}
+
+\begin{equation}
+\boxed{B' = B\left(\frac{2(1-B)}{r} + \frac{\Phi'}{\Phi}\right)}
+\label{eq:reduced-B}
+\end{equation}
+
+with $A = \Phi_0/\Phi$.
+
+\subsection{No Power-Law Solutions}
+
+Try $\Phi = \Phi_0 r^p$ and $B = B_0 r^q$.
+
+\begin{equation}
+\delta = \frac{\Phi'}{\Phi} = \frac{p}{r}
+\label{eq:power-delta}
+\end{equation}
+
+From the $\Phi''$ equation expressed in terms of $\delta$:
+
+\begin{equation}
+\delta' = -\frac{\delta(1+B)}{r}
+\label{eq:power-delta-prime}
+\end{equation}
+
+\begin{equation}
+-\frac{p}{r^2} = -\frac{p}{r}\cdot\frac{1+B_0r^q}{r} = -\frac{p(1+B_0r^q)}{r^2}
+\label{eq:power-delta-check}
+\end{equation}
+
+\begin{equation}
+p = p(1 + B_0r^q)
+\label{eq:power-delta-check-2}
+\end{equation}
+
+For this to hold for all $r$, either $p = 0$ or $B_0 = 0$ (with $q < 0$). If $p = 0$, then $\Phi$ is constant — the trivial solution. If $B_0 = 0$, then $B = 0$ — singular.
+
+From the $B'$ equation with $B = B_0$ constant ($q = 0$, $B' = 0$):
+
+\begin{equation}
+0 = B_0\left(\frac{2(1-B_0)}{r} + \frac{p}{r}\right)
+\label{eq:power-B-check}
+\end{equation}
+
+\begin{equation}
+0 = 2(1-B_0) + p
+\label{eq:power-B-check-2}
+\end{equation}
+
+\begin{equation}
+p = 2(B_0 - 1)
+\label{eq:power-p-B}
+\end{equation}
+
+From the $\delta'$ equation with $B = B_0$ constant:
+
+\begin{equation}
+-\frac{p}{r^2} = -\frac{p(1+B_0)}{r^2}
+\label{eq:power-delta-const}
+\end{equation}
+
+\begin{equation}
+p = p(1+B_0) \implies B_0 = 0 \text{ or } p = 0
+\label{eq:power-delta-const-2}
+\end{equation}
+
+$B_0 = 0$ is singular; $p = 0$ is trivial. \textbf{No power-law solutions exist.}
+
+\subsection{The Asymptotic Expansion with Logarithmic Corrections}
+
+For large $r$, the first-order coefficients are $a_1 = b_1 = 1$ (in units of $r_s$). Substituting into the $\Phi''$ equation at $\mathcal{O}(1/r^3)$:
+
+\begin{equation}
+6a_2 = a_1^2 + a_1b_1 = 1 + 1 = 2 \implies a_2 = \frac{1}{3}
+\label{eq:a2-determination}
+\end{equation}
+
+Substituting into the $B'$ equation at $\mathcal{O}(1/r^3)$:
+
+\begin{equation}
+-2b_2 = -2b_2 - 2b_1^2 + a_1^2 - a_1b_1
+\label{eq:b2-determination}
+\end{equation}
+
+The $-2b_2$ terms cancel:
+
+\begin{equation}
+0 = -2 + 1 - 1 = -2
+\label{eq:b2-inconsistency}
+\end{equation}
+
+This is inconsistent, indicating that the asymptotic expansion requires a logarithmic term at third order:
+
+\begin{equation}
+\Phi = 1 + \frac{1}{r} + \frac{1}{3r^2} + \frac{\gamma\ln r}{r^3} + \cdots
+\label{eq:Phi-asymptotic-log}
+\end{equation}
+
+where $\gamma$ is a free parameter determined by the full solution.
+
+\subsection{The Near-Origin Behavior}
+
+As $r \to 0$, assume $\Phi \sim Cr^{-p}$ with $p > 0$:
+
+\begin{equation}
+\Phi' \sim -Cpr^{-p-1}, \quad \Phi'' \sim Cp(p+1)r^{-p-2}
+\label{eq:near-origin-assume}
+\end{equation}
+
+From the $\Phi''$ equation:
+
+\begin{equation}
+Cp(p+1)r^{-p-2} = \frac{C^2p^2r^{-2p-2}}{Cr^{-p}} - \frac{(-Cpr^{-p-1})(1+B)}{r}
+\label{eq:near-origin-Phi}
+\end{equation}
+
+\begin{equation}
+= Cp^2r^{-p-2} + Cp(1+B)r^{-p-2}
+\label{eq:near-origin-Phi-2}
+\end{equation}
+
+\begin{equation}
+p(p+1) = p^2 + p(1+B)
+\label{eq:near-origin-Phi-3}
+\end{equation}
+
+\begin{equation}
+p = 1 + B \implies \boxed{B = p - 1}
+\label{eq:near-origin-B-p}
+\end{equation}
+
+From the $B'$ equation:
+
+\begin{equation}
+B' = B\left(\frac{2(1-B)}{r} - \frac{p}{r}\right) = \frac{B(2-2B-p)}{r}
+\label{eq:near-origin-B}
+\end{equation}
+
+\begin{equation}
+= \frac{(p-1)(2 - 2p + 2 - p)}{r} = \frac{(p-1)(4-3p)}{r}
+\label{eq:near-origin-B-2}
+\end{equation}
+
+For $B$ to be constant, $B' = 0$, requiring $p = 1$ or $p = 4/3$.
+
+\textbf{Case 1: $p = 1$.} Then $B = 0$.
+
+\begin{equation}
+\Phi \sim \frac{C}{r}, \qquad B \to 0
+\label{eq:case-1}
+\end{equation}
+
+\textbf{Case 2: $p = 4/3$.} Then $B = 1/3$.
+
+\begin{equation}
+\Phi \sim \frac{C}{r^{4/3}}, \qquad B \to \frac{1}{3}
+\label{eq:case-2}
+\end{equation}
+
+Both cases give a diverging $\Phi$ at the origin — either a horizon (if the divergence is at finite $r$) or a singularity at $r = 0$.
+
+%=============================================================================
+\part{The Bianchi Identity, the Counting of Degrees of Freedom, and the Horizon Structure}
+%=============================================================================
+
+\section{The Bianchi Identity and the Counting of Degrees of Freedom}
+\label{sec:bianchi}
+
+The contracted Bianchi identity in 6D states that the Einstein tensor satisfies:
+\begin{equation}
+\nabla^A G_{AB} = 0
+\label{eq:bianchi}
+\end{equation}
+For a static, spherically symmetric metric depending only on $r$, the component $\nabla^A G_{A1} = 0$ provides one differential relation between the four Einstein tensor components. Specifically:
+\begin{equation}
+\partial_1 G_{11} + \Gamma^C_{C1}G_{11} - \Gamma^0_{10}G_{00} - \Gamma^2_{12}G_{22} - \Gamma^3_{13}G_{33} - \Gamma^4_{14}G_{44} - \Gamma^5_{15}G_{55} = 0
+\label{eq:bianchi-component}
+\end{equation}
+This is not an independent equation --- it follows identically from the definitions of the Ricci tensor components. Therefore, only three of the four Einstein equations are independent.
+
+In our system with gauge-fixed $C=1$, we have three unknown functions ($A$, $B$, $\Phi$) and three independent Einstein equations ($R_{00}=0$, $R_{22}=0$, $R_{44}=0$). The fourth equation ($R_{11}=0$) is automatically satisfied if the other three hold, up to integration constants.
+
+This resolves the apparent overdetermination of the original system: the generalized ansatz is exactly determined, not overdetermined. The gauge choice $C=1$ fixes the residual coordinate freedom, and the four boundary conditions at infinity fix the four integration constants.
+
+\section{The Horizon Structure and the Surface Gravity}
+\label{sec:surface-gravity-expanded}
+
+If a horizon exists at $\tilde{r} = \tilde{r}_H$, the surface gravity is determined by the near-horizon behavior of the metric functions.
+
+\subsection{The Proper Horizon Distance}
+
+The proper distance from the horizon is:
+\begin{equation}
+\ell_H = \int_{r_H}^{r_0} \sqrt{B(r)}\,dr
+\label{eq:proper-distance}
+\end{equation}
+For the horizon to be a genuine event horizon (not a naked singularity), the proper distance must be finite:
+\begin{equation}
+\ell_H < \infty
+\label{eq:proper-finite}
+\end{equation}
+This requires $B(r)$ to remain finite or diverge slower than $(r - r_H)^{-2}$ as $r \to r_H$.
+
+\subsection{The Surface Gravity Formula}
+
+The surface gravity for a static, spherically symmetric metric is:
+\begin{equation}
+\kappa = \frac{1}{2}\lim_{r \to r_H}\frac{dA/dr}{A}\cdot\frac{1}{\sqrt{AB}}
+\label{eq:kappa-formula}
+\end{equation}
+With the exact relation $A = \Phi_0/\Phi$:
+\begin{equation}
+\frac{dA/dr}{A} = -\frac{\Phi'}{\Phi} = -\delta
+\label{eq:dA-A-delta}
+\end{equation}
+Therefore:
+\begin{equation}
+\kappa = -\frac{1}{2}\lim_{r \to r_H}\frac{\delta}{\sqrt{AB}} = -\frac{1}{2}\lim_{r \to r_H}\frac{\delta\sqrt{\Phi}}{\sqrt{\Phi_0 B}}
+\label{eq:kappa-delta}
+\end{equation}
+
+\subsection{The Near-Horizon Expansion}
+
+Assume the solution has the form:
+\begin{equation}
+\Phi \sim \frac{C}{(r - r_H)^p}, \qquad p > 0
+\label{eq:near-horizon-Phi}
+\end{equation}
+Then:
+\begin{equation}
+\delta = \frac{\Phi'}{\Phi} \sim -\frac{p}{r - r_H}
+\label{eq:near-horizon-delta}
+\end{equation}
+\begin{equation}
+\sqrt{\Phi} \sim \frac{\sqrt{C}}{(r - r_H)^{p/2}}
+\label{eq:near-horizon-sqrt-Phi}
+\end{equation}
+\begin{equation}
+\kappa \sim \frac{p\sqrt{C}}{2\sqrt{\Phi_0 B}(r - r_H)^{1 + p/2}}
+\label{eq:kappa-near-horizon}
+\end{equation}
+
+For $\kappa$ to be finite and non-zero, $B$ must diverge as:
+\begin{equation}
+B \sim \frac{C_B}{(r - r_H)^{2 + p}}
+\label{eq:B-divergence}
+\end{equation}
+Then:
+\begin{equation}
+\boxed{\kappa = \frac{p\sqrt{C}}{2\sqrt{\Phi_0 C_B}}}
+\label{eq:kappa-final}
+\end{equation}
+
+\subsection{The Hawking Temperature}
+
+If the horizon is non-degenerate:
+\begin{equation}
+\boxed{T_H = \frac{\kappa}{2\pi} = \frac{p\sqrt{C}}{4\pi\sqrt{\Phi_0 C_B}}}
+\label{eq:TH-final}
+\end{equation}
+The constants $C$ and $C_B$ are determined by the mass $M$ through the weak-field matching, and $p$ by the near-origin boundary condition (either $p=1$ with $B \to 0$ or $p=4/3$ with $B \to 1/3$).
+
+\subsection{The Degenerate Horizon Case}
+
+If $B$ does not diverge with the compensating power, the horizon is degenerate:
+\begin{equation}
+\kappa = 0, \qquad T_H = 0
+\label{eq:degenerate-horizon}
+\end{equation}
+The numerical solution will determine which case applies. A degenerate horizon would be consistent with the ansatz solution analyzed in Paper N (which had $\kappa = 0$), while a non-degenerate horizon would give a finite Hawking temperature.
+
+\section{The Weak-Field Sign Consistency Check}
+\label{sec:weak-field-sign}
+
+To verify the signs in the first-order system, we perform an explicit consistency check of the weak-field limit.
+
+With $A = 1 + a_1/r$, we have:
+\begin{equation}
+A' = -\frac{a_1}{r^2}, \qquad A'' = \frac{2a_1}{r^3}
+\label{eq:weak-A}
+\end{equation}
+From the $A''$ equation $A'' = A'^2/A - A'(1+B)/r$:
+
+At $\mathcal{O}(1/r^3)$:
+\begin{equation}
+\text{LHS} = \frac{2a_1}{r^3}
+\label{eq:weak-LHS}
+\end{equation}
+\begin{equation}
+\text{RHS} = 0 - \left(-\frac{a_1}{r^2}\right)\left(2 + \frac{b_1}{r}\right)\frac{1}{r} = \frac{2a_1}{r^3} + \frac{a_1b_1}{r^4}
+\label{eq:weak-RHS}
+\end{equation}
+The $\mathcal{O}(1/r^3)$ terms match: $2a_1 = 2a_1$ \checkmark
+
+With $\Phi = \Phi_0(1 + p_1/r)$:
+\begin{equation}
+\Phi' = -\frac{\Phi_0 p_1}{r^2}, \qquad \Phi'' = \frac{2\Phi_0 p_1}{r^3}
+\label{eq:weak-Phi}
+\end{equation}
+From the $\Phi''$ equation $\Phi'' = \Phi'^2/\Phi - \Phi'(1+B)/r$:
+
+At $\mathcal{O}(1/r^3)$:
+\begin{equation}
+\text{LHS} = \frac{2\Phi_0 p_1}{r^3}
+\label{eq:weak-Phi-LHS}
+\end{equation}
+\begin{equation}
+\text{RHS} = 0 - \left(-\frac{\Phi_0 p_1}{r^2}\right)\left(2 + \frac{b_1}{r}\right)\frac{1}{r} = \frac{2\Phi_0 p_1}{r^3} + \frac{\Phi_0 p_1 b_1}{r^4}
+\label{eq:weak-Phi-RHS}
+\end{equation}
+The $\mathcal{O}(1/r^3)$ terms match: $2\Phi_0 p_1 = 2\Phi_0 p_1$ \checkmark
+
+Both equations are self-consistent at leading order. The signs in the first-order system are verified.
+
+%=============================================================================
+\part{The Numerical Solution Program}
+%=============================================================================
+
+\section{The Numerical Solution Program}
+\label{sec:numerical}
+
+\subsection{Dimensionless Variables}
+
+Define:
+
+\begin{equation}
+\tilde{r} = \frac{r}{r_s}, \quad \tilde{\Phi} = \frac{\Phi}{\Phi_0}, \quad \tilde{x} = \frac{d\tilde{\Phi}}{d\tilde{r}} = \frac{x r_s}{\Phi_0}, \quad \tilde{B} = B
+\label{eq:dimensionless}
+\end{equation}
+
+where $r_s = 2GM/c^2$ is the Schwarzschild radius.
+
+The reduced system in dimensionless form:
+
+\begin{equation}
+\boxed{\begin{aligned}
+\frac{d\tilde{\Phi}}{d\tilde{r}} &= \tilde{x} \\
+\frac{d\tilde{x}}{d\tilde{r}} &= \frac{\tilde{x}^2}{\tilde{\Phi}} - \frac{\tilde{x}(1+\tilde{B})}{\tilde{r}} \\
+\frac{d\tilde{B}}{d\tilde{r}} &= \tilde{B}\left(\frac{2(1-\tilde{B})}{\tilde{r}} + \frac{\tilde{x}}{\tilde{\Phi}}\right)
+\end{aligned}}
+\label{eq:dimensionless-system}
+\end{equation}
+
+with $A = 1/\tilde{\Phi}$.
+
+\subsection{Initial Conditions at Large Radius}
+
+At $\tilde{r} = \tilde{r}_{\max}$ (large, e.g., $10^6$):
+
+\begin{equation}
+\tilde{\Phi}(\tilde{r}_{\max}) = 1 + \frac{1}{\tilde{r}_{\max}} + \frac{1}{3\tilde{r}_{\max}^2}
+\label{eq:IC-Phi}
+\end{equation}
+
+\begin{equation}
+\tilde{x}(\tilde{r}_{\max}) = -\frac{1}{\tilde{r}_{\max}^2} - \frac{2}{3\tilde{r}_{\max}^3}
+\label{eq:IC-x}
+\end{equation}
+
+\begin{equation}
+\tilde{B}(\tilde{r}_{\max}) = 1 + \frac{1}{\tilde{r}_{\max}}
+\label{eq:IC-B}
+\end{equation}
+
+The logarithmic correction at $\mathcal{O}(1/\tilde{r}^3)$ is small at large $\tilde{r}_{\max}$ and can be neglected for initial conditions.
+
+\subsection{The Algorithm}
+
+\begin{enumerate}
+    \item \textbf{Set initial conditions} at $\tilde{r} = \tilde{r}_{\max}$ using the asymptotic expansion.
+    
+    \item \textbf{Integrate inward} from $\tilde{r}_{\max}$ to $\tilde{r}_{\min}$ using RK4 with adaptive step size:
+    
+    At each step, compute:
+    \begin{align}
+    k_1 &= f(\tilde{r}, \mathbf{y}) \\
+    k_2 &= f(\tilde{r} + h/2, \mathbf{y} + hk_1/2) \\
+    k_3 &= f(\tilde{r} + h/2, \mathbf{y} + hk_2/2) \\
+    k_4 &= f(\tilde{r} + h, \mathbf{y} + hk_3) \\
+    \mathbf{y}_{\text{new}} &= \mathbf{y} + \frac{h}{6}(k_1 + 2k_2 + 2k_3 + k_4)
+    \end{align}
+    
+    where $\mathbf{y} = (\tilde{\Phi}, \tilde{x}, \tilde{B})$ and $f$ is the right-hand side of Eq.~(\ref{eq:dimensionless-system}).
+    
+    \item \textbf{Adapt step size} based on the local truncation error:
+    \begin{equation}
+    h_{\text{new}} = h \cdot \left(\frac{\epsilon_{\text{tol}}}{\epsilon_{\text{local}}}\right)^{1/5}
+    \end{equation}
+    with $\epsilon_{\text{tol}} = 10^{-12}$.
+    
+    \item \textbf{Monitor for horizon:} If $\tilde{\Phi} > \tilde{\Phi}_{\text{threshold}}$ (e.g., $10^{10}$) at some $\tilde{r} = \tilde{r}_H > 0$, classify as \textbf{HORIZON} and stop.
+    
+    \item \textbf{Monitor for singularity:} If $\tilde{r} < \tilde{r}_{\min}$ (e.g., $10^{-6}$) with $\tilde{\Phi}$ still finite, classify as \textbf{REGULAR CORE}.
+    
+    \item \textbf{Monitor for naked singularity:} If $\tilde{\Phi}$ diverges as $\tilde{r} \to 0$ without crossing a threshold at finite $\tilde{r}$, classify as \textbf{NAKED SINGULARITY}.
+\end{enumerate}
+
+\subsection{Classification Criteria}
+
+\begin{center}
+\begin{tabular}{p{4cm} p{4cm} p{4cm}}
+\toprule
+\textbf{Scenario} & \textbf{Condition} & \textbf{Interpretation} \\
+\midrule
+Horizon & $\tilde{\Phi} \to \infty$ at finite $\tilde{r}_H > 0$ & Black hole \\
+Regular core & $\tilde{\Phi}$ finite down to $\tilde{r} = 0$ & Matter-like \\
+Naked singularity & $\tilde{\Phi} \to \infty$ as $\tilde{r} \to 0$ & Singularity \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{The Shooting Parameter}
+
+The logarithmic correction amplitude $\gamma$ at $\mathcal{O}(1/\tilde{r}^3)$ is the shooting parameter. For a given $\tilde{r}_{\max}$, vary $\gamma$ and check which classification the solution falls into.
+
+The physical solution is the one that satisfies the near-origin boundary condition (either Case 1: $B \to 0$, or Case 2: $B \to 1/3$).
+
+\subsection{Expected Results}
+
+Based on the analytical structure:
+
+\begin{enumerate}
+    \item \textbf{Horizon solutions} may exist for a range of the shooting parameter, with $\tilde{\Phi}$ diverging at finite $\tilde{r}$.
+    
+    \item \textbf{Naked singularity solutions} may exist for other values, with $\tilde{\Phi} \sim C/\tilde{r}$ or $C/\tilde{r}^{4/3}$ as $\tilde{r} \to 0$.
+    
+    \item The \textbf{crossover} between these behaviors defines the transition between black holes and naked singularities, analogous to the matter-vacuum crossover mass $M_{\text{cross}} \sim 10^8$ kg from Paper N.
+\end{enumerate}
+
+\subsection{The Surface Gravity}
+
+If a horizon exists at $\tilde{r} = \tilde{r}_H$, the surface gravity is:
+
+\begin{equation}
+\kappa = \frac{1}{2}\lim_{r \to r_H}\frac{dA/dr}{A}\cdot\frac{1}{\sqrt{AB}}
+\label{eq:surface-gravity}
+\end{equation}
+
+With $A = 1/\tilde{\Phi}$:
+
+\begin{equation}
+\frac{dA/dr}{A} = -\frac{d\tilde{\Phi}/dr}{\tilde{\Phi}} = -\frac{\tilde{x}}{\tilde{\Phi}}
+\label{eq:dA-dr-A}
+\end{equation}
+
+If $\tilde{\Phi} \sim C/(\tilde{r} - \tilde{r}_H)^p$ near the horizon:
+
+\begin{equation}
+\frac{\tilde{x}}{\tilde{\Phi}} = -\frac{p}{\tilde{r} - \tilde{r}_H}
+\label{eq:x-Phi-near-H}
+\end{equation}
+
+\begin{equation}
+\kappa = \frac{1}{2}\cdot\frac{p}{\tilde{r} - \tilde{r}_H}\cdot\frac{1}{\sqrt{\tilde{\Phi}\tilde{B}}}
+\label{eq:kappa-near-H}
+\end{equation}
+
+This diverges unless $\tilde{B}$ also diverges in a compensating way. The numerical solution will determine whether the horizon is degenerate ($\kappa = 0$) or non-degenerate ($\kappa > 0$).
+
+%=============================================================================
+\part{Summary and Implications}
+%=============================================================================
+
+\section{Summary and Implications}
+\label{sec:summary}
+
+\subsection{Key Results}
+
+\begin{enumerate}
+    \item \textbf{The $A=B$ ansatz is definitively ruled out.} No nontrivial solution exists that approaches the vacuum at infinity. The only solution is the trivial flat vacuum with $C_1 = C_2 = 0$.
+    
+    \item \textbf{The generalized ansatz} with four unknown functions ($A$, $B$, $C$, $\Phi$) makes the system exactly determined. The full Einstein equations for this ansatz have been derived in complete detail.
+    
+    \item \textbf{The gauge fixing $C=1$} reduces the system to three unknowns. The $R_{22}=0$ equation becomes algebraic in $B$, allowing $B'$ to be expressed in terms of the other functions.
+    
+    \item \textbf{The first-order system} is remarkably symmetric:
+    \begin{align}
+    A' &= v \\
+    v' &= \frac{v^2}{A} - \frac{v(1+B)}{r} \\
+    \Phi' &= x \\
+    x' &= \frac{x^2}{\Phi} - \frac{x(1+B)}{r} \\
+    B' &= B\left(\frac{2(1-B)}{r} + \frac{v}{A} + \frac{2x}{\Phi}\right)
+    \end{align}
+    
+    \item \textbf{The exact first integral $A = \Phi_0/\Phi$} follows from the structural identity of the $A''$ and $\Phi''$ equations. The logarithmic derivatives $\alpha$ and $\delta$ satisfy the same equation, their ratio is constant, and the boundary conditions fix $\lambda = -1$.
+    
+    \item \textbf{The reduced two-ODE system} for $\Phi$ and $B$ is well-posed and requires numerical integration.
+    
+    \item \textbf{No power-law solutions exist} for the reduced system. The asymptotic expansion requires logarithmic corrections at third order.
+    
+    \item \textbf{The near-origin behavior} admits two cases: $B \to 0$ ($\Phi \sim C/r$) or $B \to 1/3$ ($\Phi \sim C/r^{4/3}$), both with diverging $\Phi$.
+    
+    \item \textbf{The Bianchi identity} reduces the four Einstein equations to three independent ones, matching the three unknown functions after gauge fixing. The system is exactly determined and well-posed.
+    
+    \item \textbf{The horizon structure} depends on the near-origin boundary condition. Case 1 ($p=1$, $B \to 0$) and Case 2 ($p=4/3$, $B \to 1/3$) give different surface gravities. The numerical solution will determine which case is realized and whether the horizon is degenerate or non-degenerate.
+    
+    \item \textbf{The weak-field sign consistency check} confirms that the signs in the first-order system are correct.
+    
+    \item \textbf{The numerical program is fully specified} with dimensionless variables, initial conditions, RK4 integration, and classification criteria.
+\end{enumerate}
+
+\subsection{Implications for the 6DUFT Framework}
+
+\begin{enumerate}
+    \item \textbf{The leaning interpretation is quantitatively confirmed:} $A = \Phi_0/\Phi$ means time dilation is exactly the inverse of internal expansion. Time contracts exactly as much as internal space expands.
+    
+    \item \textbf{The horizon and the internal singularity coincide:} a horizon forms exactly where $\Phi \to \infty$. There is no separate 4D horizon distinct from the internal divergence.
+    
+    \item \textbf{The full exterior solution is now a two-ODE problem} that can be solved numerically. This is the key calculation that will unlock the complete 6DUFT black hole solution.
+    
+    \item \textbf{The crossover between matter and vacuum phases} (Paper N, $M_{\text{cross}} \sim 10^8$ kg) corresponds to the transition between solutions with a regular core and solutions with a horizon or naked singularity.
+    
+    \item \textbf{The knot energy model} remains unaffected by these results, as it concerns the matter phase (small $M$), while the exterior solution concerns the vacuum phase (large $M$).
+    
+    \item \textbf{The system is exactly determined:} The Bianchi identity reduces the four Einstein equations to three independent ones, matching the three unknown functions after gauge fixing. The system is well-posed.
+    
+    \item \textbf{The horizon structure depends on the near-origin boundary condition:} Case 1 ($p=1$, $B \to 0$) and Case 2 ($p=4/3$, $B \to 1/3$) give different surface gravities. The numerical solution will determine which case is realized and whether the horizon is degenerate or non-degenerate.
+\end{enumerate}
+
+\subsection{Open Problems}
+
+\begin{enumerate}
+    \item \textbf{Numerical integration of the reduced two-ODE system:} The code must be written and executed to determine whether a horizon exists.
+    
+    \item \textbf{The full solution with $A \neq B$:} If the reduced system (with $A = \Phi_0/\Phi$ and $C=1$) does not admit a physical solution, the full four-function ansatz must be solved numerically.
+    
+    \item \textbf{The self-consistent vortex equations} for the matter phase (Paper M) remain unsolved.
+    
+    \item \textbf{The knot classification} and the derivation of $SU(3)$ from the winding symmetry (Paper M) require the vortex solution first.
+\end{enumerate}
+
+\newpage
+\begin{thebibliography}{99}
+
+\bibitem{Hristov2025a}
+M.~Hristov,
+\textit{Complete Computational 6D Unified Field Theory},
+2025.
+
+\bibitem{Hristov2025b}
+M.~Hristov,
+\textit{6D Unified Field Theory: Canonical Quantization, Mass Spectrum, and Gravitational Sector},
+2025.
+
+\bibitem{Hristov2025d}
+M.~Hristov,
+\textit{6DUFT: Galactic Rotation Curves --- A Geometric Alternative to Dark Matter and Open Theoretical Questions},
+2026.
+
+\bibitem{Hristov2026a}
+M.~Hristov,
+\textit{The Geometry of Internal Space in 6DUFT},
+2026.
+
+\bibitem{Hristov2026f}
+M.~Hristov,
+\textit{The Coupled $\Phi$-$\Theta$ Framework of 6DUFT},
+2026.
+
+\bibitem{Hristov2026g}
+M.~Hristov,
+\textit{Paper G: The Leaning Ratio --- Internal Structure of Matter from the Offset in a Gravity Well},
+2026.
+
+\bibitem{Hristov2026h}
+M.~Hristov,
+\textit{Paper H: The Space-First Framework --- Complete Mathematical Development},
+2026.
+
+\bibitem{Hristov2026i}
+M.~Hristov,
+\textit{Paper I: Space Is the Cause, Gravity Is the Effect},
+2026.
+
+\bibitem{Hristov2026j}
+M.~Hristov,
+\textit{Paper J: The Three Ratios in a Gravity Well and Their Mirror Reflections in Matter},
+2026.
+
+\bibitem{Hristov2026k}
+M.~Hristov,
+\textit{Paper K: The Roads Through the Mathematics of 6DUFT},
+2026.
+
+\bibitem{Hristov2026l}
+M.~Hristov,
+\textit{Paper L: The Open Roads --- Exact Reductions, First Integrals, and the Limits of Analytic Progress},
+2026.
+
+\bibitem{Hristov2026m}
+M.~Hristov,
+\textit{Paper M: Matter Is Not a Perturbation --- The Self-Consistent Configurations of Compressed Space},
+2026.
+
+\bibitem{Hristov2026n}
+M.~Hristov,
+\textit{Paper N: The Knot Energy Model and the Search for the 6D Vacuum Solution},
+2026.
+
+\end{thebibliography}
+
+\newpage
+\section{Open Source and Licensing}
+
+\subsection{License}
+This document is released under the \textbf{Creative Commons Attribution 4.0 International (CC BY 4.0)} license.
+
+\subsection{6DUFT Framework License}
+The underlying theoretical framework referenced as \textbf{6D Unified Field Theory (6DUFT)} is released separately under the \textbf{Apache License, Version 2.0}.
+
+\subsection{Patent Status}
+This work is released into the public domain. No patent protection is sought.
+
+\subsection{Repository Access}
+\begin{itemize}
+    \item \textbf{Main Repository (Mega):} \href{https://mega.nz/folder/v35nVLAB#NbS00c8CL8ONTEHyMPe-Fg}{Mega}
+    \item \textbf{Proton Drive:} \href{https://drive.proton.me/urls/CMHBZEQKVG#ScNAG2APdoH2}{Proton Drive}
+    \item \textbf{Zenodo:} \href{https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A\%22Hristov\%2C+Martin+V.\%22}{Zenodo}
+    \item \textbf{GitHub:} \href{https://github.com/MartinVHristov}{GitHub}
+    \item \textbf{OSF:} \href{https://osf.io/user/9ps8x}{OSF}
+    \item \textbf{Academia.edu:} \href{https://independent.academia.edu/MartinHristov37}{Academia.edu}
+    \item \textbf{X (Twitter):} \href{https://x.com/MHristov37}{X}
+\end{itemize}
+
+\end{document}

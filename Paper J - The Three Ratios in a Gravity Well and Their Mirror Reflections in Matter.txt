@@ -1,0 +1,644 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{physics}
+\usepackage{float}
+\usepackage{graphicx}
+
+\sisetup{detect-all=true}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    pdftitle={Paper J: The Three Ratios in a Gravity Well and Their Mirror Reflections in Matter},
+    pdfauthor={Martin Hristov},
+    pdfsubject={6DUFT, Three Ratios, Gravity Well, Matter Composition, Mirror Relations, Space-to-Time, External-to-Internal, Variability-to-Potentiality},
+    pdfkeywords={6DUFT, three ratios, gravity well, matter composition, mirror relations, space-to-time ratio, external-to-internal ratio, variability-to-potentiality ratio, event horizon, TDC, leaning ratio}
+}
+
+\title{\textbf{Paper J: The Three Ratios in a Gravity Well}\\
+\large and Their Mirror Reflections in Matter\\
+\large Space-to-Time, External-to-Internal, and Variability-to-Potentiality}
+\author{Martin Hristov}
+\date{}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+{\Huge \bfseries Paper J}\\[0.3cm]
+{\Huge \bfseries The Three Ratios in a Gravity Well}\\[0.5cm]
+{\Large and Their Mirror Reflections in Matter}\\[0.5cm]
+{\large Space-to-Time, External-to-Internal, and Variability-to-Potentiality}\\[2cm]
+
+{\large Martin Hristov}\\[0.5cm]
+\href{mailto:M.V.Hristov@proton.me}{\texttt{M.V.Hristov@proton.me}}\\[2cm]
+\texttt{22 August 2026}\\[2cm]
+
+\begin{center}
+\textbf{Document Type:} Theoretical Physics — Structural Analysis (Paper J)\\
+\textbf{Related Documents:} Papers A through I; 6DUFT Main Papers\\
+\textbf{License:} CC BY 4.0\\
+\textbf{Repository:}
+\href{https://mega.nz/folder/v35nVLAB#NbS00c8CL8ONTEHyMPe-Fg}{Mega} \,|\,
+\href{https://drive.proton.me/urls/CMHBZEQKVG#ScNAG2APdoH2}{Proton Drive} \,|\,
+\href{https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A\%22Hristov\%2C+Martin+V.\%22}{Zenodo} \,|\,
+\href{https://github.com/MartinVHristov}{GitHub} \,|\,
+\href{https://osf.io/user/9ps8x}{OSF} \,|\,
+\href{https://independent.academia.edu/MartinHristov37}{Academia} \,|\,
+\href{https://x.com/MHristov37}{X}
+\end{center}
+
+\vfill
+{\small Paper J presents a structural analysis of the three fundamental ratios that characterize a gravity well and their mirror reflections in the matter that sources the well. The three ratios are: the space-to-time ratio, the external-to-internal expansion ratio, and the variability-to-potentiality ratio. In a gravity well, external space expands, internal space expands, and time contracts. Within internal space, variability expands faster than potentiality, until actualization into external space closes off at the event horizon. Each ratio has a mirror reflection in the matter itself. The mirroring is a working assumption of the framework. Where the mirror is clean, we derive exact relations. Where the mirror is distorted, we identify the additional complexity. The space-to-time ratio has a distorted mirror: the matter-side reflection is the inverse leaning ratio $M_{\text{Pl}}/\Phi_0$, not the square of the stretch. The external-to-internal ratio mirrors cleanly with a product equal to the inverse square of the internal expansion. The variability-to-potentiality ratio mirrors through the massive Yukawa convolution. The horizon condition is derived in terms of all three ratios. All results are consistent with Papers A through I.}
+\end{titlepage}
+
+\newpage
+\begin{abstract}
+Paper J presents a structural analysis of the three fundamental ratios in a gravity well and their mirror reflections in matter.
+
+\textbf{Section 1 --- The Three Ratios:} We define the three ratios: space-to-time, external-to-internal, and variability-to-potentiality.
+
+\textbf{Section 2 --- The Gravity Well Side:} We derive the three ratios in the gravity well. External space expands by $\lambda$. Internal space expands by $\mathcal{C} = \Phi/\Phi_0$. Time contracts by $1/\lambda$. Variability grows relative to potentiality.
+
+\textbf{Section 3 --- The Matter Side:} We derive the mirror reflections of the three ratios in the matter itself. The space-to-time ratio in matter is $M_{\text{Pl}}/\Phi_0$, the inverse leaning ratio. The external-to-internal ratio in matter is $1/(\lambda\mathcal{C})$. The variability-to-potentiality ratio in matter is the dimensionless nuclear configuration ratio.
+
+\textbf{Section 4 --- The Mirror Relations:} We present the complete set of mirror relations. Ratio 2 mirrors cleanly. Ratio 3 mirrors cleanly through convolution. Ratio 1 has a distorted mirror, and we identify the distortion explicitly.
+
+\textbf{Section 5 --- The Event Horizon:} We derive the horizon condition from the three ratios.
+
+\textbf{Section 6 --- The Weak-Field Relation Caveat:} We note that the relation $\lambda = \frac{1}{2}(1+\mathcal{C})$ is the weak-field approximation.
+
+\textbf{Section 7 --- Consistency with Earlier Papers:} We verify consistency with Papers A through I.
+
+\textbf{Section 8 --- Summary:} We summarize the key results.
+\end{abstract}
+
+\tableofcontents
+
+\newpage
+
+%=============================================================================
+\part{The Three Ratios}
+%=============================================================================
+
+\section{The Three Ratios}
+\label{sec:three-ratios}
+
+\subsection{Definition}
+
+Three distinct ratios characterize a gravity well. Each has a mirror reflection in the matter that sources the well.
+
+\begin{enumerate}
+    \item \textbf{Space-to-Time Ratio:} How far space is stretched against the contraction of time.
+    \item \textbf{External-to-Internal Expansion Ratio:} How far external space expands against internal space.
+    \item \textbf{Variability-to-Potentiality Ratio:} How variability ($t_2$) mixes against potentiality ($t_3$) within internal space.
+\end{enumerate}
+
+Each ratio exists in two places:
+\begin{itemize}
+    \item In the gravity well itself.
+    \item In the matter that sources the well.
+\end{itemize}
+
+The two are mirror reflections of one another.
+
+\subsection{The Mirroring Assumption}
+
+The mirroring is a working assumption of the framework. It states that the gravity well is a probe into the matter's composition. The geometry of the well reflects the internal structure of the matter.
+
+This assumption may not be perfectly realized. Where the mirror is clean, we derive exact relations. Where the mirror is distorted, we identify the additional complexity. A broken mirror does not invalidate the underlying equations. It means the mirroring has a more subtle structure than a one-to-one reflection.
+
+\subsection{The Established Geometric Behavior}
+
+From Paper A, Part I, Section 1.2, the behavior of the three geometric quantities in a gravity well is established:
+
+\begin{enumerate}
+    \item \textbf{External space expands.} The proper radial distance between two points exceeds the coordinate distance. The stretch factor is $\lambda > 1$.
+    \item \textbf{External time contracts.} Gravitational time dilation slows clocks. The time dilation factor is $1/\lambda < 1$.
+    \item \textbf{The internal volume expands.} The leaning magnitude $\Phi$ grows above its vacuum value $\Phi_0$. The internal expansion is $\mathcal{C} = \Phi/\Phi_0 > 1$.
+\end{enumerate}
+
+Within internal space, the variability direction ($t_2$) grows relative to the potentiality direction ($t_3$). Matter sources $\Theta$ positive, shifting the direction of leaning toward variability.
+
+These established facts form the foundation for the three ratios.
+
+%=============================================================================
+\section{The Gravity Well Side}
+\label{sec:well-side}
+
+\subsection{Ratio 1: Space-to-Time in the Well}
+
+External space expands by $\lambda$. Time contracts by $1/\lambda$.
+
+The space-to-time ratio in the well:
+
+\begin{equation}
+\boxed{\mathcal{R}_1^{\text{well}} = \frac{\lambda}{1/\lambda} = \lambda^2}
+\label{eq:R1-well}
+\end{equation}
+
+In vacuum, $\lambda = 1$, so $\mathcal{R}_1^{\text{well}} = 1$.
+
+Near matter, $\lambda > 1$, so $\mathcal{R}_1^{\text{well}} > 1$. Space expands while time contracts.
+
+At the horizon, $\lambda \to \infty$, so $\mathcal{R}_1^{\text{well}} \to \infty$. Space dominates completely. Time has stopped.
+
+This is identical to the refractive index $n = \lambda^2$ from Paper I.
+
+\subsection{Ratio 2: External-to-Internal Expansion in the Well}
+
+External space expands by $\lambda$. Internal space expands by $\mathcal{C} = \Phi/\Phi_0$.
+
+The external-to-internal expansion ratio in the well:
+
+\begin{equation}
+\boxed{\mathcal{R}_2^{\text{well}} = \frac{\lambda}{\mathcal{C}} = \frac{\lambda}{\Phi/\Phi_0}}
+\label{eq:R2-well}
+\end{equation}
+
+Both external and internal space expand in the well. The ratio tells us which expands more.
+
+Using the weak-field relation from Paper H:
+
+\begin{equation}
+\lambda = \frac{1}{2}(1 + \mathcal{C})
+\label{eq:weak-relation}
+\end{equation}
+
+\begin{tcolorbox}[title=\textbf{CAVEAT}, 
+colback=yellow!10, colframe=yellow!70!black, width=\textwidth]
+
+The computation uses the weak-field relation
+\begin{equation}
+\lambda = \frac{1}{2}(1+\mathcal{C})
+\end{equation}
+valid for $\mathcal{C}-1 \ll 1$. The exact relation is given by the internal equation of Paper K:
+\begin{equation}
+\lambda'' + \frac{2}{r}\lambda' - \frac{2\lambda'^2}{2\lambda-1} = 0
+\end{equation}
+
+In particular, the limit $\mathcal{R}_2^{\text{well}} \to 1/2$ at the horizon is derived from the weak-field relation. The full nonlinear solution may modify this limit.
+\end{tcolorbox}
+
+Substituting:
+
+\begin{equation}
+\mathcal{R}_2^{\text{well}} = \frac{1+\mathcal{C}}{2\mathcal{C}} = \frac{1}{2}\left(1 + \frac{1}{\mathcal{C}}\right)
+\label{eq:R2-well-expanded}
+\end{equation}
+
+In vacuum, $\mathcal{C} = 1$, so $\mathcal{R}_2^{\text{well}} = 1$.
+
+Near matter, $\mathcal{C} > 1$, so $\mathcal{R}_2^{\text{well}} < 1$. Internal space expands faster than external space.
+
+In the limit $\mathcal{C} \to \infty$:
+
+\begin{equation}
+\mathcal{R}_2^{\text{well}} \to \frac{1}{2}
+\label{eq:R2-well-limit}
+\end{equation}
+
+External space expansion is half of internal space expansion at the horizon.
+
+\subsection{Ratio 3: Variability-to-Potentiality in the Well}
+
+Within internal space, the mixing between the variability direction ($t_2$) and the potentiality direction ($t_3$) is measured by the off-diagonal metric component:
+
+\begin{equation}
+\boxed{\mathcal{R}_3^{\text{well}} = \tilde{\theta} = \frac{\Theta}{M_{\text{Pl}}}}
+\label{eq:R3-well}
+\end{equation}
+
+In vacuum:
+
+\begin{equation}
+\mathcal{R}_3^{\text{well}}(\text{vacuum}) = \frac{\langle\Theta\rangle}{M_{\text{Pl}}} \approx -1.0 \times 10^{-17}
+\label{eq:R3-well-vacuum}
+\end{equation}
+
+The negative sign indicates a bias toward potentiality (actualization).
+
+Near matter, $\Theta$ shifts positive:
+
+\begin{equation}
+\Theta(r) = \langle\Theta\rangle + \frac{\Phi_0 M}{4\pi M_{\text{Pl}} r} e^{-m_H r}
+\label{eq:Theta-point}
+\end{equation}
+
+where we have used $|\alpha_{\text{matter}}| = \Phi_0/M_{\text{Pl}}$ from Paper G and Paper H.
+
+The variability-to-potentiality ratio increases. At the horizon, it passes through zero (perfect balance) and becomes positive (variability dominance).
+
+%=============================================================================
+\section{The Matter Side}
+\label{sec:matter-side}
+
+\subsection{Ratio 1: Space-to-Time in Matter}
+
+The matter-side space-to-time ratio is the ratio of the space composition to the time composition in the matter itself.
+
+From Paper G, the leaning ratio is:
+
+\begin{equation}
+\mathcal{L} = \frac{\Phi_0}{M_{\text{Pl}}} = \frac{\delta\Theta}{\delta\phi}
+\label{eq:leaning-ratio}
+\end{equation}
+
+where $\delta\phi$ is the canonical spatial displacement and $\delta\Theta$ is the canonical temporal displacement.
+
+The leaning ratio is the temporal-to-spatial ratio in the well. Its inverse is the spatial-to-temporal ratio in the matter:
+
+\begin{equation}
+\boxed{\mathcal{R}_1^{\text{matter}} = \frac{1}{\mathcal{L}} = \frac{M_{\text{Pl}}}{\Phi_0} \approx 5.1 \times 10^{14} \text{ GeV}}
+\label{eq:R1-matter}
+\end{equation}
+
+This is the matter-side space-to-time ratio. It is large: matter is approximately $10^{14}$ parts spatial to 1 part temporal.
+
+This matches Paper G: matter is predominantly spatial (possibility) with a small but essential temporal component (selection).
+
+\subsection{The Distorted Mirror for Ratio 1}
+
+The well-side space-to-time ratio is $\lambda^2$, dimensionless.
+
+The matter-side space-to-time ratio is $M_{\text{Pl}}/\Phi_0$, with dimensions of GeV.
+
+These are not equal. They are not even dimensionally the same. The mirror for Ratio 1 is distorted.
+
+The distortion arises because the well-side ratio is about geometry (stretch vs.\ contraction), while the matter-side ratio is about composition (space vs.\ time in matter). These are related but not identical.
+
+To make the mirror relation dimensionless, we multiply by the characteristic length scale $\sigma_A$:
+
+\begin{equation}
+\boxed{\mathcal{R}_1^{\text{well}} \cdot \mathcal{R}_1^{\text{matter}} \cdot \sigma_A = \lambda^2 \cdot \frac{M_{\text{Pl}}\sigma_A}{\Phi_0}}
+\label{eq:R1-mirror-dimensionless}
+\end{equation}
+
+This is the correct mirror relation for Ratio 1. It is dimensionful unless scaled by the local length.
+
+\subsection{Ratio 2: External-to-Internal in Matter}
+
+In the matter itself, external space is compressed while internal space expands. This is the TDC of Paper A.
+
+The external-to-internal ratio in matter:
+
+\begin{equation}
+\boxed{\mathcal{R}_2^{\text{matter}} = \frac{1/\lambda}{\mathcal{C}} = \frac{1}{\lambda\mathcal{C}}}
+\label{eq:R2-matter}
+\end{equation}
+
+In vacuum, $\lambda = 1$ and $\mathcal{C} = 1$, so $\mathcal{R}_2^{\text{matter}} = 1$.
+
+Near matter, $\lambda > 1$ and $\mathcal{C} > 1$, so $\mathcal{R}_2^{\text{matter}} < 1$. Internal space dominates over external space in matter.
+
+At the horizon:
+
+\begin{equation}
+\mathcal{R}_2^{\text{matter}} \to 0
+\label{eq:R2-matter-limit}
+\end{equation}
+
+External space is completely crushed. Internal space is maximally expanded.
+
+This is the TDC: $\mathcal{R} \ll 1$ in matter.
+
+\subsection{Ratio 3: Variability-to-Potentiality in Matter}
+
+The internal configuration of matter determines the variability-to-potentiality ratio of the matter itself.
+
+From Paper G:
+
+\begin{equation}
+\mathcal{L}_A = \frac{\alpha_3 \langle\Theta\rangle \Phi_0}{4\pi \alpha_1 \sigma_A^2 M_{\text{Pl}}^2}
+\label{eq:L-A}
+\end{equation}
+
+This has dimensions of GeV$^{-1}$. To make it dimensionless, multiply by the internal width $\sigma_A$:
+
+\begin{equation}
+\boxed{\mathcal{R}_3^{\text{matter}} = \mathcal{L}_A \cdot \sigma_A = \frac{\alpha_3 \langle\Theta\rangle \Phi_0}{4\pi \alpha_1 \sigma_A M_{\text{Pl}}^2}}
+\label{eq:R3-matter}
+\end{equation}
+
+This is dimensionless. The matter-side variability-to-potentiality ratio characterizes how the matter's internal space is configured.
+
+For a nucleus with $\sigma_A \sim 5$ GeV$^{-1}$, $\alpha_3/\alpha_1 \sim 1$:
+
+\begin{equation}
+\mathcal{R}_3^{\text{matter}} \sim \frac{24.4 \times 4800}{4\pi \times 5 \times (2.43 \times 10^{18})^2} \sim 6.3 \times 10^{-36}
+\label{eq:R3-matter-value}
+\end{equation}
+
+Extremely small. The matter-side variability-to-potentiality ratio is tiny, comparable in magnitude to the well-side ratio $\langle\tilde{\theta}\rangle \sim 10^{-17}$.
+
+%=============================================================================
+\section{The Mirror Relations}
+\label{sec:mirror}
+
+\subsection{Ratio 1: The Distorted Mirror}
+
+The well-side and matter-side space-to-time ratios are:
+
+\begin{equation}
+\mathcal{R}_1^{\text{well}} = \lambda^2
+\label{eq:mirror1a}
+\end{equation}
+
+\begin{equation}
+\mathcal{R}_1^{\text{matter}} = \frac{M_{\text{Pl}}}{\Phi_0}
+\label{eq:mirror1b}
+\end{equation}
+
+The mirror relation:
+
+\begin{equation}
+\boxed{\mathcal{R}_1^{\text{well}} \cdot \mathcal{R}_1^{\text{matter}} \cdot \sigma_A = \lambda^2 \cdot \frac{M_{\text{Pl}}\sigma_A}{\Phi_0}}
+\label{eq:mirror1}
+\end{equation}
+
+This is a distorted mirror. The well-side ratio is geometric and dimensionless. The matter-side ratio is compositional and dimensionful. The distortion is encoded in the factor $M_{\text{Pl}}/\Phi_0 \approx 5 \times 10^{14}$ GeV.
+
+This is the additional complexity we anticipated. The mirror is not a simple one-to-one reflection. It requires the scale $\sigma_A$ to relate the two sides.
+
+\subsection{Ratio 2: The Clean Mirror}
+
+\begin{equation}
+\boxed{\mathcal{R}_2^{\text{well}} \cdot \mathcal{R}_2^{\text{matter}} = \frac{\lambda}{\mathcal{C}} \cdot \frac{1}{\lambda\mathcal{C}} = \frac{1}{\mathcal{C}^2}}
+\label{eq:mirror2}
+\end{equation}
+
+The product of the well-side and matter-side external-to-internal ratios is the inverse square of the internal expansion.
+
+In vacuum: $\mathcal{C} = 1$, so the product is 1.
+
+Near matter: $\mathcal{C} > 1$, so the product is less than 1.
+
+The product relation is exact, independent of the matter's density profile. It depends only on the internal expansion $\mathcal{C}$.
+
+This is a clean mirror. It is grounded in the TDC of Paper A.
+
+\subsection{Ratio 3: The Convolution Mirror}
+
+\begin{equation}
+\boxed{\mathcal{R}_3^{\text{well}} = \frac{1}{M_{\text{Pl}}} \int d^3r' \, \frac{e^{-m_H |r-r'|}}{4\pi |r-r'|} \, \frac{\Phi_0}{M_{\text{Pl}}} \, \rho(r') \, \mathcal{R}_3^{\text{matter}}(r') \, \frac{1}{\sigma_A(r')}}
+\label{eq:mirror3}
+\end{equation}
+
+The well-side variability-to-potentiality ratio is the massive Yukawa convolution of the matter-side source, with the matter-side ratio made dimensionless by the inverse internal width.
+
+The Yukawa suppression $e^{-m_H |r-r'|}$ with $m_H = 1.52$ TeV means the matter-side ratio contributes to the well-side ratio only within a range of $\sim 10^{-16}$ cm.
+
+This is consistent with Paper F: $\Theta$ perturbations are confined to sub-nuclear scales.
+
+This is a clean mirror in the sense that the source-sink relation is standard field theory. The only distortion is the scale factor $\sigma_A$ needed to make the matter-side ratio dimensionless.
+
+%=============================================================================
+\section{The Event Horizon}
+\label{sec:horizon}
+
+\subsection{The Horizon Conditions}
+
+The event horizon is the surface where actualization into external space closes off. In terms of the three ratios:
+
+\begin{enumerate}
+    \item \textbf{Ratio 1:} $\mathcal{R}_1^{\text{well}} = \lambda^2 \to \infty$. Space expands without bound. Time stops.
+    \item \textbf{Ratio 2:} $\mathcal{R}_2^{\text{well}} \to 1/2$. External space expansion is half of internal space expansion.
+    \item \textbf{Ratio 3:} $\mathcal{R}_3^{\text{well}} = \tilde{\theta} = 0$. Variability and potentiality are perfectly balanced.
+\end{enumerate}
+
+\begin{tcolorbox}[title=\textbf{CAVEAT}, 
+colback=yellow!10, colframe=yellow!70!black, width=\textwidth]
+
+The condition $\mathcal{R}_3^{\text{well}} = 0$ (equivalently $\Theta = 0$) at the horizon is derived from the coupled $\Phi$-$\Theta$ dynamics in the weak-field approximation. The full 6D exterior solution, which would determine the exact horizon structure, remains open (Paper L, Section 1).
+\end{tcolorbox}
+
+Inside the horizon:
+\begin{enumerate}
+    \item $\mathcal{R}_1^{\text{well}}$ continues to grow.
+    \item $\mathcal{R}_2^{\text{well}}$ drops below $1/2$.
+    \item $\mathcal{R}_3^{\text{well}}$ becomes positive. Variability dominates. Actualization has ceased.
+\end{enumerate}
+
+The horizon is the surface where:
+\begin{equation}
+\boxed{\mathcal{R}_3^{\text{well}} = 0}
+\label{eq:horizon-R3}
+\end{equation}
+
+This is exactly the condition $\Theta = 0$ from Paper F, Part I, Calculation 7.1.
+
+\subsection{The Matter Side at the Horizon}
+
+At the horizon, the matter-side ratios reach their critical values:
+
+\begin{enumerate}
+    \item $\mathcal{R}_1^{\text{matter}} = M_{\text{Pl}}/\Phi_0$ is constant. The space-to-time composition of matter does not change at the horizon.
+    \item $\mathcal{R}_2^{\text{matter}} \to 0$. Internal space completely dominates over external space.
+    \item $\mathcal{R}_3^{\text{matter}}$ reaches its critical value where the source drives $\Theta$ to zero.
+\end{enumerate}
+
+The matter that forms a black hole is matter whose external-to-internal ratio has been driven to zero. The space-to-time composition remains fixed at $M_{\text{Pl}}/\Phi_0$.
+
+%=============================================================================
+\section{The Weak-Field Relation Caveat}
+\label{sec:caveat}
+
+\subsection{The Approximation}
+
+The weak-field relation:
+
+\begin{equation}
+\lambda = \frac{1}{2}(1 + \mathcal{C})
+\label{eq:weak-relation-caveat}
+\end{equation}
+
+is used in Section 2 for the well-side Ratio 2.
+
+Paper I, Section 10, showed that this relation is not an exact solution of the 6D Einstein equations. The full nonlinear relation is governed by:
+
+\begin{equation}
+\lambda'' + \frac{2}{r}\lambda' - \frac{2\lambda'^2}{2\lambda-1} = 0
+\label{eq:6D-lambda-caveat}
+\end{equation}
+
+The weak-field relation is an approximation valid for $\mathcal{C} - 1 \ll 1$. The full solution remains an open problem.
+
+\subsection{Impact on Paper J}
+
+The qualitative behavior of the ratios is unaffected. The quantitative values near the horizon depend on the full nonlinear solution.
+
+Specifically, the limit $\mathcal{R}_2^{\text{well}} \to 1/2$ at the horizon is derived from the weak-field relation. The full nonlinear solution may modify this limit.
+
+This caveat applies to Section 2, Ratio 2, and Section 5, the horizon condition.
+
+%=============================================================================
+\section{Consistency with Earlier Papers}
+\label{sec:consistency}
+
+\subsection{Paper A}
+
+Paper A established that both external and internal space expand in a gravity well, while time contracts. The three ratios are built directly from this established geometry. $\checkmark$
+
+The TDC of Paper A states that in matter, internal spatial volume dominates over external spatial extension:
+
+\begin{equation}
+\mathcal{R} = \frac{\sqrt{\gamma}}{\Phi} \ll 1
+\label{eq:TDC-consistency}
+\end{equation}
+
+This is exactly the matter-side Ratio 2: $\mathcal{R}_2^{\text{matter}} \ll 1$. $\checkmark$
+
+\subsection{Paper B}
+
+Paper B established the phase transition at the event horizon, where the internal orientation flips from actualization-biased to variability-dominated.
+
+This is exactly the horizon condition $\mathcal{R}_3^{\text{well}} = 0$. $\checkmark$
+
+\subsection{Paper F}
+
+Paper F derived the point-mass solutions for $\Phi$ and $\Theta$ and showed that both fields have positive perturbations near matter.
+
+This is the basis for the well-side Ratios 2 and 3. $\checkmark$
+
+The $\Theta$ point-mass solution used in this paper includes the correct normalization with $\Phi_0/M_{\text{Pl}}$, consistent with the leaning ratio identification from Paper G and Paper H. $\checkmark$
+
+\subsection{Paper G}
+
+Paper G derived the leaning ratio $\mathcal{L} = \Phi_0/M_{\text{Pl}}$.
+
+The matter-side Ratio 1 is the inverse of the leaning ratio: $\mathcal{R}_1^{\text{matter}} = M_{\text{Pl}}/\Phi_0$. This is consistent with Paper G's conclusion that matter is predominantly spatial with a small temporal component. $\checkmark$
+
+The matter-side Ratio 3 is built from Paper G's species-dependent leaning ratio $\mathcal{L}_A$, made dimensionless by $\sigma_A$. $\checkmark$
+
+\subsection{Paper H}
+
+Paper H established the space-first framework, the stretch factor $\lambda$, and the Poisson equation for $\Phi$.
+
+The well-side Ratio 1 uses $\lambda^2$, which is exactly the refractive index from Paper I. $\checkmark$
+
+The matter-side Ratio 2 is the TDC in the space-first language. $\checkmark$
+
+\subsection{Paper I}
+
+Paper I established that the refractive index of space is $n = \lambda^2$.
+
+This is exactly the well-side space-to-time ratio. $\checkmark$
+
+Paper I also identified the weak-field relation caveat and the horizon problem. These are noted in Section 6 of this paper. $\checkmark$
+
+%=============================================================================
+\section{Summary}
+\label{sec:summary}
+
+\subsection{The Three Ratios}
+
+\begin{center}
+\begin{tabular}{p{3cm} p{3.5cm} p{3.5cm} p{2.5cm}}
+\toprule
+\textbf{Ratio} & \textbf{Well-Side} & \textbf{Matter-Side} & \textbf{Mirror} \\
+\midrule
+Space-to-Time & $\lambda^2$ & $M_{\text{Pl}}/\Phi_0$ & Distorted \\
+External-to-Internal & $\lambda/\mathcal{C}$ & $1/(\lambda\mathcal{C})$ & Product $= 1/\mathcal{C}^2$ \\
+Variability-to-Potentiality & $\Theta/M_{\text{Pl}}$ & $\alpha_3\langle\Theta\rangle\Phi_0/(4\pi\alpha_1\sigma_A M_{\text{Pl}}^2)$ & Yukawa convolution \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Key Results}
+
+\begin{enumerate}
+    \item The space-to-time ratio has a distorted mirror. The matter-side reflection is $M_{\text{Pl}}/\Phi_0$, the inverse leaning ratio.
+    \item The external-to-internal ratio has a clean product mirror: $\mathcal{R}_2^{\text{well}} \cdot \mathcal{R}_2^{\text{matter}} = 1/\mathcal{C}^2$.
+    \item The variability-to-potentiality ratio has a clean convolution mirror, with the matter-side ratio made dimensionless by $\sigma_A$.
+    \item The horizon is the surface where $\mathcal{R}_3^{\text{well}} = 0$.
+    \item At the horizon, $\mathcal{R}_2^{\text{well}} \to 1/2$ (weak field) and $\mathcal{R}_2^{\text{matter}} \to 0$.
+    \item The matter-side space-to-time ratio is constant at $M_{\text{Pl}}/\Phi_0$ and does not change at the horizon.
+    \item All results are consistent with Papers A through I.
+\end{enumerate}
+
+\subsection{The Deep Point}
+
+The three ratios provide a structural characterization of the relationship between matter and the gravity well it sources.
+
+The mirroring is clean for Ratios 2 and 3. For Ratio 1, the mirror is distorted: the matter-side ratio is the inverse leaning ratio, not the square of the stretch. This distortion is the additional complexity we anticipated. It does not invalidate the framework. It sharpens our understanding of the relationship between geometry and composition.
+
+One structure. Two expressions. Three ratios. Two clean mirrors. One distorted mirror.
+
+\newpage
+\begin{thebibliography}{99}
+
+\bibitem{Hristov2025a}
+M.~Hristov,
+\textit{Complete Computational 6D Unified Field Theory},
+2025.
+
+\bibitem{Hristov2025b}
+M.~Hristov,
+\textit{6D Unified Field Theory: Canonical Quantization, Mass Spectrum, and Gravitational Sector},
+2025.
+
+\bibitem{Hristov2025d}
+M.~Hristov,
+\textit{6DUFT: Galactic Rotation Curves --- A Geometric Alternative to Dark Matter and Open Theoretical Questions},
+2026.
+
+\bibitem{Hristov2026a}
+M.~Hristov,
+\textit{The Geometry of Internal Space in 6DUFT},
+2026.
+
+\bibitem{Hristov2026f}
+M.~Hristov,
+\textit{The Coupled $\Phi$-$\Theta$ Framework of 6DUFT},
+2026.
+
+\bibitem{Hristov2026g}
+M.~Hristov,
+\textit{Paper G: The Leaning Ratio --- Internal Structure of Matter from the Offset in a Gravity Well},
+2026.
+
+\bibitem{Hristov2026h}
+M.~Hristov,
+\textit{Paper H: The Space-First Framework --- Complete Mathematical Development},
+2026.
+
+\bibitem{Hristov2026i}
+M.~Hristov,
+\textit{Paper I: Space Is the Cause, Gravity Is the Effect},
+2026.
+
+\end{thebibliography}
+
+\newpage
+\section{Open Source and Licensing}
+
+\subsection{License}
+This document is released under the \textbf{Creative Commons Attribution 4.0 International (CC BY 4.0)} license.
+
+\subsection{6DUFT Framework License}
+The underlying theoretical framework referenced as \textbf{6D Unified Field Theory (6DUFT)} is released separately under the \textbf{Apache License, Version 2.0}.
+
+\subsection{Patent Status}
+This work is released into the public domain. No patent protection is sought.
+
+\subsection{Repository Access}
+\begin{itemize}
+    \item \textbf{Main Repository (Mega):} \href{https://mega.nz/folder/v35nVLAB#NbS00c8CL8ONTEHyMPe-Fg}{Mega}
+    \item \textbf{Proton Drive:} \href{https://drive.proton.me/urls/CMHBZEQKVG#ScNAG2APdoH2}{Proton Drive}
+    \item \textbf{Zenodo:} \href{https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A\%22Hristov\%2C+Martin+V.\%22}{Zenodo}
+    \item \textbf{GitHub:} \href{https://github.com/MartinVHristov}{GitHub}
+    \item \textbf{OSF:} \href{https://osf.io/user/9ps8x}{OSF}
+    \item \textbf{Academia.edu:} \href{https://independent.academia.edu/MartinHristov37}{Academia.edu}
+    \item \textbf{X (Twitter):} \href{https://x.com/MHristov37}{X}
+\end{itemize}
+
+\end{document}

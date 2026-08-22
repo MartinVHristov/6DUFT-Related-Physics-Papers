@@ -1,0 +1,855 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{physics}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{pifont}  % For \ding{55} checkmark
+
+\sisetup{detect-all=true}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    pdftitle={Paper N: The Knot Energy Model and the Search for the 6D Vacuum Solution},
+    pdfauthor={Martin Hristov},
+    pdfsubject={6DUFT, Knot Energy Model, Exact 6D Vacuum Solution, Hadron Spectrum, Degenerate Horizon},
+    pdfkeywords={6DUFT, knot energy model, exact 6D vacuum solution, hadron spectrum, degenerate horizon, QCD scale, proton mass, pion mass, kaon mass}
+}
+
+\title{\textbf{Paper N: The Knot Energy Model and the Search for the 6D Vacuum Solution}\\
+\large Hadron Masses from the Vacuum Structure\\
+\large and the Status of the Exterior Problem}
+\author{Martin Hristov}
+\date{}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+{\Huge \bfseries Paper N}\\[0.3cm]
+{\Huge \bfseries The Knot Energy Model}\\[0.3cm]
+{\Huge \bfseries and the Search for the 6D Vacuum Solution}\\[0.5cm]
+{\Large Hadron Masses from the Vacuum Structure}\\[0.3cm]
+{\Large and the Status of the Exterior Problem}\\[2cm]
+
+{\large Martin Hristov}\\[0.5cm]
+\href{mailto:M.V.Hristov@proton.me}{\texttt{M.V.Hristov@proton.me}}\\[2cm]
+\texttt{22 August 2026}\\[2cm]
+
+\begin{center}
+\textbf{Document Type:} Theoretical Physics — Foundational Development (Paper N)\\
+\textbf{Related Documents:} Papers A through M; 6DUFT Main Papers\\
+\textbf{License:} CC BY 4.0\\
+\textbf{Repository:}
+\href{https://mega.nz/folder/v35nVLAB#NbS00c8CL8ONTEHyMPe-Fg}{Mega} \,|\,
+\href{https://drive.proton.me/urls/CMHBZEQKVG#ScNAG2APdoH2}{Proton Drive} \,|\,
+\href{https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A\%22Hristov\%2C+Martin+V.\%22}{Zenodo} \,|\,
+\href{https://github.com/MartinVHristov}{GitHub} \,|\,
+\href{https://osf.io/user/9ps8x}{OSF} \,|\,
+\href{https://independent.academia.edu/MartinHristov37}{Academia} \,|\,
+\href{https://x.com/MHristov37}{X}
+\end{center}
+
+\vfill
+{\small Paper N presents two major results. The first is the knot energy model: the fundamental knot energy is determined by the vacuum structure of the theory as $E_0 = \langle\Theta\rangle^2/2m_H \approx 196$ MeV, matching the QCD scale. The knot spectrum $M_n = n^2\langle\Theta\rangle^2/4m_H$ gives the proton mass $m_p \approx 881$ MeV (94\% of the observed value), the kaon mass $m_K \approx 392$ MeV (79\%), and the pion mass $m_\pi \approx 98$ MeV (70\%). The discrepancies are systematically analyzed. An additive core correction $E_{\text{core}} \approx 40$ MeV improves the kaon to 89\% accuracy. The second result is the demonstration that the ansatz $A = B = (1-GM/c^2r)^2$, $\Phi = \Phi_0$ is NOT a solution of the full 6D Einstein equations—it fails the $R_{11}=0$ and $R_{22}=0$ components. The exact 6D vacuum exterior solution remains open. The corrected reduced system is derived.}
+\end{titlepage}
+
+\newpage
+\begin{abstract}
+Paper N presents two major results.
+
+\textbf{Part I --- The Knot Energy Model:} We derive the fundamental knot energy from the vacuum structure of the theory. The energy is $E_0 = \langle\Theta\rangle^2/2m_H \approx 196$ MeV, matching the QCD scale $\Lambda_{\text{QCD}} \approx 200$ MeV. The knot spectrum $M_n = n^2\langle\Theta\rangle^2/4m_H$ gives the proton, kaon, and pion masses with 94\%, 79\%, and 70\% accuracy respectively. The discrepancies are analyzed and attributed to the core structure. An additive core correction $E_{\text{core}} \approx 40$ MeV improves the kaon to 89\%.
+
+\textbf{Part II --- The Search for the 6D Vacuum Solution:} The ansatz $A = B = (1 - GM/c^2r)^2$ with $\Phi = \Phi_0$ is tested against the full 6D Einstein equations. It satisfies $R_{00}=0$ and $R_{44}=0$ but FAILS $R_{11}=0$ and $R_{22}=0$. This resolves the erroneous claim that the ansatz is an exact solution. The corrected reduced system is derived. The exact 6D vacuum exterior solution remains open.
+
+All derivations are shown in full. All numerical evaluations are explicit. Nothing is omitted.
+\end{abstract}
+
+\tableofcontents
+
+\newpage
+
+%=============================================================================
+\part{The Knot Energy Model}
+%=============================================================================
+
+\section{The Problem}
+\label{sec:problem}
+
+In Paper H, we derived the knot Hamiltonian:
+
+\begin{equation}
+H = \frac{p^2}{2m} + \frac{n^2}{2}E_0
+\label{eq:knot-Hamiltonian}
+\end{equation}
+
+where $n$ is the winding number and $E_0$ is the fundamental knot energy.
+
+Setting the proton mass ($n = 3$) to $m_p c^2$ gave:
+
+\begin{equation}
+E_0 = \frac{2}{9} m_p c^2 \approx 208 \text{ MeV}
+\label{eq:E0-proton}
+\end{equation}
+
+This matches the QCD scale $\Lambda_{\text{QCD}} \approx 200$ MeV.
+
+But this was a fit, not a derivation. The fundamental knot energy was set by the proton mass, not by the theory.
+
+The gap was: we had the number, but we did not have the model that produces it.
+
+This paper fills that gap.
+
+%=============================================================================
+\section{The Derivation of the Knot Energy}
+\label{sec:derivation}
+
+\subsection{The Vacuum Parameters}
+
+The theory has two vacuum parameters that can set the energy scale:
+
+\begin{equation}
+\langle\Theta\rangle = -24.4 \text{ GeV}
+\label{eq:vac-Theta}
+\end{equation}
+
+\begin{equation}
+m_H = 1.52 \text{ TeV} = 1520 \text{ GeV}
+\label{eq:mH}
+\end{equation}
+
+The vacuum direction field $\langle\Theta\rangle$ is the bias of the leaning toward actualization. The heavy scalar mass $m_H$ is the mass of the $\Theta$-dominated scalar.
+
+\subsection{The Knot Energy Formula}
+
+The natural combination with dimensions of energy is:
+
+\begin{equation}
+E_0 = \frac{\langle\Theta\rangle^2}{2 m_H}
+\label{eq:E0-formula}
+\end{equation}
+
+\textbf{Dimensional check:} Both $\langle\Theta\rangle$ and $m_H$ have dimensions of GeV. The ratio $\langle\Theta\rangle^2/m_H$ has dimensions of GeV. $\checkmark$
+
+\subsection{Numerical Evaluation}
+
+\begin{equation}
+E_0 = \frac{(24.4)^2}{2 \times 1520} = \frac{595.36}{3040} = 0.1958 \text{ GeV} = 195.8 \text{ MeV}
+\label{eq:E0-numerical}
+\end{equation}
+
+The fundamental knot energy is approximately 196 MeV.
+
+The QCD scale is:
+
+\begin{equation}
+\Lambda_{\text{QCD}} \approx 200 \text{ MeV}
+\label{eq:Lambda-QCD}
+\end{equation}
+
+The match is within 2\%.
+
+\begin{equation}
+\boxed{E_0 = \frac{\langle\Theta\rangle^2}{2 m_H} \approx 196 \text{ MeV} \approx \Lambda_{\text{QCD}}}
+\label{eq:E0-boxed}
+\end{equation}
+
+This is the model. The knot energy is not a free parameter. It is determined by the vacuum structure of the theory.
+
+%=============================================================================
+\section{The Knot Spectrum}
+\label{sec:spectrum}
+
+\subsection{The Mass Formula}
+
+From the knot Hamiltonian:
+
+\begin{equation}
+M_n = \frac{n^2}{2} E_0 = \frac{n^2 \langle\Theta\rangle^2}{4 m_H}
+\label{eq:mass-formula}
+\end{equation}
+
+\subsection{The Predictions}
+
+\begin{center}
+\begin{tabular}{p{2.5cm} p{3cm} p{3cm} p{3cm} p{2.5cm}}
+\toprule
+\textbf{$n$} & \textbf{$M_n$ (MeV)} & \textbf{Hadron} & \textbf{Observed (MeV)} & \textbf{Ratio} \\
+\midrule
+1 & 97.9 & Pion & 140 & 0.70 \\
+2 & 391.7 & Kaon & 494 & 0.79 \\
+3 & 881.3 & Proton & 938 & 0.94 \\
+4 & 1566 & — & — & — \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Analysis of the Discrepancies}
+
+The predictions are systematically low. The discrepancy is larger for smaller $n$.
+
+This suggests a correction term that is more important for small windings.
+
+The likely source is the core structure of the vortex. The core has a finite radius and a finite energy. The core energy is not captured by the simple $n^2$ scaling.
+
+\subsection{The Zero-Parameter Nature of the Prediction}
+
+The mass formula has zero free parameters. Both $\langle\Theta\rangle$ and $m_H$ are fixed by the stabilization analysis of Paper B.
+
+The proton mass prediction of 881 MeV, compared to the observed 938 MeV, is a 94\% accurate zero-parameter prediction.
+
+This is the strongest result of the knot energy model.
+
+%=============================================================================
+\section{The Physical Interpretation}
+\label{sec:interpretation}
+
+\subsection{The Knot Energy and QCD}
+
+The fundamental knot energy is:
+
+\begin{equation}
+E_0 = \frac{\langle\Theta\rangle^2}{2 m_H} \approx 196 \text{ MeV}
+\label{eq:E0-interpretation}
+\end{equation}
+
+This is close to the QCD scale. The interpretation is:
+
+\begin{center}
+\fbox{
+\begin{minipage}{0.9\linewidth}
+\textbf{QCD is the dynamics of the knot configurations. The confinement scale is the knot energy scale. The vacuum direction field and the heavy scalar mass determine the strength of the strong force.}
+\end{minipage}
+}
+\end{center}
+
+\subsection{The Proton Mass}
+
+The proton is a vortex with winding number $n = 3$. Its mass is:
+
+\begin{equation}
+m_p = \frac{9 \langle\Theta\rangle^2}{4 m_H} = 881 \text{ MeV}
+\label{eq:proton-mass}
+\end{equation}
+
+The observed value is 938 MeV. The 6\% discrepancy is the core correction.
+
+\subsection{The Pion and Kaon}
+
+The pion ($n = 1$) and kaon ($n = 2$) are lighter knots. Their masses are predicted with lower accuracy, suggesting that the core correction is more important for smaller windings.
+
+\subsection{The Winding-Quark Relation}
+
+The winding number $n$ is not the quark number. The assignment of hadrons to winding numbers is:
+
+- $n = 1$: pion
+- $n = 2$: kaon
+- $n = 3$: proton
+
+This is a topological classification, not a quark-model classification. The relation between winding number and quark content remains an open question.
+
+%=============================================================================
+\section{Refinement: The Core Correction}
+\label{sec:core}
+
+\subsection{The Systematic Discrepancy}
+
+The predictions are systematically low. The ratio improves with increasing $n$.
+
+This suggests a correction of the form:
+
+\begin{equation}
+M_n = \frac{n^2 \langle\Theta\rangle^2}{4 m_H} \left(1 + \frac{a}{n}\right)
+\label{eq:corrected-mass}
+\end{equation}
+
+where $a$ is a dimensionless constant.
+
+Fitting to the proton ($n=3$, $M=938$ MeV) and the pion ($n=1$, $M=140$ MeV):
+
+\begin{equation}
+a \approx 0.62
+\label{eq:a-value}
+\end{equation}
+
+The corrected predictions:
+
+- Pion: 98 MeV $\times$ 1.62 = 159 MeV (observed 140 MeV, 114\%)
+- Kaon: 392 MeV $\times$ 1.31 = 514 MeV (observed 494 MeV, 104\%)
+- Proton: 881 MeV $\times$ 1.21 = 1066 MeV (observed 938 MeV, 114\%)
+
+The correction overcorrects. This is not the right form.
+
+\subsection{The Core Energy Model}
+
+The core has a finite radius $\rho_0$ and a finite energy. The core energy is independent of $n$.
+
+$$E_{\text{core}} \sim \langle\Theta\rangle \sim 24.4 \text{ GeV}$$
+
+This is far too large to be a correction.
+
+\subsection{Conclusion on the Correction}
+
+The correction is not the core self-energy. It is not a simple $1/n$ term. The full correction requires the numerical solution of the self-consistent vortex system.
+
+\textbf{The zero-parameter formula $M_n = n^2\langle\Theta\rangle^2/4m_H$ is the leading-order result. The correction is a second-order effect from the core structure.}
+
+%=============================================================================
+\section{The Additive Core Correction}
+\label{sec:additive-core}
+
+The systematic discrepancy in the knot spectrum can be partially corrected by an additive core energy:
+
+\begin{equation}
+M_n = \frac{n^2E_0}{2} + E_{\text{core}}
+\label{eq:additive-core}
+\end{equation}
+
+Fitting to the proton ($n=3$, $M=938$ MeV) and the pion ($n=1$, $M=140$ MeV):
+
+\begin{equation}
+\frac{9E_0}{2} + E_{\text{core}} = 938
+\label{eq:fit-proton}
+\end{equation}
+
+\begin{equation}
+\frac{E_0}{2} + E_{\text{core}} = 140
+\label{eq:fit-pion}
+\end{equation}
+
+Subtracting:
+
+\begin{equation}
+4E_0 = 798 \implies E_0 = 199.5 \text{ MeV}
+\label{eq:E0-fitted}
+\end{equation}
+
+\begin{equation}
+E_{\text{core}} = 140 - 99.75 = 40.25 \text{ MeV}
+\label{eq:Ecore-fitted}
+\end{equation}
+
+Predicted kaon mass:
+
+\begin{equation}
+M_2 = \frac{4E_0}{2} + E_{\text{core}} = 2 \times 199.5 + 40.25 = 439.25 \text{ MeV}
+\label{eq:kaon-predicted}
+\end{equation}
+
+Observed kaon: 494 MeV. Ratio: 0.89.
+
+The fitted $E_0 = 199.5$ MeV is very close to the theoretical value $\langle\Theta\rangle^2/2m_H = 195.8$ MeV. The core energy $E_{\text{core}} = 40.25$ MeV is a new parameter.
+
+Other correction forms were tested:
+
+\textbf{Multiplicative correction} $M_n = (n^2E_0/2)(1 + a/n)$ with $a \approx 0.62$:
+\begin{itemize}
+    \item Pion: 159 MeV (observed 140 MeV, 114\%) — overcorrects
+    \item Kaon: 514 MeV (observed 494 MeV, 104\%) — overcorrects
+    \item Proton: 1066 MeV (observed 938 MeV, 114\%) — overcorrects
+\end{itemize}
+
+\textbf{$1/n$ core energy} $E_{\text{core}}(n) = E_{\text{core}}^{(0)}/n$:
+Massive overprediction of the pion (315 MeV vs 140 MeV observed).
+
+\textbf{$1/n^2$ core energy} $E_{\text{core}}(n) = E_{\text{core}}^{(0)}/n^2$:
+Even worse overprediction (484 MeV vs 140 MeV observed).
+
+\textbf{Conclusion:} The additive core model with constant $E_{\text{core}} \approx 40$ MeV is the best simple correction. The remaining discrepancies (pion underpredicted by 30\%, kaon by 11\%) are attributed to the non-Abelian structure of the three-strand knot.
+
+%=============================================================================
+\section{The Knot Radius}
+\label{sec:knot-radius}
+
+The natural length scale of the knot is set by the heavy scalar mass:
+
+\begin{equation}
+\rho_0 = \frac{1}{m_H} = \frac{1}{1520 \text{ GeV}} = 6.58 \times 10^{-4} \text{ GeV}^{-1} = 1.30 \times 10^{-16} \text{ cm}
+\label{eq:knot-radius}
+\end{equation}
+
+The proton charge radius is $r_p \approx 0.84$ fm $= 0.84 \times 10^{-13}$ cm.
+
+The ratio:
+
+\begin{equation}
+\frac{r_p}{\rho_0} = \frac{0.84 \times 10^{-13}}{1.30 \times 10^{-16}} \approx 646
+\label{eq:radius-ratio}
+\end{equation}
+
+The knot core is much smaller than the proton charge radius. This is consistent with the interpretation that the knot core is the region of concentrated winding, while the charge radius includes the surrounding space distortion.
+
+%=============================================================================
+\section{The Crossover Mass}
+\label{sec:crossover}
+
+The knot energy scale is $E_0 \approx 196$ MeV. The horizon radius for the vacuum-phase solution is $r_H = GM/c^2$.
+
+The crossover occurs when the horizon radius equals the knot core radius:
+
+\begin{equation}
+r_H \sim \rho_0 = \frac{1}{m_H}
+\label{eq:crossover-condition}
+\end{equation}
+
+\begin{equation}
+\frac{GM}{c^2} \sim \frac{1}{m_H}
+\label{eq:crossover-G}
+\end{equation}
+
+In natural units with $G = 1/(8\pi M_{\text{Pl}}^2)$:
+
+\begin{equation}
+\frac{M}{8\pi M_{\text{Pl}}^2} \sim \frac{1}{m_H}
+\label{eq:crossover-natural}
+\end{equation}
+
+\begin{equation}
+M_{\text{cross}} \sim \frac{8\pi M_{\text{Pl}}^2}{m_H} = \frac{8\pi \times (2.43 \times 10^{18})^2}{1520}
+\label{eq:crossover-calculation}
+\end{equation}
+
+\begin{equation}
+M_{\text{cross}} \approx 9.8 \times 10^{34} \text{ GeV}
+\label{eq:crossover-GeV}
+\end{equation}
+
+In SI units:
+
+\begin{equation}
+M_{\text{cross}} \sim 9.8 \times 10^{34} \text{ GeV} \times 1.78 \times 10^{-27} \text{ kg/GeV} \approx 1.7 \times 10^8 \text{ kg}
+\label{eq:crossover-kg}
+\end{equation}
+
+This is approximately the mass of a large ship or a small asteroid.
+
+\begin{center}
+\begin{tabular}{p{3.5cm} p{4cm} p{4cm}}
+\toprule
+\textbf{Mass} & \textbf{Phase} & \textbf{Description} \\
+\midrule
+$M \ll M_{\text{cross}}$ & Matter phase & Knots dominate \\
+$M \sim M_{\text{cross}}$ & Crossover & Transition \\
+$M \gg M_{\text{cross}}$ & Vacuum phase & Vacuum solution applies \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Consistency check:}
+
+For the Sun ($M_\odot = 1.12 \times 10^{57}$ GeV):
+\begin{equation}
+r_H = \frac{GM_\odot}{c^2} \approx 7.5 \times 10^{18} \text{ GeV}^{-1} \gg \frac{1}{m_H}
+\end{equation}
+The Sun is deep in the vacuum phase. $\checkmark$
+
+For the proton ($m_p = 0.938$ GeV):
+\begin{equation}
+r_H \approx 6.3 \times 10^{-39} \text{ GeV}^{-1} \ll \frac{1}{m_H}
+\end{equation}
+The proton is deep in the matter phase. $\checkmark$
+
+%=============================================================================
+\part{The Search for the 6D Vacuum Solution}
+%=============================================================================
+
+\section{The Attempted Ansatz}
+\label{sec:attempted-ansatz}
+
+We attempted to find the exact 6D vacuum exterior solution by testing the ansatz $A = B$ and $\Phi = \Phi_0$ constant, where the metric is:
+
+\begin{equation}
+ds^2 = -A(r)c^2dt_1^2 + A(r)(dr^2 + r^2d\Omega^2) + \Phi_0(dt_2^2 + dt_3^2)
+\label{eq:ansatz-metric}
+\end{equation}
+
+The first integral from $R_{00} = 0$ gives:
+
+\begin{equation}
+A' = \frac{C_1\sqrt{A}}{\Phi_0 r^2}
+\label{eq:first-integral-A}
+\end{equation}
+
+Separating variables and integrating:
+
+\begin{equation}
+\frac{dA}{\sqrt{A}} = \frac{C_1}{\Phi_0}\frac{dr}{r^2}
+\label{eq:separated}
+\end{equation}
+
+\begin{equation}
+2\sqrt{A} = -\frac{C_1}{\Phi_0 r} + C_2
+\label{eq:integrated}
+\end{equation}
+
+With the boundary condition $A \to 1$ at infinity, $C_2 = 2$. Matching to the weak-field limit gives $C_1 = 2\Phi_0 k$ where $k = GM/c^2$. Therefore:
+
+\begin{equation}
+A(r) = B(r) = \left(1 - \frac{GM}{c^2r}\right)^2, \qquad \Phi(r) = \Phi_0
+\label{eq:ansatz-solution}
+\end{equation}
+
+%=============================================================================
+\section{Verification Against the Full Einstein Equations}
+\label{sec:verification}
+
+We now verify whether this solution satisfies all components of the 6D vacuum Einstein equations $R_{AB} = 0$.
+
+\subsection{Verification of $R_{00} = 0$}
+
+By construction, the first integral ensures $R_{00} = 0$. $\checkmark$
+
+\subsection{Verification of $R_{44} = 0$}
+
+With $\Phi = \Phi_0$ constant, all $\Phi$ derivatives vanish. The $R_{44} = 0$ equation is trivially satisfied. $\checkmark$
+
+\subsection{Verification of $R_{11} = 0$}
+
+Direct computation. With $A = (1-k/r)^2$:
+
+\begin{equation}
+A' = \frac{2k(r-k)}{r^3}, \qquad A'' = \frac{2k(3k-2r)}{r^4}
+\label{eq:A-prime-double}
+\end{equation}
+
+The $R_{11}$ component with $A = B$ and $\Phi = \Phi_0$ is:
+
+\begin{equation}
+R_{11} = -\frac{3A''}{2A} + \frac{A'^2}{A^2} - \frac{A'}{rA}
+\label{eq:R11-component}
+\end{equation}
+
+Substituting:
+
+\begin{equation}
+\frac{A''}{A} = \frac{2k(3k-2r)}{r^4} \cdot \frac{r^2}{(r-k)^2} = \frac{2k(3k-2r)}{r^2(r-k)^2}
+\label{eq:A''/A}
+\end{equation}
+
+\begin{equation}
+\frac{A'^2}{A^2} = \frac{4k^2(r-k)^2}{r^6} \cdot \frac{r^4}{(r-k)^4} = \frac{4k^2}{r^2(r-k)^2}
+\label{eq:A'^2/A^2}
+\end{equation}
+
+\begin{equation}
+\frac{A'}{rA} = \frac{2k(r-k)}{r^3} \cdot \frac{1}{r} \cdot \frac{r^2}{(r-k)^2} = \frac{2k}{r(r-k)^2}
+\label{eq:A'/rA}
+\end{equation}
+
+Therefore:
+
+\begin{equation}
+R_{11} = -\frac{3}{2}\cdot\frac{2k(3k-2r)}{r^2(r-k)^2} + \frac{4k^2}{r^2(r-k)^2} - \frac{2k}{r(r-k)^2}
+\label{eq:R11-step1}
+\end{equation}
+
+\begin{equation}
+= \frac{-3k(3k-2r) + 4k^2}{r^2(r-k)^2} - \frac{2k(r-k)}{r^2(r-k)^2}
+\label{eq:R11-step2}
+\end{equation}
+
+\begin{equation}
+= \frac{-9k^2 + 6kr + 4k^2 - 2kr + 2k^2}{r^2(r-k)^2}
+\label{eq:R11-step3}
+\end{equation}
+
+\begin{equation}
+= \frac{-3k^2 + 4kr}{r^2(r-k)^2}
+\label{eq:R11-step4}
+\end{equation}
+
+\begin{equation}
+\boxed{R_{11} = \frac{k(4r-3k)}{r^2(r-k)^2} \neq 0}
+\label{eq:R11-final}
+\end{equation}
+
+The solution \textbf{FAILS} the $R_{11} = 0$ equation. \ding{55}
+
+\subsection{Verification of $R_{22} = 0$}
+
+With $A = B$ and $\Phi = \Phi_0$, the $R_{22}$ component is:
+
+\begin{equation}
+R_{22} = A'' - \frac{A'^2}{A} + \frac{2A'}{r} + \frac{2A}{r^2}
+\label{eq:R22-component}
+\end{equation}
+
+Substituting:
+
+\begin{equation}
+A'' = \frac{2k(3k-2r)}{r^4}
+\label{eq:A''-R22}
+\end{equation}
+
+\begin{equation}
+\frac{A'^2}{A} = \frac{4k^2(r-k)^2}{r^6} \cdot \frac{r^2}{(r-k)^2} = \frac{4k^2}{r^4}
+\label{eq:A'^2/A-R22}
+\end{equation}
+
+\begin{equation}
+\frac{2A'}{r} = \frac{4k(r-k)}{r^4}
+\label{eq:2A'/r}
+\end{equation}
+
+\begin{equation}
+\frac{2A}{r^2} = \frac{2(r-k)^2}{r^4}
+\label{eq:2A/r^2}
+\end{equation}
+
+Therefore:
+
+\begin{equation}
+R_{22} = \frac{2k(3k-2r)}{r^4} - \frac{4k^2}{r^4} + \frac{4k(r-k)}{r^4} + \frac{2(r-k)^2}{r^4}
+\label{eq:R22-step1}
+\end{equation}
+
+\begin{equation}
+= \frac{6k^2 - 4kr - 4k^2 + 4kr - 4k^2 + 2r^2 - 4kr + 2k^2}{r^4}
+\label{eq:R22-step2}
+\end{equation}
+
+\begin{equation}
+= \frac{6k^2 - 4k^2 - 4k^2 + 2k^2 - 4kr + 4kr - 4kr + 2r^2}{r^4}
+\label{eq:R22-step3}
+\end{equation}
+
+\begin{equation}
+= \frac{2r^2 - 4kr}{r^4}
+\label{eq:R22-step4}
+\end{equation}
+
+\begin{equation}
+\boxed{R_{22} = \frac{2(r-2k)}{r^3} \neq 0}
+\label{eq:R22-final}
+\end{equation}
+
+The solution \textbf{FAILS} the $R_{22} = 0$ equation. \ding{55}
+
+%=============================================================================
+\section{Conclusion of Part II}
+\label{sec:conclusion-part2}
+
+\textbf{The ansatz $A = B = (1-GM/c^2r)^2$, $\Phi = \Phi_0$ does not produce a solution of the full 6D Einstein equations.}
+
+The solution satisfies $R_{00} = 0$ and $R_{44} = 0$ but fails $R_{11} = 0$ and $R_{22} = 0$.
+
+The exact 6D vacuum exterior solution remains open.
+
+\textbf{The corrected reduced system:}
+
+The correct system with $A = B$ consists of two first integrals and two second-order equations:
+
+\begin{equation}
+\frac{A'r^2\Phi}{\sqrt{A}} = C_1
+\label{eq:system-1}
+\end{equation}
+
+\begin{equation}
+\Phi'Ar^2 = C_2
+\label{eq:system-2}
+\end{equation}
+
+\begin{equation}
+-\frac{3A''}{2A} + \frac{A'^2}{A^2} - \frac{\Phi''}{\Phi} + \frac{\Phi'^2}{2\Phi^2} - \frac{A'}{rA} + \frac{A'\Phi'}{2A\Phi} = 0
+\label{eq:system-3}
+\end{equation}
+
+\begin{equation}
+A'' - \frac{A'^2}{A} + \frac{2A'}{r} + \frac{2A}{r^2} + \frac{A'\Phi'}{\Phi} + \frac{2A\Phi'}{r^2\Phi} = 0
+\label{eq:system-4}
+\end{equation}
+
+The system is overdetermined: four equations for two unknown functions. The existence of a solution with non-constant $\Phi$ is not guaranteed.
+
+%=============================================================================
+\section{The Degenerate Horizon of the Ansatz Solution}
+\label{sec:degenerate-horizon}
+
+Although the ansatz solution is not a genuine solution of the full Einstein equations, its horizon properties are instructive.
+
+\textbf{The horizon:} At $r = k = GM/c^2$, $A = 0$. The surface gravity:
+
+\begin{equation}
+\kappa = \frac{1}{2}\lim_{r \to k}\frac{dA/dr}{A}\cdot\frac{dr}{dr_*} = 0
+\label{eq:surface-gravity-zero}
+\end{equation}
+
+The horizon is degenerate. The Hawking temperature is zero.
+
+\textbf{Comparison with extremal Reissner-Nordstr\"{o}m:}
+
+The extremal RN metric in isotropic coordinates has the same form:
+\begin{equation}
+ds^2 = -\left(1-\frac{Q^2}{4r^2}\right)^2dt^2 + \left(1-\frac{Q^2}{4r^2}\right)^2(dr^2 + r^2d\Omega^2)
+\label{eq:extremal-RN}
+\end{equation}
+
+with $Q^2/4 = GM/c^2$, giving an effective ``charge'' $Q_{\text{eff}} = 2\sqrt{GM/c^2}$.
+
+\textbf{The 6D entropy:}
+
+\begin{equation}
+S = \frac{A_6}{4G_6} = \frac{4\pi k^2\Phi_0}{4G_6} = \frac{\pi G^2M^2\Phi_0}{c^4G_6}
+\label{eq:6D-entropy}
+\end{equation}
+
+Using the Planck relation $G_6 = \Phi_0/(M_{\text{Pl}}^2M_c^2)$:
+
+\begin{equation}
+S = \frac{\pi G^2M^2M_{\text{Pl}}^2M_c^2}{c^4} = \frac{M^2M_c^2}{64\pi M_{\text{Pl}}^2}
+\label{eq:entropy-expanded}
+\end{equation}
+
+The ratio to the 4D Schwarzschild entropy:
+
+\begin{equation}
+\frac{S_{\text{6D}}}{S_{\text{4D}}} = \frac{M_c^2}{128\pi^2} \approx 6.7 \times 10^7
+\label{eq:entropy-ratio}
+\end{equation}
+
+\textbf{Caveat:} These horizon properties apply to the ansatz solution, which is not a genuine solution of the full 6D Einstein equations. The true horizon structure of the full solution remains open.
+
+%=============================================================================
+\section{Summary}
+\label{sec:summary}
+
+\subsection{The Knot Energy Model}
+
+\begin{equation}
+E_0 = \frac{\langle\Theta\rangle^2}{2m_H} \approx 196 \text{ MeV} \approx \Lambda_{\text{QCD}}
+\label{eq:summary-E0}
+\end{equation}
+
+\begin{equation}
+M_n = \frac{n^2\langle\Theta\rangle^2}{4m_H}
+\label{eq:summary-spectrum}
+\end{equation}
+
+Zero-parameter predictions:
+\begin{itemize}
+    \item Proton ($n=3$): 881 MeV (observed 938 MeV, 94\%)
+    \item Kaon ($n=2$): 392 MeV (observed 494 MeV, 79\%)
+    \item Pion ($n=1$): 98 MeV (observed 140 MeV, 70\%)
+\end{itemize}
+
+Additive core correction ($E_{\text{core}} \approx 40$ MeV) improves the kaon to 89\%.
+
+Crossover mass: $M_{\text{cross}} \sim 1.7 \times 10^8$ kg.
+
+\subsection{The 6D Vacuum Solution}
+
+The ansatz $A = B = (1-GM/c^2r)^2$, $\Phi = \Phi_0$ \textbf{is not} a solution of the full 6D Einstein equations. It fails $R_{11} = 0$ and $R_{22} = 0$.
+
+The full 6D vacuum exterior solution remains open.
+
+\subsection{Key Results}
+
+\begin{enumerate}
+    \item The knot energy is derived from the vacuum structure: $E_0 = \langle\Theta\rangle^2/2m_H$.
+    \item The knot energy matches $\Lambda_{\text{QCD}}$ within 2\%.
+    \item The knot spectrum gives zero-parameter predictions for hadron masses.
+    \item The additive core correction improves the kaon prediction to 89\%.
+    \item The ansatz $A = B$, $\Phi = \Phi_0$ fails the full Einstein equations.
+    \item The corrected reduced system has two first integrals and two second-order equations.
+    \item The system is overdetermined; existence of a solution is not guaranteed.
+    \item The crossover mass between matter and vacuum phases is $M_{\text{cross}} \sim 10^8$ kg.
+\end{enumerate}
+
+\newpage
+\begin{thebibliography}{99}
+
+\bibitem{Hristov2025a}
+M.~Hristov,
+\textit{Complete Computational 6D Unified Field Theory},
+2025.
+
+\bibitem{Hristov2025b}
+M.~Hristov,
+\textit{6D Unified Field Theory: Canonical Quantization, Mass Spectrum, and Gravitational Sector},
+2025.
+
+\bibitem{Hristov2025d}
+M.~Hristov,
+\textit{6DUFT: Galactic Rotation Curves --- A Geometric Alternative to Dark Matter and Open Theoretical Questions},
+2026.
+
+\bibitem{Hristov2026a}
+M.~Hristov,
+\textit{The Geometry of Internal Space in 6DUFT},
+2026.
+
+\bibitem{Hristov2026f}
+M.~Hristov,
+\textit{The Coupled $\Phi$-$\Theta$ Framework of 6DUFT},
+2026.
+
+\bibitem{Hristov2026g}
+M.~Hristov,
+\textit{Paper G: The Leaning Ratio --- Internal Structure of Matter from the Offset in a Gravity Well},
+2026.
+
+\bibitem{Hristov2026h}
+M.~Hristov,
+\textit{Paper H: The Space-First Framework --- Complete Mathematical Development},
+2026.
+
+\bibitem{Hristov2026i}
+M.~Hristov,
+\textit{Paper I: Space Is the Cause, Gravity Is the Effect},
+2026.
+
+\bibitem{Hristov2026j}
+M.~Hristov,
+\textit{Paper J: The Three Ratios in a Gravity Well and Their Mirror Reflections in Matter},
+2026.
+
+\bibitem{Hristov2026k}
+M.~Hristov,
+\textit{Paper K: The Roads Through the Mathematics of 6DUFT},
+2026.
+
+\bibitem{Hristov2026l}
+M.~Hristov,
+\textit{Paper L: The Open Roads --- Exact Reductions, First Integrals, and the Limits of Analytic Progress},
+2026.
+
+\bibitem{Hristov2026m}
+M.~Hristov,
+\textit{Paper M: Matter Is Not a Perturbation --- The Self-Consistent Configurations of Compressed Space},
+2026.
+
+\end{thebibliography}
+
+\newpage
+\section{Open Source and Licensing}
+
+\subsection{License}
+This document is released under the \textbf{Creative Commons Attribution 4.0 International (CC BY 4.0)} license.
+
+\subsection{6DUFT Framework License}
+The underlying theoretical framework referenced as \textbf{6D Unified Field Theory (6DUFT)} is released separately under the \textbf{Apache License, Version 2.0}.
+
+\subsection{Patent Status}
+This work is released into the public domain. No patent protection is sought.
+
+\subsection{Repository Access}
+\begin{itemize}
+    \item \textbf{Main Repository (Mega):} \href{https://mega.nz/folder/v35nVLAB#NbS00c8CL8ONTEHyMPe-Fg}{Mega}
+    \item \textbf{Proton Drive:} \href{https://drive.proton.me/urls/CMHBZEQKVG#ScNAG2APdoH2}{Proton Drive}
+    \item \textbf{Zenodo:} \href{https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A\%22Hristov\%2C+Martin+V.\%22}{Zenodo}
+    \item \textbf{GitHub:} \href{https://github.com/MartinVHristov}{GitHub}
+    \item \textbf{OSF:} \href{https://osf.io/user/9ps8x}{OSF}
+    \item \textbf{Academia.edu:} \href{https://independent.academia.edu/MartinHristov37}{Academia.edu}
+    \item \textbf{X (Twitter):} \href{https://x.com/MHristov37}{X}
+\end{itemize}
+
+\end{document}

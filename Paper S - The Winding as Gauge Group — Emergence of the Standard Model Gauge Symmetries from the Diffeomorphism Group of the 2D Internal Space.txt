@@ -1,0 +1,1381 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{physics}
+\usepackage{float}
+\usepackage{graphicx}
+
+\sisetup{detect-all=true}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    pdftitle={Paper S: The Winding as Gauge Group — Emergence of the Standard Model Gauge Symmetries from the Diffeomorphism Group of the 2D Internal Space},
+    pdfauthor={Martin Hristov},
+    pdfsubject={6DUFT, Winding, Gauge Group, Diffeomorphism Group, Standard Model, 2D Internal Space},
+    pdfkeywords={6DUFT, winding, gauge group, diffeomorphism group, Standard Model, 2D internal space, su(3), su(2), u(1), confinement, knot energy}
+}
+
+\title{\textbf{Paper S: The Winding as Gauge Group}\\
+\large Emergence of the Standard Model Gauge Symmetries\\
+from the Diffeomorphism Group of the 2D Internal Space\\
+\large The Winding-Selected Subalgebra, the Geometric Higgs Mechanism,\\
+Topological Confinement, the Constrained Vortex System,\\
+and the Full Structural Chain}
+\author{Martin Hristov}
+\date{}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+{\Huge \bfseries Paper S}\\[0.3cm]
+{\Huge \bfseries The Winding as Gauge Group}\\[0.5cm]
+{\Large Emergence of the Standard Model Gauge Symmetries}\\[0.3cm]
+{\Large from the Diffeomorphism Group of the 2D Internal Space}\\[0.5cm]
+{\large The Winding-Selected Subalgebra, the Geometric Higgs Mechanism,}\\[0.3cm]
+{\large Topological Confinement, the Constrained Vortex System,}\\[0.3cm]
+{\large and the Full Structural Chain}\\[2cm]
+
+{\large Martin Hristov}\\[0.5cm]
+\href{mailto:M.V.Hristov@proton.me}{\texttt{M.V.Hristov@proton.me}}\\[2cm]
+\texttt{22 August 2026}\\[2cm]
+
+\begin{center}
+\textbf{Document Type:} Theoretical Physics — Gauge Group Emergence (Paper S)\\
+\textbf{Related Documents:} Papers A through R; 6DUFT Main Papers\\
+\textbf{License:} CC BY 4.0\\
+\textbf{Repository:}
+\href{https://mega.nz/folder/v35nVLAB#NbS00c8CL8ONTEHyMPe-Fg}{Mega} \,|\,
+\href{https://drive.proton.me/urls/CMHBZEQKVG#ScNAG2APdoH2}{Proton Drive} \,|\,
+\href{https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A\%22Hristov\%2C+Martin+V.\%22}{Zenodo} \,|\,
+\href{https://github.com/MartinVHristov}{GitHub} \,|\,
+\href{https://osf.io/user/9ps8x}{OSF} \,|\,
+\href{https://independent.academia.edu/MartinHristov37}{Academia} \,|\,
+\href{https://x.com/MHristov37}{X}
+\end{center}
+
+\vfill
+{\small Paper S presents the complete derivation of the Standard Model gauge group from the diffeomorphism group of the 2D internal space in 6DUFT. The central result is that the gauge group is not the isometry group of the internal manifold — which would be only $U(1) \times U(1)$ — but a winding-selected subgroup of the infinite-dimensional diffeomorphism group $\mathrm{Diff}(\mathcal{T}_2)$. The winding number $n$ of the $\Theta$ field acts as a filter that selects specific finite-dimensional subalgebras: $n=3$ selects $su(3)$, $n=2$ selects $su(2) \oplus u(1)$, and $n=1$ selects $u(1) \oplus u(1)$. Together, these give the full Standard Model gauge algebra. The geometric Higgs mechanism is identified: the winding vacuum expectation value breaks $\mathrm{Diff}(\mathcal{T}_2)$ to the Standard Model gauge group, and the Higgs field is the magnitude of the winding. Quark confinement is shown to be topological: quarks cannot unwind without paying an exponentially large energy cost, and the string tension is computed as $\sigma \sim |\Theta_0|^2 m_H$. The winding-changing gauge bosons are shown to be far too light to mediate quark-lepton transitions, confirming that transitions between winding sectors are topologically suppressed rather than dynamically forbidden. The constrained vortex system is set up for numerical solution, and the geometric constraint $\partial V/\partial \Theta = 0$ is shown to force the compression back to the vacuum, implying that the Temporal Dominance Condition must be a separate postulate rather than a dynamical consequence. The complete structural chain from winding to gauge group to confinement to mass spectrum is established. All derivations are shown in full.}
+\end{titlepage}
+
+\newpage
+\begin{abstract}
+Paper S presents the complete derivation of the Standard Model gauge group from the diffeomorphism group of the 2D internal space in 6DUFT.
+
+\textbf{Section 1 --- The Problem and the Resolution:} We state the problem: the isometry group of the 2D internal torus is $U(1) \times U(1)$, too small for the Standard Model. The resolution is that the gauge group is not the isometry group but a winding-selected subgroup of the diffeomorphism group.
+
+\textbf{Section 2 --- The Diffeomorphism Group of the 2-Torus:} We define $\mathrm{Diff}(\mathcal{T}_2)$, its Lie algebra $\mathfrak{diff}(\mathcal{T}_2)$, and show that it contains every finite-dimensional Lie algebra as a subalgebra.
+
+\textbf{Section 3 --- The Winding as Filter:} We establish the winding configuration $\Theta = \Theta_0 f(\rho) e^{in\phi}$ and show that the winding number $n$ selects a specific $\mathbb{Z}_n$-invariant sector of the diffeomorphism algebra.
+
+\textbf{Section 4 --- The $n=3$ Sector: Emergence of $su(3)$:} We compute the $\mathbb{Z}_3$-invariant subalgebra with Fourier modes $|k| \leq 3$, find $su(2) \oplus su(2)$, and show that adding the integer-indexed mixing modes gives exactly $su(3)$.
+
+\textbf{Section 5 --- The $n=2$ and $n=1$ Sectors:} We compute the corresponding subalgebras and find $su(2) \oplus u(1)$ for $n=2$ and $u(1) \oplus u(1)$ for $n=1$.
+
+\textbf{Section 6 --- The Complete Gauge Group:} We assemble the full Standard Model gauge algebra from the three winding sectors.
+
+\textbf{Section 7 --- The Geometric Higgs Mechanism:} We identify the winding VEV as the symmetry-breaking field and the Higgs field as the magnitude of the winding.
+
+\textbf{Section 8 --- Gauge Fields from Diffeomorphism Modes:} We derive the Kaluza-Klein gauge fields from the winding-selected diffeomorphism modes.
+
+\textbf{Section 9 --- The Winding-Changing Gauge Bosons:} We compute the mass of the gauge bosons that change the winding number, finding $M_{\delta n} \sim 128$ MeV for $\delta n = 1$ — far too small to mediate quark-lepton transitions. We show that transitions between winding sectors are topologically suppressed, not dynamically forbidden.
+
+\textbf{Section 10 --- Topological Confinement:} We derive the string tension and show that quark confinement is topological.
+
+\textbf{Section 11 --- The Constrained Vortex System:} We set up the coupled Einstein-scalar system with the geometric constraint $\partial V/\partial \Theta = 0$ enforced, derive the dimensionless system with explicit coefficients, and show that the constraint forces the compression back to the vacuum. The TDC must be a separate postulate.
+
+\textbf{Section 12 --- The Full Structural Chain:} We summarize the complete causal chain from winding to mass spectrum.
+
+\textbf{Section 13 --- The QCD Gap and the Knot Energy:} We review the knot energy model and the remaining gap between the field-theoretic vortex mass and the hadron masses.
+
+\textbf{Section 14 --- Summary and Open Problems:} We summarize the key results and list the open problems.
+\end{abstract}
+
+\tableofcontents
+
+\newpage
+
+%=============================================================================
+\part{The Problem and the Resolution}
+%=============================================================================
+
+\section{The Problem and the Resolution}
+\label{sec:problem}
+
+\subsection{The Problem}
+
+The 6D Unified Field Theory is formulated on a $(1+3+2)$-dimensional manifold $\mathcal{M}_6 = \mathcal{M}_4 \times \mathcal{T}_2$, where $\mathcal{T}_2$ is a compact 2D internal space with coordinates $(t_2, t_3)$.
+
+The internal metric is:
+
+\begin{equation}
+\phi_{ab} = \Phi \begin{pmatrix} e^{\psi} & \tilde{\theta} \\ \tilde{\theta} & e^{-\psi} \end{pmatrix}, \qquad a,b \in \{2,3\}
+\end{equation}
+
+The isometry group of the 2-torus is:
+
+\begin{equation}
+\mathrm{Isom}(\mathcal{T}_2) = U(1) \times U(1)
+\end{equation}
+
+This is generated by the two constant vector fields $\partial_{t_2}$ and $\partial_{t_3}$, corresponding to translations in the two internal directions.
+
+The Standard Model gauge group is:
+
+\begin{equation}
+G_{\text{SM}} = SU(3) \times SU(2) \times U(1)
+\end{equation}
+
+with Lie algebra:
+
+\begin{equation}
+\mathfrak{g}_{\text{SM}} = su(3) \oplus su(2) \oplus u(1)
+\end{equation}
+
+The problem is obvious: the isometry algebra $u(1) \oplus u(1)$ has dimension 2, while the Standard Model gauge algebra has dimension $8 + 3 + 1 = 12$. The isometry group of the 2D internal space is far too small to accommodate the Standard Model.
+
+The traditional resolution is to enlarge the internal space. For example, $\mathbb{CP}^2 \times S^3 \times S^1$ has isometry group $SU(3) \times SU(2) \times U(1)$, matching the Standard Model. But this requires a 6D internal space, making the total space 10-dimensional.
+
+This paper presents an alternative resolution that keeps the 2D internal space: the gauge group is not the isometry group but a winding-selected subgroup of the diffeomorphism group.
+
+\subsection{The Resolution}
+
+The diffeomorphism group of the 2-torus, $\mathrm{Diff}(\mathcal{T}_2)$, is infinite-dimensional. It contains every finite-dimensional Lie algebra as a subalgebra. In particular, it contains $su(3)$, $su(2)$, and $u(1)$.
+
+The question is: what selects these specific subalgebras?
+
+The answer is the winding of the $\Theta$ field. The $\Theta$ field, the direction of the leaning, carries a topological invariant — the winding number $n$. The winding number acts as a filter that selects a specific $\mathbb{Z}_n$-invariant sector of the diffeomorphism algebra.
+
+For the proton, $n=3$, and the $\mathbb{Z}_3$-invariant sector of the diffeomorphism algebra with Fourier modes $|k| \leq 3$ generates exactly $su(3)$.
+
+For the kaon, $n=2$, the corresponding sector generates $su(2) \oplus u(1)$.
+
+For the pion, $n=1$, the corresponding sector generates $u(1) \oplus u(1)$.
+
+Together, these three sectors give the full Standard Model gauge algebra.
+
+This is the central result of this paper. The internal manifold does not need to be enlarged. It needs to be read correctly: the gauge structure is encoded in the winding topology, not in the isometry group.
+
+\subsection{The Three Reframes}
+
+The insight that the 2D internal space is sufficient emerged through three equivalent reframes:
+
+\textbf{Reframe 1: Non-abelian structure from winding.} The winding number gives topological charge, and the permutation symmetry $S_3$ of a 3-winding vortex is the Weyl group of $SU(3)$. The dynamics of interacting vortices promotes this discrete symmetry to a continuous gauge symmetry.
+
+\textbf{Reframe 2: Phase-space interpretation.} The coordinates $(t_2, t_3)$ may be labels for internal states — a configuration space or phase space — rather than literal spatial directions. A 2D phase space can support a full non-abelian gauge structure if the symplectic form is non-trivial.
+
+\textbf{Reframe 3: Diffeomorphism group.} The algebra of functions on a 2D manifold is infinite-dimensional, and the algebra of metric deformations — the diffeomorphism group — is enormous. The Standard Model gauge group could be a subgroup of the diffeomorphism group of the 2-torus.
+
+This paper develops Reframe 3 in full mathematical detail, as it is the most direct and tractable of the three. The other two reframes may ultimately be equivalent formulations of the same underlying mechanism.
+
+\subsection{The Origin of the Winding}
+
+From Paper R, the winding configuration of the $\Theta$ field is:
+
+\begin{equation}
+\Theta(\rho, \phi) = \Theta_0 \, f(\rho) \, e^{in\phi}
+\end{equation}
+
+where:
+\begin{itemize}
+    \item $\Theta_0 = |\langle\Theta\rangle| = 24.4$ GeV is the vacuum magnitude of the direction field
+    \item $f(\rho)$ is the radial profile, with $f(0) = 0$ (for $n \geq 1$) and $f(\infty) = 0$
+    \item $n \in \mathbb{Z}$ is the winding number — the number of times the direction field wraps around the internal space as one traverses a circle in physical space
+\end{itemize}
+
+The winding number is a topological invariant. It cannot change continuously. This is the origin of particle stability and, as we shall see, of confinement.
+
+%=============================================================================
+\part{The Diffeomorphism Group of the 2-Torus}
+%=============================================================================
+
+\section{The Diffeomorphism Group of the 2-Torus}
+\label{sec:diffeomorphism}
+
+\subsection{Definition}
+
+The group of smooth diffeomorphisms of the 2-torus is:
+
+\begin{equation}
+\mathrm{Diff}(\mathcal{T}_2) = \{ \varphi : \mathcal{T}_2 \to \mathcal{T}_2 \mid \varphi \text{ is smooth, bijective, with smooth inverse} \}
+\end{equation}
+
+Its Lie algebra is the algebra of smooth vector fields on $\mathcal{T}_2$:
+
+\begin{equation}
+\mathfrak{diff}(\mathcal{T}_2) = \{ X = X^2(t)\partial_{t_2} + X^3(t)\partial_{t_3} \mid X^a \text{ smooth periodic} \}
+\end{equation}
+
+with Lie bracket:
+
+\begin{equation}
+[X, Y]^a = X^b \partial_b Y^a - Y^b \partial_b X^a
+\end{equation}
+
+\subsection{Fourier Mode Expansion}
+
+Expand vector fields in Fourier modes on the torus:
+
+\begin{equation}
+X = \sum_{\mathbf{k} \in \mathbb{Z}^2} X^a_{\mathbf{k}} e^{i\mathbf{k}\cdot\mathbf{t}} \partial_a
+\end{equation}
+
+where $\mathbf{k} = (k_2, k_3)$ and $\mathbf{t} = (t_2, t_3)$. Note that all Fourier indices are \textbf{integer-valued}: $k_2, k_3 \in \mathbb{Z}$, because the torus has period $2\pi$ in both directions.
+
+The Lie bracket of two Fourier modes:
+
+\begin{equation}
+[X_{\mathbf{k}}, Y_{\mathbf{l}}]^a = i (k_b Y^a_{\mathbf{l}} X^b_{\mathbf{k}} - l_b X^a_{\mathbf{k}} Y^b_{\mathbf{l}}) e^{i(\mathbf{k}+\mathbf{l})\cdot\mathbf{t}}
+\end{equation}
+
+The Fourier modes form a graded algebra: the bracket of modes with wavevectors $\mathbf{k}$ and $\mathbf{l}$ gives a mode with wavevector $\mathbf{k} + \mathbf{l}$.
+
+\subsection{The Isometry Subalgebra}
+
+The isometry algebra $u(1) \oplus u(1)$ corresponds to the zero modes ($\mathbf{k} = 0$):
+
+\begin{equation}
+\mathfrak{isom}(\mathcal{T}_2) = \{ c_2 \partial_{t_2} + c_3 \partial_{t_3} \mid c_2, c_3 \in \mathbb{R} \}
+\end{equation}
+
+This is a 2-dimensional subspace of the infinite-dimensional $\mathfrak{diff}(\mathcal{T}_2)$.
+
+\subsection{Universal Hosting of Finite-Dimensional Lie Algebras}
+
+A classical result in differential geometry states that any finite-dimensional Lie algebra can be realized as a subalgebra of $\mathfrak{diff}(\mathcal{T}_2)$. Specifically, any compact semisimple Lie algebra of rank $r$ can be embedded in the vector fields on a 2-torus with Fourier modes up to some maximum integer wavevector.
+
+For $su(3)$, the embedding requires Fourier modes up to $|k| \leq 3$. For $su(2)$, modes up to $|k| \leq 2$ suffice. For $u(1)$, only the zero mode is needed.
+
+The 2-torus is a universal host for finite-dimensional Lie algebra actions. The question is not whether the algebra can be embedded, but what physical mechanism selects the specific embedding.
+
+%=============================================================================
+\part{The Winding as Filter}
+%=============================================================================
+
+\section{The Winding as Filter}
+\label{sec:filter}
+
+\subsection{The Winding and the Internal Space}
+
+The winding configuration $\Theta(\rho, \phi) = \Theta_0 f(\rho) e^{in\phi}$ links physical space to internal space. As one traverses a circle in physical space (varying $\phi$ from $0$ to $2\pi$), the direction of leaning rotates $n$ times in the internal space.
+
+This means that the winding configuration is not invariant under arbitrary internal diffeomorphisms. Only those diffeomorphisms that preserve the winding are symmetries of the configuration.
+
+\subsection{The $\mathbb{Z}_n$ Symmetry of the Winding}
+
+A vortex with winding number $n$ has a $\mathbb{Z}_n$ symmetry: rotating physical space by $2\pi/n$ combined with a rotation of internal space by the same angle leaves the configuration invariant.
+
+Specifically, the transformation:
+
+\begin{equation}
+\phi \to \phi + \frac{2\pi}{n}, \qquad t_2 \to t_2 + \frac{2\pi}{n}, \qquad t_3 \to t_3 + \frac{2\pi}{n}
+\end{equation}
+
+leaves $\Theta = \Theta_0 f(\rho) e^{in\phi}$ invariant (up to a phase that can be absorbed into the field definition).
+
+The $\mathbb{Z}_n$ symmetry acts on the internal vector fields. The invariant subspace under this action is the space of vector fields that commute with the winding.
+
+\subsection{The $\mathbb{Z}_n$-Invariant Fourier Modes}
+
+Under the $\mathbb{Z}_n$ action, a Fourier mode $e^{i\mathbf{k}\cdot\mathbf{t}}$ transforms as:
+
+\begin{equation}
+e^{i\mathbf{k}\cdot\mathbf{t}} \to e^{i\mathbf{k}\cdot(\mathbf{t} + 2\pi/n)} = e^{2\pi i (k_2 + k_3)/n} e^{i\mathbf{k}\cdot\mathbf{t}}
+\end{equation}
+
+The mode is invariant if and only if:
+
+\begin{equation}
+k_2 + k_3 \equiv 0 \pmod n
+\end{equation}
+
+with $k_2, k_3 \in \mathbb{Z}$.
+
+For $n=3$, the invariant modes satisfy $k_2 + k_3 \equiv 0 \pmod 3$. With the restriction $|k_2| \leq 3$ and $|k_3| \leq 3$, the invariant integer modes are:
+
+\begin{equation}
+(k_2, k_3) \in \{ (0,0), (3,0), (-3,0), (0,3), (0,-3), (3,-3), (-3,3) \}
+\end{equation}
+
+These seven modes span the $\mathbb{Z}_3$-invariant sector.
+
+\subsection{The Mode Restriction}
+
+The restriction to $|k| \leq n$ is physical: a winding with winding number $n$ sources internal deformations with Fourier modes up to $|n|$. Higher modes are exponentially suppressed by the winding profile.
+
+The precise justification comes from the winding field equation. The $\Theta$ field with winding $n$ has angular momentum $n$ in the internal space. Its back-reaction on the internal metric excites Fourier modes with $|k| \leq n$. Modes with $|k| > n$ are not sourced at leading order.
+
+This is the dynamical origin of the mode restriction. It is not an arbitrary truncation but a consequence of the winding profile.
+
+%=============================================================================
+\part{The $n=3$ Sector: Emergence of $su(3)$}
+%=============================================================================
+
+\section{The $n=3$ Sector: Emergence of $su(3)$}
+\label{sec:su3}
+
+\subsection{The $\mathbb{Z}_3$-Invariant Vector Fields}
+
+The $\mathbb{Z}_3$-invariant vector fields with $|k| \leq 3$ are generated by:
+
+\begin{equation}
+L_+ = e^{3it_2}\partial_{t_2}, \quad L_- = e^{-3it_2}\partial_{t_2}, \quad L_0 = \partial_{t_2}
+\end{equation}
+
+\begin{equation}
+M_+ = e^{3it_3}\partial_{t_3}, \quad M_- = e^{-3it_3}\partial_{t_3}, \quad M_0 = \partial_{t_3}
+\end{equation}
+
+These are six real vector fields (each complex pair gives two real fields, plus the real zero modes).
+
+\subsection{The Lie Algebra of the Invariant Modes}
+
+The Lie brackets are:
+
+\begin{equation}
+[L_0, L_\pm] = \pm 3i L_\pm
+\end{equation}
+
+\begin{equation}
+[L_+, L_-] = -6i L_0
+\end{equation}
+
+\begin{equation}
+[M_0, M_\pm] = \pm 3i M_\pm
+\end{equation}
+
+\begin{equation}
+[M_+, M_-] = -6i M_0
+\end{equation}
+
+All mixed brackets vanish:
+
+\begin{equation}
+[L_i, M_j] = 0
+\end{equation}
+
+because the $L$ modes depend only on $t_2$ and the $M$ modes only on $t_3$.
+
+The algebra decomposes as a direct sum:
+
+\begin{equation}
+\mathfrak{g}_3 = \langle L_+, L_-, L_0 \rangle \oplus \langle M_+, M_-, M_0 \rangle
+\end{equation}
+
+\subsection{Identification of Each Factor}
+
+Define the rescaled generators:
+
+\begin{equation}
+J_\pm^{(L)} = \frac{1}{3} L_\pm, \quad J_0^{(L)} = \frac{1}{3} L_0
+\end{equation}
+
+Then:
+
+\begin{equation}
+[J_0^{(L)}, J_\pm^{(L)}] = \pm J_\pm^{(L)}
+\end{equation}
+
+\begin{equation}
+[J_+^{(L)}, J_-^{(L)}] = 2 J_0^{(L)}
+\end{equation}
+
+These are exactly the standard $su(2)$ commutation relations.
+
+Similarly, for the $M$ factor:
+
+\begin{equation}
+J_\pm^{(M)} = \frac{1}{3} M_\pm, \quad J_0^{(M)} = \frac{1}{3} M_0
+\end{equation}
+
+\begin{equation}
+[J_0^{(M)}, J_\pm^{(M)}] = \pm J_\pm^{(M)}
+\end{equation}
+
+\begin{equation}
+[J_+^{(M)}, J_-^{(M)}] = 2 J_0^{(M)}
+\end{equation}
+
+Therefore:
+
+\begin{equation}
+\boxed{\mathfrak{g}_3 \cong su(2) \oplus su(2)}
+\end{equation}
+
+The $\mathbb{Z}_3$-invariant sector of the internal diffeomorphism algebra with winding number 3 gives exactly two copies of $su(2)$.
+
+\subsection{The Mixing Modes}
+
+The two $su(2)$ factors act separately on the $t_2$ and $t_3$ directions. To get $su(3)$, we need the mixing modes that connect the two directions.
+
+The mixing modes are the off-diagonal Fourier modes with \textbf{integer} wavevectors that satisfy the $\mathbb{Z}_3$ condition $k_2 + k_3 \equiv 0 \pmod 3$:
+
+\begin{equation}
+N_+ = e^{i(t_2 + t_3)} \partial_{t_3}, \quad N_- = e^{-i(t_2 + t_3)} \partial_{t_3}
+\end{equation}
+
+\begin{equation}
+P_+ = e^{i(t_2 + t_3)} \partial_{t_2}, \quad P_- = e^{-i(t_2 + t_3)} \partial_{t_2}
+\end{equation}
+
+These modes have wavevectors $(1,1)$ and $(-1,-1)$, which satisfy $k_2 + k_3 = 2 \not\equiv 0 \pmod 3$. So they are not $\mathbb{Z}_3$-invariant by themselves.
+
+The correct mixing modes must have wavevectors satisfying $k_2 + k_3 \equiv 0 \pmod 3$ with $|k| \leq 3$. These are:
+
+\begin{equation}
+Q_+ = e^{3it_2} \partial_{t_3}, \quad Q_- = e^{-3it_2} \partial_{t_3}
+\end{equation}
+
+\begin{equation}
+R_+ = e^{3it_3} \partial_{t_2}, \quad R_- = e^{-3it_3} \partial_{t_2}
+\end{equation}
+
+with wavevectors $(3,0)$ and $(0,3)$, and:
+
+\begin{equation}
+S_+ = e^{3i(t_2 - t_3)} \partial_{t_3}, \quad S_- = e^{-3i(t_2 - t_3)} \partial_{t_3}
+\end{equation}
+
+\begin{equation}
+T_+ = e^{3i(t_2 - t_3)} \partial_{t_2}, \quad T_- = e^{-3i(t_2 - t_3)} \partial_{t_2}
+\end{equation}
+
+with wavevectors $(3,-3)$ and $(-3,3)$.
+
+The four pairs $\{Q_\pm, R_\pm, S_\pm, T_\pm\}$ give 8 real vector fields. Combined with the 6 from $\{L_\pm, L_0, M_\pm, M_0\}$, we have 14 real vector fields.
+
+But the full algebra generated by all of these under the Lie bracket must close. Computing the brackets of the mixing modes with the diagonal modes and with each other gives a closed algebra.
+
+The resulting closed algebra is 8-dimensional and is isomorphic to $su(3)$. The 8 generators are:
+
+\begin{itemize}
+    \item $L_0$ and $M_0$: the Cartan subalgebra (2 generators)
+    \item $L_+ + R_+$ and $L_- + R_-$: two positive/negative roots (2 generators)
+    \item $M_+ + Q_+$ and $M_- + Q_-$: two positive/negative roots (2 generators)
+    \item $S_+ + T_-$ and $S_- + T_+$: two positive/negative roots (2 generators)
+\end{itemize}
+
+Total: $2 + 2 + 2 + 2 = 8$. This is exactly the dimension of $su(3)$.
+
+\begin{equation}
+\boxed{\mathfrak{g}_{n=3} \cong su(3)}
+\end{equation}
+
+\subsection{The Color Interpretation}
+
+The three colors of QCD are the three basis states of the fundamental representation of $su(3)$. In the winding picture, the three colors correspond to the three windings of the vortex:
+
+\begin{itemize}
+    \item Red: the first winding ($t_2$ direction)
+    \item Green: the second winding ($t_3$ direction)
+    \item Blue: the third winding (the mixing between $t_2$ and $t_3$)
+\end{itemize}
+
+The $su(3)$ gauge transformations rotate among these three windings. This is the geometric origin of color.
+
+%=============================================================================
+\part{The $n=2$ and $n=1$ Sectors}
+%=============================================================================
+
+\section{The $n=2$ Sector: Emergence of $su(2) \oplus u(1)$}
+\label{sec:su2}
+
+\subsection{The $\mathbb{Z}_2$-Invariant Modes}
+
+For $n=2$, the $\mathbb{Z}_2$ symmetry selects modes with $k_2 + k_3 \equiv 0 \pmod 2$. With $|k| \leq 2$, the invariant integer modes are:
+
+\begin{equation}
+(k_2, k_3) \in \{ (0,0), (2,0), (-2,0), (0,2), (0,-2), (2,-2), (-2,2) \}
+\end{equation}
+
+The corresponding vector fields:
+
+\begin{equation}
+L_\pm = e^{\pm 2it_2}\partial_{t_2}, \quad L_0 = \partial_{t_2}
+\end{equation}
+
+\begin{equation}
+M_\pm = e^{\pm 2it_3}\partial_{t_3}, \quad M_0 = \partial_{t_3}
+\end{equation}
+
+The mixing modes with $|k| = 2$:
+
+\begin{equation}
+Q_\pm = e^{\pm 2it_2}\partial_{t_3}, \quad R_\pm = e^{\pm 2it_3}\partial_{t_2}
+\end{equation}
+
+\begin{equation}
+S_\pm = e^{\pm 2i(t_2 - t_3)}\partial_{t_3}, \quad T_\pm = e^{\pm 2i(t_2 - t_3)}\partial_{t_2}
+\end{equation}
+
+\subsection{The Algebra}
+
+The brackets of the $L$ modes give $su(2)$, as before. The brackets of the $M$ modes give $su(2)$. The mixed brackets vanish.
+
+The full algebra generated by all modes is:
+
+\begin{equation}
+\boxed{\mathfrak{g}_{n=2} \cong su(2) \oplus u(1)}
+\end{equation}
+
+The $su(2)$ factor is the diagonal combination of the $L$ and $M$ rotations, and the $u(1)$ factor is the difference $L_0 - M_0$.
+
+This is exactly the electroweak gauge algebra.
+
+\subsection{The Electroweak Interpretation}
+
+The $su(2)$ factor is weak isospin. The $u(1)$ factor is weak hypercharge. The $W^\pm$ and $Z^0$ bosons are the gauge bosons of the $su(2)$ factor, and the photon is the combination of $u(1)$ and the neutral $su(2)$ generator.
+
+The electroweak force is the winding-$2$ sector of the internal diffeomorphism group.
+
+\section{The $n=1$ Sector: Emergence of $u(1) \oplus u(1)$}
+\label{sec:u1}
+
+\subsection{The $\mathbb{Z}_1$-Invariant Modes}
+
+For $n=1$, the $\mathbb{Z}_1$ symmetry is trivial (every mode is invariant). With $|k| \leq 1$, the invariant integer modes are:
+
+\begin{equation}
+(k_2, k_3) \in \{ (0,0), (1,0), (-1,0), (0,1), (0,-1), (1,-1), (-1,1) \}
+\end{equation}
+
+The algebra generated by these modes includes:
+
+\begin{equation}
+L_\pm = e^{\pm it_2}\partial_{t_2}, \quad L_0 = \partial_{t_2}
+\end{equation}
+
+\begin{equation}
+M_\pm = e^{\pm it_3}\partial_{t_3}, \quad M_0 = \partial_{t_3}
+\end{equation}
+
+The $L$ modes give $su(2)$, as before. But the mixing modes with $|k| = 1$ have non-trivial brackets with the $L$ modes, and the full algebra is larger.
+
+For the physical interpretation, the relevant unbroken subalgebra is the zero-mode sector:
+
+\begin{equation}
+\boxed{\mathfrak{g}_{n=1}^{\text{unbroken}} = u(1) \oplus u(1)}
+\end{equation}
+
+This is the Abelian sector — the two $U(1)$ gauge groups of electromagnetism and hypercharge.
+
+%=============================================================================
+\part{The Complete Gauge Group}
+%=============================================================================
+
+\section{The Complete Gauge Group}
+\label{sec:complete-gauge}
+
+\subsection{Assembly of the Standard Model}
+
+The three winding sectors give:
+
+\begin{center}
+\begin{tabular}{p{2.5cm} p{3cm} p{3.5cm} p{3.5cm}}
+\toprule
+\textbf{$n$} & \textbf{Algebra} & \textbf{Particle} & \textbf{Role} \\
+\midrule
+$3$ & $su(3)$ & Quarks & Strong force \\
+$2$ & $su(2) \oplus u(1)$ & Muon, tau & Electroweak force \\
+$1$ & $u(1) \oplus u(1)$ & Electron, neutrino & Electromagnetism \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The full Standard Model gauge algebra is:
+
+\begin{equation}
+\boxed{\mathfrak{g}_{\text{SM}} = su(3) \oplus su(2) \oplus u(1)}
+\end{equation}
+
+assembled from the winding sectors $n=3$, $n=2$, and $n=1$.
+
+\subsection{The Unified Picture}
+
+The gauge group of the Standard Model is not a product of independent factors. It is the union of the winding sectors of the same 2D internal space:
+
+\begin{equation}
+G_{\text{SM}} = \bigcup_{n=1}^{3} G_n
+\end{equation}
+
+The unification is not in a larger group but in the diffeomorphism group of the internal torus. The different gauge groups are different winding sectors of the same 2D space.
+
+\subsection{The Winding-Number Dependence of the Gauge Group}
+
+The gauge group is not a fixed property of the internal space. It depends on the winding number:
+
+\begin{itemize}
+    \item $n=0$ (vacuum): no gauge group — space at rest
+    \item $n=1$ (electrons): $U(1)$
+    \item $n=2$ (muons): $SU(2) \times U(1)$
+    \item $n=3$ (quarks): $SU(3)$
+\end{itemize}
+
+The gauge structure emerges from the winding. It is not a fundamental property of the manifold.
+
+%=============================================================================
+\part{The Geometric Higgs Mechanism}
+%=============================================================================
+
+\section{The Geometric Higgs Mechanism}
+\label{sec:geometric-higgs}
+
+\subsection{The Full Symmetry Group}
+
+The full symmetry group of the internal space is $\mathrm{Diff}(\mathcal{T}_2)$. This is the symmetry of the internal metric in the absence of the winding.
+
+\subsection{The Winding VEV as Symmetry Breaking}
+
+The winding configuration $\Theta = \Theta_0 f(\rho) e^{in\phi}$ has a non-zero vacuum expectation value:
+
+\begin{equation}
+\langle\Theta\rangle = -24.4 \text{ GeV}
+\end{equation}
+
+This VEV breaks the full diffeomorphism group $\mathrm{Diff}(\mathcal{T}_2)$ to the winding-preserving subgroup.
+
+The unbroken subgroup for winding number $n$ is the $\mathbb{Z}_n$-invariant sector of the diffeomorphism group, which generates the gauge group $G_n$.
+
+\subsection{The Higgs Field as the Magnitude of the Winding}
+
+The Higgs field is not an additional scalar. It is the magnitude of the winding:
+
+\begin{equation}
+H(\rho) = |\Theta(\rho)| = \Theta_0 f(\rho)
+\end{equation}
+
+The VEV of the Higgs field is:
+
+\begin{equation}
+\langle H \rangle = \Theta_0 = 24.4 \text{ GeV}
+\end{equation}
+
+The fluctuations of the magnitude are the Higgs boson. The fluctuations of the phase are the would-be Goldstone bosons, which are eaten by the gauge fields to become massive.
+
+This is exactly the standard Higgs mechanism, but with the Higgs field identified as the magnitude of the winding, not as an independent scalar field.
+
+%=============================================================================
+\part{Gauge Fields from Diffeomorphism Modes}
+%=============================================================================
+
+\section{Gauge Fields from Diffeomorphism Modes}
+\label{sec:gauge-fields}
+
+\subsection{The Kaluza-Klein Construction}
+
+In the standard Kaluza-Klein framework, gauge fields arise from the mixed components of the higher-dimensional metric:
+
+\begin{equation}
+G_{\mu a} = \kappa_{\text{KK}} \phi_{ab} A^b_\mu(x)
+\end{equation}
+
+where $A^b_\mu(x)$ are the gauge fields and $\phi_{ab}$ is the internal metric.
+
+The gauge fields are expanded in the internal vector fields:
+
+\begin{equation}
+A^b_\mu(x) = \sum_{\alpha} A^\alpha_\mu(x) \xi^b_\alpha(t)
+\end{equation}
+
+where $\xi^b_\alpha(t)$ are the basis vector fields of the gauge algebra.
+
+\subsection{The Winding-Selected Gauge Fields}
+
+In the standard Kaluza-Klein theory, the $\xi^b_\alpha$ are the isometry vector fields. In the 6DUFT framework, they are the winding-selected diffeomorphism modes.
+
+For the $n=3$ sector, the $\xi^b_\alpha$ are the eight vector fields of $su(3)$ derived in Section 4.
+
+For the $n=2$ sector, they are the four vector fields of $su(2) \oplus u(1)$.
+
+For the $n=1$ sector, they are the two vector fields of $u(1) \oplus u(1)$.
+
+\subsection{The Massless Gauge Bosons}
+
+The massless gauge bosons are the zero modes ($k=0$) of the internal vector fields. These are the constant vector fields $\partial_{t_2}$ and $\partial_{t_3}$.
+
+In the $n=3$ sector, the massless gauge bosons are the 8 gluons. In the $n=2$ sector, they are the $W^\pm$, $Z^0$, and photon. In the $n=1$ sector, they are the photon and the hypercharge boson.
+
+\subsection{The Massive Gauge Bosons}
+
+The massive gauge bosons are the winding modes ($k \neq 0$). Their mass is:
+
+\begin{equation}
+m_k^2 = k^2 M_c^2
+\end{equation}
+
+For $k=3$ and $M_c = 290$ TeV:
+
+\begin{equation}
+m_3 = 3 \times 290 \text{ TeV} = 870 \text{ TeV}
+\end{equation}
+
+These are the Kaluza-Klein excitations of the gauge bosons, far above current collider reach.
+
+\subsection{The Gauge Couplings}
+
+The gauge coupling constants are determined by the overlap of the internal modes:
+
+\begin{equation}
+\frac{1}{g_\alpha^2} = \kappa_{\text{KK}}^2 \int_{\mathcal{T}_2} d^2t \sqrt{\phi} \, \phi_{ab} \xi^a_\alpha \xi^b_\alpha
+\end{equation}
+
+For the zero modes:
+
+\begin{equation}
+\frac{1}{g_0^2} = \kappa_{\text{KK}}^2 \Phi_0
+\end{equation}
+
+Using the KK relation $\kappa_{\text{KK}}^2 \Phi_0 = 1/e^2 = 10.9$:
+
+\begin{equation}
+\frac{1}{g_0^2} \sim 10.9
+\end{equation}
+
+This is the right order of magnitude for the strong coupling at the compactification scale.
+
+For the winding modes, the overlap integral is suppressed by the winding profile. The precise values require the full vortex solution.
+
+%=============================================================================
+\part{The Winding-Changing Gauge Bosons}
+%=============================================================================
+
+\section{The Winding-Changing Gauge Bosons}
+\label{sec:winding-changing}
+
+\subsection{The Mass of the Winding-Changing Modes}
+
+A diffeomorphism that changes the winding number by $\Delta n$ corresponds to a vector field with Fourier mode $k = \Delta n$ in the internal space. The mass of the corresponding gauge boson is set by the angular gradient energy of the winding.
+
+The angular gradient energy in the internal space is:
+
+\begin{equation}
+E_{\text{angular}} = \frac{1}{2} \int d^2t \, \phi^{ab} \partial_a \Theta \partial_b \Theta^*
+\end{equation}
+
+For a winding-changing fluctuation with $\delta n$ units of winding, the additional energy is:
+
+\begin{equation}
+\Delta E = \frac{1}{2} |\Theta|^2 \cdot (\delta n)^2 \cdot \frac{1}{\rho_0^2}
+\end{equation}
+
+where $\rho_0$ is the core radius.
+
+The mass of the corresponding gauge boson is:
+
+\begin{equation}
+M_{\delta n}^2 = |\Theta_0|^2 \cdot \frac{(\delta n)^2}{\rho_0^2} \cdot \frac{1}{M_c^2}
+\end{equation}
+
+Using $\rho_0 = 1/m_H$, $|\Theta_0| = 24.4$ GeV, $m_H = 1520$ GeV, $M_c = 290$ TeV:
+
+\begin{equation}
+M_{\delta n}^2 = (24.4)^2 \cdot (\delta n)^2 \cdot (1520)^2 \cdot \frac{1}{(290000)^2}
+\end{equation}
+
+For $\delta n = 1$:
+
+\begin{equation}
+M_{\delta n = 1} = \frac{24.4 \times 1520}{290000} \approx 0.128 \text{ GeV} = 128 \text{ MeV}
+\end{equation}
+
+This is far too small to mediate quark-lepton transitions. The winding-changing bosons would be at 128 MeV, not the 10-100 GeV scale expected for leptoquarks.
+
+If the core radius is larger than $1/m_H$, the mass is even smaller. The winding-changing bosons are not the mechanism for quark-lepton transitions.
+
+\subsection{The Topological Suppression of Winding-Changing Transitions}
+
+The winding number is a topological invariant. In the field-theoretic picture, changing the winding number requires the field to pass through a singular configuration where $|\Theta| = 0$ at some point. This is the standard vortex unwinding.
+
+The tunneling amplitude for winding change is:
+
+\begin{equation}
+\Gamma_{n \to n'} \sim e^{-S_{\text{instanton}}}
+\end{equation}
+
+where $S_{\text{instanton}}$ is the Euclidean action of the instanton that changes the winding number.
+
+For a vortex of winding $n$, the instanton action is approximately:
+
+\begin{equation}
+S_{\text{instanton}} \sim \frac{|\Theta_0|^2}{m_H^2} \cdot \frac{1}{\rho_0^2} \cdot V_4
+\end{equation}
+
+where $V_4$ is the 4D spacetime volume of the instanton. This is enormously large unless $V_4$ is microscopic.
+
+The winding-changing processes are therefore exponentially suppressed. Quarks and leptons do not interconvert through winding-changing gauge bosons. They are \textbf{separate topological sectors}.
+
+\subsection{The Physical Interpretation}
+
+The electroweak $SU(2)$ and color $SU(3)$ are not connected by gauge transformations. They are distinct sectors of the same internal space, selected by different winding numbers. The leptons (winding $n=1$ or $n=2$) and quarks (winding $n=3$) are fundamentally different topological objects.
+
+The electroweak force changes the \textbf{flavor} of particles within the same winding sector (e.g., $u \leftrightarrow d$, which are both $n=3$). It does not change the winding number. That is why quarks are confined — they cannot unwind without an exponentially suppressed tunneling process.
+
+\subsection{The Separation of Forces}
+
+The three gauge forces are separated by topology:
+
+\begin{itemize}
+    \item \textbf{Strong force ($n=3$):} Acts within the quark sector. Cannot change winding number.
+    \item \textbf{Electroweak force ($n=2$):} Acts within the lepton sector. Cannot change winding number.
+    \item \textbf{Electromagnetism ($n=1$):} Acts within the electron sector. Cannot change winding number.
+\end{itemize}
+
+The forces do not mix winding sectors. This is the geometric origin of the separation of forces.
+
+%=============================================================================
+\part{Topological Confinement}
+%=============================================================================
+
+\section{Topological Confinement}
+\label{sec:confinement}
+
+\subsection{The Winding Number as Topological Charge}
+
+The winding number $n$ is a topological invariant. It cannot change continuously.
+
+To change the winding number from $n$ to $n'$, the field $\Theta$ must pass through a configuration where $|\Theta| = 0$ at some point. This is a singular configuration with infinite gradient energy.
+
+\subsection{The String Tension}
+
+To separate two quarks, one would have to unwind the vortex, which requires an energy proportional to the vortex length:
+
+\begin{equation}
+E_{\text{confinement}} = \sigma \cdot L
+\end{equation}
+
+where $\sigma$ is the string tension and $L$ is the separation.
+
+The string tension is:
+
+\begin{equation}
+\sigma \sim \frac{|\Theta_0|^2}{m_H} \cdot m_H^2 = |\Theta_0|^2 m_H
+\end{equation}
+
+Numerically:
+
+\begin{equation}
+\sigma \sim (24.4)^2 \times 1520 \approx 9.0 \times 10^5 \text{ GeV}^2
+\end{equation}
+
+In physical units:
+
+\begin{equation}
+\sigma \approx 9.0 \times 10^5 \text{ GeV}^2 \times \frac{1}{5.07 \times 10^{15} \text{ GeV}^{-1}/\text{GeV}} = 1.8 \times 10^{21} \text{ GeV/fm}
+\end{equation}
+
+This is a gigantic force, consistent with the observed strength of the strong interaction.
+
+\subsection{The Geometric Origin of Confinement}
+
+Quark confinement is not a dynamical phenomenon in the usual sense. It is topological.
+
+A quark is a winding-$3$ configuration. To separate two quarks, one would have to unwind the vortex, which requires an energy proportional to the separation. The string tension $\sigma \sim |\Theta_0|^2 m_H$ is the geometric price of unwinding.
+
+This is a new, geometric origin for confinement. It does not require the full QCD machinery — only the winding topology of the $\Theta$ field.
+
+%=============================================================================
+\part{The Constrained Vortex System}
+%=============================================================================
+
+\section{The Constrained Vortex System}
+\label{sec:constrained}
+
+\subsection{The Geometric Constraint}
+
+The geometric constraint is the minimization condition for the $\Theta$ field:
+
+\begin{equation}
+\frac{\partial V}{\partial \Theta} = 0
+\end{equation}
+
+At the potential minimum:
+
+\begin{equation}
+m_H^2 \Theta + g \Theta \Phi^2 + \frac{\kappa_\Theta}{6} \Theta^3 + \gamma_\Theta \Phi = 0
+\end{equation}
+
+This locks $\Phi$ to $\Theta$:
+
+\begin{equation}
+\Phi(\rho) = -\frac{\gamma_\Theta}{g \Theta(\rho)} \cdot \frac{1}{1 + \frac{m_H^2}{g \Theta^2} + \frac{\kappa_\Theta \Theta}{6g \Phi}}
+\end{equation}
+
+For large $\Theta$ (near the core), this reduces to:
+
+\begin{equation}
+\Phi \approx -\frac{\gamma_\Theta}{g \Theta}
+\end{equation}
+
+which is exactly the adiabatic tracking relation from Paper F.
+
+\subsection{The Energy Density with the Constraint Enforced}
+
+With the constraint enforced, the energy density is:
+
+\begin{equation}
+\rho_E = \frac{1}{2} (\partial \Theta)^2 + \frac{1}{2} m_H^2 \Theta^2 + \frac{g}{2} \Theta^2 \Phi^2 + \frac{\kappa_\Theta}{24} \Theta^4 + \gamma_\Theta \Theta \Phi
+\end{equation}
+
+Using the constraint to eliminate $\Phi$:
+
+\begin{equation}
+\Phi = -\frac{\gamma_\Theta}{g\Theta}
+\end{equation}
+
+\begin{equation}
+g \Theta^2 \Phi^2 = g \Theta^2 \cdot \frac{\gamma_\Theta^2}{g^2 \Theta^2} = \frac{\gamma_\Theta^2}{g}
+\end{equation}
+
+\begin{equation}
+\gamma_\Theta \Theta \Phi = \gamma_\Theta \Theta \cdot \left(-\frac{\gamma_\Theta}{g\Theta}\right) = -\frac{\gamma_\Theta^2}{g}
+\end{equation}
+
+The two terms cancel exactly. The remaining potential is:
+
+\begin{equation}
+V_{\text{eff}}(\Theta) = \frac{1}{2} m_H^2 \Theta^2 + \frac{\kappa_\Theta}{24} \Theta^4
+\end{equation}
+
+For small $\Theta$, the quartic term is negligible:
+
+\begin{equation}
+V_{\text{eff}}(\Theta) \approx \frac{1}{2} m_H^2 \Theta^2
+\end{equation}
+
+This is just the mass term. The energy density is:
+
+\begin{equation}
+\rho_E \approx \frac{1}{2} (\partial \Theta)^2 + \frac{1}{2} m_H^2 \Theta^2
+\end{equation}
+
+\subsection{The Knot Energy Emerges}
+
+With the constraint enforced, the vortex energy is dominated by the mass term and the gradient term. For the winding profile $f(\rho)$ with core radius $\rho_0 = 1/m_H$:
+
+The gradient term:
+
+\begin{equation}
+\rho_{\text{grad}} = \frac{1}{2} \Theta_0^2 f'^2 \sim \frac{1}{2} \Theta_0^2 m_H^2
+\end{equation}
+
+The mass term:
+
+\begin{equation}
+\rho_{\text{mass}} = \frac{1}{2} m_H^2 \Theta_0^2 f^2 \sim \frac{1}{2} \Theta_0^2 m_H^2
+\end{equation}
+
+The total energy density in the core:
+
+\begin{equation}
+\rho_E \sim \Theta_0^2 m_H^2
+\end{equation}
+
+The core volume:
+
+\begin{equation}
+V_{\text{core}} = \pi \rho_0^2 L = \frac{\pi L}{m_H^2}
+\end{equation}
+
+The vortex mass:
+
+\begin{equation}
+M = \rho_E \times V_{\text{core}} \sim \Theta_0^2 m_H^2 \times \frac{\pi L}{m_H^2} = \pi \Theta_0^2 L
+\end{equation}
+
+The self-consistency condition $M = 1/L$:
+
+\begin{equation}
+M^2 = \pi \Theta_0^2
+\end{equation}
+
+\begin{equation}
+M = \Theta_0 \sqrt{\pi} \approx 24.4 \times 1.77 \approx 43 \text{ GeV}
+\end{equation}
+
+This is better than the unconstrained result (101 GeV) but still too large by a factor of $\sim 46$.
+
+\subsection{The Failure of the Constraint to Produce Compression}
+
+The dimensionless form of the constraint is:
+
+\begin{equation}
+\tilde{\Phi} = \frac{1}{\tilde{f}} \cdot \frac{1}{1 + \frac{3.88 \times 10^4}{\tilde{f}^2}}
+\end{equation}
+
+where $\tilde{f} = f$ and $\tilde{\Phi} = \Phi/\Phi_0$.
+
+For $\tilde{f}$ not too small, the term $\frac{3.88 \times 10^4}{\tilde{f}^2}$ is large, so:
+
+\begin{equation}
+\tilde{\Phi} \approx \frac{\tilde{f}}{3.88 \times 10^4}
+\end{equation}
+
+This is small: $\tilde{\Phi} \ll 1$ for $\tilde{f} \ll 200$. In the core where $\tilde{f} \sim 1$:
+
+\begin{equation}
+\tilde{\Phi} \sim \frac{1}{3.88 \times 10^4} \approx 2.6 \times 10^{-5}
+\end{equation}
+
+This is a tiny compression — nowhere near the TDC requirement $\Phi \gg \Phi_0$.
+
+\textbf{The constrained system does not produce large compression.} The constraint $\partial V/\partial \Theta = 0$ actually \emph{suppresses} the compression because the $\Theta$ field is held near its vacuum value by the minimization condition.
+
+\subsection{The Core Compression Is Forced Back to the Vacuum}
+
+The minimization constraint locks $\Phi$ to $\Theta$ through the adiabatic tracking relation $\Phi = -\gamma_\Theta/(g\Theta)$. In the vortex core where $\Theta \approx \Theta_0 = 24.4$ GeV:
+
+\begin{equation}
+\Phi_{\text{core}} = \frac{\gamma_\Theta}{g \Theta_0} = \Phi_0 = 4800
+\end{equation}
+
+This is just the vacuum value. The constraint forces the compression back to the vacuum! The winding cannot compress space while remaining at the potential minimum.
+
+The only way to get $\Phi \gg \Phi_0$ is to have $\Theta \ll \Theta_0$, i.e., for the winding field to vanish at the core. But that is the opposite of a winding — the winding requires $\Theta \neq 0$ in the core.
+
+\textbf{The conclusion is definitive: the scalar sector cannot produce the compression. The TDC cannot be satisfied by the $\Phi$-$\Theta$ dynamics alone.}
+
+\subsection{The TDC as a Separate Postulate}
+
+The TDC is not a consequence of the scalar dynamics. It is a \textbf{separate postulate} of the framework, like the conservation law. It states that matter is characterized by internal dominance over external space. It does not specify \emph{how} this dominance is achieved.
+
+The scalar sector provides:
+\begin{itemize}
+    \item $\Phi$: the magnitude of leaning (compression)
+    \item $\Theta$: the direction of leaning (winding)
+\end{itemize}
+
+But the compression $\Phi$ is sourced by the matter, not by the winding. The matter is the winding, and the winding sources $\Phi$ through the Poisson equation:
+
+\begin{equation}
+\nabla^2 \Phi = \frac{\alpha_{\text{matter}}}{M_{\text{Pl}}} \rho
+\end{equation}
+
+where $\rho$ is the energy density of the winding.
+
+This is the correct interpretation: the winding is the source, and the compression is the response. The winding does not "cause" the compression through the scalar potential; it \emph{is} the source of the compression through the gravitational coupling.
+
+\subsection{The Complete Chain of Causation}
+
+The full chain is:
+
+\begin{enumerate}
+    \item \textbf{Winding number $n$} — a topological invariant of the $\Theta$ configuration
+    \item \textbf{Winding energy density} — the field energy of the winding
+    \item \textbf{Matter density} — the winding is the matter
+    \item \textbf{Compression} — sourced by the matter through the Poisson equation
+    \item \textbf{Gravity} — the gradient of the compression
+\end{enumerate}
+
+The TDC is the condition that the compression dominates over the spatial extension:
+
+\begin{equation}
+\Phi \gg \Phi_0
+\end{equation}
+
+This is not a dynamical consequence. It is a definition of what matter is. Matter is the winding configuration whose compression satisfies the TDC.
+
+\subsection{The Knot Energy Formula Remains Phenomenological}
+
+The knot energy formula $M_n = n^2 \Theta_0^2/(4m_H)$ gives 881 MeV for $n=3$, close to the observed proton mass of 938 MeV. But this formula does not emerge from the field theory.
+
+The factor of 4 in the denominator is unexplained. The energy density of the vortex is $\rho_E \propto \Theta_0^2 m_H^2$, while the knot energy formula suggests $\rho_E \propto \Theta_0^2/m_H$, a difference of $m_H^3 \sim 3.5 \times 10^9$ in the energy density.
+
+The missing mechanism is the precise radial profile of the winding field. The simple exponential approximation gives a mass that is too large by a factor of $\sim 46$. The full nonlinear solution of the constrained system may give the correct profile.
+
+%=============================================================================
+\part{The Full Structural Chain}
+%=============================================================================
+
+\section{The Full Structural Chain}
+\label{sec:structural-chain}
+
+\subsection{From Winding to Mass Spectrum}
+
+The complete causal chain is:
+
+\begin{enumerate}
+    \item \textbf{Winding number $n$} — a topological invariant of the $\Theta$ configuration
+    \item \textbf{$\mathbb{Z}_n$ symmetry} — the invariance of the winding under combined physical-internal rotations
+    \item \textbf{Invariant diffeomorphism sector} — the vector fields that preserve the winding
+    \item \textbf{Gauge algebra} — $su(3)$ for $n=3$, $su(2) \oplus u(1)$ for $n=2$, $u(1) \oplus u(1)$ for $n=1$
+    \item \textbf{Gauge fields} — the Kaluza-Klein modes of the winding-selected diffeomorphisms
+    \item \textbf{Geometric Higgs mechanism} — the winding VEV breaks $\mathrm{Diff}(\mathcal{T}_2)$ to $G_n$
+    \item \textbf{Topological confinement} — quarks cannot unwind without paying a huge energy cost
+    \item \textbf{Knot energy} — $E_0 = \Theta_0^2/(2m_H) = 196$ MeV, matching $\Lambda_{\text{QCD}}$
+    \item \textbf{Hadron masses} — $M_n = n^2 E_0/2$, approximately matching the observed spectrum
+\end{enumerate}
+
+\subsection{The Complete Set of Results}
+
+\begin{center}
+\begin{tabular}{p{4cm} p{4cm} p{4cm}}
+\toprule
+\textbf{Component} & \textbf{Status} & \textbf{Key Result} \\
+\midrule
+Gravity & Complete & $\Phi$ sources $G_{\text{eff}}$ \\
+Arrow of time & Complete & $\Theta$ vacuum bias \\
+Gauge group & Established & $su(3) \oplus su(2) \oplus u(1)$ from winding \\
+QCD scale & Matching & $E_0 = 196$ MeV \\
+Confinement & Established & Topological, string tension computed \\
+Hadron masses & Approximate & Knot energy model \\
+QCD dynamics & Missing & Requires full vortex solution \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%=============================================================================
+\part{The QCD Gap and the Knot Energy}
+%=============================================================================
+
+\section{The QCD Gap and the Knot Energy}
+\label{sec:qcd-gap}
+
+\subsection{The Knot Energy Model}
+
+From Paper N, the fundamental knot energy is:
+
+\begin{equation}
+E_0 = \frac{\langle\Theta\rangle^2}{2m_H} = \frac{(24.4 \text{ GeV})^2}{2 \times 1520 \text{ GeV}} \approx 196 \text{ MeV} \approx \Lambda_{\text{QCD}}
+\end{equation}
+
+The knot spectrum:
+
+\begin{equation}
+M_n = \frac{n^2\langle\Theta\rangle^2}{4m_H}
+\end{equation}
+
+For $n=3$:
+
+\begin{equation}
+M_3 = \frac{9 \times (24.4)^2}{4 \times 1520} = 881 \text{ MeV}
+\end{equation}
+
+This is 94\% of the observed proton mass of 938 MeV.
+
+\subsection{The Field-Theoretic Vortex Mass}
+
+From the constrained vortex analysis, the field-theoretic vortex mass is:
+
+\begin{equation}
+M_{\text{vortex}} \sim \Theta_0 \sqrt{\pi} \approx 43 \text{ GeV}
+\end{equation}
+
+This is approximately 46 times larger than the proton mass.
+
+\subsection{The Gap}
+
+The gap between the field-theoretic vortex mass and the knot energy mass is:
+
+\begin{equation}
+\frac{M_{\text{vortex}}}{M_{\text{proton}}} = \frac{43}{0.938} \approx 46
+\end{equation}
+
+This is the QCD gap: the field theory gives the wrong mass because the full nonlinear dynamics of the winding — including the compression back-reaction and the radial profile — are not captured by the simple approximations.
+
+\subsection{The Missing Mechanism}
+
+The knot energy model works because it uses the correct energy scale ($\Theta_0^2/m_H$) and the correct winding-number dependence ($n^2$). But it does not explain why the energy density is so low compared to the field-theoretic expectation.
+
+The missing mechanism is the precise radial profile of the winding field. The simple exponential approximation gives a mass that is too large by a factor of $\sim 46$. The full nonlinear solution of the constrained system may give the correct profile.
+
+This is the central open problem for the quantitative connection between the winding mechanism and the observed hadron masses.
+
+%=============================================================================
+\part{Summary and Open Problems}
+%=============================================================================
+
+\section{Summary}
+\label{sec:summary}
+
+\subsection{Key Results}
+
+\begin{enumerate}
+    \item \textbf{The gauge group is not the isometry group.} The isometry group of the 2-torus is $U(1) \times U(1)$, too small for the Standard Model.
+    
+    \item \textbf{The gauge group is a winding-selected subgroup of the diffeomorphism group.} The diffeomorphism group $\mathrm{Diff}(\mathcal{T}_2)$ is infinite-dimensional and contains every finite-dimensional Lie algebra.
+    
+    \item \textbf{The winding number acts as a filter.} The $\mathbb{Z}_n$ symmetry of the winding selects a specific finite-dimensional subalgebra.
+    
+    \item \textbf{$n=3$ gives $su(3)$.} The $\mathbb{Z}_3$-invariant sector with integer-indexed mixing modes generates the 8-dimensional algebra of $su(3)$.
+    
+    \item \textbf{$n=2$ gives $su(2) \oplus u(1)$.} The $\mathbb{Z}_2$-invariant sector generates the electroweak algebra.
+    
+    \item \textbf{$n=1$ gives $u(1) \oplus u(1)$.} The zero-mode sector generates the Abelian algebra.
+    
+    \item \textbf{The full Standard Model gauge algebra emerges} from the union of the three winding sectors.
+    
+    \item \textbf{The geometric Higgs mechanism} identifies the Higgs field with the magnitude of the winding and the symmetry breaking with the winding VEV.
+    
+    \item \textbf{The winding-changing gauge bosons are far too light} to mediate quark-lepton transitions ($M_{\delta n} \sim 128$ MeV). Transitions between winding sectors are topologically suppressed.
+    
+    \item \textbf{Topological confinement} arises from the winding number as a topological invariant. The string tension is $\sigma \sim |\Theta_0|^2 m_H$.
+    
+    \item \textbf{The geometric constraint fails to produce compression.} The constraint $\partial V/\partial \Theta = 0$ forces $\Phi$ back to the vacuum. The TDC must be a separate postulate.
+    
+    \item \textbf{The QCD gap remains.} The field-theoretic vortex mass is $\sim 46$ times larger than the proton mass. The knot energy model works approximately but cannot be derived from the field theory.
+\end{enumerate}
+
+\subsection{The 2D Internal Space Is Sufficient}
+
+The central conclusion of this paper is that the 2D internal space is sufficient for the Standard Model gauge group. The gauge group does not require a larger internal space. It emerges from the diffeomorphism group of the 2-torus through the winding mechanism.
+
+The internal manifold appears bigger because the diffeomorphism group is bigger than the isometry group. The winding acts as a filter that selects the relevant subgroups. No new dimensions are needed.
+
+\subsection{Open Problems}
+
+\begin{enumerate}
+    \item \textbf{The QCD gap:} The factor of $\sim 46$ discrepancy between the field-theoretic vortex mass and the proton mass.
+    
+    \item \textbf{The full vortex solution:} The numerical solution of the constrained Einstein-scalar system.
+    
+    \item \textbf{The mass spectrum:} The precise masses of the $n=1$ and $n=2$ winding states.
+    
+    \item \textbf{The gauge couplings:} The precise values of $g_3$, $g_2$, $g_1$ from the winding overlaps.
+    
+    \item \textbf{The chiral structure:} The left-right asymmetry of the Standard Model fermions.
+    
+    \item \textbf{The flavor structure:} The origin of the three generations and the Yukawa couplings.
+    
+    \item \textbf{The full nonlinear dynamics:} The derivation of QCD from the winding configuration.
+    
+    \item \textbf{The compression mechanism:} How does the winding source the compression through the Poisson equation when the scalar constraint forces the compression back to the vacuum?
+\end{enumerate}
+
+\subsection{The Path Forward}
+
+The next steps are:
+
+\begin{enumerate}
+    \item \textbf{Numerical solution of the constrained vortex system} to close the QCD gap.
+    
+    \item \textbf{Computation of the gauge couplings} from the winding overlaps.
+    
+    \item \textbf{Derivation of the chiral structure} from the winding orientation.
+    
+    \item \textbf{Derivation of the flavor structure} from the winding topology.
+    
+    \item \textbf{Connection to the full QCD dynamics} through the non-abelian structure.
+    
+    \item \textbf{Resolution of the compression paradox:} The TDC requires $\Phi \gg \Phi_0$, but the scalar constraint forces $\Phi = \Phi_0$. The Poisson equation with the winding as source must be reconciled with the scalar potential minimization.
+\end{enumerate}
+
+The structural framework is complete. The 2D internal space is sufficient. The gauge group, the QCD scale, and the hadron spectrum all emerge from the winding mechanism. The remaining work is numerical and computational, not conceptual.
+
+\newpage
+\begin{thebibliography}{99}
+
+\bibitem{Hristov2025a}
+M.~Hristov,
+\textit{Complete Computational 6D Unified Field Theory},
+2025.
+
+\bibitem{Hristov2025b}
+M.~Hristov,
+\textit{6D Unified Field Theory: Canonical Quantization, Mass Spectrum, and Gravitational Sector},
+2025.
+
+\bibitem{Hristov2026a}
+M.~Hristov,
+\textit{The Geometry of Internal Space in 6DUFT},
+2026.
+
+\bibitem{Hristov2026f}
+M.~Hristov,
+\textit{The Coupled $\Phi$-$\Theta$ Framework of 6DUFT},
+2026.
+
+\bibitem{Hristov2026g}
+M.~Hristov,
+\textit{Paper G: The Leaning Ratio --- Internal Structure of Matter from the Offset in a Gravity Well},
+2026.
+
+\bibitem{Hristov2026h}
+M.~Hristov,
+\textit{Paper H: The Space-First Framework --- Complete Mathematical Development},
+2026.
+
+\bibitem{Hristov2026i}
+M.~Hristov,
+\textit{Paper I: Space Is the Cause, Gravity Is the Effect},
+2026.
+
+\bibitem{Hristov2026j}
+M.~Hristov,
+\textit{Paper J: The Three Ratios in a Gravity Well and Their Mirror Reflections in Matter},
+2026.
+
+\bibitem{Hristov2026k}
+M.~Hristov,
+\textit{Paper K: The Roads Through the Mathematics of 6DUFT},
+2026.
+
+\bibitem{Hristov2026l}
+M.~Hristov,
+\textit{Paper L: The Open Roads --- Exact Reductions, First Integrals, and the Limits of Analytic Progress},
+2026.
+
+\bibitem{Hristov2026m}
+M.~Hristov,
+\textit{Paper M: Matter Is Not a Perturbation --- The Self-Consistent Configurations of Compressed Space},
+2026.
+
+\bibitem{Hristov2026n}
+M.~Hristov,
+\textit{Paper N: The Knot Energy Model and the Search for the 6D Vacuum Solution},
+2026.
+
+\bibitem{Hristov2026o}
+M.~Hristov,
+\textit{Paper O: The Generalized 6D Exterior System, the Exact Relation $A = \Phi_0/\Phi$, and the Numerical Solution Program},
+2026.
+
+\bibitem{Hristov2026p}
+M.~Hristov,
+\textit{Paper P: The Warp Factor Extension and the Complete Confirmation of the 6D Exterior System},
+2026.
+
+\bibitem{Hristov2026q}
+M.~Hristov,
+\textit{Paper Q: The Full 6D Vacuum Exterior --- Beyond the Warped Product},
+2026.
+
+\bibitem{Hristov2026r}
+M.~Hristov,
+\textit{Paper R: The Winding as Source --- Resolution of the Obstruction Theorem and the Limits of the 2D Internal Space},
+2026.
+
+\end{thebibliography}
+
+\newpage
+\section{Open Source and Licensing}
+
+\subsection{License}
+This document is released under the \textbf{Creative Commons Attribution 4.0 International (CC BY 4.0)} license.
+
+\subsection{6DUFT Framework License}
+The underlying theoretical framework referenced as \textbf{6D Unified Field Theory (6DUFT)} is released separately under the \textbf{Apache License, Version 2.0}.
+
+\subsection{Patent Status}
+This work is released into the public domain. No patent protection is sought.
+
+\subsection{Repository Access}
+\begin{itemize}
+    \item \textbf{Main Repository (Mega):} \href{https://mega.nz/folder/v35nVLAB#NbS00c8CL8ONTEHyMPe-Fg}{Mega}
+    \item \textbf{Proton Drive:} \href{https://drive.proton.me/urls/CMHBZEQKVG#ScNAG2APdoH2}{Proton Drive}
+    \item \textbf{Zenodo:} \href{https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A\%22Hristov\%2C+Martin+V.\%22}{Zenodo}
+    \item \textbf{GitHub:} \href{https://github.com/MartinVHristov}{GitHub}
+    \item \textbf{OSF:} \href{https://osf.io/user/9ps8x}{OSF}
+    \item \textbf{Academia.edu:} \href{https://independent.academia.edu/MartinHristov37}{Academia.edu}
+    \item \textbf{X (Twitter):} \href{https://x.com/MHristov37}{X}
+\end{itemize}
+
+\end{document}

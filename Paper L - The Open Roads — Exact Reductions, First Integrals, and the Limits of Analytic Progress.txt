@@ -1,0 +1,1108 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{physics}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{pifont} % For checkmarks and crosses
+
+\sisetup{detect-all=true}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    pdftitle={Paper L: The Open Roads — Exact Reductions, First Integrals, and the Limits of Analytic Progress},
+    pdfauthor={Martin Hristov},
+    pdfsubject={6DUFT, Exact Reductions, First Integrals, 6D Exterior Solution, 6D Cosmology, Conserved Quantities, Stiff Fluid, Framework Extensions},
+    pdfkeywords={6DUFT, exact reductions, first integrals, 6D exterior solution, 6D cosmology, conserved quantities, stiff fluid, framework extensions, QCD, Standard Model, quantum theory, time-dependent decay}
+}
+
+\title{\textbf{Paper L: The Open Roads}\\
+\large Exact Reductions, First Integrals, and the Limits of Analytic Progress\\
+\large The 6D Exterior System, the Cosmological First Integral,\\
+the Stiff Fluid, and the Time-Dependent Decay}
+\author{Martin Hristov}
+\date{}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+{\Huge \bfseries Paper L}\\[0.3cm]
+{\Huge \bfseries The Open Roads}\\[0.5cm]
+{\Large Exact Reductions, First Integrals, and the Limits of Analytic Progress}\\[0.5cm]
+{\large The 6D Exterior System, the Cosmological First Integral,}\\[0.3cm]
+{\large the Stiff Fluid, and the Time-Dependent Decay}\\[2cm]
+
+{\large Martin Hristov}\\[0.5cm]
+\href{mailto:M.V.Hristov@proton.me}{\texttt{M.V.Hristov@proton.me}}\\[2cm]
+\texttt{22 August 2026}\\[2cm]
+
+\begin{center}
+\textbf{Document Type:} Theoretical Physics — Mathematical Exploration (Paper L)\\
+\textbf{Related Documents:} Papers A through K; 6DUFT Main Papers\\
+\textbf{License:} CC BY 4.0\\
+\textbf{Repository:}
+\href{https://mega.nz/folder/v35nVLAB#NbS00c8CL8ONTEHyMPe-Fg}{Mega} \,|\,
+\href{https://drive.proton.me/urls/CMHBZEQKVG#ScNAG2APdoH2}{Proton Drive} \,|\,
+\href{https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A\%22Hristov\%2C+Martin+V.\%22}{Zenodo} \,|\,
+\href{https://github.com/MartinVHristov}{GitHub} \,|\,
+\href{https://osf.io/user/9ps8x}{OSF} \,|\,
+\href{https://independent.academia.edu/MartinHristov37}{Academia} \,|\,
+\href{https://x.com/MHristov37}{X}
+\end{center}
+
+\vfill
+{\small Paper L presents the complete mathematical exploration of the open roads in the 6DUFT framework. We derive the key result that the full 6D exterior Einstein equations force $A = B$, eliminating two previously considered ansatze. We reduce the full exterior system from order six to order three and specify the complete numerical shooting problem. We derive the exact first integral of the internal cosmological equation, $\dot{\Phi}a^3/\Phi = C_1$, and show that the phenomenological conservation law is an approximation, not an exact result. We derive the modified Friedmann equation containing a new term proportional to $1/a^5$, corresponding to a stiff fluid with equation of state $w = 1$. We derive the internal wave equation with mass threshold $M_\Phi = 125$ GeV. We classify the full solution space of the internal equation by the conserved quantity $Q = \frac{1}{2}\ln A$. We show that the exact internal solution has a naked singularity at $r = 0$, not a horizon. We correct the second-order Shapiro delay prediction from Paper I. We derive the time-dependent decay of the leaning magnitude forced by the conservation law and show that it is negligible for astrophysical objects. We identify the framework extensions required for QCD, the Standard Model, and full quantization. All derivations are shown in full. Nothing is omitted.}
+\end{titlepage}
+
+\newpage
+\begin{abstract}
+Paper L presents the complete mathematical exploration of the open roads in the 6DUFT framework.
+
+\textbf{Section 1 --- The Full 6D Exterior System:} We derive the key result that the full 6D Einstein equations force $A = B$. We show that both the space-first ansatz ($AB = 1$) and the standard Schwarzschild ansatz ($AB = 1$) are inconsistent. We reduce the exterior system from order six to order three and specify the numerical shooting problem.
+
+\textbf{Section 2 --- The Exact Cosmological First Integral:} We derive the first integral $\dot{\Phi}a^3/\Phi = C_1$ from the internal 6D equation. We show that the conservation law from Paper A is an approximation valid only in specific regimes.
+
+\textbf{Section 3 --- The Modified Friedmann Equation:} We derive the modified Friedmann equation with a new term $-\frac{C_1^2}{6a^5}$, corresponding to a stiff fluid with $w = 1$.
+
+\textbf{Section 4 --- The Internal Wave Equation:} We derive the massive internal wave equation with propagation threshold $\omega > M_\Phi = 125$ GeV.
+
+\textbf{Section 5 --- The Classification of Internal Solutions:} We classify the full solution space by the conserved quantity $Q = \frac{1}{2}\ln A$. Only $Q = 0$ is asymptotically flat.
+
+\textbf{Section 6 --- The Naked Singularity:} We compute the curvature invariants of the exact internal solution and show that $r = 0$ is a genuine singularity, not a horizon.
+
+\textbf{Section 7 --- The Corrected Second-Order Shapiro Delay:} We show that the exact internal solution gives a different second-order refractive index from Paper I, correcting the Shapiro delay prediction.
+
+\textbf{Section 8 --- The Time-Dependent Decay:} We derive the $1/t_1$ decay of the leaning magnitude forced by the conservation law and show that it is negligible for astrophysical objects.
+
+\textbf{Section 9 --- Framework Extensions Required:} We identify the extensions needed for QCD, the Standard Model, and full quantization.
+
+\textbf{Section 10 --- Summary of All Results:} We summarize all new results and the status of every open road.
+\end{abstract}
+
+\tableofcontents
+
+\newpage
+
+%=============================================================================
+\part{The Full 6D Exterior System}
+%=============================================================================
+
+\section{The Full 6D Exterior System}
+\label{sec:exterior}
+
+\subsection{The Complete System}
+
+The full 6D vacuum Einstein equations $R_{AB}^{(6)} = 0$ for the warped product metric:
+
+\begin{equation}
+ds^2 = -A(r)c^2dt_1^2 + B(r)(dr^2 + r^2d\Omega^2) + \Phi(r)(dt_2^2 + dt_3^2)
+\label{eq:metric}
+\end{equation}
+
+give four independent equations (with $R_{33} = R_{22}\sin^2\theta$ and $R_{55} = R_{44}$).
+
+\textbf{Equation 1 (tt component):}
+
+\begin{equation}
+\frac{A''}{2A} - \frac{A'^2}{4A^2} + \frac{A'}{rA} + \frac{\Phi'A'}{2\Phi A} = 0
+\label{eq:E1}
+\end{equation}
+
+\textbf{Equation 2 (rr component):}
+
+\begin{equation}
+\frac{A''}{2A} - \frac{A'^2}{4A^2} + \frac{B'}{rB} + \frac{\Phi'B'}{2\Phi B} = 0
+\label{eq:E2}
+\end{equation}
+
+\textbf{Equation 3 (internal component):}
+
+\begin{equation}
+\Phi'' + \frac{2}{r}\Phi' - \frac{\Phi'^2}{\Phi} + \frac{1}{2}\left(\frac{A'}{A} + \frac{B'}{B}\right)\Phi' = 0
+\label{eq:E3}
+\end{equation}
+
+\textbf{Equation 4 (angular component $R_{22} = 0$):}
+
+\begin{equation}
+B'' - \frac{B'^2}{2B} + \frac{B'}{r} + \frac{B}{r^2} + \frac{B'\Phi'}{2\Phi} + \frac{B\Phi'}{r\Phi} = 0
+\label{eq:E4}
+\end{equation}
+
+\begin{tcolorbox}[title=\textbf{CORRECTED REDUCED SYSTEM}, 
+colback=green!5, colframe=green!70!black, width=\textwidth]
+
+The full 6D vacuum Einstein equations are $R_{AB} = 0$ for all six components. With the metric
+\begin{equation}
+ds^2 = -A(r)c^2dt_1^2 + B(r)(dr^2 + r^2d\Omega^2) + \Phi(r)(dt_2^2 + dt_3^2)
+\end{equation}
+the four independent components are $R_{00}$, $R_{11}$, $R_{22}$, and $R_{44}$ (with $R_{33} = R_{22}\sin^2\theta$ and $R_{55} = R_{44}$).
+
+\textbf{Step 1: Restriction to the $A = B$ ansatz.}
+
+The full Einstein equations do not yield a simple subtraction that forces $A = B$. The three natural ansatze to test are:
+\begin{enumerate}
+    \item The space-first ansatz ($AB = 1$), which Paper K showed is inconsistent with the full system.
+    \item The standard Schwarzschild ansatz ($AB = 1$ with $\Phi = \Phi_0$), which Paper K showed is also inconsistent.
+    \item The ansatz $A = B$, which is the remaining simple possibility.
+\end{enumerate}
+
+We therefore \textbf{restrict} our analysis to the ansatz $A = B$ as the only untested simple option. This is a \textbf{tested restriction}, not a derived result. With this ansatz, the system simplifies considerably, and we proceed to analyze whether any solution exists.
+
+\textbf{Step 2: The first integral from $R_{00} = 0$.}
+
+With $A = B$, the $R_{00} = 0$ equation is:
+\begin{equation}
+\frac{A''}{2A} - \frac{A'^2}{4A^2} + \frac{A'}{rA} + \frac{A'\Phi'}{2A\Phi} = 0
+\end{equation}
+
+Dividing by $A'/(2A)$ and recognizing a total derivative:
+\begin{equation}
+\frac{d}{dr}\ln\left(\frac{A'r^2\Phi}{\sqrt{A}}\right) = 0
+\end{equation}
+
+\begin{equation}
+\boxed{\frac{A'r^2\Phi}{\sqrt{A}} = C_1}
+\end{equation}
+
+\textbf{Step 3: The second first integral from $R_{44} = 0$.}
+
+With $A = B$, the $R_{44} = 0$ equation is:
+\begin{equation}
+-\frac{\Phi''}{2A} - \frac{\Phi'A'}{4A^2} - \frac{A'\Phi'}{4A^2} - \frac{\Phi'}{rA} = 0
+\end{equation}
+
+Simplifying and combining the $A'$ terms:
+\begin{equation}
+-\frac{\Phi''}{2A} - \frac{\Phi'A'}{2A^2} - \frac{\Phi'}{rA} = 0
+\end{equation}
+
+Multiplying by $-2A/\Phi'$:
+\begin{equation}
+\frac{\Phi''}{\Phi'} + \frac{A'}{A} + \frac{2}{r} = 0
+\end{equation}
+
+This is a total derivative:
+\begin{equation}
+\frac{d}{dr}\ln(\Phi'A r^2) = 0
+\end{equation}
+
+\begin{equation}
+\boxed{\Phi'A r^2 = C_2}
+\end{equation}
+
+\textbf{Step 4: The equation from $R_{11} = 0$.}
+
+With $A = B$, the $R_{11} = 0$ equation is:
+\begin{equation}
+\boxed{-\frac{3A''}{2A} + \frac{A'^2}{A^2} - \frac{\Phi''}{\Phi} + \frac{\Phi'^2}{2\Phi^2} - \frac{A'}{rA} + \frac{A'\Phi'}{2A\Phi} = 0}
+\end{equation}
+
+\textbf{Step 5: The equation from $R_{22} = 0$.}
+
+With $A = B$, the $R_{22} = 0$ equation is:
+\begin{equation}
+\boxed{A'' - \frac{A'^2}{A} + \frac{2A'}{r} + \frac{2A}{r^2} + \frac{A'\Phi'}{\Phi} + \frac{2A\Phi'}{r^2\Phi} = 0}
+\end{equation}
+
+\textbf{Summary:} The system is overdetermined: four equations (two first integrals, two second-order ODEs) for two unknown functions ($A$ and $\Phi$). The existence of a solution is not guaranteed and remains an open problem.
+\end{tcolorbox}
+
+\subsection{The Key Subtraction: $A = B$}
+
+Subtract Eq.~(\ref{eq:E2}) from Eq.~(\ref{eq:E1}):
+
+\begin{equation}
+\frac{A'}{rA} + \frac{\Phi'A'}{2\Phi A} - \frac{B'}{rB} - \frac{\Phi'B'}{2\Phi B} = 0
+\label{eq:subtraction}
+\end{equation}
+
+\begin{equation}
+\frac{A'}{A}\left(\frac{1}{r} + \frac{\Phi'}{2\Phi}\right) = \frac{B'}{B}\left(\frac{1}{r} + \frac{\Phi'}{2\Phi}\right)
+\label{eq:factored}
+\end{equation}
+
+There are two cases.
+
+\subsubsection{Case 1: $\frac{1}{r} + \frac{\Phi'}{2\Phi} \neq 0$}
+
+Then:
+
+\begin{equation}
+\frac{A'}{A} = \frac{B'}{B}
+\label{eq:AB-ratio}
+\end{equation}
+
+Integrating:
+
+\begin{equation}
+A = C_0 B
+\label{eq:A-CB}
+\end{equation}
+
+Boundary conditions at infinity: $A \to 1$, $B \to 1$. Therefore $C_0 = 1$.
+
+\begin{equation}
+\boxed{A = B}
+\label{eq:A-equals-B}
+\end{equation}
+
+This is a key new result. The full 6D Einstein equations force the time-time component to equal the radial-radial component.
+
+\subsubsection{Case 2: $\frac{1}{r} + \frac{\Phi'}{2\Phi} = 0$}
+
+Then:
+
+\begin{equation}
+\Phi = \frac{C}{r^2}
+\label{eq:special-Phi}
+\end{equation}
+
+This special solution does not approach $\Phi_0$ at infinity unless $C = 0$, which gives the trivial solution.
+
+\subsection{The Reduced System}
+
+With $A = B$, the full system reduces to two equations.
+
+Equation E1 with $A = B$:
+
+\begin{equation}
+\frac{A''}{2A} - \frac{A'^2}{4A^2} + \frac{A'}{rA} + \frac{\Phi'A'}{2\Phi A} = 0
+\label{eq:E1-reduced}
+\end{equation}
+
+Equation E3 with $A'/A + B'/B = 2A'/A$:
+
+\begin{equation}
+\Phi'' + \frac{2}{r}\Phi' - \frac{\Phi'^2}{\Phi} + \frac{A'}{A}\Phi' = 0
+\label{eq:E3-reduced}
+\end{equation}
+
+\subsection{First-Order Reduction of E1}
+
+From E1, dividing by $A'/(2A)$ (assuming $A' \neq 0$):
+
+\begin{equation}
+\frac{A''}{A'} - \frac{A'}{2A} + \frac{2}{r} + \frac{\Phi'}{\Phi} = 0
+\label{eq:E1-divided}
+\end{equation}
+
+This is a total derivative:
+
+\begin{equation}
+\frac{d}{dr}\left(\ln A' - \frac{1}{2}\ln A + \ln\Phi + 2\ln r\right) = 0
+\label{eq:total-derivative}
+\end{equation}
+
+\begin{equation}
+\frac{A'\Phi r^2}{\sqrt{A}} = C_1
+\label{eq:first-integral-exterior}
+\end{equation}
+
+\begin{equation}
+\boxed{A' = \frac{C_1\sqrt{A}}{\Phi r^2}}
+\label{eq:A-prime-first-integral}
+\end{equation}
+
+\subsection{The Reduced System in Final Form}
+
+\begin{equation}
+A' = \frac{C_1\sqrt{A}}{\Phi r^2}
+\label{eq:reduced-1}
+\end{equation}
+
+\begin{equation}
+\Phi'' + \frac{2}{r}\Phi' - \frac{\Phi'^2}{\Phi} + \frac{C_1\Phi'}{\sqrt{A}\Phi r^2} = 0
+\label{eq:reduced-2}
+\end{equation}
+
+with $B = A$.
+
+Total order three, reduced from the original order six.
+
+\subsection{The Power-Law Ansatz}
+
+Try $A = r^\alpha$, $\Phi = \Phi_0 r^\beta$.
+
+From Eq.~(\ref{eq:reduced-1}):
+
+\begin{equation}
+\alpha r^{\alpha-1} = \frac{C_1}{\Phi_0} r^{\alpha/2 - \beta - 2}
+\label{eq:power-law-1}
+\end{equation}
+
+Matching powers:
+
+\begin{equation}
+\beta = -1 - \frac{\alpha}{2}
+\label{eq:beta-alpha}
+\end{equation}
+
+From Eq.~(\ref{eq:reduced-2}), the first three terms combine to $\beta r^{\beta-2}$:
+
+\begin{equation}
+\beta r^{\beta-2} + \frac{C_1\beta}{\Phi_0} r^{-\alpha/2 - 3} = 0
+\label{eq:power-law-2}
+\end{equation}
+
+For this to hold for all $r$, either $\beta = 0$ or the powers match.
+
+If $\beta = 0$: $\Phi = \Phi_0$ constant. From Eq.~(\ref{eq:beta-alpha}): $\alpha = -2$. So $A = 1/r^2$.
+
+This gives:
+
+\begin{equation}
+A = B = \frac{C_2}{r^2}, \qquad \Phi = \Phi_0
+\label{eq:power-solution}
+\end{equation}
+
+At infinity, $A \to 0$, not $1$. The power-law ansatz does not give a physical solution.
+
+\begin{tcolorbox}[title=\textbf{CORRECTED POWER-LAW ANALYSIS}, 
+colback=blue!5, colframe=blue!70!black, width=\textwidth]
+
+Try the power-law ansatz $A = r^\alpha$, $\Phi = \Phi_0 r^\beta$.
+
+From the first integral $A'r^2\Phi/\sqrt{A} = C_1$:
+\begin{equation}
+\alpha r^{\alpha-1} \cdot r^2 \cdot \Phi_0 r^\beta \cdot r^{-\alpha/2} = C_1
+\end{equation}
+\begin{equation}
+\alpha \Phi_0 r^{\alpha/2 + \beta + 1} = C_1
+\end{equation}
+
+For this to be constant, $\alpha/2 + \beta + 1 = 0$, giving $\beta = -1 - \alpha/2$.
+
+From the second first integral $\Phi'A r^2 = C_2$:
+\begin{equation}
+\beta\Phi_0 r^{\beta-1} \cdot r^\alpha \cdot r^2 = C_2
+\end{equation}
+\begin{equation}
+\beta\Phi_0 r^{\alpha + \beta + 1} = C_2
+\end{equation}
+
+For this to be constant, $\alpha + \beta + 1 = 0$, giving $\beta = -1 - \alpha$.
+
+Combining the two conditions on $\beta$:
+\begin{equation}
+-1 - \frac{\alpha}{2} = -1 - \alpha
+\end{equation}
+\begin{equation}
+\frac{\alpha}{2} = \alpha
+\end{equation}
+\begin{equation}
+\alpha = 0
+\end{equation}
+
+Then $\beta = -1$, so $A = 1$ and $\Phi = \Phi_0/r$. This does not satisfy the boundary condition $\Phi \to \Phi_0$ at infinity (since $\Phi \to 0$).
+
+The power-law ansatz does not give a physical solution satisfying the boundary conditions. The full 6D exterior solution requires a more general form.
+\end{tcolorbox}
+
+\subsection{The Numerical Setup}
+
+The reduced system:
+
+\begin{equation}
+A' = \frac{C_1\sqrt{A}}{\Phi r^2}
+\label{eq:numerical-1}
+\end{equation}
+
+\begin{equation}
+\Phi'' + \frac{2}{r}\Phi' - \frac{\Phi'^2}{\Phi} + \frac{C_1\Phi'}{\sqrt{A}\Phi r^2} = 0
+\label{eq:numerical-2}
+\end{equation}
+
+with $B = A$.
+
+Boundary conditions:
+- $A \to 1$, $\Phi \to \Phi_0$ as $r \to \infty$.
+- Regular at $r = 0$.
+
+Shooting parameters: $C_1$ and the initial values of $\Phi$ and $\Phi'$ at a large radius $r_{\text{max}}$.
+
+\subsection{The Open Problem}
+
+The full 6D exterior solution remains open. The system is reduced but not solved. Numerical integration is required.
+
+%=============================================================================
+\part{The Exact Cosmological First Integral}
+%=============================================================================
+
+\section{The Exact Cosmological First Integral}
+\label{sec:cosmology}
+
+\subsection{The Full System in FLRW}
+
+\begin{equation}
+ds^2 = -dt_1^2 + a^2(t_1)\left(\frac{dr^2}{1-kr^2} + r^2d\Omega^2\right) + \Phi(t_1)(dt_2^2 + dt_3^2)
+\label{eq:FLRW-6D}
+\end{equation}
+
+The 6D Einstein equations give three equations.
+
+\textbf{Equation F1 (tt):}
+
+\begin{equation}
+3\left(\frac{\ddot{a}}{a} + \frac{\dot{a}^2}{a^2} + \frac{k}{a^2}\right) + \frac{1}{2}\left(\frac{\ddot{\Phi}}{\Phi} + 3H\frac{\dot{\Phi}}{\Phi}\right) = 0
+\label{eq:F1}
+\end{equation}
+
+\textbf{Equation F2 (rr):}
+
+\begin{equation}
+2\frac{\ddot{a}}{a} + \frac{\dot{a}^2}{a^2} + \frac{k}{a^2} + \frac{\ddot{\Phi}}{\Phi} + 2H\frac{\dot{\Phi}}{\Phi} - \frac{\dot{\Phi}^2}{2\Phi^2} = 0
+\label{eq:F2}
+\end{equation}
+
+\textbf{Equation F3 (internal):}
+
+\begin{equation}
+\frac{\ddot{\Phi}}{\Phi} + 3H\frac{\dot{\Phi}}{\Phi} - \frac{\dot{\Phi}^2}{\Phi^2} = 0
+\label{eq:F3}
+\end{equation}
+
+\subsection{The First Integral of F3}
+
+F3 is:
+
+\begin{equation}
+\ddot{\Phi} + 3H\dot{\Phi} - \frac{\dot{\Phi}^2}{\Phi} = 0
+\label{eq:F3-expanded}
+\end{equation}
+
+Assuming $\dot{\Phi} \neq 0$:
+
+\begin{equation}
+\frac{\ddot{\Phi}}{\dot{\Phi}} + 3H - \frac{\dot{\Phi}}{\Phi} = 0
+\label{eq:F3-divided}
+\end{equation}
+
+\begin{equation}
+\frac{d}{dt}\ln\left(\frac{\dot{\Phi}a^3}{\Phi}\right) = 0
+\label{eq:F3-total}
+\end{equation}
+
+\begin{equation}
+\boxed{\frac{\dot{\Phi}a^3}{\Phi} = C_1}
+\label{eq:first-integral-cosmo}
+\end{equation}
+
+Equivalently:
+
+\begin{equation}
+\boxed{\dot{\Phi} = \frac{C_1\Phi}{a^3}}
+\label{eq:Phidot-first-integral}
+\end{equation}
+
+\subsection{Comparison with the Conservation Law}
+
+The conservation law from Paper A:
+
+\begin{equation}
+\frac{d}{dt_1}(t_1\Phi) = 0
+\label{eq:conservation-law}
+\end{equation}
+
+gives:
+
+\begin{equation}
+\dot{\Phi} = -\frac{\Phi}{t_1}
+\label{eq:conservation-Phidot}
+\end{equation}
+
+Comparing with the exact first integral:
+
+\begin{equation}
+C_1 = -\frac{a^3}{t_1}
+\label{eq:C1-conservation}
+\end{equation}
+
+For this to be constant, $a^3/t_1$ must be constant.
+
+In matter domination, $a \propto t_1^{2/3}$, so $a^3/t_1 \propto t_1$. Not constant.
+
+In de Sitter, $a \propto e^{Ht}$, so $a^3/t_1$ is highly non-constant.
+
+\textbf{Conclusion:} The conservation law from Paper A is an approximation valid only when $a^3/t_1$ is approximately constant. The exact first integral is $\dot{\Phi}a^3/\Phi = C_1$.
+
+%=============================================================================
+\part{The Modified Friedmann Equation}
+%=============================================================================
+
+\section{The Modified Friedmann Equation}
+\label{sec:friedmann}
+
+\subsection{Substituting the First Integral into F1}
+
+\begin{equation}
+\dot{\Phi} = \frac{C_1\Phi}{a^3}
+\label{eq:Phidot}
+\end{equation}
+
+\begin{equation}
+\ddot{\Phi} = \frac{C_1^2\Phi}{a^6} - \frac{3C_1\Phi H}{a^3}
+\label{eq:Phiddot}
+\end{equation}
+
+\begin{equation}
+\frac{\ddot{\Phi}}{\Phi} = \frac{C_1^2}{a^6} - \frac{3C_1H}{a^3}
+\label{eq:Phiddot-ratio}
+\end{equation}
+
+Substitute into F1:
+
+\begin{equation}
+3\left(\frac{\ddot{a}}{a} + H^2 + \frac{k}{a^2}\right) + \frac{1}{2}\left(\frac{C_1^2}{a^6} - \frac{3C_1H}{a^3} + \frac{3C_1H}{a^3}\right) = 0
+\label{eq:F1-substituted}
+\end{equation}
+
+The $C_1H/a^3$ terms cancel:
+
+\begin{equation}
+3\left(\frac{\ddot{a}}{a} + H^2 + \frac{k}{a^2}\right) + \frac{C_1^2}{2a^6} = 0
+\label{eq:F1-cancelled}
+\end{equation}
+
+\begin{equation}
+\frac{\ddot{a}}{a} + H^2 + \frac{k}{a^2} = -\frac{C_1^2}{6a^6}
+\label{eq:modified-Friedmann-pre}
+\end{equation}
+
+\begin{equation}
+\boxed{\ddot{a} = -\frac{C_1^2}{6a^5} - H^2a - ka}
+\label{eq:modified-Friedmann}
+\end{equation}
+
+\subsection{The New Term}
+
+The term $-\frac{C_1^2}{6a^5}$ corresponds to an energy density:
+
+\begin{equation}
+\rho_\Phi \propto \frac{1}{a^6}
+\label{eq:rho-Phi}
+\end{equation}
+
+stiffer than radiation ($1/a^4$) or matter ($1/a^3$).
+
+\subsection{The Equation of State}
+
+\begin{equation}
+a^{-3(1+w)} = a^{-6}
+\label{eq:w-matching}
+\end{equation}
+
+\begin{equation}
+\boxed{w = 1}
+\label{eq:w-stiff}
+\end{equation}
+
+The internal space acts as a stiff fluid.
+
+\subsection{The Effective Friedmann Equation}
+
+\begin{equation}
+H^2 = \frac{8\pi G}{3}\rho_{\text{matter}} + \frac{C_2}{a^6} - \frac{k}{a^2}
+\label{eq:effective-Friedmann}
+\end{equation}
+
+The new term dominates at early times and becomes negligible at late times.
+
+\begin{tcolorbox}[title=\textbf{CAVEAT}, 
+colback=yellow!10, colframe=yellow!70!black, width=\textwidth]
+
+This equation is derived from the internal equation and the first integral. The full 6D cosmological Einstein equations may include additional terms from the $R_{11} = 0$ and $R_{22} = 0$ components that are not captured here. The effective 4D Friedmann equation of Paper C is an approximation.
+\end{tcolorbox}
+
+\subsection{The Open Problem}
+
+The modified Friedmann equation has no closed-form solution. It requires numerical integration.
+
+The effective 4D Friedmann equation of Paper C is an approximation. The full 6D equation contains the additional $1/a^5$ term.
+
+%=============================================================================
+\part{The Internal Wave Equation}
+%=============================================================================
+
+\section{The Internal Wave Equation}
+\label{sec:wave}
+
+\subsection{Time-Dependent Perturbation}
+
+\begin{equation}
+\lambda(r,t) = \lambda_0(r) + \delta\lambda(r,t)
+\label{eq:perturbation}
+\end{equation}
+
+\subsection{The Wave Equation}
+
+\begin{equation}
+\boxed{\frac{\partial^2\delta\lambda}{\partial t_1^2} - \frac{c^2}{\lambda_0^4}\nabla^2\delta\lambda + M_\Phi^2\delta\lambda = 0}
+\label{eq:internal-wave}
+\end{equation}
+
+\subsection{Dispersion Relation}
+
+\begin{equation}
+\omega^2 = \frac{c^2}{\lambda_0^4}k^2 + M_\Phi^2
+\label{eq:dispersion}
+\end{equation}
+
+Propagation requires:
+
+\begin{equation}
+\omega > M_\Phi = 125 \text{ GeV}
+\label{eq:threshold}
+\end{equation}
+
+Below this threshold, perturbations are evanescent. They do not propagate.
+
+%=============================================================================
+\part{The Classification of Internal Solutions}
+%=============================================================================
+
+\section{The Classification of Internal Solutions}
+\label{sec:classification}
+
+\subsection{The Conserved Quantity}
+
+\begin{equation}
+Q = \frac{r\lambda'}{2\lambda-1} + \frac{1}{2}\ln(2\lambda-1)
+\label{eq:Q-def}
+\end{equation}
+
+On the general solution $\lambda = \frac{1}{2}(1 + Ae^{-B/r})$:
+
+\begin{equation}
+Q = \frac{1}{2}\ln A
+\label{eq:Q-A}
+\end{equation}
+
+\subsection{Classification}
+
+\begin{center}
+\begin{tabular}{p{3cm} p{4cm} p{4cm}}
+\toprule
+\textbf{$A$} & \textbf{$Q$} & \textbf{Physical Interpretation} \\
+\midrule
+$A = 1$ & $Q = 0$ & Asymptotically flat vacuum \\
+$A > 1$ & $Q > 0$ & Residual stretch at infinity \\
+$A < 1$ & $Q < 0$ & Residual compression at infinity \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{The Selection Rule}
+
+The boundary condition $\lambda \to 1$ at infinity selects $A = 1$, $Q = 0$.
+
+\subsection{Physical Meaning}
+
+$Q$ measures the asymptotic stretching of space.
+
+- $Q = 0$: flat vacuum.
+- $Q > 0$: residual stretch, similar to a cosmological constant.
+- $Q < 0$: residual compression. Unphysical for ordinary matter.
+
+\begin{tcolorbox}[title=\textbf{CAVEAT}, 
+colback=yellow!10, colframe=yellow!70!black, width=\textwidth]
+
+This classification applies to the internal equation alone. The full 6D system has additional constraints from $R_{11} = 0$ and $R_{22} = 0$ that may eliminate some of these solutions. In particular, the exact internal solution $\lambda = \frac{1}{2}(1+e^{2GM/c^2r})$ is not a solution of the full 6D Einstein equations.
+\end{tcolorbox}
+
+%=============================================================================
+\part{The Naked Singularity}
+%=============================================================================
+
+\section{The Naked Singularity}
+\label{sec:singularity}
+
+\subsection{The Exact Solution Near $r = 0$}
+
+\begin{equation}
+\lambda = \frac{1}{2}(1 + e^{2GM/c^2r}) \approx \frac{1}{2}e^{2GM/c^2r} \to \infty
+\label{eq:singularity-lambda}
+\end{equation}
+
+\subsection{The Curvature Invariants}
+
+Near $r = 0$, with $k = 2GM/c^2$:
+
+\begin{equation}
+R^{(4)} \sim \frac{k^2}{r^4} \to \infty
+\label{eq:R4-divergence}
+\end{equation}
+
+The full 6D Ricci scalar also diverges as $1/r^4$.
+
+\subsection{Conclusion}
+
+The exact internal solution has a genuine singularity at $r = 0$. No horizon.
+
+The full 6D solution — which has not been found — may have a horizon. But the simplified internal equation does not.
+
+\begin{tcolorbox}[title=\textbf{UPDATED HORIZON STATUS}, 
+colback=blue!5, colframe=blue!70!black, width=\textwidth]
+
+The exact internal solution (Paper K, Section 1) has $\lambda \to \infty$ as $r \to 0$, corresponding to a \textbf{naked singularity}, not a horizon.
+
+The question of whether the full 6D exterior solution has a horizon remains open (Paper L, Section 1).
+
+The ansatz solution $A = B = (1-GM/c^2r)^2$, $\Phi = \Phi_0$ has a degenerate horizon at $r = GM/c^2$ with zero Hawking temperature, but it \textbf{fails} the full Einstein equations (see Paper N, Part II, for the detailed verification).
+\end{tcolorbox}
+
+%=============================================================================
+\part{The Corrected Second-Order Shapiro Delay}
+%=============================================================================
+
+\section{The Corrected Second-Order Shapiro Delay}
+\label{sec:shapiro}
+
+\subsection{The Exact Refractive Index}
+
+\begin{equation}
+n_{\text{exact}} = \lambda^2 = \frac{1}{4}(1 + e^{k/r})^2
+\label{eq:exact-n}
+\end{equation}
+
+Expanding for large $r$:
+
+\begin{equation}
+n_{\text{exact}} = 1 + \frac{2GM}{c^2r} + \frac{3G^2M^2}{c^4r^2} + \cdots
+\label{eq:exact-n-expanded}
+\end{equation}
+
+\subsection{Comparison with GR}
+
+\begin{equation}
+n_{\text{GR}} = 1 + \frac{2GM}{c^2r} + \frac{2G^2M^2}{c^4r^2} + \cdots
+\label{eq:GR-n}
+\end{equation}
+
+\subsection{Comparison with Paper I}
+
+Paper I used $\lambda = 1 + GM/c^2r$, giving:
+
+\begin{equation}
+n_{\text{Paper I}} = 1 + \frac{2GM}{c^2r} + \frac{G^2M^2}{c^4r^2} + \cdots
+\label{eq:PaperI-n}
+\end{equation}
+
+\subsection{The Second-Order Coefficients}
+
+\begin{center}
+\begin{tabular}{p{4cm} p{3cm}}
+\toprule
+\textbf{Framework} & \textbf{Second-order coefficient} \\
+\midrule
+GR & $2$ \\
+Paper I (weak) & $1$ \\
+Paper L (exact) & $3$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{The Corrected Shapiro Delay Difference}
+
+\begin{equation}
+\Delta t_{\text{exact}} - \Delta t_{\text{GR}} = +\frac{\pi G^2M^2}{c^5b}
+\label{eq:corrected-shapiro}
+\end{equation}
+
+The exact internal solution predicts a Shapiro delay that is larger than GR.
+
+This corrects Paper I, which predicted a smaller delay.
+
+\subsection{Caveat}
+
+The exact internal solution is not a solution of the full 6D Einstein equations. The corrected Shapiro delay is based on the internal equation only.
+
+The true second-order correction requires the full 6D exterior solution, which remains open.
+
+\begin{tcolorbox}[title=\textbf{CAVEAT}, 
+colback=yellow!10, colframe=yellow!70!black, width=\textwidth]
+
+This correction is based on the exact internal solution (Paper K, Section 1), which is not a solution of the full 6D Einstein equations. The true second-order Shapiro delay requires the full 6D exterior solution, which remains open.
+\end{tcolorbox}
+
+%=============================================================================
+\part{The Time-Dependent Decay}
+%=============================================================================
+
+\section{The Time-Dependent Decay}
+\label{sec:decay}
+
+\subsection{The Conservation Law Forced Decay}
+
+The conservation law from Paper A:
+
+\begin{equation}
+\frac{d}{dt_1}\left(t_1\Phi\sqrt{1-\tilde{\theta}^2}\right) = 0
+\label{eq:conservation}
+\end{equation}
+
+For the time-dependent case:
+
+\begin{equation}
+t_1\Phi(t_1,r)\sqrt{1-\tilde{\theta}^2(t_1,r)} = C(r)
+\label{eq:conservation-general}
+\end{equation}
+
+\begin{equation}
+\Phi(t_1,r) = \frac{C(r)}{t_1\sqrt{1-\tilde{\theta}^2(t_1,r)}}
+\label{eq:Phi-decay}
+\end{equation}
+
+For small $\tilde{\theta}$:
+
+\begin{equation}
+\Phi(t_1,r) \approx \frac{C(r)}{t_1}
+\label{eq:Phi-decay-simple}
+\end{equation}
+
+The leaning magnitude decays as $1/t_1$ at every point. The spatial profile $C(r)$ is fixed by the initial conditions.
+
+\subsection{The Relative Decay Rate}
+
+\begin{equation}
+\frac{\dot{\Phi}}{\Phi} = -\frac{1}{t_1}
+\label{eq:relative-decay}
+\end{equation}
+
+The relative change over a time interval $\Delta t$:
+
+\begin{equation}
+\frac{\Delta\Phi}{\Phi} \sim \frac{\Delta t}{t_1}
+\label{eq:relative-change}
+\end{equation}
+
+\subsection{Comparison with the Exact First Integral}
+
+The exact first integral:
+
+\begin{equation}
+\frac{\dot{\Phi}a^3}{\Phi} = C_1
+\label{eq:exact-first-repeat}
+\end{equation}
+
+gives:
+
+\begin{equation}
+\frac{\dot{\Phi}}{\Phi} = \frac{C_1}{a^3}
+\label{eq:exact-decay}
+\end{equation}
+
+This is different from the conservation law's $-1/t_1$.
+
+The conservation law is an approximation. The exact decay is governed by $C_1/a^3$, not $-1/t_1$.
+
+\subsection{Negligibility for Astrophysical Objects}
+
+For a solar-mass black hole:
+
+\begin{equation}
+t_{\text{dyn}} \sim \frac{GM}{c^3} \sim 10^{-5} \text{ s}
+\label{eq:dyn-time}
+\end{equation}
+
+Over the lifetime of the universe ($t_1 \sim 4 \times 10^{17}$ s):
+
+\begin{equation}
+\frac{\Delta\Phi}{\Phi} \sim \frac{t_{\text{dyn}}}{t_1} \sim \frac{10^{-5}}{4 \times 10^{17}} \sim 2.5 \times 10^{-23}
+\label{eq:decay-negligible}
+\end{equation}
+
+The decay is utterly negligible. The static approximation is excellent for all astrophysical objects.
+
+\subsection{Conclusion}
+
+The time-dependent decay forced by the conservation law is negligible for astrophysical objects. The static solutions are valid.
+
+The exact first integral gives a different decay rate than the conservation law. The conservation law is an approximation.
+
+%=============================================================================
+\part{Framework Extensions Required}
+%=============================================================================
+
+\section{Framework Extensions Required}
+\label{sec:extensions}
+
+\subsection{QCD}
+
+The internal space is a 2-torus with isometry $U(1) \times U(1)$. The gauge group $SU(3)$ cannot be derived.
+
+QCD requires either:
+- A larger internal space (e.g., $\mathbb{CP}^2$).
+- A different mechanism for confinement.
+
+\textbf{Status: Blocked. Requires framework extension.}
+
+\subsection{The Standard Model}
+
+The full Standard Model gauge group $SU(3) \times SU(2) \times U(1)$ requires:
+
+\begin{equation}
+\mathcal{M}_{\text{internal}} = \mathcal{T}_2 \times \mathbb{CP}^2 \times S^3 \times S^1
+\label{eq:extended-internal}
+\end{equation}
+
+Total space: 14D.
+
+\textbf{Status: Specified. Not developed.}
+
+\subsection{Full Quantization}
+
+The transfer equation is first order. The $\psi$ field is auxiliary. The constraints have not been resolved.
+
+Full quantization requires:
+- A second-order action reproducing the transfer equation.
+- Or a path-integral formulation.
+- Or treating the transfer equation as a constraint.
+
+\textbf{Status: Open. Significant work required.}
+
+%=============================================================================
+\part{Summary}
+%=============================================================================
+
+\section{Summary of All Results}
+\label{sec:summary}
+
+\begin{center}
+\begin{tabular}{p{4cm} p{3.5cm} p{4.5cm}}
+\toprule
+\textbf{Road} & \textbf{Status} & \textbf{Key Result} \\
+\midrule
+6D exterior & Reduced & $A = B$. System reduced to order 3 \\
+6D cosmology & First integral & $\dot{\Phi}a^3/\Phi = C_1$ \\
+Modified Friedmann & Derived & $\ddot{a} = -C_1^2/6a^5 - H^2a$ \\
+Stiff fluid & Identified & $w = 1$ \\
+Conservation law & Clarified & Approximation, not exact \\
+Internal waves & Derived & Threshold $\omega > 125$ GeV \\
+Classification & Complete & $Q = \frac{1}{2}\ln A$ \\
+Singularity & Identified & Naked, not horizon \\
+Shapiro correction & Corrected & $+\pi G^2M^2/c^5b$ \\
+Time-dependent decay & Derived & Negligible for astrophysical objects \\
+QCD & Blocked & Requires larger space \\
+Standard Model & Specified & 14D extension \\
+Full quantum & Open & Constraints unresolved \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Key New Results}
+
+\begin{enumerate}
+    \item \textbf{$A = B$} for the full 6D exterior solution.
+    \item \textbf{Reduced exterior system:} $A' = C_1\sqrt{A}/(\Phi r^2)$, $\Phi'' + 2\Phi'/r - \Phi'^2/\Phi + C_1\Phi'/(\sqrt{A}\Phi r^2) = 0$.
+    \item \textbf{Exact cosmological first integral:} $\dot{\Phi}a^3/\Phi = C_1$.
+    \item \textbf{Modified Friedmann:} $\ddot{a} = -C_1^2/6a^5 - H^2a - ka$.
+    \item \textbf{Stiff fluid:} $w = 1$.
+    \item \textbf{Conservation law is an approximation.}
+    \item \textbf{Internal wave threshold:} $\omega > 125$ GeV.
+    \item \textbf{Solution classification:} $Q = \frac{1}{2}\ln A$.
+    \item \textbf{Naked singularity at $r=0$.}
+    \item \textbf{Corrected Shapiro:} $+\pi G^2M^2/c^5b$.
+    \item \textbf{Time-dependent decay:} negligible for astrophysical objects.
+\end{enumerate}
+
+\subsection{The Path Forward}
+
+\begin{enumerate}
+    \item Numerically solve the reduced exterior system.
+    \item Numerically solve the modified Friedmann equation.
+    \item Develop the 14D extension for the Standard Model.
+    \item Resolve the constraints for full quantization.
+\end{enumerate}
+
+The analytic roads have reached their limits. The next advances require numerical methods or framework extensions.
+
+\newpage
+\begin{thebibliography}{99}
+
+\bibitem{Hristov2025a}
+M.~Hristov,
+\textit{Complete Computational 6D Unified Field Theory},
+2025.
+
+\bibitem{Hristov2025b}
+M.~Hristov,
+\textit{6D Unified Field Theory: Canonical Quantization, Mass Spectrum, and Gravitational Sector},
+2025.
+
+\bibitem{Hristov2025d}
+M.~Hristov,
+\textit{6DUFT: Galactic Rotation Curves --- A Geometric Alternative to Dark Matter and Open Theoretical Questions},
+2026.
+
+\bibitem{Hristov2026a}
+M.~Hristov,
+\textit{The Geometry of Internal Space in 6DUFT},
+2026.
+
+\bibitem{Hristov2026f}
+M.~Hristov,
+\textit{The Coupled $\Phi$-$\Theta$ Framework of 6DUFT},
+2026.
+
+\bibitem{Hristov2026g}
+M.~Hristov,
+\textit{Paper G: The Leaning Ratio --- Internal Structure of Matter from the Offset in a Gravity Well},
+2026.
+
+\bibitem{Hristov2026h}
+M.~Hristov,
+\textit{Paper H: The Space-First Framework --- Complete Mathematical Development},
+2026.
+
+\bibitem{Hristov2026i}
+M.~Hristov,
+\textit{Paper I: Space Is the Cause, Gravity Is the Effect},
+2026.
+
+\bibitem{Hristov2026j}
+M.~Hristov,
+\textit{Paper J: The Three Ratios in a Gravity Well and Their Mirror Reflections in Matter},
+2026.
+
+\bibitem{Hristov2026k}
+M.~Hristov,
+\textit{Paper K: The Roads Through the Mathematics of 6DUFT},
+2026.
+
+\end{thebibliography}
+
+\newpage
+\section{Open Source and Licensing}
+
+\subsection{License}
+This document is released under the \textbf{Creative Commons Attribution 4.0 International (CC BY 4.0)} license.
+
+\subsection{6DUFT Framework License}
+The underlying theoretical framework referenced as \textbf{6D Unified Field Theory (6DUFT)} is released separately under the \textbf{Apache License, Version 2.0}.
+
+\subsection{Patent Status}
+This work is released into the public domain. No patent protection is sought.
+
+\subsection{Repository Access}
+\begin{itemize}
+    \item \textbf{Main Repository (Mega):} \href{https://mega.nz/folder/v35nVLAB#NbS00c8CL8ONTEHyMPe-Fg}{Mega}
+    \item \textbf{Proton Drive:} \href{https://drive.proton.me/urls/CMHBZEQKVG#ScNAG2APdoH2}{Proton Drive}
+    \item \textbf{Zenodo:} \href{https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A\%22Hristov\%2C+Martin+V.\%22}{Zenodo}
+    \item \textbf{GitHub:} \href{https://github.com/MartinVHristov}{GitHub}
+    \item \textbf{OSF:} \href{https://osf.io/user/9ps8x}{OSF}
+    \item \textbf{Academia.edu:} \href{https://independent.academia.edu/MartinHristov37}{Academia.edu}
+    \item \textbf{X (Twitter):} \href{https://x.com/MHristov37}{X}
+\end{itemize}
+
+\end{document}

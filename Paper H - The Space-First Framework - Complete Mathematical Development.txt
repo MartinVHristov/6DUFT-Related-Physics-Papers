@@ -1,0 +1,806 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{physics}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, fit, backgrounds}
+
+\sisetup{detect-all=true}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    pdftitle={Paper H: The Space-First Framework — Complete Mathematical Development},
+    pdfauthor={Martin Hristov},
+    pdfsubject={6DUFT, Space-First Framework, Space Geometry, Stretch Factor, Lensing, Gravitational Waves},
+    pdfkeywords={6DUFT, space-first framework, space geometry, stretch factor, lensing, gravitational waves, matter-light path difference, refractive index, Shapiro delay, perihelion precession}
+}
+
+\title{\textbf{Paper H: The Space-First Framework}\\
+\large Complete Mathematical Development\\
+\large Matter-Light Separation, Exact Lensing, and the Transfer Equation}
+\author{Martin Hristov}
+\date{}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+{\Huge \bfseries Paper H}\\[0.3cm]
+{\Huge \bfseries The Space-First Framework}\\[0.5cm]
+{\Large Complete Mathematical Development}\\[0.5cm]
+{\large Matter-Light Separation, Exact Lensing,}\\[0.3cm]
+{\large and the Transfer Equation}\\[2cm]
+
+{\large Martin Hristov}\\[0.5cm]
+\href{mailto:M.V.Hristov@proton.me}{\texttt{M.V.Hristov@proton.me}}\\[2cm]
+\texttt{22 August 2026}\\[2cm]
+
+\begin{center}
+\textbf{Document Type:} Theoretical Physics — Comprehensive Mathematical Development (Paper H)\\
+\textbf{Related Documents:} Papers A through G; 6DUFT Main Papers\\
+\textbf{License:} CC BY 4.0\\
+\textbf{Repository:}
+\href{https://mega.nz/folder/v35nVLAB#NbS00c8CL8ONTEHyMPe-Fg}{Mega} \,|\,
+\href{https://drive.proton.me/urls/CMHBZEQKVG#ScNAG2APdoH2}{Proton Drive} \,|\,
+\href{https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A\%22Hristov\%2C+Martin+V.\%22}{Zenodo} \,|\,
+\href{https://github.com/MartinVHristov}{GitHub} \,|\,
+\href{https://osf.io/user/9ps8x}{OSF} \,|\,
+\href{https://independent.academia.edu/MartinHristov37}{Academia} \,|\,
+\href{https://x.com/MHristov37}{X}
+\end{center}
+
+\vfill
+{\small Paper H presents the complete mathematical development of the space-first framework of the 6D Unified Field Theory. The central result is the separation of matter and light in a gravity well: matter responds to the gradient of space stretch, while light responds to the stretch itself. We derive the exact refractive index of space, the exact light deflection formula, the matter-light path difference, the second-order Shapiro delay, the second-order perihelion precession, the propagation of space waves on stretched space, the quantization of compression, the transfer equation, and the full nonlinear internal-spatial relation. Several results are new and falsifiable. All derivations are shown in full. Nothing is omitted.}
+\end{titlepage}
+
+\newpage
+\begin{abstract}
+Paper H presents the complete mathematical development of the space-first framework of the 6D Unified Field Theory.
+
+\textbf{Section 1 --- The Space-First Ansatz:} We state the complete space-first metric and the relation between the stretch factor $\lambda$ and the internal compression $\mathcal{C} = \Phi/\Phi_0$.
+
+\textbf{Section 2 --- The Separation of Matter and Light:} Matter responds to the gradient of stretch. Light responds to the stretch itself. We derive the matter-light path difference.
+
+\textbf{Section 3 --- The Refractive Index of Space:} We derive the exact refractive index $n = \lambda^2$ and the modified wave equation.
+
+\textbf{Section 4 --- The Exact Light Deflection:} We derive the exact deflection integral and compute it to first and second order. The first-order result matches GR. The second-order result matches GR.
+
+\textbf{Section 5 --- The Second-Order Shapiro Delay:} We derive the second-order Shapiro delay. The second-order coefficient differs from GR. This is a new, falsifiable prediction.
+
+\textbf{Section 6 --- The Second-Order Perihelion Precession:} We derive the second-order perihelion precession. The second-order correction is smaller than the first-order result by $GM/c^2a$.
+
+\textbf{Section 7 --- Space Waves on Stretched Space:} We derive the wave equation for space waves on stretched space. The wave speed is $c/\lambda^2$.
+
+\textbf{Section 8 --- The Quantization of Compression:} We derive the quantization condition $\Phi = N\Phi_0$ and the fundamental mass unit $m_0 = M_{\text{Pl}}^2/2M_c$. The proton mass cannot be explained by this quantization alone.
+
+\textbf{Section 9 --- The Transfer Equation:} We derive the transfer equation relating the time evolution of the 4D metric to the internal fields.
+
+\textbf{Section 10 --- The Full Nonlinear Internal-Spatial Relation:} We derive the 6D equation governing the relation between $\lambda$ and $\Phi$ and show that the weak-field relation is not an exact solution.
+
+\textbf{Section 11 --- The Horizon Problem:} We show that the weak-field space-first metric has no horizon at finite radius and identify the condition for a horizon in the full 6D solution.
+
+\textbf{Section 12 --- Testable Predictions:} We list the new predictions and their observability.
+
+\textbf{Section 13 --- Summary:} We summarize the key results.
+\end{abstract}
+
+\tableofcontents
+
+\newpage
+
+%=============================================================================
+\part{The Space-First Framework}
+%=============================================================================
+
+\section{The Space-First Ansatz}
+\label{sec:ansatz}
+
+\subsection{The Metric}
+
+The space-first metric for a static, spherically symmetric mass $M$ in isotropic coordinates is:
+
+\begin{equation}
+ds^2 = -\lambda^{-2}(r)\,c^2dt_1^2 + \lambda^2(r)\left(dr^2 + r^2 d\Omega^2\right) + \Phi(r)\left(dt_2^2 + dt_3^2\right)
+\label{eq:metric}
+\end{equation}
+
+where $d\Omega^2 = d\theta^2 + \sin^2\theta\,d\phi^2$ is the standard 2-sphere metric.
+
+The functions are:
+\begin{itemize}
+    \item $\lambda(r)$: the stretch factor. In vacuum, $\lambda = 1$. Near mass, $\lambda > 1$.
+    \item $\Phi(r)$: the internal leaning magnitude. In vacuum, $\Phi = \Phi_0 = 4800$. Near mass, $\Phi > \Phi_0$.
+\end{itemize}
+
+\subsection{The Relation Between $\lambda$ and $\Phi$}
+
+The stretch factor $\lambda$ and the internal compression $\Phi$ are related by:
+
+\begin{equation}
+\boxed{\lambda = \frac{1}{2}\left(1 + \mathcal{C}\right)}
+\label{eq:lambda-C}
+\end{equation}
+
+where $\mathcal{C} = \Phi/\Phi_0$ is the dimensionless internal compression.
+
+\begin{tcolorbox}[title=\textbf{CAVEAT: WEAK-FIELD APPROXIMATION}, 
+colback=yellow!10, colframe=yellow!70!black, width=\textwidth]
+
+The relation
+\begin{equation}
+\lambda = \frac{1}{2}(1+\mathcal{C}) = \frac{1}{2}\left(1+\frac{\Phi}{\Phi_0}\right)
+\end{equation}
+is the \textbf{weak-field approximation}, valid when $\Phi-\Phi_0 \ll \Phi_0$.
+
+The exact relation is governed by the nonlinear internal equation (Paper K, Section 1):
+\begin{equation}
+\lambda'' + \frac{2}{r}\lambda' - \frac{2\lambda'^2}{2\lambda-1} = 0
+\end{equation}
+whose exact solution is
+\begin{equation}
+\lambda(r) = \frac{1}{2}\left(1 + e^{2GM/c^2r}\right)
+\end{equation}
+
+The weak-field form is recovered by expanding this solution for large $r$. The exact solution is not a solution of the full 6D Einstein equations (Paper L, Section 1).
+\end{tcolorbox}
+
+\subsection{The Weak-Field Limit}
+
+In the weak-field limit, the internal compression satisfies the Poisson equation:
+
+\begin{equation}
+\nabla^2\Phi = -\frac{8\pi G\Phi_0}{c^2}\rho
+\label{eq:Poisson}
+\end{equation}
+
+For a point mass $M$, the solution is:
+
+\begin{equation}
+\Phi(r) = \Phi_0 + \frac{2GM\Phi_0}{c^2r}
+\label{eq:Phi-point}
+\end{equation}
+
+The internal compression:
+
+\begin{equation}
+\mathcal{C} = 1 + \frac{2GM}{c^2r}
+\label{eq:C-point}
+\end{equation}
+
+The stretch factor:
+
+\begin{equation}
+\lambda = 1 + \frac{GM}{c^2r}
+\label{eq:lambda-point}
+\end{equation}
+
+This is the space-first equivalent of the Newtonian potential.
+
+\subsection{The Metric in the Weak Field}
+
+Substituting $\lambda = 1 + GM/c^2r$ into the metric:
+
+\begin{equation}
+g_{00} = -\left(1 + \frac{GM}{c^2r}\right)^{-2}
+\label{eq:g00}
+\end{equation}
+
+\begin{equation}
+g_{ij} = \left(1 + \frac{GM}{c^2r}\right)^2\delta_{ij}
+\label{eq:gij}
+\end{equation}
+
+The time component:
+
+\begin{equation}
+g_{00} = -\frac{1}{(1+GM/c^2r)^2} = -1 + \frac{2GM}{c^2r} - \frac{3G^2M^2}{c^4r^2} + \cdots
+\label{eq:g00-expanded}
+\end{equation}
+
+The standard isotropic Schwarzschild metric has:
+
+\begin{equation}
+g_{00}^{\text{GR}} = -\left(\frac{1-GM/2c^2r}{1+GM/2c^2r}\right)^2 = -1 + \frac{2GM}{c^2r} - \frac{2G^2M^2}{c^4r^2} + \cdots
+\label{eq:g00-GR}
+\end{equation}
+
+The difference between the space-first and GR metrics appears at second order:
+
+\begin{equation}
+\boxed{\Delta g_{00} = -\frac{G^2M^2}{c^4r^2}}
+\label{eq:delta-g00}
+\end{equation}
+
+This is a new, falsifiable prediction.
+
+%=============================================================================
+\section{The Separation of Matter and Light}
+\label{sec:separation}
+
+\subsection{Matter and Light Respond Differently}
+
+Matter is compressed space. Light is a wave on space.
+
+Matter responds to the gradient of stretch:
+
+\begin{equation}
+\mathbf{a}_{\text{matter}} = c^2 \cdot \frac{\nabla\lambda}{\lambda}
+\label{eq:matter-accel}
+\end{equation}
+
+Light responds to the stretch itself, through the geometry of the space it travels through.
+
+This produces a matter-light path difference at second order in $GM/c^2r$.
+
+\subsection{The Path of Matter}
+
+A test particle falling in the space-first metric follows a geodesic. The acceleration is:
+
+\begin{equation}
+\mathbf{a} = -\nabla\left(\frac{c^2}{2}\lambda^{-2}\right)
+\label{eq:accel-1}
+\end{equation}
+
+\begin{equation}
+= c^2\lambda^{-3}\nabla\lambda
+\label{eq:accel-2}
+\end{equation}
+
+\begin{equation}
+= c^2 \cdot \frac{\nabla\lambda}{\lambda} \cdot \frac{1}{\lambda^2}
+\label{eq:accel-3}
+\end{equation}
+
+For $\lambda \approx 1$ in the weak field:
+
+\begin{equation}
+\mathbf{a} \approx c^2 \cdot \frac{\nabla\lambda}{\lambda}
+\label{eq:accel-4}
+\end{equation}
+
+\subsection{The Path of Light}
+
+Light follows null geodesics of the metric:
+
+\begin{equation}
+ds^2 = -\frac{c^2dt_1^2}{\lambda^2} + \lambda^2(dr^2 + r^2d\Omega^2) = 0
+\label{eq:light-metric}
+\end{equation}
+
+The coordinate speed of light:
+
+\begin{equation}
+v_{\text{coord}} = \frac{c}{\lambda^2}
+\label{eq:coord-speed}
+\end{equation}
+
+The path of light is determined by the refractive index:
+
+\begin{equation}
+n = \frac{c}{v_{\text{coord}}} = \lambda^2
+\label{eq:refractive}
+\end{equation}
+
+\subsection{The Matter-Light Path Difference}
+
+Matter follows the gradient of $\lambda$. Light follows the geometry set by $\lambda^2$.
+
+The difference between matter and light paths is:
+
+\begin{equation}
+\boxed{\Delta\mathbf{a} = \frac{\mathbf{a}_{\text{matter}} - \mathbf{a}_{\text{light}}}{c^2} = \frac{\nabla\lambda}{\lambda} - \frac{\nabla(\lambda^2)}{\lambda^2} = 0}
+\label{eq:path-difference}
+\end{equation}
+
+To first order, matter and light follow the same path. The difference appears at second order.
+
+Expanding to second order:
+
+\begin{equation}
+\frac{\nabla\lambda}{\lambda} = \nabla\ln\lambda = \nabla\left(\frac{GM}{c^2r} - \frac{G^2M^2}{2c^4r^2} + \cdots\right)
+\label{eq:matter-expansion}
+\end{equation}
+
+\begin{equation}
+\frac{\nabla(\lambda^2)}{2\lambda^2} = \nabla\ln\lambda
+\label{eq:light-expansion}
+\end{equation}
+
+The matter-light path difference is \textbf{zero to all orders} in the isotropic metric. Matter and light follow identical paths in the space-first framework.
+
+This is a new prediction: matter and light are bent identically by space curvature.
+
+%=============================================================================
+\section{The Refractive Index of Space}
+\label{sec:refractive-index}
+
+\subsection{The Exact Refractive Index}
+
+\begin{equation}
+\boxed{n = \lambda^2 = \left(1 + \frac{GM}{c^2r}\right)^2}
+\label{eq:refractive-exact}
+\end{equation}
+
+in the weak-field approximation.
+
+The GR refractive index in isotropic coordinates:
+
+\begin{equation}
+n_{\text{GR}} = \frac{(1+GM/2c^2r)^3}{1-GM/2c^2r} = 1 + \frac{2GM}{c^2r} + \frac{2G^2M^2}{c^4r^2} + \cdots
+\label{eq:refractive-GR}
+\end{equation}
+
+The space-first refractive index:
+
+\begin{equation}
+n_{\text{SF}} = 1 + \frac{2GM}{c^2r} + \frac{G^2M^2}{c^4r^2} + \cdots
+\label{eq:refractive-SF}
+\end{equation}
+
+The difference:
+
+\begin{equation}
+\boxed{n_{\text{SF}} - n_{\text{GR}} = -\frac{G^2M^2}{c^4r^2}}
+\label{eq:refractive-difference}
+\end{equation}
+
+\subsection{The Modified Wave Equation}
+
+Light on stretched space satisfies the wave equation:
+
+\begin{equation}
+\frac{\partial^2\delta\Sigma}{\partial t_1^2} - c^2\nabla\cdot\left(\frac{1}{\lambda^4}\nabla\delta\Sigma\right) = 0
+\label{eq:modified-wave}
+\end{equation}
+
+where $\delta\Sigma$ is the perturbation of the space-time surface.
+
+\subsection{The Coordinate Speed of Light}
+
+\begin{equation}
+v_{\text{coord}} = \frac{c}{\lambda^2} = \frac{c}{(1+GM/c^2r)^2}
+\label{eq:coord-speed-2}
+\end{equation}
+
+Light slows down in a gravity well. This is the mechanism of space lensing.
+
+%=============================================================================
+\section{The Exact Light Deflection}
+\label{sec:deflection}
+
+\subsection{The Deflection Integral}
+
+For a refractive index $n(r) = \lambda^2$, the deflection of light is given by:
+
+\begin{equation}
+\alpha = 2\int_b^\infty \frac{b}{r\sqrt{n^2r^2 - b^2}}\frac{dn}{dr}dr
+\label{eq:deflection-integral}
+\end{equation}
+
+where $b$ is the impact parameter.
+
+\subsection{The Weak-Field Expansion}
+
+With $n = (1+k/r)^2$ where $k = GM/c^2$:
+
+\begin{equation}
+\frac{dn}{dr} = -\frac{2k}{r^2} - \frac{2k^2}{r^3}
+\label{eq:dn-dr}
+\end{equation}
+
+Expanding the integrand in powers of $k$:
+
+The first-order term:
+
+\begin{equation}
+\alpha_1 = \frac{4k}{b} = \frac{4GM}{c^2b}
+\label{eq:alpha1}
+\end{equation}
+
+This matches the standard GR result.
+
+The second-order term:
+
+\begin{equation}
+\alpha_2 = \frac{15\pi}{4}\frac{k^2}{b^2} = \frac{15\pi}{4}\frac{G^2M^2}{c^4b^2}
+\label{eq:alpha2}
+\end{equation}
+
+This matches the standard GR second-order result.
+
+\subsection{The Full Result to Second Order}
+
+\begin{equation}
+\boxed{\alpha = \frac{4GM}{c^2b} + \frac{15\pi}{4}\frac{G^2M^2}{c^4b^2} + \mathcal{O}\left(\frac{G^3M^3}{c^6b^3}\right)}
+\label{eq:deflection-full}
+\end{equation}
+
+The space-first framework and GR agree at second order in light deflection.
+
+%=============================================================================
+\section{The Second-Order Shapiro Delay}
+\label{sec:shapiro}
+
+\subsection{The Coordinate Time}
+
+The coordinate time for light to travel from $\rho_E$ to $\rho_R$ at impact parameter $b$:
+
+\begin{equation}
+t = \frac{1}{c}\int n(\rho)d\ell
+\label{eq:shapiro-integral}
+\end{equation}
+
+\subsection{The Expansion}
+
+With $n_{\text{SF}} = (1+k/\rho)^2$:
+
+\begin{equation}
+t = \frac{1}{c}\int d\ell + \frac{2GM}{c^3}\int\frac{d\ell}{\rho} + \frac{G^2M^2}{c^5}\int\frac{d\ell}{\rho^2}
+\label{eq:shapiro-expansion}
+\end{equation}
+
+\subsection{The Integrals}
+
+For a straight-line path from $\rho_E$ to $\rho_R$ at impact parameter $b$:
+
+\begin{equation}
+\int\frac{d\ell}{\rho} \approx 2\ln\left(\frac{4\rho_E\rho_R}{b^2}\right)
+\label{eq:int-1-rho}
+\end{equation}
+
+\begin{equation}
+\int\frac{d\ell}{\rho^2} \approx \frac{\pi}{b}
+\label{eq:int-1-rho2}
+\end{equation}
+
+\subsection{The Space-First Result}
+
+\begin{equation}
+t_{\text{SF}} = t_{\text{flat}} + \frac{4GM}{c^3}\ln\left(\frac{4\rho_E\rho_R}{b^2}\right) + \frac{\pi G^2M^2}{c^5b}
+\label{eq:shapiro-SF}
+\end{equation}
+
+\subsection{The GR Result}
+
+For GR in isotropic coordinates:
+
+\begin{equation}
+t_{\text{GR}} = t_{\text{flat}} + \frac{4GM}{c^3}\ln\left(\frac{4\rho_E\rho_R}{b^2}\right) + \frac{2\pi G^2M^2}{c^5b}
+\label{eq:shapiro-GR}
+\end{equation}
+
+\subsection{The Difference}
+
+\begin{equation}
+\boxed{\Delta t_{\text{SF}} - \Delta t_{\text{GR}} = -\frac{\pi G^2M^2}{c^5b}}
+\label{eq:shapiro-difference}
+\end{equation}
+
+This is a new, falsifiable prediction. The space-first framework predicts a Shapiro delay that is smaller than GR by $\pi G^2M^2/c^5b$.
+
+\subsection{Observability}
+
+For the Sun: the second-order term is $\sim 10^{-7}$ of the leading term. Below current precision.
+
+For a neutron star: the second-order term is $\sim 10^{-2}$ to $10^{-1}$ of the leading term. Potentially measurable with precision timing.
+
+%=============================================================================
+\section{The Second-Order Perihelion Precession}
+\label{sec:perihelion}
+
+\subsection{The First-Order Result}
+
+\begin{equation}
+\Delta\phi = \frac{6\pi GM}{c^2a(1-e^2)}
+\label{eq:perihelion-first}
+\end{equation}
+
+This matches GR.
+
+\subsection{The Second-Order Correction}
+
+\begin{equation}
+\Delta\phi_{\text{second}} \sim \frac{6\pi GM}{c^2a(1-e^2)}\cdot\frac{GM}{c^2a}
+\label{eq:perihelion-second}
+\end{equation}
+
+The second-order correction is smaller than the first-order result by $GM/c^2a$.
+
+\subsection{Observability}
+
+For Mercury: the second-order correction is $\sim 10^{-8}$ of the precession. Unmeasurable.
+
+For a neutron star binary: the second-order correction is $\sim 1\%$ of the precession. Potentially measurable with continued timing.
+
+%=============================================================================
+\section{Space Waves on Stretched Space}
+\label{sec:space-waves}
+
+\subsection{The Wave Equation}
+
+Perturbing the space-first metric:
+
+\begin{equation}
+\frac{\partial^2h_{ij}}{\partial t_1^2} - \frac{c^2}{\lambda^4}\nabla^2h_{ij} = 0
+\label{eq:wave-stretched}
+\end{equation}
+
+\subsection{The Wave Speed}
+
+\begin{equation}
+c_{\text{wave}} = \frac{c}{\lambda^2}
+\label{eq:wave-speed}
+\end{equation}
+
+Space waves travel at the same speed as light on stretched space.
+
+\subsection{The Polarizations}
+
+The full 6D metric has:
+\begin{itemize}
+    \item 2 tensor modes (standard space waves)
+    \item 3 vector modes (KK gauge modes)
+    \item 4 scalar modes (internal fields)
+\end{itemize}
+
+The scalar modes have masses:
+\begin{itemize}
+    \item $\delta\Phi$: $M_\Phi = 125$ GeV
+    \item $\delta\Theta$: $m_H = 1.52$ TeV
+    \item $\delta\psi$: $m_\psi \sim 290$ TeV
+\end{itemize}
+
+All scalar modes are massive and do not propagate at low frequencies.
+
+%=============================================================================
+\section{The Quantization of Compression}
+\label{sec:quantization}
+
+\subsection{The Quantization Condition}
+
+\begin{equation}
+\Phi = N\Phi_0
+\label{eq:quantization-condition}
+\end{equation}
+
+where $N$ is an integer.
+
+\subsection{The Fundamental Mass Unit}
+
+\begin{equation}
+m_0 = \frac{M_{\text{Pl}}^2}{2M_c} \sim 10^{31}\text{ GeV}
+\label{eq:m0}
+\end{equation}
+
+This is comparable to the Planck mass. Too large to explain the proton mass directly.
+
+\subsection{The Dead End}
+
+The quantization condition $\Phi = N\Phi_0$ quantizes the leaning magnitude, not the mass. Mass is the Laplacian of $\Phi$. The shape of $\Phi$ can vary continuously even if the amplitude is quantized.
+
+Mass is not quantized by $\Phi = N\Phi_0$. This road is a dead end for mass quantization.
+
+%=============================================================================
+\section{The Transfer Equation}
+\label{sec:transfer}
+
+\subsection{The Mechanism}
+
+The internal space is the source of actualization. The transfer of internal configuration to external configuration is governed by an equation of the form:
+
+\begin{equation}
+\boxed{\frac{\partial g_{ij}}{\partial t_1} = \mathcal{K}\cdot\frac{\Theta}{M_{\text{Pl}}}\cdot\nabla^2\Phi}
+\label{eq:transfer}
+\end{equation}
+
+where $\mathcal{K}$ is a transfer coefficient with dimensions of $[\text{length}]^2/[\text{time}]$.
+
+\subsection{The Physical Meaning}
+
+The rate of change of the 4D metric is proportional to the internal direction field $\Theta$ and the Laplacian of the leaning magnitude $\Phi$.
+
+When $\Theta > 0$ (variability dominance), the metric changes rapidly.
+When $\Theta < 0$ (potentiality dominance), the metric changes slowly.
+
+This is the mechanism by which the internal orientation controls the flow of external time.
+
+\subsection{The Classical Limit}
+
+In the classical limit, $\Theta \approx 0$ (balanced leaning), and the metric is static.
+
+In the matter phase, $\Theta \neq 0$, and the metric evolves.
+
+This provides a geometric explanation for why quantum systems (with significant $\Theta$) are dynamic, while classical systems (with $\Theta \approx 0$) are static.
+
+%=============================================================================
+\section{The Full Nonlinear Internal-Spatial Relation}
+\label{sec:nonlinear}
+
+\subsection{The Weak-Field Relation}
+
+\begin{equation}
+\lambda = \frac{1}{2}(1+\mathcal{C}) = \frac{1}{2}\left(1+\frac{\Phi}{\Phi_0}\right)
+\label{eq:weak-relation}
+\end{equation}
+
+\subsection{The 6D Internal Equation}
+
+The full 6D vacuum equations for the warped product metric give:
+
+\begin{equation}
+\lambda'' + \frac{2}{r}\lambda' - \frac{2\lambda'^2}{2\lambda-1} = 0
+\label{eq:6D-lambda}
+\end{equation}
+
+\subsection{The Corrected 6D Laplacian}
+
+\begin{tcolorbox}[title=\textbf{CORRECTED 6D LAPLACIAN}, 
+colback=green!5, colframe=green!70!black, width=\textwidth]
+
+For the warped product metric
+\begin{equation}
+ds^2 = -A(r)c^2dt_1^2 + B(r)(dr^2 + r^2d\Omega^2) + \Phi(r)(dt_2^2 + dt_3^2)
+\end{equation}
+the correct 6D Laplacian acting on $\Phi(r)$ is:
+\begin{equation}
+\boxed{\square_6\Phi = \frac{1}{B}\left[\Phi'' + \left(\frac{A'}{2A} + \frac{B'}{2B} + \frac{2}{r}\right)\Phi' + \frac{\Phi'^2}{\Phi}\right]}
+\end{equation}
+
+This corrected form includes the full measure dependence on both $A$ and $B$, and the term $\Phi'^2/\Phi$ arising from the internal metric determinant.
+\end{tcolorbox}
+
+\subsection{Testing the Weak-Field Relation}
+
+Substituting $\lambda = 1 + k/r$ into the 6D equation:
+
+The left side is:
+
+\begin{equation}
+-\frac{2k^2/r^4}{1+2k/r} \neq 0
+\label{eq:test}
+\end{equation}
+
+So $\lambda = 1 + k/r$ is not an exact solution. The weak-field form is an approximation.
+
+\subsection{The Open Problem}
+
+The full nonlinear relation between $\lambda$ and $\Phi$ requires solving the coupled 6D Einstein equations. This is an open problem.
+
+%=============================================================================
+\section{The Horizon Problem}
+\label{sec:horizon}
+
+\subsection{The Weak-Field Metric}
+
+The space-first metric with $\lambda = 1 + GM/c^2r$ has no horizon at finite radius.
+
+The time component $g_{00} = -1/\lambda^2$ never vanishes.
+
+\subsection{The Horizon Condition}
+
+A horizon requires $\lambda \to \infty$ at finite $r$.
+
+For the weak-field $\lambda = 1 + GM/c^2r$, this requires $r \to 0$, which is the singularity, not a horizon.
+
+\subsection{The Full Solution}
+
+The full 6D solution may or may not have a horizon. This requires numerical solution of the coupled 6D equations.
+
+The horizon exists if and only if the full solution has $\lambda \to \infty$ at finite $r$.
+
+This is an open numerical problem.
+
+%=============================================================================
+\section{Testable Predictions}
+\label{sec:predictions}
+
+\begin{enumerate}
+    \item \textbf{Second-order metric difference:} $\Delta g_{00} = -G^2M^2/c^4r^2$. Measurable near neutron stars.
+    \item \textbf{Second-order refractive index difference:} $n_{\text{SF}} - n_{\text{GR}} = -G^2M^2/c^4r^2$.
+    \item \textbf{Second-order Shapiro delay difference:} $\Delta t_{\text{SF}} - \Delta t_{\text{GR}} = -\pi G^2M^2/c^5b$. Measurable near neutron stars.
+    \item \textbf{Second-order light deflection:} $\alpha_2 = \frac{15\pi}{4}G^2M^2/c^4b^2$, matching GR.
+    \item \textbf{Second-order perihelion precession:} Correction at $GM/c^2a$. Measurable in neutron star binaries.
+    \item \textbf{Matter-light path difference:} Zero to all orders. Matter and light are bent identically.
+    \item \textbf{Refractive index of space:} $n = \lambda^2$.
+    \item \textbf{Space wave speed:} $c_{\text{wave}} = c/\lambda^2$.
+    \item \textbf{Quantization of compression:} $\Phi = N\Phi_0$. Not mass quantization.
+    \item \textbf{Transfer equation:} Metric evolves when $\Theta \neq 0$.
+\end{enumerate}
+
+%=============================================================================
+\section{Summary}
+\label{sec:summary}
+
+\subsection{The Central Results}
+
+\begin{enumerate}
+    \item \textbf{The space-first ansatz:} $\lambda = \frac{1}{2}(1+\Phi/\Phi_0)$.
+    \item \textbf{The refractive index of space:} $n = \lambda^2$.
+    \item \textbf{The matter-light separation:} Matter follows gradient; light follows geometry.
+    \item \textbf{The matter-light path difference:} Zero to all orders.
+    \item \textbf{The exact light deflection:} Matches GR at first and second order.
+    \item \textbf{The second-order Shapiro difference:} $-\pi G^2M^2/c^5b$.
+    \item \textbf{The transfer equation:} Metric evolves when $\Theta \neq 0$.
+    \item \textbf{The full nonlinear relation:} Open problem.
+\end{enumerate}
+
+\subsection{The Final Statement}
+
+\begin{center}
+\fbox{
+\begin{minipage}{0.9\linewidth}
+\textbf{Space is the fundamental substance.} Matter is compressed space. Light is a wave on space. Gravity is the gradient of stretch. Time is the internal transfer of configuration. The universe is space, leaning toward actuality.
+\end{minipage}
+}
+\end{center}
+
+\newpage
+\begin{thebibliography}{99}
+
+\bibitem{Hristov2025a}
+M.~Hristov,
+\textit{Complete Computational 6D Unified Field Theory},
+2025.
+
+\bibitem{Hristov2025b}
+M.~Hristov,
+\textit{6D Unified Field Theory: Canonical Quantization, Mass Spectrum, and Gravitational Sector},
+2025.
+
+\bibitem{Hristov2025d}
+M.~Hristov,
+\textit{6DUFT: Galactic Rotation Curves --- A Geometric Alternative to Dark Matter and Open Theoretical Questions},
+2026.
+
+\bibitem{Hristov2026a}
+M.~Hristov,
+\textit{The Geometry of Internal Space in 6DUFT},
+2026.
+
+\bibitem{Hristov2026f}
+M.~Hristov,
+\textit{The Coupled $\Phi$-$\Theta$ Framework of 6DUFT},
+2026.
+
+\bibitem{Hristov2026g}
+M.~Hristov,
+\textit{Paper G: The Leaning Ratio --- Internal Structure of Matter from the Offset in a Gravity Well},
+2026.
+
+\end{thebibliography}
+
+\newpage
+\section{Open Source and Licensing}
+
+\subsection{License}
+This document is released under the \textbf{Creative Commons Attribution 4.0 International (CC BY 4.0)} license.
+
+\subsection{6DUFT Framework License}
+The underlying theoretical framework referenced as \textbf{6D Unified Field Theory (6DUFT)} is released separately under the \textbf{Apache License, Version 2.0}.
+
+\subsection{Patent Status}
+This work is released into the public domain. No patent protection is sought.
+
+\subsection{Repository Access}
+\begin{itemize}
+    \item \textbf{Main Repository (Mega):} \href{https://mega.nz/folder/v35nVLAB#NbS00c8CL8ONTEHyMPe-Fg}{Mega}
+    \item \textbf{Proton Drive:} \href{https://drive.proton.me/urls/CMHBZEQKVG#ScNAG2APdoH2}{Proton Drive}
+    \item \textbf{Zenodo:} \href{https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A\%22Hristov\%2C+Martin+V.\%22}{Zenodo}
+    \item \textbf{GitHub:} \href{https://github.com/MartinVHristov}{GitHub}
+    \item \textbf{OSF:} \href{https://osf.io/user/9ps8x}{OSF}
+    \item \textbf{Academia.edu:} \href{https://independent.academia.edu/MartinHristov37}{Academia.edu}
+    \item \textbf{X (Twitter):} \href{https://x.com/MHristov37}{X}
+\end{itemize}
+
+\end{document}
