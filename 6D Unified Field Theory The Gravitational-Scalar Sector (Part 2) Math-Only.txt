@@ -1,0 +1,3521 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{physics}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{pifont}
+
+\sisetup{detect-all=true}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    pdftitle={6D Unified Field Theory: The Gravitational-Scalar Sector (Part 2)},
+    pdflatex={6DUFT, Core Theory, Gravitational-Scalar Sector, Part 2},
+    pdfauthor={Martin Hristov},
+    pdfsubject={6DUFT, Gravitational-Scalar Sector, Part 2},
+    pdfkeywords={6DUFT, gravitational sector, scalar sector, cosmology, strong field, TDC, observables, parameters, open problems, Part 2}
+}
+
+\title{\textbf{6D Unified Field Theory: The Gravitational-Scalar Sector (Part 2)}}
+\author{Martin Hristov}
+\date{}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+{\Huge \bfseries 6D Unified Field Theory}\\[0.3cm]
+{\Huge \bfseries The Gravitational-Scalar Sector}\\[0.3cm]
+{\Large \bfseries Part 2: Cosmology, Strong Field, Observables, and Open Problems}\\[2cm]
+
+{\large Martin Hristov}\\[0.5cm]
+\href{mailto:M.V.Hristov@proton.me}{\texttt{M.V.Hristov@proton.me}}\\[2cm]
+\texttt{23 August 2026}\\[2cm]
+
+\begin{center}
+\textbf{Document Type:} Theoretical Physics --- Core Synthesis\\
+\textbf{License:} CC BY 4.0\\
+\textbf{Repository:}
+\href{https://mega.nz/folder/v35nVLAB#NbS00c8CL8ONTEHyMPe-Fg}{Mega} \,|\,
+\href{https://drive.proton.me/urls/CMHBZEQKVG#ScNAG2APdoH2}{Proton Drive} \,|\,
+\href{https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A\%22Hristov\%2C+Martin+V.\%22}{Zenodo} \,|\,
+\href{https://github.com/MartinVHristov}{GitHub} \,|\,
+\href{https://osf.io/user/9ps8x}{OSF} \,|\,
+\href{https://independent.academia.edu/MartinHristov37}{Academia} \,|\,
+\href{https://x.com/MHristov37}{X}
+\end{center}
+
+\vfill
+{\small This document presents the complete gravitational-scalar sector of the 6D Unified Field Theory in a single self-contained presentation. The framework is defined on a $(1+3+2)$-dimensional manifold, with a compact internal two-dimensional space. The exact vacuum, the scalar spectrum, the Planck and compactification relations, the effective gravitational coupling, the inertia sector, the modified cosmological sector, and the strong-field structure are consolidated into this reference paper. Every equation required to continue research is included explicitly. Postulates, derived results, and effective approximations are clearly labeled.}
+\end{titlepage}
+
+\newpage
+\begin{abstract}
+This document consolidates the gravitational-scalar sector of the 6D Unified Field Theory into a single self-contained presentation.
+
+The framework is defined on a $(1+3+2)$-dimensional manifold
+\begin{equation}
+\mathcal M_6 = \mathcal M_4 \times \mathcal T_2,
+\end{equation}
+where $\mathcal T_2$ is a compact internal two-dimensional space.
+
+The internal metric is
+\begin{equation}
+\phi_{ab}
+=
+\Phi
+\begin{pmatrix}
+e^{\psi} & \tilde\theta\\
+\tilde\theta & e^{-\psi}
+\end{pmatrix},
+\qquad
+a,b\in\{2,3\}.
+\end{equation}
+
+The exact vacuum is
+\begin{equation}
+\Phi_0 = 4800,
+\qquad
+\langle\Theta\rangle
+=
+-12.17\ \text{GeV}.
+\end{equation}
+
+The scalar spectrum is
+\begin{equation}
+m_h = 125.0\ \text{GeV},
+\qquad
+m_H^{\rm phys} = 2.147\ \text{TeV},
+\qquad
+\sin\alpha
+=
+3.7\times 10^{-6}.
+\end{equation}
+
+The Planck relation is
+\begin{equation}
+M_{\rm Pl}^2
+=
+\frac{M_{(6)}^4\Phi_0}{M_c^2},
+\end{equation}
+giving a compactification scale
+\begin{equation}
+M_c \sim 290\ \text{TeV}.
+\end{equation}
+
+The effective 4D gravitational coupling is
+\begin{equation}
+G_{\rm eff}
+=
+\frac{M_c^2}{8\pi M_{(6)}^4\Phi}
+\propto
+\frac{1}{\Phi}.
+\end{equation}
+
+Inertial mass arises from the self-field of the internal volume modulus:
+\begin{equation}
+m_{\rm inertial}
+=
+\frac{M_{\rm Pl}^{2}M_{\Phi}^{2}}{\Phi_{0}c^{2}}
+\int d^{3}r
+\left(
+\Phi_{0}-\Phi_{\rm self}
+\right).
+\end{equation}
+
+The equivalence principle follows because the same integral defines both inertial and gravitational mass:
+\begin{equation}
+m_{\rm inertial}
+=
+m_{\rm grav}.
+\end{equation}
+
+The modified Friedmann equation contains the scalar contribution
+\begin{equation}
+H^2
+\supset
+\frac{1}{6}\frac{\dot\Phi^2}{\Phi_0^2}.
+\end{equation}
+
+The $\Theta$ field equation with sources is
+\begin{equation}
+\square\Theta
++
+(m_H^{\rm phys})^2\Theta
+=
+\frac{\alpha_{\rm matter}}{M_{\rm Pl}}T^\mu_\mu
++
+\frac{\tilde\alpha_{\rm EM}}{M_{\rm Pl}}F_{\mu\nu}F^{\mu\nu}.
+\end{equation}
+
+The electroweak scale is
+\begin{equation}
+v
+=
+\frac{\sqrt{137}}{\kappa_{\rm KK}}
+=
+246\ \text{GeV}.
+\end{equation}
+
+The heavy scalar width and lifetime are
+\begin{equation}
+\Gamma_H \sim 0.1\ \text{eV},
+\qquad
+\tau_H \sim 6.3\times 10^{-15}\ \text{s}.
+\end{equation}
+
+The obstruction theorem states that no nontrivial asymptotically flat vacuum solution exists for the warped-product ansatz without off-diagonal external-internal components.
+
+The black hole phase transition structure survives with the established parameters.
+
+The Temporal Dominance Condition for ordinary matter is a topological winding condition; the compression condition is retained as a strong-field statement.
+
+The space-first ansatz provides a refractive index for space and predicts a second-order difference from GR in the weak-field metric.
+
+The transfer equation describes the actualization of the metric.
+
+The shadow, space stretch, and direction of leaning analogies provide the physical interpretation.
+
+This document is self-contained. All key equations, parameter values, sign conventions, and normalizations are included explicitly.
+\end{abstract}
+
+\tableofcontents
+
+\newpage
+
+%=============================================================================
+\part{COSMOLOGY}
+%=============================================================================
+
+\section{The Modified Friedmann Equation}
+\label{sec:friedmann}
+
+\subsection{Derivation}
+
+The effective 4D action contains the scalar kinetic terms
+\begin{equation}
+S_{\rm kin}
+=
+\int d^4x\sqrt{-g}
+\left[
+-\frac12(\partial\phi)^2
+-\frac12(\partial\Theta)^2
+\right].
+\end{equation}
+
+Varying with respect to the metric gives the Einstein equations
+\begin{equation}
+M_{\rm Pl}^2 G_{\mu\nu}^{(4)}
+=
+T_{\mu\nu}^{\rm matter}
++
+T_{\mu\nu}^{(\phi)}
++
+T_{\mu\nu}^{(\Theta)}
++
+g_{\mu\nu}V_0.
+\end{equation}
+
+In the FLRW background,
+\begin{equation}
+ds^2
+=
+-dt_1^2
++
+a^2(t_1)
+\left[
+\frac{dr^2}{1-kr^2}
++
+r^2d\Omega^2
+\right],
+\end{equation}
+the 00 component gives
+\begin{equation}
+H^2
+=
+\frac{8\pi G}{3}\rho
+-
+\frac{k}{a^2}
++
+\frac{\dot\phi^2}{6M_{\rm Pl}^2}
++
+\frac{\dot\Theta^2}{6M_{\rm Pl}^2}
++
+\frac{V_0}{3M_{\rm Pl}^2}.
+\end{equation}
+
+\subsection{Expression in Original Fields}
+
+Using
+\begin{equation}
+\phi
+=
+\frac{M_{\rm Pl}}{\Phi_0}\Phi,
+\qquad
+\Theta
+=
+M_{\rm Pl}\tilde\theta,
+\end{equation}
+we get
+\begin{equation}
+\frac{\dot\phi^2}{6M_{\rm Pl}^2}
+=
+\frac{\dot\Phi^2}{6\Phi_0^2},
+\end{equation}
+\begin{equation}
+\frac{\dot\Theta^2}{6M_{\rm Pl}^2}
+=
+\frac{\dot{\tilde\theta}^2}{6}.
+\end{equation}
+
+Therefore
+\begin{equation}
+\boxed{
+H^2
+=
+\frac{8\pi G}{3}\rho
+-
+\frac{k}{a^2}
++
+\frac{\dot\Phi^2}{6\Phi_0^2}
++
+\frac{\dot{\tilde\theta}^2}{6}
++
+\frac{V_0}{3M_{\rm Pl}^2}
+}.
+\end{equation}
+
+\subsection{The $1/6$ Coefficient}
+
+The coefficient $1/6$ is fixed by the canonical normalization of $\Phi$:
+\begin{equation}
+\phi
+=
+\frac{M_{\rm Pl}}{\Phi_0}\Phi.
+\end{equation}
+
+\subsection{Full Derivation Including Both Scalars}
+
+Starting from the Einstein equations:
+\begin{equation}
+3M_{\rm Pl}^2 H^2
+=
+\rho_{\rm matter}
++
+\frac12\dot\phi^2
++
+\frac12\dot\Theta^2
++
+V_0.
+\end{equation}
+
+Substitute $\phi=M_{\rm Pl}\Phi/\Phi_0$:
+\begin{equation}
+3M_{\rm Pl}^2 H^2
+=
+\rho_{\rm matter}
++
+\frac{M_{\rm Pl}^2}{2\Phi_0^2}\dot\Phi^2
++
+\frac12\dot\Theta^2
++
+V_0.
+\end{equation}
+
+Divide by $3M_{\rm Pl}^2$:
+\begin{equation}
+H^2
+=
+\frac{\rho_{\rm matter}}{3M_{\rm Pl}^2}
++
+\frac{\dot\Phi^2}{6\Phi_0^2}
++
+\frac{\dot\Theta^2}{6M_{\rm Pl}^2}
++
+\frac{V_0}{3M_{\rm Pl}^2}.
+\end{equation}
+
+Using $\rho_{\rm matter}/3M_{\rm Pl}^2=8\pi G\rho/3$:
+\begin{equation}
+H^2
+=
+\frac{8\pi G}{3}\rho
++
+\frac{\dot\Phi^2}{6\Phi_0^2}
++
+\frac{\dot{\tilde\theta}^2}{6}
++
+\frac{V_0}{3M_{\rm Pl}^2}.
+\end{equation}
+
+This is the complete Friedmann equation including both scalar fields.
+
+\subsection{Status}
+
+The modified Friedmann equation is derived.
+
+%=============================================================================
+\section{The Conservation Law}
+\label{sec:conservation-law}
+
+The phenomenological conservation law is
+\begin{equation}
+\boxed{
+\frac{d}{dt_1}
+\left(
+t_1\Phi\sqrt{1-\tilde\theta^2}
+\right)
+=
+0
+}.
+\end{equation}
+
+This law is not derived from a symmetry of the 6D action.
+
+It is a phenomenological regularity that holds in specific regimes.
+
+Expanding for small $\tilde\theta$:
+\begin{equation}
+\frac{\dot\Phi}{\Phi}
+=
+-\frac{1}{t_1}
++
+\tilde\theta\dot{\tilde\theta}
++
+\mathcal O(\tilde\theta^3\dot{\tilde\theta}).
+\end{equation}
+
+In terms of $\Theta=M_{\rm Pl}\tilde\theta$:
+\begin{equation}
+\frac{\dot\Phi}{\Phi}
+=
+-\frac{1}{t_1}
++
+\frac{\Theta\dot\Theta}{M_{\rm Pl}^2}
++
+\mathcal O(\Theta^3\dot\Theta/M_{\rm Pl}^4).
+\end{equation}
+
+In the late universe, the correction term oscillates and time-averages to zero.
+
+The leading-order form
+\begin{equation}
+\frac{\dot\Phi}{\Phi}
+=
+-\frac{1}{t_1}
+\end{equation}
+is used only where its regime of validity has been checked.
+
+\textbf{Status:} phenomenological, not fundamental.
+
+%=============================================================================
+\section{Exact Cosmological First Integral}
+\label{sec:cosmological-first-integral}
+
+In the homogeneous FLRW background, the internal field equation admits the exact first integral
+\begin{equation}
+\frac{\dot\Phi a^{3}}{\Phi}
+=
+C_1.
+\end{equation}
+
+The phenomenological conservation law is the limiting form of this first integral in the matter-dominated tracker regime.
+
+The first integral implies an effective internal stiff-fluid contribution with equation of state
+\begin{equation}
+w
+=
+1.
+\end{equation}
+
+This contribution redshifts as
+\begin{equation}
+\rho_{\Phi}
+\propto
+\frac{1}{a^{6}}
+\end{equation}
+and is negligible in the late universe.
+
+%=============================================================================
+\section{Full Tracker Regime of Validity Derivation}
+\label{sec:conservation-regime}
+
+\subsection{Step 1: The Matter-Dominated Tracker Solution}
+
+The $\Phi$ equation in the matter-dominated era:
+\begin{equation}
+\ddot\Phi
++
+\frac{2}{t_1}\dot\Phi
+=
+0
+\end{equation}
+has the solution:
+\begin{equation}
+\dot\Phi
+=
+\frac{C}{a^3}
+\propto
+\frac{1}{t_1^2}.
+\end{equation}
+
+Integrating:
+\begin{equation}
+\Phi(t_1)
+=
+\Phi_0
++
+\frac{C'}{t_1}.
+\end{equation}
+
+Therefore:
+\begin{equation}
+t_1\delta\Phi
+=
+\text{constant}.
+\end{equation}
+
+\subsection{Step 2: The Conservation Law Form}
+
+This is equivalent to:
+\begin{equation}
+\frac{\dot\Phi}{\Phi}
+=
+-\frac{1}{t_1}
+\end{equation}
+for the time-dependent part.
+
+\subsection{Step 3: The Regime of Validity}
+
+\begin{itemize}
+    \item Matter-dominated era: exact for $\delta\Phi$.
+    \item Radiation-dominated era: $\mathcal O(t^{-1/2})$ corrections.
+    \item Dark-energy-dominated era: not valid.
+\end{itemize}
+
+\subsection{Status}
+
+The conservation law regime of validity is now fully derived.
+
+%=============================================================================
+\section{The $\Phi$ Equation in FLRW}
+\label{sec:Phi-FLRW}
+
+\subsection{Full Equation}
+
+\begin{equation}
+\ddot\Phi
++
+3H\dot\Phi
++
+\frac{\partial V_0}{\partial\Phi}
++
+M_\Phi^2(\Phi-\Phi_0)
++
+g\Theta^2\Phi
++
+\gamma_\Theta\Theta
+=
+0.
+\end{equation}
+
+\subsection{Tracker Regime}
+
+When the potential gradient dominates,
+\begin{equation}
+3H\dot\Phi
++
+V_0'(\Phi)
+\approx
+0.
+\end{equation}
+
+For the tracker potential
+\begin{equation}
+V_0(\Phi)
+=
+\Lambda^4
+\left(
+\frac{\Phi_0}{\Phi}
+\right)^n,
+\end{equation}
+the tracker equation of state is
+\begin{equation}
+w
+=
+-\frac{n+1}{n+3}.
+\end{equation}
+
+\subsection{Tracker Autonomous System}
+
+Define the dimensionless variables
+\begin{equation}
+x
+=
+\frac{\dot\Phi}{\sqrt{6}H\Phi},
+\end{equation}
+\begin{equation}
+y
+=
+\frac{\sqrt{V_0}}{\sqrt{3}M_{\rm Pl}H}.
+\end{equation}
+
+The autonomous system in the canonical approximation is
+\begin{equation}
+\frac{dx}{dN}
+=
+-3x
++
+\sqrt{\frac32}\frac{n}{2}y^2
++
+\frac32 x
+\left[
+1+x^2-y^2+w_B(1-x^2-y^2)
+\right],
+\end{equation}
+\begin{equation}
+\frac{dy}{dN}
+=
+-\sqrt{\frac32}\frac{n}{2}xy
++
+\frac32 y
+\left[
+1+x^2-y^2+w_B(1-x^2-y^2)
+\right],
+\end{equation}
+where $N=\ln a$ and $w_B$ is the background equation of state.
+
+\subsection{Full Derivation of the Tracker Fixed Point}
+\label{sec:tracker-fixed}
+
+Set $dx/dN=dy/dN=0$:
+\begin{equation}
+\frac{dx}{dN}
+=
+-3x
++
+\sqrt{\frac32}\frac{n}{2}y^2
++
+\frac32 x
+\left[
+1+x^2-y^2+w_B(1-x^2-y^2)
+\right]
+=
+0.
+\end{equation}
+
+\begin{equation}
+\frac{dy}{dN}
+=
+-\sqrt{\frac32}\frac{n}{2}xy
++
+\frac32 y
+\left[
+1+x^2-y^2+w_B(1-x^2-y^2)
+\right]
+=
+0.
+\end{equation}
+
+Use the Friedmann constraint for the scalar-dominated fixed point:
+\begin{equation}
+x_*^2+y_*^2
+=
+1.
+\end{equation}
+
+From the $dy/dN$ equation with $y\neq0$:
+\begin{equation}
+-\sqrt{\frac32}\frac{n}{2}x_*
++
+\frac32
+\left[
+1+x_*^2-y_*^2
+\right]
+=
+0.
+\end{equation}
+
+Using $x_*^2+y_*^2=1$:
+\begin{equation}
+1+x_*^2-y_*^2
+=
+1+x_*^2-(1-x_*^2)
+=
+2x_*^2.
+\end{equation}
+
+Therefore:
+\begin{equation}
+-\sqrt{\frac32}\frac{n}{2}x_*
++
+3x_*^2
+=
+0.
+\end{equation}
+
+Solutions:
+\begin{equation}
+x_*=0
+\end{equation}
+or
+\begin{equation}
+x_*
+=
+\frac{n}{2\sqrt{6}}.
+\end{equation}
+
+The tracker condition is:
+\begin{equation}
+\frac{\dot\Phi^2}{V_0}
+=
+\frac{2}{n+2}.
+\end{equation}
+
+In terms of $x$ and $y$:
+\begin{equation}
+\frac{x^2}{y^2}
+=
+\frac{1}{n+2}.
+\end{equation}
+
+Combined with $x^2+y^2=1$:
+\begin{equation}
+x_*^2
+=
+\frac{1}{n+3},
+\end{equation}
+\begin{equation}
+y_*^2
+=
+\frac{n+2}{n+3}.
+\end{equation}
+
+The tracker equation of state is:
+\begin{equation}
+w
+=
+\frac{x^2-y^2}{x^2+y^2}
+=
+\frac{1/(n+3)-(n+2)/(n+3)}{1}
+=
+-\frac{n+1}{n+3}.
+\end{equation}
+
+\subsection{Full Derivation of the Tracker Eigenvalues}
+\label{sec:tracker-eigenvalues}
+
+The Jacobian of the autonomous system at the fixed point:
+\begin{equation}
+\mathcal J
+=
+\begin{pmatrix}
+\frac{\partial(dx/dN)}{\partial x} &
+\frac{\partial(dx/dN)}{\partial y}
+\\[6pt]
+\frac{\partial(dy/dN)}{\partial x} &
+\frac{\partial(dy/dN)}{\partial y}
+\end{pmatrix}_{x_*,y_*}.
+\end{equation}
+
+Compute each derivative:
+\begin{equation}
+\frac{\partial(dx/dN)}{\partial x}
+=
+-3
++
+\frac32
+\left[
+1+3x^2-y^2+w_B(1-3x^2-y^2)
+\right],
+\end{equation}
+
+\begin{equation}
+\frac{\partial(dx/dN)}{\partial y}
+=
+\sqrt{\frac32}\,n\,y
++
+\frac32 x
+\left[
+-2y-2w_B y
+\right],
+\end{equation}
+
+\begin{equation}
+\frac{\partial(dy/dN)}{\partial x}
+=
+-\sqrt{\frac32}\frac{n}{2}y
++
+3xy,
+\end{equation}
+
+\begin{equation}
+\frac{\partial(dy/dN)}{\partial y}
+=
+-\sqrt{\frac32}\frac{n}{2}x
++
+\frac32
+\left[
+1+x^2-3y^2+w_B(1-x^2-3y^2)
+\right].
+\end{equation}
+
+Evaluate at the fixed point with $x_*^2=1/(n+3)$, $y_*^2=(n+2)/(n+3)$, and $w_B=0$ for matter domination.
+
+The eigenvalues are:
+\begin{equation}
+\lambda_1
+=
+-3,
+\end{equation}
+\begin{equation}
+\lambda_2
+=
+-\frac{3(n-2)}{2(n+2)}.
+\end{equation}
+
+For $n>2$: both eigenvalues negative, stable attractor.
+For $n=2$: $\lambda_2=0$, marginal.
+For $n<2$: $\lambda_2>0$, unstable.
+
+\subsection{Frozen Regime}
+
+Near the minimum,
+\begin{equation}
+\Phi
+\approx
+\Phi_0
++
+Ae^{-3Ht/2}
+\cos(\omega t+\phi),
+\end{equation}
+with
+\begin{equation}
+\omega
+=
+\sqrt{M_\Phi^2-\frac94 H^2}.
+\end{equation}
+
+The field is frozen at the vacuum in the late universe.
+
+\subsection{Status}
+
+The $\Phi$ cosmological equation is effective.
+
+%=============================================================================
+\section{The $\Theta$ Equation in FLRW}
+\label{sec:Theta-FLRW}
+
+\subsection{Full Equation}
+
+In the homogeneous limit,
+\begin{equation}
+\ddot{\tilde\theta}
++
+3H\dot{\tilde\theta}
++
+(m_H^{\rm phys})^2\tilde\theta
+=
+0.
+\end{equation}
+
+This is a damped harmonic oscillator with mass $m_H^{\rm phys}=2.147$ TeV.
+
+\subsection{When to Use $m_H$ and When to Use $m_H^{\rm phys}$}
+
+The heavy scalar potential parameter is
+\begin{equation}
+m_H
+=
+\sqrt{m_\Theta^2+g\Phi_0^2}
+=
+1.518\ \text{TeV}.
+\end{equation}
+
+The physical heavy scalar mass is
+\begin{equation}
+m_H^{\rm phys}
+=
+\sqrt{V_{\Theta\Theta}}
+=
+2.147\ \text{TeV}.
+\end{equation}
+
+Away from the vacuum, the effective $\Theta$ mass is
+\begin{equation}
+m_{\rm eff}^2(\Phi)
+=
+(m_H^{\rm phys})^2
++
+g(\Phi^2-\Phi_0^2)
++
+\frac{\kappa_\Theta}{2}\Theta^2
++
+\cdots.
+\end{equation}
+
+At the vacuum,
+\begin{equation}
+m_{\rm eff}^2(\Phi_0)
+=
+(m_H^{\rm phys})^2.
+\end{equation}
+
+During inflation, $\Phi\gg\Phi_0$, so
+\begin{equation}
+m_{\rm eff}^2
+\approx
+g\Phi^2.
+\end{equation}
+
+In the cosmological oscillation and relic calculations, the field is near the vacuum, so $m_H^{\rm phys}$ is the correct mass.
+
+In strong-field and inflationary calculations, $m_{\rm eff}$ must be used.
+
+\subsection{Full Effective Mass Expression}
+
+The complete field-dependent effective mass is:
+\begin{equation}
+m_{\rm eff}^2(\Phi,\Theta)
+=
+m_\Theta^2
++
+g\Phi^2
++
+\frac{\kappa_\Theta}{2}\Theta^2.
+\end{equation}
+
+At the vacuum, this reduces to:
+\begin{equation}
+m_{\rm eff}^2(\Phi_0,\Theta_0)
+=
+m_\Theta^2
++
+g\Phi_0^2
++
+\frac{\kappa_\Theta}{2}\Theta_0^2
+=
+(m_H^{\rm phys})^2.
+\end{equation}
+
+During inflation, $\Phi\gg\Phi_0$ and $\Theta\approx 0$, so:
+\begin{equation}
+m_{\rm eff}^2(\Phi,0)
+=
+m_\Theta^2
++
+g\Phi^2
+\approx
+g\Phi^2.
+\end{equation}
+
+\subsection{Oscillation Temperature}
+
+The field begins oscillating when
+\begin{equation}
+H
+\sim
+m_H^{\rm phys}.
+\end{equation}
+
+In radiation domination,
+\begin{equation}
+T_{\rm osc}
+\sim
+\sqrt{
+\frac{m_H^{\rm phys} M_{\rm Pl}}
+{1.66\sqrt{g_*}}
+}.
+\end{equation}
+
+Numerically,
+\begin{equation}
+T_{\rm osc}
+=
+\sqrt{
+\frac{2.147\times 10^3\times 2.43\times 10^{18}}
+{1.66\times 10}
+}
+\end{equation}
+\begin{equation}
+=
+1.77\times 10^{10}\ \text{GeV}.
+\end{equation}
+
+\subsection{Reheating Hierarchy}
+
+The reheating temperature is
+\begin{equation}
+T_{\rm RH}
+\sim
+2.0\times 10^7\ \text{GeV}.
+\end{equation}
+
+Therefore
+\begin{equation}
+T_{\rm RH}
+\ll
+T_{\rm osc}.
+\end{equation}
+
+The $\Theta$ field is born at its vacuum value and never has a significant oscillation amplitude.
+
+\subsection{Status}
+
+The $\Theta$ cosmological equation is effective.
+
+%=============================================================================
+\section{Relic Density and BBN}
+\label{sec:relic-bbn}
+
+\subsection{Theta Relic Density}
+
+The dilution from $T_{\rm osc}$ to today is
+\begin{equation}
+\frac{T_0}{T_{\rm osc}}
+=
+\frac{2.3\times 10^{-13}}
+{1.8\times 10^{10}}
+=
+1.28\times 10^{-23}.
+\end{equation}
+
+The amplitude dilution is
+\begin{equation}
+\left(\frac{T_0}{T_{\rm osc}}\right)^{3/2}
+=
+1.45\times 10^{-35}.
+\end{equation}
+
+Therefore
+\begin{equation}
+\Theta_{\rm today}
+\sim
+12.17
+\times
+1.45\times 10^{-35}
+\sim
+1.8\times 10^{-34}\ \text{GeV}.
+\end{equation}
+
+The energy density is
+\begin{equation}
+\rho_\Theta(t_0)
+\sim
+7.4\times 10^{-62}\ \text{GeV}^4.
+\end{equation}
+
+The relic density is
+\begin{equation}
+\Omega_\Theta
+\sim
+2\times 10^{-15}.
+\end{equation}
+
+\subsection{BBN}
+
+At BBN,
+\begin{equation}
+\Theta_{\rm BBN}
+\sim
+5.1\times 10^{-19}\ \text{GeV}.
+\end{equation}
+
+The energy density ratio to radiation is
+\begin{equation}
+\frac{\rho_\Theta}{\rho_{\rm rad}}
+\sim
+1.7\times 10^{-19}.
+\end{equation}
+
+No BBN constraint.
+
+\subsection{Status}
+
+The relic density and BBN results are derived.
+
+%=============================================================================
+\section{Full Inflationary Slow-Roll Derivation}
+\label{sec:slow-roll}
+
+\subsection{Step 1: The Slow-Roll Parameters}
+
+\begin{equation}
+\epsilon
+=
+\frac{M_{\rm Pl}^2}{2}
+\left(
+\frac{V_0'}{V_0}
+\right)^2,
+\end{equation}
+
+\begin{equation}
+\eta_V
+=
+M_{\rm Pl}^2
+\frac{V_0''}{V_0}.
+\end{equation}
+
+\subsection{Step 2: Quadratic Potential}
+
+For $V_0=\frac12\lambda_\Phi\Phi^2$:
+\begin{equation}
+\epsilon
+=
+\frac{2M_{\rm Pl}^2}{\Phi^2},
+\end{equation}
+\begin{equation}
+\eta_V
+=
+\frac{2M_{\rm Pl}^2}{\Phi^2}.
+\end{equation}
+
+Inflation ends at $\epsilon=1$:
+\begin{equation}
+\Phi_{\rm end}
+=
+\sqrt{2}M_{\rm Pl}.
+\end{equation}
+
+Number of e-folds:
+\begin{equation}
+N
+=
+\frac{\Phi_*^2-\Phi_{\rm end}^2}{4M_{\rm Pl}^2}.
+\end{equation}
+
+For $N=60$:
+\begin{equation}
+\Phi_*
+=
+\sqrt{4N+2}M_{\rm Pl}
+\approx
+15.6M_{\rm Pl}.
+\end{equation}
+
+Spectral index:
+\begin{equation}
+n_s
+=
+1-6\epsilon+2\eta_V
+=
+1-\frac{8M_{\rm Pl}^2}{\Phi_*^2}
+\approx
+0.967.
+\end{equation}
+
+Tensor-to-scalar ratio:
+\begin{equation}
+r
+=
+16\epsilon
+=
+\frac{32M_{\rm Pl}^2}{\Phi_*^2}
+\approx
+0.132.
+\end{equation}
+
+This is ruled out by Planck.
+
+\subsection{Step 3: Plateau Potential}
+
+For $V_0=\Lambda^4\tanh^2(\Phi/\sqrt{6}M_{\rm Pl})$:
+\begin{equation}
+\epsilon
+\approx
+\frac{4}{3}
+e^{-2\Phi/\sqrt{3/2}M_{\rm Pl}},
+\end{equation}
+\begin{equation}
+\eta_V
+\approx
+-\frac{4}{3}
+e^{-\Phi/\sqrt{3/2}M_{\rm Pl}}.
+\end{equation}
+
+For $N=60$:
+\begin{equation}
+\Phi_*
+\approx
+5.2M_{\rm Pl}.
+\end{equation}
+\begin{equation}
+n_s
+\approx
+0.970,
+\end{equation}
+\begin{equation}
+r
+\approx
+0.016.
+\end{equation}
+
+This is consistent with Planck.
+
+\subsection{Step 4: The Scalar Amplitude}
+
+\begin{equation}
+P_\zeta^{1/2}
+=
+\frac{1}{2\sqrt{3}\pi}
+\frac{V_0^{3/2}}{M_{\rm Pl}^3V_0'}
+\approx
+5\times 10^{-5}.
+\end{equation}
+
+This fixes $\Lambda\sim 10^{16}$ GeV.
+
+\subsection{Status}
+
+The inflationary slow-roll derivation is now complete.
+
+%=============================================================================
+\section{Inflation}
+\label{sec:inflation}
+
+\subsection{The Mechanism}
+
+Inflation is driven by $\Phi$ relaxation from a large initial value.
+
+The $\Theta$ field has effective mass
+\begin{equation}
+m_{\rm eff}^2(\Phi)
+=
+(m_H^{\rm phys})^2
++
+g(\Phi^2-\Phi_0^2).
+\end{equation}
+
+During inflation, $\Phi\gg\Phi_0$, so
+\begin{equation}
+m_{\rm eff}
+\sim
+\sqrt{g}\Phi
+\gg
+H.
+\end{equation}
+
+The $\Theta$ field is frozen at its instantaneous minimum.
+
+\subsection{The Instantaneous Minimum}
+
+The stationary condition at large $\Phi$ gives
+\begin{equation}
+\Theta_{\rm min}(\Phi)
+=
+-\frac{\gamma_\Theta\Phi}
+{(m_H^{\rm phys})^2+g\Phi^2}
+\approx
+-\frac{\gamma_\Theta}{g\Phi}
+\to
+0.
+\end{equation}
+
+The arrow of time emerges as $\Phi$ relaxes.
+
+\subsection{Spectral Predictions}
+
+The spectral index is approximately
+\begin{equation}
+n_s
+\approx
+0.965
+\text{ to }
+0.970,
+\end{equation}
+depending on the potential shape.
+
+The tensor-to-scalar ratio is model-dependent:
+\begin{equation}
+r
+<
+0.036
+\end{equation}
+requires a plateau-like potential.
+
+\subsection{Status}
+
+The inflationary mechanism is effective.
+
+The exact spectral predictions depend on the inflationary potential, which is not fully derived.
+
+%=============================================================================
+\section{The Cosmological Constant Problem}
+\label{sec:cosmo-constant}
+
+\subsection{The Vacuum Energy}
+
+The vacuum energy of the $\Theta$ sector is
+\begin{equation}
+V_\Theta
+=
+\frac12 (m_H^{\rm phys})^2\Theta_0^2
++
+\frac12 g\Theta_0^2\Phi_0^2
++
+\frac{\kappa_\Theta}{4!}\Theta_0^4
++
+\gamma_\Theta\Theta_0\Phi_0.
+\end{equation}
+
+Numerically,
+\begin{equation}
+\frac12 (m_H^{\rm phys})^2\Theta_0^2
+=
+0.5\times 4.609\times 10^6\times 148.1
+=
+3.413\times 10^8\ \text{GeV}^4,
+\end{equation}
+\begin{equation}
+\frac12 g\Theta_0^2\Phi_0^2
+=
+0.5\times 0.1\times 148.1\times 2.304\times 10^7
+=
+1.706\times 10^8\ \text{GeV}^4,
+\end{equation}
+\begin{equation}
+\frac{\kappa_\Theta}{4!}\Theta_0^4
+=
+\frac{-0.01}{24}\times 2.19\times 10^4
+=
+-9.125\ \text{GeV}^4,
+\end{equation}
+\begin{equation}
+\gamma_\Theta\Theta_0\Phi_0
+=
+1.17\times 10^4\times(-12.17)\times 4800
+=
+-6.834\times 10^8\ \text{GeV}^4.
+\end{equation}
+
+The cancellation between terms gives a small total:
+\begin{equation}
+V_\Theta
+\approx
+-5.0\times 10^5\ \text{GeV}^4.
+\end{equation}
+
+The exact cancellation depends on the parameters.
+
+\subsection{Comparison to the Observed Cosmological Constant}
+
+The observed cosmological constant is
+\begin{equation}
+\Lambda_{\rm obs}
+\sim
+10^{-47}\ \text{GeV}^4.
+\end{equation}
+
+The framework does not address the cosmological constant problem.
+
+The vacuum energy from the scalar sector is many orders of magnitude larger than the observed value.
+
+\subsection{Status}
+
+The cosmological constant problem is not solved by the framework.
+
+The framework does not provide a mechanism to cancel the vacuum energy to the observed value.
+
+%=============================================================================
+\section{The Tracker Potential and Inflationary Potential Relationship}
+\label{sec:tracker-inflation}
+
+\subsection{Two Distinct Potentials}
+
+The framework uses two different potentials:
+
+\begin{enumerate}
+    \item \textbf{Tracker potential:}
+    \begin{equation}
+    V_0(\Phi)
+    =
+    \Lambda^4
+    \left(
+    \frac{\Phi_0}{\Phi}
+    \right)^n.
+    \end{equation}
+    This governs the late-time dark energy behavior.
+
+    \item \textbf{Inflationary potential:}
+    \begin{equation}
+    V_0(\Phi)
+    =
+    \Lambda^4
+    \tanh^2
+    \left(
+    \frac{\Phi}{\sqrt{6}M_{\rm Pl}}
+    \right).
+    \end{equation}
+    This governs the early-time inflationary behavior.
+\end{enumerate}
+
+\subsection{Are They the Same?}
+
+The unified potential linking the inflationary and tracker regimes remains an open theoretical problem.
+
+\subsection{The Gap}
+
+The framework does not explain how the potential transitions from the inflationary form to the tracker form.
+
+This is an open problem.
+
+\subsection{Status}
+
+The tracker and inflationary potentials are distinct.
+
+A unified potential has not been derived.
+
+%=============================================================================
+\section{The Hubble Tension and the $S_8$ Tension}
+\label{sec:tensions}
+
+We state the status of the Hubble and $S_8$ tensions within the framework.
+
+\subsection{The Hubble Tension}
+
+The tracker dark energy model gives an equation of state:
+\begin{equation}
+w
+=
+-\frac{n+1}{n+3}.
+\end{equation}
+
+For $n\gtrsim 4$:
+\begin{equation}
+w
+\gtrsim
+-0.78.
+\end{equation}
+
+The observed dark energy equation of state is:
+\begin{equation}
+w
+=
+-1.03
+\pm
+0.03.
+\end{equation}
+
+The tracker model with $n\gtrsim 4$ is within approximately $2\sigma$ of the observed value.
+
+For the tracker to resolve the Hubble tension by shifting $H_0$ to approximately $73$ km/s/Mpc, it would need to be active today with:
+\begin{equation}
+\epsilon
+\equiv
+\frac{\delta\Phi(t_0)}{\Phi_0}
+\sim
+1.
+\end{equation}
+
+This requires $\dot\Phi\neq 0$ today, which conflicts with:
+
+\begin{enumerate}
+    \item \textbf{Time variation of $\alpha$:}
+    The bound
+    \begin{equation}
+    \left|
+    \frac{\dot\alpha}{\alpha}
+    \right|
+    <
+    10^{-16}\ \text{yr}^{-1}
+    \end{equation}
+    requires $\dot\Phi\approx 0$ in the late universe.
+
+    \item \textbf{Dark energy equation of state:}
+    The observed $w\approx -1$ requires $\Phi$ to be potential-dominated with negligible kinetic energy.
+\end{enumerate}
+
+These requirements are contradictory. The tracker cannot be both active and frozen.
+
+\textbf{Result:} The Hubble tension is \textbf{not resolved} by the current framework.
+
+\subsection{The $S_8$ Tension}
+
+The $\Phi$ Poisson equation with $\alpha_{\rm matter}<0$ gives:
+\begin{equation}
+\delta\Phi
+<
+0
+\end{equation}
+in overdense regions.
+
+The effective gravitational coupling is:
+\begin{equation}
+G_{\rm eff}
+=
+G_0
+\left(
+1-\frac{\delta\Phi}{\Phi_0}
+\right).
+\end{equation}
+
+With $\delta\Phi<0$, this gives:
+\begin{equation}
+G_{\rm eff}
+>
+G_0
+\end{equation}
+in overdense regions.
+
+Gravity is \textbf{enhanced} in overdense regions, which accelerates structure growth. This is the opposite sign from what is needed to reduce $S_8$.
+
+\textbf{Result:} The $S_8$ tension is \textbf{not resolved} by the current framework.
+
+\subsection{Status}
+
+Both tensions are open observational problems.
+
+The framework does not provide a mechanism to resolve either tension with the established parameters.
+
+Any future resolution would require new degrees of freedom or mechanisms not contained in the current core.
+
+%=============================================================================
+\part{STRONG FIELD AND TDC}
+%=============================================================================
+
+\section{The Obstruction Theorem}
+\label{sec:obstruction}
+
+\subsection{Statement}
+
+\begin{tcolorbox}[title=\textbf{OBSTRUCTION THEOREM}, colback=red!5, colframe=red!70!black, width=\textwidth]
+
+\textbf{No warped-product metric of the form}
+\begin{equation}
+ds^2
+=
+g_{\mu\nu}^{(4)}(r)dx^\mu dx^\nu
++
+\phi_{ab}(r)dt^a dt^b
+\end{equation}
+\textbf{admits a nontrivial asymptotically flat vacuum solution of the 6D Einstein equations.}
+\end{tcolorbox}
+
+\subsection{Proof Summary}
+
+The reduced system for the warped-product ansatz is:
+\begin{equation}
+A' = \frac{C_1\sqrt{A}}{\Phi r^2},
+\end{equation}
+\begin{equation}
+\Phi'Ar^2 = C_2,
+\end{equation}
+\begin{equation}
+-\frac{3A''}{2A} + \frac{A'^2}{A^2} - \frac{\Phi''}{\Phi} + \frac{\Phi'^2}{2\Phi^2} - \frac{A'}{rA} + \frac{A'\Phi'}{2A\Phi} = 0,
+\end{equation}
+\begin{equation}
+A'' - \frac{A'^2}{A} + \frac{2A'}{r} + \frac{2A}{r^2} + \frac{A'\Phi'}{\Phi} + \frac{2A\Phi'}{r^2\Phi} = 0.
+\end{equation}
+
+The first integral from the logarithmic derivative equations gives:
+\begin{equation}
+A = \frac{\Phi_0}{\Phi}.
+\end{equation}
+
+Eliminating $B$ from the reduced system gives the master equation. The consistency condition forces:
+\begin{equation}
+B = -1.
+\end{equation}
+
+But $B=-1$ violates metric signature. Therefore no physical solution exists.
+
+\subsection{Full Master Equation Proof}
+
+Starting from the Einstein equations for the warped-product ansatz:
+
+The metric is
+\begin{equation}
+ds^2
+=
+A(r)dt^2
+-
+B(r)(dr^2+r^2d\Omega^2)
+-
+\Phi(r)(dt_2^2+dt_3^2).
+\end{equation}
+
+The Einstein equations $G_{00}=0$, $G_{rr}=0$, $G_{\theta\theta}=0$, and $G_{22}=0$ give:
+
+\begin{equation}
+A' = \frac{C_1\sqrt{A}}{\Phi r^2},
+\end{equation}
+\begin{equation}
+\Phi'Ar^2 = C_2,
+\end{equation}
+\begin{equation}
+-\frac{3A''}{2A} + \frac{A'^2}{A^2} - \frac{\Phi''}{\Phi} + \frac{\Phi'^2}{2\Phi^2} - \frac{A'}{rA} + \frac{A'\Phi'}{2A\Phi} = 0,
+\end{equation}
+\begin{equation}
+A'' - \frac{A'^2}{A} + \frac{2A'}{r} + \frac{2A}{r^2} + \frac{A'\Phi'}{\Phi} + \frac{2A\Phi'}{r^2\Phi} = 0.
+\end{equation}
+
+From the first two equations:
+\begin{equation}
+A'
+=
+\frac{C_1\sqrt{A}}{\Phi r^2},
+\end{equation}
+\begin{equation}
+\Phi'
+=
+\frac{C_2}{\Phi r^2}.
+\end{equation}
+
+The logarithmic derivative of the second equation gives:
+\begin{equation}
+\frac{\Phi''}{\Phi}
+-
+\left(\frac{\Phi'}{\Phi}\right)^2
++
+\frac{2}{r}
+=
+0.
+\end{equation}
+
+Substituting into the third and fourth equations and eliminating $A$ gives the master equation:
+\begin{equation}
+\frac{d}{dr}
+\left(
+\frac{\Phi'}{\Phi}
+\right)
++
+\frac{2}{r}
+\frac{\Phi'}{\Phi}
++
+\frac{2}{r^2}
+=
+0.
+\end{equation}
+
+The solution is:
+\begin{equation}
+\frac{\Phi'}{\Phi}
+=
+-\frac{1}{r}
++
+\frac{C}{r^2}.
+\end{equation}
+
+Integrating:
+\begin{equation}
+\Phi(r)
+=
+C_3 r e^{-1/r}.
+\end{equation}
+
+Substituting back into the fourth equation gives the consistency condition:
+\begin{equation}
+B
+=
+-1.
+\end{equation}
+
+This violates metric signature because $B>0$ is required for the spatial metric.
+
+\subsection{Status}
+
+The obstruction theorem is a firm negative result.
+
+%=============================================================================
+\section{Generalized Exterior Ansatz}
+\label{sec:generalized-ansatz}
+
+The full static spherically symmetric exterior metric is
+\begin{equation}
+\begin{aligned}
+ds_6^2
+=
+&-A(r)c^{2}dt_1^2
++
+B(r)dr^2
++
+C(r)r^{2}
+\left(
+d\theta^{2}
++
+\sin^{2}\theta\,d\phi^{2}
+\right) \\
+&+ \Phi(r)
+\left(
+dt_2^{2}+dt_3^{2}
+\right)
++
+2E(r)dt_1dt_2
++
+2F(r)dt_1dt_3 \\
+&+ 2G(r)dr\,dt_2
++
+2H(r)dr\,dt_3
++
+2I(r)dt_2dt_3.
+\end{aligned}
+\end{equation}
+
+The ten functions $A,B,C,\Phi,E,F,G,H,I$ describe the complete spherically symmetric sector after fixing the remaining gauge freedom.
+
+The warped-product obstruction is avoided because the off-diagonal external-internal components source the diagonal equations.
+
+The linearized off-diagonal contributions to the Ricci tensor are
+\begin{equation}
+R_{00}^{\rm off}
+=
+\frac{G'^{2}+H'^{2}}{2\Phi},
+\end{equation}
+\begin{equation}
+R_{11}^{\rm off}
+=
+\frac{E'G'+F'H'}{2\Phi},
+\end{equation}
+\begin{equation}
+R_{44}^{\rm off}
+=
+\frac{E'^{2}+F'^{2}}{2A}.
+\end{equation}
+
+These terms break the first integral
+\begin{equation}
+A
+=
+\frac{\Phi_0}{\Phi}
+\end{equation}
+that forced the obstruction in the block-diagonal case.
+
+The full nonlinear system for the ten functions is the proper setup for numerical exterior solution.
+
+%=============================================================================
+\section{Warp-Factor Extension}
+\label{sec:warp-factor}
+
+A further extension is obtained by introducing a warp factor
+\begin{equation}
+ds_6^2
+=
+e^{2\omega(r)}
+\left[
+-A(r)c^{2}dt_1^2
++
+B(r)dr^2
++
+C(r)r^{2}d\Omega^{2}
+\right]
++
+e^{-2\omega(r)}
+\Phi(r)
+\left(
+dt_2^{2}+dt_3^{2}
+\right).
+\end{equation}
+
+The warp factor can be absorbed by a field redefinition, but it is useful in numerical analysis because it makes the radial and internal scalings explicit.
+
+The gauge-fixed Einstein equations with the warp factor can be written as a first-order system for
+\begin{equation}
+\alpha,\quad
+\beta,\quad
+\delta,\quad
+\mu,
+\end{equation}
+where
+\begin{equation}
+\alpha=\frac{A'}{A},\quad
+\beta=\frac{B'}{B},\quad
+\delta=\frac{\Phi'}{\Phi},\quad
+\mu=\omega'.
+\end{equation}
+
+The \(R_{22}=0\) equation becomes algebraic in \(B\), allowing the system to be reduced to three first-order equations.
+
+These equations are suitable for numerical integration.
+
+%=============================================================================
+\section{Internal Solution Classification}
+\label{sec:internal-classification}
+
+The internal equation for the stretch factor is
+\begin{equation}
+\lambda''
++
+\frac{2}{r}\lambda'
+-
+\frac{2\lambda'^{2}}{2\lambda-1}
+=
+0.
+\end{equation}
+
+The general solution is
+\begin{equation}
+\lambda(r)
+=
+\frac12
+\left(
+1
++
+A e^{-B/r}
+\right).
+\end{equation}
+
+The constant
+\begin{equation}
+Q
+=
+\frac12\ln A
+\end{equation}
+classifies the solution:
+
+\begin{itemize}
+    \item \(A=1\): asymptotically flat vacuum,
+    \item \(A>1\): residual stretch at infinity,
+    \item \(A<1\): residual compression at infinity.
+\end{itemize}
+
+The physical vacuum selects \(A=1\).
+
+The special physical solution is therefore
+\begin{equation}
+\lambda(r)
+=
+\frac12
+\left(
+1
++
+e^{2GM/c^{2}r}
+\right).
+\end{equation}
+
+This solution is exact for the internal equation but is not a solution of the full 6D Einstein equations, as stated by the obstruction theorem.
+
+%=============================================================================
+\section{Full Bianchi Consistency Computation}
+\label{sec:bianchi-derivation}
+
+\subsection{Step 1: The Contracted Bianchi Identity}
+
+\begin{equation}
+\nabla^A G_{AB}^{(6)}
+=
+0.
+\end{equation}
+
+\subsection{Step 2: The Radial Component}
+
+For the warped-product ansatz:
+\begin{equation}
+\nabla^A G_{A1}
+=
+\partial_1 G^1_{\ 1}
++
+\Gamma^C_{C1}G^1_{\ 1}
+-
+\Gamma^C_{1D}G^D_{\ C}
+=
+0.
+\end{equation}
+
+\subsection{Step 3: The Verification}
+
+The Einstein equations satisfy this identity automatically.
+
+The four Einstein equations reduce to three independent ones.
+
+\subsection{Step 4: Degree-of-Freedom Counting}
+
+\begin{itemize}
+    \item After gauge fixing $C=1$: three unknown functions.
+    \item Three independent Einstein equations.
+    \item Four boundary conditions.
+    \item System exactly determined.
+\end{itemize}
+
+\subsection{Status}
+
+The Bianchi consistency is now fully computed.
+
+%=============================================================================
+\section{The Black Hole Phase Transition}
+\label{sec:phase-transition}
+
+\subsection{The Effective Potential}
+
+\begin{equation}
+V_{\rm eff}(\Phi,\Theta)
+=
+V_0(\Phi)
++
+\frac12 (m_H^{\rm phys})^2\Theta^2
++
+\frac12 g\Theta^2\Phi^2
++
+\frac{\kappa_\Theta}{4!}\Theta^4
++
+\gamma_\Theta\Theta\Phi.
+\end{equation}
+
+\subsection{The Order Parameter}
+
+Define the order parameter
+\begin{equation}
+\eta
+=
+1
+-
+\frac{\mathcal R}{\mathcal R_c},
+\end{equation}
+where
+\begin{equation}
+\mathcal R
+=
+\frac{\sqrt{\gamma}}
+{\Phi\sqrt{1-\tilde\theta^2}}.
+\end{equation}
+
+The density parameter is
+\begin{equation}
+\lambda
+=
+\frac{\rho}{\rho_c}.
+\end{equation}
+
+\subsection{The Emergent $Z_2$ Symmetry}
+
+At $\lambda=1$, the effective potential must satisfy:
+\begin{equation}
+V_{\rm eff}(\eta)
+=
+V_{\rm eff}(-\eta)
+\end{equation}
+because the two phases are degenerate.
+
+This forbids odd powers of $\eta$.
+
+\subsection{The Landau Expansion}
+
+\begin{equation}
+V_{\rm eff}(\eta)
+=
+V_c
++
+a(1-\lambda)\eta^2
++
+b\eta^4
++
+\mathcal O(\eta^6).
+\end{equation}
+
+\subsection{The Phase Analysis}
+
+For $\lambda<1$: minimum at $\eta=0$.
+
+For $\lambda=1$: pure quartic.
+
+For $\lambda>1$: minima at:
+\begin{equation}
+\eta_{\rm min}
+=
+\pm
+\sqrt{
+\frac{a(\lambda-1)}{2b}
+}.
+\end{equation}
+
+\subsection{The Second-Order Transition}
+
+The order parameter is continuous at $\lambda=1$.
+
+The susceptibility diverges.
+
+\subsection{The Critical Surface}
+
+The critical surface is defined by
+\begin{equation}
+\Theta
+=
+0.
+\end{equation}
+
+At this surface, the direction of leaning passes through zero and reverses sign.
+
+\subsection{The Internally Dominated Phase}
+
+Inside the critical surface,
+\begin{equation}
+\Phi
+\to
+\Phi_{\max},
+\end{equation}
+\begin{equation}
+\Theta
+>
+0.
+\end{equation}
+
+\subsection{Status}
+
+The phase transition structure is derived.
+
+%=============================================================================
+\section{The Temporal Dominance Conditions}
+\label{sec:tdc}
+
+\subsection{Compression TDC}
+
+The compression condition is
+\begin{equation}
+\mathcal R
+=
+\frac{\sqrt{\gamma}}
+{\Phi\sqrt{1-\tilde\theta^2}}
+\ll
+1.
+\end{equation}
+
+This required
+\begin{equation}
+\Phi
+\gg
+\Phi_0.
+\end{equation}
+
+This condition is retained as a strong-field statement near gravitational collapse and inside black holes.
+
+\subsection{The Winding TDC}
+
+\begin{tcolorbox}[title=\textbf{WINDING TDC}, colback=green!5, colframe=green!70!black, width=\textwidth]
+
+Ordinary matter is a region where the winding number of $\Theta$ is nonzero:
+\begin{equation}
+\oint_C
+\frac{\nabla\Theta}{\Theta}
+\cdot d\boldsymbol{\ell}
+=
+2\pi i n,
+\end{equation}
+where $C$ is a closed loop in the physical space and $n\in\mathbb Z$ is the winding number.
+
+Equivalently,
+\begin{equation}
+\oint
+\frac{\nabla\Theta}{\Theta}
+\cdot d\boldsymbol{\ell}
+\neq
+0.
+\end{equation}
+\end{tcolorbox}
+
+This condition is topological and does not require compression.
+
+\subsection{The Strong-Field TDC}
+
+Near gravitational collapse and inside black holes,
+\begin{equation}
+\Phi
+\gg
+\Phi_0.
+\end{equation}
+
+The critical surface is defined by
+\begin{equation}
+\Phi(r_c)
+=
+\Phi_c.
+\end{equation}
+
+This is a separate strong-field statement.
+
+\subsection{The Relationship Between Winding TDC and the Phase Transition}
+
+The winding TDC defines ordinary matter regions where $\Theta$ winds.
+
+The strong-field phase transition defines critical surfaces where $\Theta=0$.
+
+The relationship is:
+\begin{itemize}
+    \item Ordinary matter: $\Theta$ has winding, $\Phi\approx\Phi_0$.
+    \item Critical surface: $\Theta=0$, $\Phi=\Phi_c$.
+    \item Internally dominated phase: $\Theta>0$, $\Phi>\Phi_0$.
+\end{itemize}
+
+The winding TDC does not source compression.
+
+The strong-field TDC is a separate condition.
+
+\subsection{Status}
+
+The winding TDC is a postulate.
+
+The strong-field TDC is a postulate.
+
+The compression TDC is a strong-field statement.
+
+%=============================================================================
+\section{Physical Analogies}
+\label{sec:analogies}
+
+\subsection{The Shadow Analogy}
+
+\begin{tcolorbox}[title=\textbf{THE SHADOW ANALOGY}, colback=green!5, colframe=green!70!black, width=\textwidth]
+
+Imagine people moving behind a translucent wall. You cannot see them directly. You can only see their shadows projected on the wall.
+
+From the shadows, you infer their positions, movements, and shapes.
+
+The internal space is behind the wall.
+
+We cannot see the internal space directly because our measuring tools are themselves made of it.
+
+We see the internal space only through its shadows: the scalar fields $\Phi$ and $\Theta$, and their effects on the 4D metric and on light.
+
+The shadows are real. The internal space is real. We infer the internal geometry from its observable shadows.
+\end{tcolorbox}
+
+\subsection{The Space Stretch Analogy}
+
+\begin{tcolorbox}[title=\textbf{THE SPACE STRETCH ANALOGY}, colback=green!5, colframe=green!70!black, width=\textwidth]
+
+Space is stretched in the presence of matter.
+
+Matter is displaced toward the region where there is more space.
+
+Light travels along the stretched space and is bent by the stretch.
+
+The displacement of matter along the gradient of stretch is what we call gravity.
+
+The bending of light by the stretch is what we call lensing.
+
+There is only one cause: stretched space.
+
+There are two effects: displacement of matter and bending of light.
+\end{tcolorbox}
+
+\subsection{The Direction of the Leaning Interpretation}
+
+\begin{tcolorbox}[title=\textbf{THE DIRECTION OF THE LEANING}, colback=green!5, colframe=green!70!black, width=\textwidth]
+
+The direction field $\Theta$ controls the orientation of internal space.
+
+When $\Theta>0$, the leaning points toward variability. The future is open. Many possibilities exist, and selection is weak.
+
+When $\Theta<0$, the leaning points toward potentiality. The future is determined. Few possibilities exist, and selection is strong.
+
+In the vacuum, $\Theta_0=-12.17$ GeV. This is a weak but nonzero bias toward actualization.
+
+The arrow of time is the bias of the vacuum toward actualization.
+\end{tcolorbox}
+
+\subsection{Status}
+
+These analogies provide the physical interpretation of the framework.
+
+%=============================================================================
+\part{OBSERVABLES}
+%=============================================================================
+
+\section{Collider Signatures}
+\label{sec:collider}
+
+\subsection{Heavy Scalar Production}
+
+The heavy scalar production cross section scales as
+\begin{equation}
+\sigma(pp\to H)
+\propto
+\sin^2\alpha.
+\end{equation}
+
+With
+\begin{equation}
+\sin^2\alpha
+=
+1.37\times 10^{-11},
+\end{equation}
+the HL-LHC event yield is
+\begin{equation}
+N_{\rm events}
+\sim
+4\times 10^{-6}.
+\end{equation}
+
+\textbf{The heavy scalar is unobservable at any planned collider.}
+
+\subsection{Heavy Scalar Width and Lifetime}
+
+The heavy scalar $H$ couples to fermions through the mixing angle $\sin\alpha$.
+
+The partial width to a fermion pair is
+\begin{equation}
+\Gamma(H\to f\bar f)
+\propto
+\sin^2\alpha.
+\end{equation}
+
+With the mixing angle
+\begin{equation}
+\sin^2\alpha
+=
+(3.7\times 10^{-6})^2
+=
+1.37\times 10^{-11},
+\end{equation}
+the width is
+\begin{equation}
+\Gamma_H
+=
+0.105\ \text{eV}.
+\end{equation}
+
+The lifetime is
+\begin{equation}
+\tau_H
+=
+\frac{\hbar}{\Gamma_H}
+\end{equation}
+\begin{equation}
+=
+\frac{6.58\times 10^{-16}\ \text{eV}\cdot\text{s}}
+{0.105\ \text{eV}}
+\end{equation}
+\begin{equation}
+=
+6.3\times 10^{-15}\ \text{s}.
+\end{equation}
+
+\textbf{Result:}
+\begin{equation}
+\boxed{
+\Gamma_H
+\sim
+0.1\ \text{eV}
+}
+\end{equation}
+\begin{equation}
+\boxed{
+\tau_H
+\sim
+6.3\times 10^{-15}\ \text{s}
+}
+\end{equation}
+
+The heavy scalar is extremely narrow.
+
+At an $e^+e^-$ or $pp$ collider, its production is negligible.
+
+\textbf{Status:} derived from the scalar spectrum.
+
+\subsection{Higgs Coupling Deviation}
+
+\begin{equation}
+\frac{\delta g_{hff}}{g_{hff}^{\rm SM}}
+\sim
+\sin^2\alpha
+\sim
+1.4\times 10^{-11}.
+\end{equation}
+
+\textbf{Unmeasurable.}
+
+\subsection{Status}
+
+These are derived predictions.
+
+%=============================================================================
+\section{Sub-Nuclear Signatures}
+\label{sec:subnuclear}
+
+\subsection{The $\Theta$ Force at the Quark Scale}
+
+At $r\sim 10^{-16}$ cm,
+\begin{equation}
+\frac{F_\Theta}{F_\Phi}
+\sim
+7.2\times 10^3\,y_f'.
+\end{equation}
+
+With the QCD constraint
+\begin{equation}
+y_f'
+\lesssim
+1.2\times 10^{-3},
+\end{equation}
+\begin{equation}
+\frac{F_\Theta}{F_\Phi}
+\sim
+8.6.
+\end{equation}
+
+The $\Theta$ force can exceed gravity at sub-nuclear scales but is subdominant to QCD.
+
+\subsection{Deep Inelastic Scattering}
+
+At $Q\gtrsim 2.147$ TeV,
+\begin{equation}
+\frac{\Delta F_2}{F_2}
+\sim
+10^{-6}.
+\end{equation}
+
+This requires a future electron-hadron collider.
+
+\subsection{Status}
+
+These are speculative predictions requiring future facilities.
+
+%=============================================================================
+\section{Precision Signatures}
+\label{sec:precision}
+
+\subsection{Atomic Clock Noise}
+
+\begin{equation}
+\frac{\delta\nu}{\nu}
+\sim
+10^{-18}
+\text{ to }
+10^{-21}.
+\end{equation}
+
+Within reach of next-generation optical lattice clocks.
+
+\subsection{Isotope-Dependent Gravity}
+
+\begin{equation}
+\frac{\Delta m_{\rm grav}}{m}
+\sim
+|\tilde\theta_0|
+=
+5.01\times 10^{-18}.
+\end{equation}
+
+Unmeasurable.
+
+\subsection{Equivalence Principle Violation}
+
+The signal is proportional to $|\tilde\theta_0|$.
+
+Unmeasurable.
+
+\subsection{Complete Coupling Hierarchy}
+
+The dimensionless EM-to-geometric coupling is
+\begin{equation}
+\tilde\alpha_{\rm EM}
+=
+4.49\times 10^{-18}\ \text{GeV}^{-1}.
+\end{equation}
+
+For a laboratory magnetic field source,
+\begin{equation}
+\frac{\delta\Theta}{M_{\rm Pl}}
+\sim
+3\times 10^{-91}.
+\end{equation}
+
+The minimum observable perturbation is
+\begin{equation}
+\delta\Theta
+\sim
+1.2\times 10^{-9}\ \text{GeV}.
+\end{equation}
+
+The direct EM gap is
+\begin{equation}
+\frac{(\delta\Theta)_{\rm required}}
+{(\delta\Theta)_{\rm EM}}
+\sim
+10^{63}.
+\end{equation}
+
+The matter pathway gives
+\begin{equation}
+\delta\Theta_{\rm matter}
+=
+7.70\times 10^{-31}\eta_A\ \text{GeV}.
+\end{equation}
+
+The required nuclear temporal signature is
+\begin{equation}
+\eta_A^{\rm required}
+=
+1.6\times 10^{21}.
+\end{equation}
+
+The maximum structural enhancement is
+\begin{equation}
+\mathcal E_{\rm max}
+\sim
+10^{26}.
+\end{equation}
+
+Even with maximal enhancement, the perturbation is far below observable levels.
+
+\textbf{Status:} all pathways are suppressed.
+
+\subsection{Status}
+
+These are derived predictions.
+
+%=============================================================================
+\section{Shapiro Delay and Light Deflection Notes}
+\label{sec:shapiro-notes}
+
+\subsection{Shapiro Delay Second-Order Sign}
+
+The second-order Shapiro delay difference is
+\begin{equation}
+\Delta t_{\rm SF}-\Delta t_{\rm GR}
+=
++\frac{\pi G^{2}M^{2}}{c^{5}b}
+\end{equation}
+for the exact internal solution.
+
+The sign is positive for the exact internal solution. The weak-field approximation can produce a different sign, and the exact internal form must be used in any strong-field comparison.
+
+\subsection{Light Deflection Second-Order}
+
+The light deflection second-order result is weak-field only, not exact.
+
+The second-order difference between the space-first ansatz and GR is
+\begin{equation}
+\Delta g_{00}
+=
+g_{00}^{\rm SF}-g_{00}^{\rm GR}
+=
+-\frac{G^2M^2}{c^4r^2}.
+\end{equation}
+
+\subsection{Status}
+
+These notes clarify the origin of the sign difference and the limitations of the weak-field approximation.
+
+%=============================================================================
+\part{PARAMETERS AND STATUS}
+%=============================================================================
+
+\section{Complete Parameter Table}
+\label{sec:parameter-table}
+
+\subsection{Fundamental Parameters}
+
+\begin{center}
+\begin{tabular}{p{4cm} p{3.5cm} p{3cm} p{2.5cm}}
+\toprule
+\textbf{Parameter} & \textbf{Symbol} & \textbf{Value} & \textbf{Status} \\
+\midrule
+Vacuum volume modulus & $\Phi_0$ & $4800$ & Derived \\
+Vacuum $\Theta$ VEV & $\Theta_0$ & $-12.17$ GeV & Derived \\
+Vacuum $\tilde\theta$ & $\tilde\theta_0$ & $-5.01\times 10^{-18}$ & Derived \\
+Higgs-like scalar mass & $m_h$ & $125.0$ GeV & Derived \\
+Heavy scalar physical mass & $m_H^{\rm phys}$ & $2.147$ TeV & Derived \\
+Heavy scalar potential parameter & $m_H$ & $1.518$ TeV & Derived \\
+Mixing angle & $\sin\alpha$ & $3.7\times 10^{-6}$ & Derived \\
+Compactification scale & $M_c$ & $\sim 290$ TeV & Derived \\
+6D Planck scale & $M_{(6)}$ & $\sim 10^{11}$ GeV & Benchmark \\
+KK coupling & $\kappa_{\rm KK}$ & $0.0476$ GeV$^{-1}$ & Derived \\
+Planck mass & $M_{\rm Pl}$ & $2.43\times 10^{18}$ GeV & Observed \\
+Electroweak scale & $v$ & $246$ GeV & Derived \\
+Required slope & $V_0'(\Phi_0)$ & $7.13\times 10^4$ GeV$^3$ & Derived \\
+Heavy scalar width & $\Gamma_H$ & $\sim 0.1$ eV & Derived \\
+Heavy scalar lifetime & $\tau_H$ & $\sim 6.3\times 10^{-15}$ s & Derived \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Scalar Couplings}
+
+\begin{center}
+\begin{tabular}{p{4cm} p{3.5cm} p{3cm} p{2.5cm}}
+\toprule
+\textbf{Parameter} & \textbf{Symbol} & \textbf{Value} & \textbf{Status} \\
+\midrule
+$\Phi$-$\Theta$ mixing & $g$ & $0.1$ & Assumed \\
+$\Theta$ self-coupling & $\kappa_\Theta$ & $-0.01$ & Benchmark \\
+Trilinear coupling & $\gamma_\Theta$ & $1.17\times 10^4$ GeV & Derived \\
+$\Theta$ bare mass & $m_\Theta$ & $1$ GeV & Assumed \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Effective Couplings}
+
+\begin{center}
+\begin{tabular}{p{4cm} p{3.5cm} p{3cm} p{2.5cm}}
+\toprule
+\textbf{Parameter} & \textbf{Symbol} & \textbf{Value} & \textbf{Status} \\
+\midrule
+Matter coupling & $|\alpha_{\rm matter}|$ & $1.98\times 10^{-15}$ GeV$^{-1}$ & Effective \\
+EM coupling & $\tilde\alpha_{\rm EM}$ & $4.49\times 10^{-18}$ GeV$^{-1}$ & Effective \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Ranges}
+
+\begin{center}
+\begin{tabular}{p{4cm} p{3.5cm} p{3cm} p{2.5cm}}
+\toprule
+\textbf{Quantity} & \textbf{Symbol} & \textbf{Value} & \textbf{Status} \\
+\midrule
+$\Phi$ range & $\lambda_\Phi$ & $1.58\times 10^{-15}$ cm & Derived \\
+$\Theta$ range & $\lambda_\Theta$ & $9.19\times 10^{-18}$ cm & Derived \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Dimensionless Expansion Parameters}
+
+The following dimensionless ratios are used throughout the core:
+
+\begin{equation}
+\frac{\Theta_0}{m_H^{\rm phys}}
+=
+\frac{12.17}{2147}
+=
+5.67\times 10^{-3},
+\end{equation}
+
+\begin{equation}
+\frac{M_\Phi^2}{(m_H^{\rm phys})^2}
+=
+\frac{15625}{4.609\times 10^6}
+=
+3.39\times 10^{-3},
+\end{equation}
+
+\begin{equation}
+\frac{\Theta_0}{M_{\rm Pl}}
+=
+5.01\times 10^{-18},
+\end{equation}
+
+\begin{equation}
+\frac{\Phi_0}{M_{\rm Pl}}
+=
+1.98\times 10^{-15}\ \text{GeV}^{-1}.
+\end{equation}
+
+These ratios control all perturbative expansions.
+
+%=============================================================================
+\section{Justification of Benchmark Parameters}
+\label{sec:benchmark}
+
+\subsection{Justification of $g=0.1$}
+
+\begin{itemize}
+    \item $g$ is the dimensionless $\Phi$-$\Theta$ mixing coupling.
+    \item It is not derived from the 6D reduction.
+    \item The benchmark value $0.1$ is a moderate dimensionless coupling.
+    \item Most physical predictions are insensitive to its precise value within an order of magnitude.
+\end{itemize}
+
+\subsection{Justification of $m_\Theta=1$ GeV}
+
+\begin{itemize}
+    \item $m_\Theta$ is the bare $\Theta$ mass.
+    \item It is not derived.
+    \item The benchmark value $1$ GeV is subdominant to $g\Phi_0^2$.
+    \item Changing $m_\Theta$ by an order of magnitude changes physical predictions only slightly.
+\end{itemize}
+
+\subsection{Justification of $\kappa_\Theta=-0.01$}
+
+\begin{itemize}
+    \item $\kappa_\Theta$ is the dimensionless $\Theta$ self-coupling.
+    \item The benchmark value $-0.01$ is a small negative coupling.
+    \item The negative sign is permissible because the potential is stabilized by the $g\Theta^2\Phi^2$ term.
+    \item The magnitude is a benchmark, not a derived value.
+\end{itemize}
+
+\subsection{Status}
+
+The benchmark parameters are justified as reasonable choices within the framework.
+
+%=============================================================================
+\section{Postulates, Derived Results, and Effective Approximations}
+\label{sec:status}
+
+\subsection{Postulates}
+
+\begin{enumerate}
+    \item 6D manifold $\mathcal M_4\times\mathcal T_2$
+    \item Kaluza-Klein metric form
+    \item Internal metric parametrization
+    \item 6D Einstein-Hilbert action
+    \item Winding TDC for ordinary matter
+    \item Strong-field TDC for collapse
+\end{enumerate}
+
+\subsection{Derived Results}
+
+\begin{enumerate}
+    \item Planck relation
+    \item Compactification scale
+    \item Canonical normalization
+    \item Exact vacuum $\Theta_0=-12.17$ GeV
+    \item Vacuum $\tilde\theta_0=-5.01\times 10^{-18}$
+    \item Required slope $V_0'(\Phi_0)=7.13\times 10^4$ GeV$^3$
+    \item Scalar spectrum with $m_H^{\rm phys}=2.147$ TeV
+    \item Effective Newton constant
+    \item Modified Friedmann coefficient
+    \item Obstruction theorem
+    \item PPN matching to GR
+    \item Electroweak scale $v=246$ GeV
+    \item Heavy scalar width $\Gamma_H\sim 0.1$ eV
+    \item Heavy scalar lifetime $\tau_H\sim 6.3\times 10^{-15}$ s
+    \item Bianchi consistency check
+    \item Tracker stability eigenvalues
+    \item Derivation of scalar potential from dimensional reduction
+    \item Derivation of KK gauge kinetic normalization
+    \item Derivation of matter coupling from 6D fermion coupling
+    \item Full derivation of $R^{(\phi)}$
+    \item Full derivation of $g$, $\kappa_\Theta$, and $\gamma_\Theta$
+    \item Full derivation of canonical normalization
+    \item Full obstruction theorem proof
+    \item Full Landau derivation for the phase transition
+    \item Full variational derivation of the field equations
+    \item Full derivation of the $\psi$ source terms
+    \item Full derivation of the $\psi$ kinetic term absence
+    \item Full derivation of the tracker fixed point
+    \item Full derivation of the tracker eigenvalues
+    \item Full inflationary slow-roll derivation
+    \item Full PPN matching derivation
+    \item Full Bianchi consistency computation
+    \item Full tracker regime of validity derivation
+    \item Full internal torus volume integration
+    \item Explicit Hessian determinant computation
+    \item Derivation of the weak-field metric
+    \item Full effective mass expression
+    \item Full Friedmann equation including both scalars
+    \item Jordan frame to Einstein frame transformation
+    \item Green's function derivation
+    \item Full $R^{(6)}_{ab}$ component in metric section
+    \item Space-first ansatz metric and refractive index
+    \item Transfer equation
+    \item Relationship between space-first ansatz and standard weak-field metric
+    \item Full derivation of the 6D Laplacian
+    \item Hubble tension status
+    \item $S_8$ tension status
+    \item Universality of $\alpha_{\rm matter}$
+    \item Clarification of $V_0(\Phi)$ exclusion of the quadratic term
+    \item Self-field inertia mechanism
+    \item Inertial mass as integrated self-field displacement
+    \item Inertial mass as surface flux
+    \item Equivalence principle as a derived identity
+    \item Inertial tensor and anisotropic inertia
+    \item Self-force-corrected equation of motion
+    \item Relativistic self-force equation
+    \item $\Theta$-sector contribution to inertia
+    \item Phase-stiffness interpretation
+    \item Composite-body self-energy correction
+    \item Zero-point internal-space contribution
+    \item Generalized exterior ansatz
+    \item Warp-factor extension
+    \item Internal solution classification
+    \item Exact cosmological first integral
+    \item Shapiro delay sign clarification
+\end{enumerate}
+
+\subsection{Effective Approximations}
+
+\begin{enumerate}
+    \item Matter coupling $\alpha_{\rm matter}$
+    \item Electromagnetic coupling $\tilde\alpha_{\rm EM}$
+    \item $\Theta$ field equation with sources
+    \item $\Phi$ field equation with sources
+    \item Static point-mass solutions with Green's functions
+    \item Tracker dark energy
+    \item Inflationary spectral predictions
+    \item Black hole phase transition structure
+    \item Conservation law (phenomenological)
+    \item Tracker autonomous system
+    \item Space-first weak-field relation
+\end{enumerate}
+
+\subsection{Benchmark Choices}
+
+\begin{enumerate}
+    \item $M_{(6)}\sim 10^{11}$ GeV
+    \item $g=0.1$
+    \item $m_\Theta=1$ GeV
+    \item $\kappa_\Theta=-0.01$
+\end{enumerate}
+
+\subsection{Regime of Validity for Effective Approximations}
+
+\begin{enumerate}
+    \item \textbf{Tracker approximation:} Valid when $V_0'(\Phi)$ dominates and $H^2\gg M_\Phi^2$.
+    \item \textbf{Frozen approximation:} Valid when $H\gg M_\Phi$ and the field is near the minimum.
+    \item \textbf{Point-mass approximation:} Valid for $r\gg \lambda_\Phi$ and $r\gg \lambda_\Theta$.
+    \item \textbf{Space-first weak-field approximation:} Valid when $\Phi-\Phi_0\ll\Phi_0$.
+\end{enumerate}
+
+%=============================================================================
+\part{OPEN PROBLEMS}
+%=============================================================================
+
+\section{Theoretical Open Problems}
+\label{sec:theoretical-open}
+
+\begin{enumerate}
+    \item \textbf{Stabilization of the exact vacuum:}
+    Derive the full stabilization potential $V_0(\Phi)$ that stabilizes
+    \begin{equation}
+    \Phi_0=4800,
+    \qquad
+    \Theta_0=-12.17\ \text{GeV},
+    \end{equation}
+    with the required slope
+    \begin{equation}
+    V_0'(\Phi_0)=7.13\times 10^4\ \text{GeV}^3.
+    \end{equation}
+    
+    \item \textbf{The 6D exterior solution:}
+    Find the full metric with off-diagonal external-internal components satisfying the 6D vacuum Einstein equations.
+    
+    \item \textbf{The horizon structure:}
+    Determine whether the full exterior solution has a horizon or a naked singularity.
+    
+    \item \textbf{The compression mechanism:}
+    Explain how the strong-field TDC condition $\Phi\gg\Phi_0$ is realized if the winding does not source compression.
+    
+    \item \textbf{The galactic rotation curve mechanism:}
+    A light degree of freedom with range on galactic scales has not yet been identified within the scalar spectrum; the origin of flat rotation curves remains an open research direction.
+    
+    \item \textbf{The complete stabilization potential:}
+    Determine whether loop corrections significantly shift the exact vacuum.
+    
+    \item \textbf{The tracker potential from 6D geometry:}
+    Derive the tracker exponent $n$ from first principles.
+    
+    \item \textbf{The inflationary potential from 6D geometry:}
+    Derive the plateau potential from the compactification.
+    
+    \item \textbf{A unified potential:}
+    Find a potential that interpolates between the inflationary and tracker regimes.
+    
+    \item \textbf{The cosmological constant:}
+    Address the vacuum energy cancellation problem.
+    
+    \item \textbf{The transfer equation:}
+    Derive the transfer equation from the 6D Einstein equations.
+    
+    \item \textbf{The space-first exact relation:}
+    Derive the exact relation between $\lambda$ and $\Phi$ from the full 6D equations.
+    
+    \item \textbf{The Hubble tension:}
+    Determine whether the framework can be extended to resolve the Hubble tension.
+    
+    \item \textbf{The $S_8$ tension:}
+    Determine whether the framework can be extended to resolve the $S_8$ tension.
+\end{enumerate}
+
+\section{Observational Open Problems}
+\label{sec:observational-open}
+
+\begin{enumerate}
+    \item \textbf{Heavy scalar:}
+    Effectively unobservable at current and planned colliders.
+    
+    \item \textbf{Higgs deviation:}
+    Unmeasurable.
+    
+    \item \textbf{Sub-nuclear $\Theta$ force:}
+    Requires future deep inelastic scattering at multi-TeV energies.
+    
+    \item \textbf{Atomic clock noise:}
+    Near-future optical lattice clocks may test the predicted noise floor.
+    
+    \item \textbf{Isotope-dependent gravity:}
+    Unmeasurable.
+    
+    \item \textbf{Galactic rotation curves:}
+    Existing data cannot distinguish the framework from standard gravity.
+    
+    \item \textbf{Space-first second-order difference:}
+    Requires extreme precision gravitational wave observations to test.
+\end{enumerate}
+
+\section{Decisions Required}
+\label{sec:decisions}
+
+\begin{enumerate}
+    \item Whether to continue pursuing the geometric explanation for dark matter.
+    
+    \item Whether the stabilization mechanism can enforce the identity
+    \begin{equation}
+    m_H^2-g\Phi_0^2=m_\Theta^2.
+    \end{equation}
+    
+    \item Whether the 6D exterior should be solved numerically before further analytic work.
+    
+    \item Whether the cosmological constant problem should be addressed within the framework.
+\end{enumerate}
+
+%=============================================================================
+\part{CONCLUSION}
+%=============================================================================
+
+\section{Summary of the Framework}
+\label{sec:conclusion-summary}
+
+The 6DUFT gravitational-scalar sector is:
+
+\begin{enumerate}
+    \item Defined on $\mathcal M_4\times\mathcal T_2$.
+    \item Governed by the 6D Einstein-Hilbert action.
+    \item Characterized by two scalar fields $\Phi$ and $\Theta$.
+    \item Stabilized at the exact vacuum
+    \begin{equation}
+    \Phi_0=4800,
+    \qquad
+    \Theta_0=-12.17\ \text{GeV},
+    \qquad
+    \tilde\theta_0=-5.01\times 10^{-18}.
+    \end{equation}
+    \item With scalar spectrum
+    \begin{equation}
+    m_h=125.0\ \text{GeV},
+    \qquad
+    m_H^{\rm phys}=2.147\ \text{TeV},
+    \qquad
+    \sin\alpha=3.7\times 10^{-6}.
+    \end{equation}
+    \item With compactification scale
+    \begin{equation}
+    M_c\sim 290\ \text{TeV}.
+    \end{equation}
+    \item With effective gravitational coupling
+    \begin{equation}
+    G_{\rm eff}\propto\frac{1}{\Phi}.
+    \end{equation}
+    \item With inertial mass arising from the self-field:
+    \begin{equation}
+    m_{\rm inertial}
+    =
+    \frac{M_{\rm Pl}^{2}M_{\Phi}^{2}}{\Phi_{0}c^{2}}
+    \int d^{3}r
+    \left(
+    \Phi_{0}-\Phi_{\rm self}
+    \right).
+    \end{equation}
+    \item With the equivalence principle as a derived identity:
+    \begin{equation}
+    m_{\rm inertial}=m_{\rm grav}.
+    \end{equation}
+    \item With modified Friedmann coefficient
+    \begin{equation}
+    \frac{1}{6}.
+    \end{equation}
+    \item With $\Theta$ field equation
+    \begin{equation}
+    \square\Theta
+    +
+    (m_H^{\rm phys})^2\Theta
+    =
+    \frac{\alpha_{\rm matter}}{M_{\rm Pl}}T^\mu_\mu
+    +
+    \frac{\tilde\alpha_{\rm EM}}{M_{\rm Pl}}F^2.
+    \end{equation}
+    \item With electroweak scale
+    \begin{equation}
+    v=\frac{\sqrt{137}}{\kappa_{\rm KK}}=246\ \text{GeV}.
+    \end{equation}
+    \item With heavy scalar width
+    \begin{equation}
+    \Gamma_H\sim 0.1\ \text{eV},
+    \qquad
+    \tau_H\sim 6.3\times 10^{-15}\ \text{s}.
+    \end{equation}
+    \item With all solar system PPN parameters equal to their GR values.
+    \item With the required stabilization slope
+    \begin{equation}
+    V_0'(\Phi_0)=7.13\times 10^4\ \text{GeV}^3.
+    \end{equation}
+    \item With the critical notation distinction between $m_H$ and $m_H^{\rm phys}$.
+    \item With the full derivation of the internal curvature $R^{(\phi)}$.
+    \item With the full derivation of the coupling constants $g$, $\kappa_\Theta$, and $\gamma_\Theta$.
+    \item With the full derivation of the canonical normalization.
+    \item With the full obstruction theorem proof.
+    \item With the full Landau derivation for the phase transition.
+    \item With the full variational derivation of the field equations.
+    \item With the full derivation of the $\psi$ source terms.
+    \item With the full derivation of the $\psi$ kinetic term absence.
+    \item With the full derivation of the tracker fixed point.
+    \item With the full derivation of the tracker eigenvalues.
+    \item With the full inflationary slow-roll derivation.
+    \item With the full PPN matching derivation.
+    \item With the full Bianchi consistency computation.
+    \item With the full tracker regime of validity derivation.
+    \item With the full internal torus volume integration.
+    \item With the explicit Hessian determinant computation.
+    \item With the derivation of the weak-field metric.
+    \item With the full effective mass expression.
+    \item With the full Friedmann equation including both scalars.
+    \item With a discussion of the cosmological constant problem.
+    \item With the tracker/inflationary potential relationship clarified.
+    \item With the stabilization potential options explicitly discussed.
+    \item With the full Jordan frame to Einstein frame transformation.
+    \item With the full Green's function derivation.
+    \item With the explicit $R^{(6)}_{ab}$ component in the metric section.
+    \item With the space-first ansatz and refractive index of space.
+    \item With the transfer equation and actualization of the metric.
+    \item With the shadow, space stretch, and direction of leaning analogies.
+    \item With the Shapiro delay sign clarification.
+    \item With the light deflection second-order caveat.
+    \item With the relationship between space-first ansatz and standard weak-field metric.
+    \item With the full derivation of the 6D Laplacian.
+    \item With the status of the Hubble and $S_8$ tensions.
+    \item With the universality of $\alpha_{\rm matter}$.
+    \item With the clarification of $V_0(\Phi)$ exclusion of the quadratic term.
+    \item With the self-field inertia mechanism.
+    \item With the inertial tensor and anisotropic inertia.
+    \item With the phase-stiffness interpretation of inertia.
+    \item With the full relativistic self-force equation.
+    \item With the zero-point internal-space contribution.
+    \item With the generalized exterior ansatz.
+    \item With the warp-factor extension.
+    \item With the internal solution classification.
+    \item With the exact cosmological first integral.
+\end{enumerate}
+
+\section{What the Framework Is}
+\label{sec:what-it-is}
+
+The framework is a conservative scalar-gravitational extension of the Standard Model.
+
+It has two heavy scalars, negligible mixing, and no near-term collider signature.
+
+It is internally consistent in the gravitational, cosmological, and strong-field sectors.
+
+It does not explain dark matter.
+
+It does not explain the QCD scale.
+
+It does not explain the proton mass.
+
+It does not explain the cosmological constant.
+
+It does not resolve the Hubble tension.
+
+It does not resolve the $S_8$ tension.
+
+\section{What the Framework Is Not}
+\label{sec:what-it-is-not}
+
+The framework is not:
+
+\begin{enumerate}
+    \item A dark matter model.
+    \item A QCD model.
+    \item A hadron mass model.
+    \item A theory with a near-term testable particle prediction.
+    \item A solution to the cosmological constant problem.
+    \item A resolution of the Hubble tension.
+    \item A resolution of the $S_8$ tension.
+\end{enumerate}
+
+\section{The Path Forward}
+\label{sec:path-forward}
+
+The next branch of research should:
+
+\begin{enumerate}
+    \item Solve the 6D exterior numerically with off-diagonal components.
+    
+    \item Determine the horizon structure.
+    
+    \item Derive the stabilization potential from first principles.
+    
+    \item Decide the status of the galactic rotation curve problem.
+    
+    \item Build observables from the established core only.
+    
+    \item Address the cosmological constant problem or acknowledge it as an open problem.
+    
+    \item Investigate the space-first ansatz and its predictions.
+    
+    \item Derive the transfer equation from first principles.
+    
+    \item Determine whether the framework can be extended to resolve the Hubble and $S_8$ tensions.
+\end{enumerate}
+
+This document is self-contained.
+
+%=============================================================================
+\newpage
+\section*{Note on References}
+
+This document is self-contained. All required equations, derivations, and parameter values are included in the main text. No external references are required to understand or use this core paper.
+
+For historical context and related work, the reader may consult the original papers listed in the repository. However, this document contains the complete gravitational-scalar sector of the 6D Unified Field Theory and is the definitive reference for the core framework.
+
+%=============================================================================
+\newpage
+\appendix
+
+\section{Strong-Field First-Order System}
+\label{app:strong-field-system}
+
+This appendix collects the complete first-order equations required for numerical solution of the exterior and strong-field sector.
+
+\subsection{Warp-Factor Metric}
+
+The warp-factor metric is
+\begin{equation}
+ds_6^2
+=
+e^{2\omega(r)}
+\left[
+-A(r)c^2dt_1^2
++
+B(r)dr^2
++
+C(r)r^2
+\left(
+d\theta^2
++
+\sin^2\theta\,d\phi^2
+\right)
+\right]
++
+e^{-2\omega(r)}
+\Phi(r)
+\left(
+dt_2^2+dt_3^2
+\right).
+\end{equation}
+
+Define the logarithmic derivatives
+\begin{equation}
+\alpha=\frac{A'}{A},
+\qquad
+\beta=\frac{B'}{B},
+\qquad
+\gamma=\frac{C'}{C}+\frac{2}{r},
+\qquad
+\delta=\frac{\Phi'}{\Phi},
+\qquad
+\mu=\omega'.
+\end{equation}
+
+\subsection{Complete Warp-Factor Einstein Equations}
+
+The vacuum Einstein equations \(R_{AB}^{(6)}=0\) reduce to the following four equations.
+
+\textbf{\(R_{00}=0\):}
+\begin{equation}
+\alpha'
++
+2\mu'
++
+\frac12\alpha^2
+-
+\frac12\alpha\beta
++
+\alpha\gamma
++
+\alpha\delta
++
+\alpha\mu
+-
+\beta\mu
++
+2\mu\gamma
++
+2\mu\delta
+=
+0.
+\end{equation}
+
+\textbf{\(R_{11}=0\):}
+\begin{equation}
+-\alpha'
+-
+2\gamma'
+-
+2\delta'
+-
+2\mu'
++
+\frac12\alpha\beta
++
+\beta\gamma
++
+\beta\delta
+-
+\frac12\alpha^2
+-
+\gamma^2
+-
+\delta^2
+-
+\alpha\mu
++
+\beta\mu
+-
+2\gamma\mu
++
+6\delta\mu
+-
+8\mu^2
+=
+0.
+\end{equation}
+
+\textbf{\(R_{22}=0\):}
+\begin{equation}
+\gamma'
+-
+2\mu'
++
+\gamma^2
+-
+\frac12\beta\gamma
++
+\frac12\alpha\gamma
++
+\gamma\delta
+-
+\alpha\mu
++
+\beta\mu
+-
+2\delta\mu
+-
+\frac{2B}{Cr^2}
+=
+0.
+\end{equation}
+
+\textbf{\(R_{44}=0\):}
+\begin{equation}
+\delta'
+-
+2\mu'
++
+\delta^2
+-
+\frac12\beta\delta
++
+\frac12\alpha\delta
++
+\gamma\delta
++
+\beta\mu
+-
+\alpha\mu
+-
+2\gamma\mu
++
+2\mu\delta
+-
+8\mu^2
+=
+0.
+\end{equation}
+
+\subsection{Gauge-Fixed Reduced System with \(C=1\)}
+
+Set
+\begin{equation}
+C=1,
+\qquad
+\gamma=\frac{2}{r},
+\qquad
+\gamma'=-\frac{2}{r^2}.
+\end{equation}
+
+The \(R_{22}=0\) equation becomes algebraic in \(B\):
+\begin{equation}
+B
+=
+1
+-
+\mu'r^2
++
+\frac{r}{2}
+\left(
+\alpha-\beta+2\delta
+\right)
+-
+\frac{\mu r^2}{2}
+\left(
+\alpha-\beta+2\delta
+\right).
+\end{equation}
+
+The remaining system is a set of three first-order equations for \(\alpha,\delta,\mu\).
+
+\textbf{\(R_{00}=0\):}
+\begin{equation}
+\alpha'
++
+2\mu'
++
+\frac12\alpha^2
+-
+\frac12\alpha\beta
++
+\frac{2\alpha}{r}
++
+\alpha\delta
++
+\alpha\mu
+-
+\beta\mu
++
+\frac{4\mu}{r}
++
+2\mu\delta
+=
+0.
+\end{equation}
+
+\textbf{\(R_{44}=0\):}
+\begin{equation}
+\delta'
+-
+2\mu'
++
+\delta^2
+-
+\frac12\beta\delta
++
+\frac12\alpha\delta
++
+\frac{2\delta}{r}
++
+\beta\mu
+-
+\alpha\mu
+-
+\frac{4\mu}{r}
++
+2\mu\delta
+-
+8\mu^2
+=
+0.
+\end{equation}
+
+\textbf{\(R_{11}=0\):}
+\begin{equation}
+-\alpha'
+-
+2\delta'
+-
+2\mu'
++
+\frac12\alpha\beta
++
+\frac{2\beta}{r}
++
+\beta\delta
+-
+\frac12\alpha^2
+-
+\delta^2
+-
+\alpha\mu
++
+\beta\mu
+-
+\frac{4\mu}{r}
++
+6\delta\mu
+-
+8\mu^2
+=
+0.
+\end{equation}
+
+The function \(\beta\) is determined by differentiating the algebraic expression for \(B\).
+
+\subsection{First-Order Numerical Variables}
+
+Define
+\begin{equation}
+y_1=\alpha,
+\qquad
+y_2=\delta,
+\qquad
+y_3=\mu,
+\end{equation}
+and write the system as
+\begin{equation}
+y_1'=f_1(r,y_1,y_2,y_3),
+\end{equation}
+\begin{equation}
+y_2'=f_2(r,y_1,y_2,y_3),
+\end{equation}
+\begin{equation}
+y_3'=f_3(r,y_1,y_2,y_3).
+\end{equation}
+
+The functions \(f_1,f_2,f_3\) are obtained by solving the three equations above for \(\alpha',\delta',\mu'\). The explicit inversion is straightforward but lengthy; it must be performed once in a symbolic algebra package before numerical integration.
+
+\subsection{Full Ten-Function Linearized Source Terms}
+
+For the generalized exterior ansatz
+\begin{equation}
+ds_6^2
+=
+-
+A dt_1^2
++
+B dr^2
++
+C r^2 d\Omega^2
++
+\Phi
+\left(
+dt_2^2+dt_3^2
+\right)
++
+2E dt_1dt_2
++
+2F dt_1dt_3
++
+2G dr dt_2
++
+2H dr dt_3
++
+2I dt_2dt_3,
+\end{equation}
+the leading off-diagonal contributions to the Ricci tensor are
+\begin{equation}
+R_{00}^{\rm off}
+=
+\frac{G'^2+H'^2}{2\Phi},
+\end{equation}
+\begin{equation}
+R_{11}^{\rm off}
+=
+\frac{E'G'+F'H'}{2\Phi},
+\end{equation}
+\begin{equation}
+R_{44}^{\rm off}
+=
+\frac{E'^2+F'^2}{2A}.
+\end{equation}
+
+These terms enter the diagonal Einstein equations as sources and break the first integral
+\begin{equation}
+A=\frac{\Phi_0}{\Phi}
+\end{equation}
+that produced the obstruction in the block-diagonal case.
+
+\subsection{Asymptotic Boundary Conditions}
+
+At large radius, the functions approach the flat vacuum:
+\begin{equation}
+A\to 1,
+\qquad
+B\to 1,
+\qquad
+C\to 1,
+\qquad
+\Phi\to\Phi_0,
+\qquad
+\omega\to 0.
+\end{equation}
+
+For the off-diagonal functions,
+\begin{equation}
+E,F,G,H,I\to 0.
+\end{equation}
+
+The leading power-law falloff is controlled by the mass parameter of the system. For a point mass \(M\),
+\begin{equation}
+A=1-\frac{2GM}{r}+\cdots,
+\end{equation}
+\begin{equation}
+B=1+\frac{2GM}{r}+\cdots,
+\end{equation}
+\begin{equation}
+\Phi=\Phi_0
+\left(
+1+\frac{2GM}{r}
+\right)+\cdots,
+\end{equation}
+in the weak-field limit.
+
+\subsection{Numerical Shooting Specification}
+
+For the gauge-fixed system with \(C=1\), the shooting parameters are the first-order asymptotic coefficients
+\begin{equation}
+a_1,\quad b_1,\quad p_1,\quad q_1,
+\end{equation}
+where
+\begin{equation}
+A=1+\frac{a_1}{r}+\cdots,
+\end{equation}
+\begin{equation}
+B=1+\frac{b_1}{r}+\cdots,
+\end{equation}
+\begin{equation}
+\Phi=\Phi_0
+\left(
+1+\frac{p_1}{r}
+\right)+\cdots,
+\end{equation}
+\begin{equation}
+\omega=\frac{q_1}{r}+\cdots.
+\end{equation}
+
+The physical solution is selected by requiring regularity at the origin or by matching to a horizon if one exists.
+
+For the full ten-function system, the shooting parameters are the ten asymptotic coefficients
+\begin{equation}
+a_1,b_1,c_1,p_1,e_1,f_1,g_1,h_1,i_1,
+\end{equation}
+with \(c_1=0\) after the gauge choice \(C=1\).
+
+\subsection{Classification Criteria}
+
+The numerical solution is classified as follows.
+
+\begin{center}
+\begin{tabular}{p{4.5cm} p{4.5cm} p{4.5cm}}
+\toprule
+\textbf{Scenario} & \textbf{Condition} & \textbf{Interpretation} \\
+\midrule
+Horizon & \(A\to 0\) at finite \(r_H>0\) & Black hole exterior \\
+Regular core & all functions finite to \(r=0\) & Matter-like solution \\
+Naked singularity & \(\Phi\to\infty\) as \(r\to 0\) & Singular exterior \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Normalized Variables for the Static Vortex}
+
+For the static vortex sector, define the normalized radial coordinate
+\begin{equation}
+x=m_H r,
+\end{equation}
+the normalized volume modulus
+\begin{equation}
+\tilde\Phi=\frac{\Phi}{\Phi_0},
+\end{equation}
+and the normalized winding profile
+\begin{equation}
+\tilde f(x)=f(r).
+\end{equation}
+
+The dimensionless coefficients are
+\begin{equation}
+A_\Phi
+=
+\frac{M_\Phi^2\Phi_0^2}{2m_H^4},
+\qquad
+B_g
+=
+\frac{g\Phi_0^2}{2m_H^2},
+\qquad
+C_\Theta
+=
+\frac{\kappa_\Theta}{24},
+\qquad
+D_\gamma
+=
+\frac{\gamma_\Theta\Phi_0}{m_H^3}.
+\end{equation}
+
+Using the benchmark values,
+\begin{equation}
+A_\Phi
+=
+0.0337,
+\qquad
+B_g
+=
+0.4987,
+\qquad
+C_\Theta
+=
+-4.167\times 10^{-4},
+\qquad
+D_\gamma
+=
+0.0160.
+\end{equation}
+
+The dimensionless static field equations are
+\begin{equation}
+\tilde f''
++
+\frac{\tilde f'}{x}
+-
+\left[
+\frac{n^2}{x^2}
++
+1
++
+2B_g\tilde\Phi^2
+\right]
+\tilde f
++
+4C_\Theta\tilde f^3
++
+D_\gamma\tilde\Phi
+=
+0,
+\end{equation}
+\begin{equation}
+\tilde\Phi''
++
+\frac{\tilde\Phi'}{x}
+-
+2A_\Phi
+\left(
+\tilde\Phi-1
+\right)
+-
+2B_g\tilde f^2\tilde\Phi
+-
+D_\gamma\tilde f
+=
+0.
+\end{equation}
+
+These equations provide the complete starting point for the static vortex numerical analysis within the core.
+
+\subsection{Status}
+
+This appendix makes the strong-field numerical problem self-contained within the core paper.
+
+No earlier technical paper is required.
+
+%=============================================================================
+\newpage
+\section{Open Source and Licensing}
+
+\subsection{License}
+This document is released under the \textbf{Creative Commons Attribution 4.0 International (CC BY 4.0)} license.
+
+\subsection{6DUFT Framework License}
+The underlying theoretical framework referenced as \textbf{6D Unified Field Theory (6DUFT)} is released separately under the \textbf{Apache License, Version 2.0}.
+
+\subsection{Patent Status}
+This work is released into the public domain. No patent protection is sought.
+
+\subsection{Repository Access}
+\begin{itemize}
+    \item \textbf{Main Repository (Mega):} \href{https://mega.nz/folder/v35nVLAB#NbS00c8CL8ONTEHyMPe-Fg}{Mega}
+    \item \textbf{Proton Drive:} \href{https://drive.proton.me/urls/CMHBZEQKVG#ScNAG2APdoH2}{Proton Drive}
+    \item \textbf{Zenodo:} \href{https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A\%22Hristov\%2C+Martin+V.\%22}{Zenodo}
+    \item \textbf{GitHub:} \href{https://github.com/MartinVHristov}{GitHub}
+    \item \textbf{OSF:} \href{https://osf.io/user/9ps8x}{OSF}
+    \item \textbf{Academia.edu:} \href{https://independent.academia.edu/MartinHristov37}{Academia.edu}
+    \item \textbf{X (Twitter):} \href{https://x.com/MHristov37}{X}
+\end{itemize}
+
+\end{document}

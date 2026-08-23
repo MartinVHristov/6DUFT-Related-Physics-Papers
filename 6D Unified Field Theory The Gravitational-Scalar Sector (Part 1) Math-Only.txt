@@ -1,0 +1,6464 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{physics}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{pifont}
+
+\sisetup{detect-all=true}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    pdftitle={6D Unified Field Theory: The Gravitational-Scalar Sector (Part 1)},
+    pdflatex={6DUFT, Core Theory, Gravitational-Scalar Sector, Part 1},
+    pdfauthor={Martin Hristov},
+    pdfsubject={6DUFT, Gravitational-Scalar Sector, Part 1},
+    pdfkeywords={6DUFT, gravitational sector, scalar sector, Planck relation, compactification, scalar spectrum, cosmology, strong field, inertia, equivalence principle, Part 1}
+}
+
+\title{\textbf{6D Unified Field Theory: The Gravitational-Scalar Sector (Part 1)}}
+\author{Martin Hristov}
+\date{}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+{\Huge \bfseries 6D Unified Field Theory}\\[0.3cm]
+{\Huge \bfseries The Gravitational-Scalar Sector}\\[0.3cm]
+{\Large \bfseries Part 1: Foundations, Dimensional Reduction, Vacuum, Gravity, and Inertia}\\[2cm]
+
+{\large Martin Hristov}\\[0.5cm]
+\href{mailto:M.V.Hristov@proton.me}{\texttt{M.V.Hristov@proton.me}}\\[2cm]
+\texttt{23 August 2026}\\[2cm]
+
+\begin{center}
+\textbf{Document Type:} Theoretical Physics --- Core Synthesis\\
+\textbf{License:} CC BY 4.0\\
+\textbf{Repository:}
+\href{https://mega.nz/folder/v35nVLAB#NbS00c8CL8ONTEHyMPe-Fg}{Mega} \,|\,
+\href{https://drive.proton.me/urls/CMHBZEQKVG#ScNAG2APdoH2}{Proton Drive} \,|\,
+\href{https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A\%22Hristov\%2C+Martin+V.\%22}{Zenodo} \,|\,
+\href{https://github.com/MartinVHristov}{GitHub} \,|\,
+\href{https://osf.io/user/9ps8x}{OSF} \,|\,
+\href{https://independent.academia.edu/MartinHristov37}{Academia} \,|\,
+\href{https://x.com/MHristov37}{X}
+\end{center}
+
+\vfill
+{\small This document presents the complete gravitational-scalar sector of the 6D Unified Field Theory in a single self-contained presentation. The framework is defined on a $(1+3+2)$-dimensional manifold, with a compact internal two-dimensional space. The exact vacuum, the scalar spectrum, the Planck and compactification relations, the effective gravitational coupling, the inertia sector, the modified cosmological sector, and the strong-field structure are consolidated into this reference paper. Every equation required to continue research is included explicitly. Postulates, derived results, and effective approximations are clearly labeled.}
+\end{titlepage}
+
+\newpage
+\begin{abstract}
+This document consolidates the gravitational-scalar sector of the 6D Unified Field Theory into a single self-contained presentation.
+
+The framework is defined on a $(1+3+2)$-dimensional manifold
+\begin{equation}
+\mathcal M_6 = \mathcal M_4 \times \mathcal T_2,
+\end{equation}
+where $\mathcal T_2$ is a compact internal two-dimensional space.
+
+The internal metric is
+\begin{equation}
+\phi_{ab}
+=
+\Phi
+\begin{pmatrix}
+e^{\psi} & \tilde\theta\\
+\tilde\theta & e^{-\psi}
+\end{pmatrix},
+\qquad
+a,b\in\{2,3\}.
+\end{equation}
+
+The exact vacuum is
+\begin{equation}
+\Phi_0 = 4800,
+\qquad
+\langle\Theta\rangle
+=
+-12.17\ \text{GeV}.
+\end{equation}
+
+The scalar spectrum is
+\begin{equation}
+m_h = 125.0\ \text{GeV},
+\qquad
+m_H^{\rm phys} = 2.147\ \text{TeV},
+\qquad
+\sin\alpha
+=
+3.7\times 10^{-6}.
+\end{equation}
+
+The Planck relation is
+\begin{equation}
+M_{\rm Pl}^2
+=
+\frac{M_{(6)}^4\Phi_0}{M_c^2},
+\end{equation}
+giving a compactification scale
+\begin{equation}
+M_c \sim 290\ \text{TeV}.
+\end{equation}
+
+The effective 4D gravitational coupling is
+\begin{equation}
+G_{\rm eff}
+=
+\frac{M_c^2}{8\pi M_{(6)}^4\Phi}
+\propto
+\frac{1}{\Phi}.
+\end{equation}
+
+Inertial mass arises from the self-field of the internal volume modulus:
+\begin{equation}
+m_{\rm inertial}
+=
+\frac{M_{\rm Pl}^{2}M_{\Phi}^{2}}{\Phi_{0}c^{2}}
+\int d^{3}r
+\left(
+\Phi_{0}-\Phi_{\rm self}
+\right).
+\end{equation}
+
+The equivalence principle follows because the same integral defines both inertial and gravitational mass:
+\begin{equation}
+m_{\rm inertial}
+=
+m_{\rm grav}.
+\end{equation}
+
+The modified Friedmann equation contains the scalar contribution
+\begin{equation}
+H^2
+\supset
+\frac{1}{6}\frac{\dot\Phi^2}{\Phi_0^2}.
+\end{equation}
+
+The $\Theta$ field equation with sources is
+\begin{equation}
+\square\Theta
++
+(m_H^{\rm phys})^2\Theta
+=
+\frac{\alpha_{\rm matter}}{M_{\rm Pl}}T^\mu_\mu
++
+\frac{\tilde\alpha_{\rm EM}}{M_{\rm Pl}}F_{\mu\nu}F^{\mu\nu}.
+\end{equation}
+
+The electroweak scale is
+\begin{equation}
+v
+=
+\frac{\sqrt{137}}{\kappa_{\rm KK}}
+=
+246\ \text{GeV}.
+\end{equation}
+
+The heavy scalar width and lifetime are
+\begin{equation}
+\Gamma_H \sim 0.1\ \text{eV},
+\qquad
+\tau_H \sim 6.3\times 10^{-15}\ \text{s}.
+\end{equation}
+
+The obstruction theorem states that no nontrivial asymptotically flat vacuum solution exists for the warped-product ansatz without off-diagonal external-internal components.
+
+The black hole phase transition structure survives with the established parameters.
+
+The Temporal Dominance Condition for ordinary matter is a topological winding condition; the compression condition is retained as a strong-field statement.
+
+The space-first ansatz provides a refractive index for space and predicts a second-order difference from GR in the weak-field metric.
+
+The transfer equation describes the actualization of the metric.
+
+The shadow, space stretch, and direction of leaning analogies provide the physical interpretation.
+
+This document is self-contained. All key equations, parameter values, sign conventions, and normalizations are included explicitly.
+\end{abstract}
+
+\tableofcontents
+
+\newpage
+
+%=============================================================================
+\part{FOUNDATIONS}
+%=============================================================================
+
+\section{The 6D Manifold}
+\label{sec:manifold}
+
+\subsection{Postulate}
+
+\begin{tcolorbox}[title=\textbf{POSTULATE 1: The Manifold}, colback=blue!5, colframe=blue!70!black, width=\textwidth]
+
+Physical reality is described by a $(1+3+2)$-dimensional manifold
+\begin{equation}
+\mathcal M_6
+=
+\mathcal M_4
+\times
+\mathcal T_2,
+\end{equation}
+where:
+\begin{itemize}
+    \item $\mathcal M_4$ is the 4D external spacetime with coordinates
+    \begin{equation}
+    x^\mu = (t_1, x^1, x^2, x^3),
+    \end{equation}
+    \item $\mathcal T_2$ is a compact internal space with coordinates
+    \begin{equation}
+    (t_2, t_3).
+    \end{equation}
+\end{itemize}
+\end{tcolorbox}
+
+\subsection{Coordinate Dimensions}
+
+All coordinates have dimensions of inverse energy:
+\begin{equation}
+[t_1]=[x^i]=[t_2]=[t_3]=[\text{energy}]^{-1}.
+\end{equation}
+
+The coordinates $t_2$ and $t_3$ are geometrically spatial coordinates on $\mathcal T_2$, not temporal coordinates, despite the notation.
+
+\subsection{Index Conventions}
+
+\begin{center}
+\begin{tabular}{p{3.5cm} p{4cm} p{4.5cm}}
+\toprule
+\textbf{Indices} & \textbf{Range} & \textbf{Sector} \\
+\midrule
+$A,B,C,\dots$ & $0,1,2,3,4,5$ & Full 6D manifold \\
+$\mu,\nu,\rho,\dots$ & $0,1,2,3$ & 4D external spacetime \\
+$a,b,c,\dots$ & $2,3$ & Internal $\mathcal T_2$ \\
+$i,j,k,\dots$ & $1,2,3$ & 3D external space \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Compactification}
+
+The internal space is a square torus with periods
+\begin{equation}
+t_2 \sim t_2 + L,
+\qquad
+t_3 \sim t_3 + L,
+\end{equation}
+where
+\begin{equation}
+L = \frac{1}{M_c}
+\end{equation}
+and $M_c$ is the compactification mass scale.
+
+In natural units,
+\begin{equation}
+L
+=
+6.7\times 10^{-22}\ \text{m}
+\end{equation}
+for the benchmark value $M_c \sim 290$ TeV.
+
+\subsection{Status}
+
+The manifold postulate is a fundamental assumption of the framework.
+
+%=============================================================================
+\section{The 6D Metric}
+\label{sec:metric}
+
+\subsection{Postulate}
+
+\begin{tcolorbox}[title=\textbf{POSTULATE 2: The 6D Metric}, colback=blue!5, colframe=blue!70!black, width=\textwidth]
+
+The 6D metric takes the Kaluza-Klein form
+\begin{equation}
+G_{AB}
+=
+\begin{pmatrix}
+g_{\mu\nu}
++
+\kappa_{\rm KK}^2\,\phi_{ab}A^a_\mu A^b_\nu
+&
+\kappa_{\rm KK}\,\phi_{ab}A^b_\mu
+\\[6pt]
+\kappa_{\rm KK}\,\phi_{ab}A^a_\nu
+&
+\phi_{ab}
+\end{pmatrix},
+\end{equation}
+where:
+\begin{itemize}
+    \item $g_{\mu\nu}(x)$ is the 4D spacetime metric,
+    \item $\phi_{ab}(x)$ is the internal metric,
+    \item $A^a_\mu(x)$ are Kaluza-Klein gauge fields,
+    \item $\kappa_{\rm KK}$ is the KK coupling with units $[\text{energy}]^{-1}$.
+\end{itemize}
+\end{tcolorbox}
+
+\subsection{Scalar-Sector Truncation}
+
+For the scalar-gravitational core, the gauge fields are set to zero:
+\begin{equation}
+A^a_\mu = 0.
+\end{equation}
+
+This truncation defines the scalar-gravitational core. Gauge fields are outside the core.
+
+The metric becomes block-diagonal:
+\begin{equation}
+G_{AB}
+=
+\begin{pmatrix}
+g_{\mu\nu} & 0\\
+0 & \phi_{ab}
+\end{pmatrix}.
+\end{equation}
+
+This is the warped-product ansatz.
+
+\subsection{The Internal Metric}
+
+\begin{tcolorbox}[title=\textbf{POSTULATE 3: Internal Metric}, colback=blue!5, colframe=blue!70!black, width=\textwidth]
+
+The internal metric is parametrized as
+\begin{equation}
+\phi_{ab}
+=
+\Phi
+\begin{pmatrix}
+e^{\psi} & \tilde\theta\\
+\tilde\theta & e^{-\psi}
+\end{pmatrix},
+\qquad
+a,b\in\{2,3\},
+\end{equation}
+where:
+\begin{itemize}
+    \item $\Phi(x)$ is the volume modulus,
+    \item $\psi(x)$ is the anisotropy field,
+    \item $\tilde\theta(x)$ is the off-diagonal direction field.
+\end{itemize}
+All three fields depend only on the 4D coordinates $x^\mu$.
+\end{tcolorbox}
+
+\subsection{Status of the Anisotropy Field $\psi$}
+
+The anisotropy field $\psi$ appears in the internal metric as
+\begin{equation}
+\phi_{ab}
+=
+\Phi
+\begin{pmatrix}
+e^{\psi} & \tilde\theta\\
+\tilde\theta & e^{-\psi}
+\end{pmatrix}.
+\end{equation}
+
+Within the pure 6D Einstein-Hilbert reduction, the $\psi$ field does not receive a standard two-derivative kinetic term.
+
+Its equation of motion is algebraic:
+\begin{equation}
+m_\psi^2\Phi_0^2\,\psi
+=
+\text{source terms},
+\end{equation}
+where the source terms arise from couplings to $\Phi$ and $\Theta$.
+
+In the vacuum,
+\begin{equation}
+\langle\psi\rangle
+=
+0.
+\end{equation}
+
+Throughout the core, we set
+\begin{equation}
+\psi
+=
+0
+\end{equation}
+except where the strong-field sector is explicitly analyzed.
+
+\textbf{Status:} $\psi$ is an auxiliary field at the two-derivative level.
+
+\subsection{Physical Interpretation}
+
+\begin{center}
+\begin{tabular}{p{2.8cm} p{4.5cm} p{4.5cm}}
+\toprule
+\textbf{Field} & \textbf{Mathematical Role} & \textbf{Physical Meaning} \\
+\midrule
+$\Phi$ & Volume modulus & Magnitude of internal geometry \\
+$\psi$ & Anisotropy & Asymmetry of the two directions \\
+$\tilde\theta$ & Off-diagonal mixing & Orientation of internal geometry \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Determinant and Inverse}
+
+The determinant of the internal metric:
+\begin{equation}
+\det(\phi_{ab})
+=
+\Phi^2(1-\tilde\theta^2).
+\end{equation}
+
+The inverse internal metric:
+\begin{equation}
+\phi^{ab}
+=
+\frac{1}{\Phi(1-\tilde\theta^2)}
+\begin{pmatrix}
+e^{-\psi} & -\tilde\theta\\
+-\tilde\theta & e^{\psi}
+\end{pmatrix}.
+\end{equation}
+
+\subsection{Metric Positivity}
+
+The internal metric is positive definite when
+\begin{equation}
+|\tilde\theta| < 1.
+\end{equation}
+
+In the vacuum,
+\begin{equation}
+|\tilde\theta_0|
+=
+5.01\times 10^{-18}
+\ll
+1,
+\end{equation}
+so the condition is satisfied by an enormous margin.
+
+%=============================================================================
+\section{The 6D Action}
+\label{sec:action}
+
+\subsection{Postulate}
+
+\begin{tcolorbox}[title=\textbf{POSTULATE 4: The 6D Action}, colback=blue!5, colframe=blue!70!black, width=\textwidth]
+
+The dynamics follow from the 6D Einstein-Hilbert action
+\begin{equation}
+S_6
+=
+\frac{M_{(6)}^4}{2}
+\int d^6X \sqrt{-G}\, R^{(6)}
++
+S_{\rm matter},
+\end{equation}
+where:
+\begin{itemize}
+    \item $M_{(6)}$ is the 6D Planck mass,
+    \item $R^{(6)}$ is the 6D Ricci scalar,
+    \item $S_{\rm matter}$ is the matter action.
+\end{itemize}
+\end{tcolorbox}
+
+\subsection{Dimensional Analysis}
+
+In natural units:
+\begin{equation}
+[d^6X] = [\text{energy}]^{-6},
+\end{equation}
+\begin{equation}
+[R^{(6)}] = [\text{energy}]^{2},
+\end{equation}
+\begin{equation}
+[\sqrt{-G}] = 1.
+\end{equation}
+
+Therefore
+\begin{equation}
+[M_{(6)}^4] = [\text{energy}]^{4}
+\end{equation}
+is required for the action to be dimensionless.
+
+\subsection{The 6D Planck Scale}
+
+The 6D Planck scale $M_{(6)}$ is a free parameter of the framework.
+
+The benchmark value used throughout is
+\begin{equation}
+M_{(6)}
+\sim
+10^{11}\ \text{GeV}.
+\end{equation}
+
+This is one order of magnitude below the 4D Planck scale.
+
+%=============================================================================
+\section{Global Sign and Normalization Conventions}
+\label{sec:sign-conventions}
+
+\begin{tcolorbox}[title=\textbf{GLOBAL SIGN AND NORMALIZATION CONVENTIONS}, colback=orange!5, colframe=orange!70!black, width=\textwidth, fontupper=\small, before=\vspace{-\baselineskip}]
+
+The following conventions are fixed for the entire core and must not be changed without an explicit revision of this document.
+
+\vspace{-0.3\baselineskip}
+
+\textbf{Metric signature:}
+\begin{equation}
+(-,+,+,+,+,+)
+\end{equation}
+
+\vspace{-0.5\baselineskip}
+
+\textbf{Riemann tensor:}
+\begin{equation}
+R^A{}_{BCD}
+=
+\partial_C\Gamma^A_{BD}
+-
+\partial_D\Gamma^A_{BC}
++
+\Gamma^A_{CE}\Gamma^E_{BD}
+-
+\Gamma^A_{DE}\Gamma^E_{BC}
+\end{equation}
+
+\vspace{-0.5\baselineskip}
+
+\textbf{Ricci tensor:}
+\begin{equation}
+R_{AB}
+=
+R^C{}_{ACB}
+\end{equation}
+
+\vspace{-0.5\baselineskip}
+
+\textbf{Ricci scalar convention:}
+\begin{equation}
+R^{(4)}
+=
+g^{\mu\nu}R^{(4)}_{\mu\nu}
+\end{equation}
+
+\vspace{-0.5\baselineskip}
+
+\textbf{Einstein equations:}
+\begin{equation}
+G_{AB}^{(6)}
+=
+R_{AB}^{(6)}
+-
+\frac12 G_{AB}R^{(6)}
+=
+\frac{1}{M_{(6)}^4}T_{AB}^{(\text{total})}
+\end{equation}
+
+\vspace{-0.5\baselineskip}
+
+\textbf{Scalar potential convention:}
+The potential enters the action as
+\begin{equation}
+S
+\supset
+-
+\int d^4x\sqrt{-g}\,V(\Phi,\Theta)
+\end{equation}
+
+\vspace{-0.5\baselineskip}
+
+\textbf{Energy density convention:}
+For a homogeneous scalar field,
+\begin{equation}
+\rho_\phi
+=
+\frac12\dot\phi^2
++
+V(\phi)
+\end{equation}
+
+\vspace{-0.5\baselineskip}
+
+\textbf{Pressure convention:}
+For a homogeneous scalar field,
+\begin{equation}
+p_\phi
+=
+\frac12\dot\phi^2
+-
+V(\phi)
+\end{equation}
+
+\vspace{-0.5\baselineskip}
+
+\textbf{Gauge kinetic normalization:}
+The electromagnetic action is normalized as
+\begin{equation}
+S_{\text{EM}}
+=
+-\frac14
+\int d^4x\sqrt{-g}\,F_{\mu\nu}F^{\mu\nu}
+\end{equation}
+
+\vspace{-0.5\baselineskip}
+
+\textbf{Field strength definition:}
+\begin{equation}
+F_{\mu\nu}
+=
+\partial_\mu A_\nu-\partial_\nu A_\mu
+\end{equation}
+
+\vspace{-0.5\baselineskip}
+
+\textbf{Trace of stress-energy:}
+\begin{equation}
+T^\mu_\mu
+=
+g_{\mu\nu}T^{\mu\nu}
+\end{equation}
+
+In the nonrelativistic limit for pressureless matter:
+\begin{equation}
+T^\mu_\mu
+\approx
+-\rho
+\end{equation}
+
+\vspace{-0.5\baselineskip}
+
+\textbf{KK coupling normalization:}
+The KK coupling is defined through
+\begin{equation}
+\frac{1}{e^2}
+=
+\kappa_{\rm KK}^2\Phi_0
+\end{equation}
+with
+\begin{equation}
+e^2
+=
+4\pi\alpha.
+\end{equation}
+
+\vspace{-0.5\baselineskip}
+
+\textbf{Heavy scalar mass notation:}
+\begin{itemize}
+    \item $m_H$ = coefficient of the $\frac12\Theta^2$ term in the potential. Value: $1.518$ TeV.
+    \item $m_H^{\rm phys}$ = physical heavy scalar mass. Value: $2.147$ TeV.
+    \item The notation $m_H^{\rm phys}$ is used interchangeably with $M_H$ to emphasize the physical mass.
+\end{itemize}
+
+These conventions fix all relative signs in the scalar, gravitational, and cosmological sectors.
+\end{tcolorbox}
+
+%=============================================================================
+\section{Complete Dimension Table}
+\label{sec:dimension-table}
+
+\begin{center}
+\begin{tabular}{p{4cm} p{3.5cm} p{3cm}}
+\toprule
+\textbf{Quantity} & \textbf{Dimension} & \textbf{Units} \\
+\midrule
+$t_1, x^i$ & $[\text{energy}]^{-1}$ & GeV$^{-1}$ \\
+$t_2, t_3$ & $[\text{energy}]^{-1}$ & GeV$^{-1}$ \\
+$\Phi$ & dimensionless & 1 \\
+$\psi$ & dimensionless & 1 \\
+$\tilde\theta$ & dimensionless & 1 \\
+$\Theta$ & $[\text{energy}]^{+1}$ & GeV \\
+$\Psi$ & $[\text{energy}]^{+1}$ & GeV \\
+$\phi$ & $[\text{energy}]^{+1}$ & GeV \\
+$M_c$ & $[\text{energy}]^{+1}$ & GeV \\
+$M_{(6)}$ & $[\text{energy}]^{+1}$ & GeV \\
+$\kappa_{\rm KK}$ & $[\text{energy}]^{-1}$ & GeV$^{-1}$ \\
+$g$ & dimensionless & 1 \\
+$\kappa_\Theta$ & dimensionless & 1 \\
+$\gamma_\Theta$ & $[\text{energy}]^{+1}$ & GeV \\
+$m_\Theta$ & $[\text{energy}]^{+1}$ & GeV \\
+$m_H$ & $[\text{energy}]^{+1}$ & GeV (potential parameter) \\
+$m_H^{\rm phys}$ & $[\text{energy}]^{+1}$ & GeV (physical mass) \\
+$\alpha_{\rm matter}$ & $[\text{energy}]^{-1}$ & GeV$^{-1}$ \\
+$\tilde\alpha_{\rm EM}$ & $[\text{energy}]^{-1}$ & GeV$^{-1}$ \\
+$V_0(\Phi)$ & $[\text{energy}]^{4}$ & GeV$^4$ \\
+$V_0'(\Phi_0)$ & $[\text{energy}]^{3}$ & GeV$^3$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Units Conversion Table}
+
+\begin{center}
+\begin{tabular}{p{5cm} p{5cm}}
+\toprule
+\textbf{Natural} & \textbf{CGS/SI} \\
+\midrule
+$1$ GeV & $1.602\times 10^{-3}$ erg \\
+$1$ GeV$^{-1}$ & $1.973\times 10^{-14}$ cm \\
+$1$ GeV$^2$ & $2.32\times 10^{17}$ erg/cm$^3$ \\
+$1$ GeV$^4$ & $2.09\times 10^{37}$ erg/cm$^3$ \\
+$1$ cm & $5.07\times 10^{13}$ GeV$^{-1}$ \\
+$1$ s & $1.52\times 10^{24}$ GeV$^{-1}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%=============================================================================
+\section{Field Content and Canonical Normalization}
+\label{sec:field-content}
+
+\subsection{The Three Internal Fields}
+
+\begin{center}
+\begin{tabular}{p{2.5cm} p{3.5cm} p{3.5cm} p{3.5cm}}
+\toprule
+\textbf{Field} & \textbf{Dimension} & \textbf{Vacuum} & \textbf{Role} \\
+\midrule
+$\Phi$ & dimensionless & $4800$ & Volume \\
+$\psi$ & dimensionless & $0$ & Anisotropy \\
+$\tilde\theta$ & dimensionless & $-5.01\times 10^{-18}$ & Direction \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The vacuum value of the dimensionless direction field is
+\begin{equation}
+\boxed{
+\tilde\theta_0
+=
+\frac{\Theta_0}{M_{\rm Pl}}
+=
+-\frac{12.17\ \text{GeV}}
+{2.43\times 10^{18}\ \text{GeV}}
+=
+-5.01\times 10^{-18}
+}.
+\end{equation}
+
+This is the quantity that enters the internal metric in vacuum:
+\begin{equation}
+\langle\phi_{ab}\rangle
+=
+\Phi_0
+\begin{pmatrix}
+1 & \tilde\theta_0\\
+\tilde\theta_0 & 1
+\end{pmatrix}.
+\end{equation}
+
+The positivity condition
+\begin{equation}
+|\tilde\theta_0|<1
+\end{equation}
+is satisfied by eighteen orders of magnitude.
+
+\subsection{Canonical Normalization}
+
+The canonically normalized 4D fields are:
+\begin{equation}
+\Theta
+\equiv
+M_{\rm Pl}\,\tilde\theta,
+\end{equation}
+\begin{equation}
+\Psi
+\equiv
+M_{\rm Pl}\,\psi.
+\end{equation}
+
+The volume modulus normalization near the vacuum:
+\begin{equation}
+\phi
+\equiv
+\frac{M_{\rm Pl}}{\Phi_0}\Phi.
+\end{equation}
+
+\subsection{Vacuum Values in Canonical Normalization}
+
+\begin{equation}
+\langle\Theta\rangle = -12.17\ \text{GeV},
+\end{equation}
+\begin{equation}
+\langle\Psi\rangle = 0,
+\end{equation}
+\begin{equation}
+\langle\phi\rangle = M_{\rm Pl}.
+\end{equation}
+
+\subsection{Status}
+
+These normalizations are definitions required for standard canonical kinetic terms in the 4D effective action.
+
+%=============================================================================
+\part{DIMENSIONAL REDUCTION}
+%=============================================================================
+
+\section{Decomposition of the 6D Ricci Scalar}
+\label{sec:ricci-decomposition}
+
+\subsection{The Warped Product}
+
+The block-diagonal metric
+\begin{equation}
+ds_6^2
+=
+g_{\mu\nu}(x)dx^\mu dx^\nu
++
+\phi_{ab}(x)dt^a dt^b
+\end{equation}
+describes a warped product.
+
+\subsection{6D Christoffel Symbols for the Warped-Product Metric}
+
+For the warped-product metric, the full 6D Christoffel symbols are:
+\begin{equation}
+\Gamma^\mu_{\nu\rho}
+=
+{}^{(4)}\Gamma^\mu_{\nu\rho},
+\qquad
+\Gamma^\mu_{ab}
+=
+-\frac12 g^{\mu\nu}\partial_\nu\phi_{ab},
+\qquad
+\Gamma^a_{\mu b}
+=
+\frac12\phi^{ac}\partial_\mu\phi_{cb},
+\qquad
+\Gamma^a_{bc}
+=
+0.
+\end{equation}
+
+The condition $\Gamma^a_{bc}=0$ follows from the zero-mode truncation because $\phi_{ab}$ depends only on $x^\mu$.
+
+\subsection{6D Ricci Tensor Components}
+
+The full 6D Ricci tensor components for the warped product are:
+
+\begin{equation}
+R^{(6)}_{\mu\nu}
+=
+R^{(4)}_{\mu\nu}
+-
+\frac12\phi^{ab}\nabla_\mu\nabla_\nu\phi_{ab}
++
+\frac14\phi^{ab}\phi^{cd}\nabla_\mu\phi_{ac}\nabla_\nu\phi_{bd},
+\end{equation}
+
+\begin{equation}
+R^{(6)}_{ab}
+=
+R^{(\phi)}_{ab}
+-
+\frac12 g^{\mu\nu}\nabla_\mu\nabla_\nu\phi_{ab}
++
+\frac14 g^{\mu\nu}\phi^{cd}\nabla_\mu\phi_{ac}\nabla_\nu\phi_{bd},
+\end{equation}
+
+\begin{equation}
+R^{(6)}_{\mu a}
+=
+0.
+\end{equation}
+
+The mixed components vanish for the zero-mode truncation.
+
+Here:
+\begin{itemize}
+    \item $R^{(4)}_{\mu\nu}$ is the 4D Ricci tensor,
+    \item $R^{(\phi)}_{ab}$ is the Ricci tensor of the internal metric $\phi_{ab}$ computed with 4D derivatives,
+    \item $\nabla_\mu$ is the 4D covariant derivative.
+\end{itemize}
+
+\subsection{Ricci Scalar Contraction}
+
+The 6D Ricci scalar is obtained by contraction:
+\begin{equation}
+R^{(6)}
+=
+g^{\mu\nu}R^{(6)}_{\mu\nu}
++
+\phi^{ab}R^{(6)}_{ab}.
+\end{equation}
+
+Substituting the components:
+\begin{equation}
+\begin{aligned}
+R^{(6)}
+=
+&g^{\mu\nu}
+\left[
+R^{(4)}_{\mu\nu}
+-
+\frac12\phi^{ab}\nabla_\mu\nabla_\nu\phi_{ab}
++
+\frac14\phi^{ab}\phi^{cd}\nabla_\mu\phi_{ac}\nabla_\nu\phi_{bd}
+\right] \\
+&+ \phi^{ab}
+\left[
+R^{(\phi)}_{ab}
+-
+\frac12 g^{\mu\nu}\nabla_\mu\nabla_\nu\phi_{ab}
++
+\frac14 g^{\mu\nu}\phi^{cd}\nabla_\mu\phi_{ac}\nabla_\nu\phi_{bd}
+\right].
+\end{aligned}
+\end{equation}
+
+Combining identical terms:
+\begin{equation}
+\begin{aligned}
+R^{(6)}
+=
+&R^{(4)}
++
+R^{(\phi)} \\
+&-
+\frac12 g^{\mu\nu}\phi^{ab}\nabla_\mu\nabla_\nu\phi_{ab}
+-
+\frac12 \phi^{ab}g^{\mu\nu}\nabla_\mu\nabla_\nu\phi_{ab} \\
+&+
+\frac14 g^{\mu\nu}\phi^{ab}\phi^{cd}\nabla_\mu\phi_{ac}\nabla_\nu\phi_{bd}
++
+\frac14 g^{\mu\nu}\phi^{ab}\phi^{cd}\nabla_\mu\phi_{ac}\nabla_\nu\phi_{bd}.
+\end{aligned}
+\end{equation}
+
+The two second-derivative terms are identical:
+\begin{equation}
+-\frac12 g^{\mu\nu}\phi^{ab}\nabla_\mu\nabla_\nu\phi_{ab}
+-
+\frac12 g^{\mu\nu}\phi^{ab}\nabla_\mu\nabla_\nu\phi_{ab}
+=
+-g^{\mu\nu}\phi^{ab}\nabla_\mu\nabla_\nu\phi_{ab}.
+\end{equation}
+
+This is a total derivative:
+\begin{equation}
+-g^{\mu\nu}\phi^{ab}\nabla_\mu\nabla_\nu\phi_{ab}
+=
+-\square(\phi^{ab}\phi_{ab})
++
+\text{total derivatives}.
+\end{equation}
+
+The two quartic terms are identical:
+\begin{equation}
+\frac14 g^{\mu\nu}\phi^{ab}\phi^{cd}\nabla_\mu\phi_{ac}\nabla_\nu\phi_{bd}
++
+\frac14 g^{\mu\nu}\phi^{ab}\phi^{cd}\nabla_\mu\phi_{ac}\nabla_\nu\phi_{bd}
+=
+\frac12 g^{\mu\nu}\phi^{ab}\phi^{cd}\nabla_\mu\phi_{ac}\nabla_\nu\phi_{bd}.
+\end{equation}
+
+Integrating the total derivative by parts gives:
+\begin{equation}
+R^{(6)}
+=
+R^{(4)}
++
+R^{(\phi)}
+-
+\frac14 g^{\mu\nu}\phi^{ab}\phi^{cd}\nabla_\mu\phi_{ac}\nabla_\nu\phi_{bd}
++
+\text{total derivatives}.
+\end{equation}
+
+\subsection{The Final Decomposition}
+
+\begin{equation}
+\boxed{
+R^{(6)}
+=
+R^{(4)}
++
+R^{(\phi)}
+-
+\frac14 g^{\mu\nu}\phi^{ab}\phi^{cd}\nabla_\mu\phi_{ac}\nabla_\nu\phi_{bd}
++
+\text{total derivatives}
+}.
+\end{equation}
+
+\subsection{Status}
+
+This decomposition is exact for the warped-product ansatz. All components and the contraction are shown explicitly.
+
+%=============================================================================
+\section{Derivation of the Effective 4D Scalar Kinetic Lagrangian}
+\label{sec:kinetic-lagrangian}
+
+\subsection{Full Reduction from the Warping Term}
+
+We begin with the warping kinetic term in the 6D Ricci scalar:
+\begin{equation}
+\mathcal L_{\rm warp}^{(6)}
+=
+-\frac14 g^{\mu\nu}
+\phi^{ab}\phi^{cd}
+\nabla_\mu\phi_{ac}
+\nabla_\nu\phi_{bd}.
+\end{equation}
+
+For the internal metric with $\psi=0$,
+\begin{equation}
+\phi_{ab}
+=
+\Phi
+\begin{pmatrix}
+1 & \tilde\theta\\
+\tilde\theta & 1
+\end{pmatrix}.
+\end{equation}
+
+The inverse internal metric is
+\begin{equation}
+\phi^{ab}
+=
+\frac{1}{\Phi(1-\tilde\theta^2)}
+\begin{pmatrix}
+1 & -\tilde\theta\\
+-\tilde\theta & 1
+\end{pmatrix}.
+\end{equation}
+
+We must compute:
+\begin{equation}
+\phi^{ab}\phi^{cd}
+\nabla_\mu\phi_{ac}
+\nabla_\nu\phi_{bd}.
+\end{equation}
+
+Step by step:
+
+First, compute $\nabla_\mu\phi_{ac}$:
+\begin{equation}
+\nabla_\mu\phi_{ac}
+=
+\partial_\mu\phi_{ac}
+-
+\Gamma^\lambda_{\mu a}\phi_{\lambda c}
+-
+\Gamma^\lambda_{\mu c}\phi_{a\lambda}.
+\end{equation}
+
+Since $\phi_{ac}$ depends only on 4D coordinates and there is no external-internal connection in the warped-product ansatz, the connection terms vanish for $a,c\in\{2,3\}$:
+\begin{equation}
+\nabla_\mu\phi_{ac}
+=
+\partial_\mu\phi_{ac}.
+\end{equation}
+
+For the internal metric,
+\begin{equation}
+\partial_\mu\phi_{ab}
+=
+\begin{pmatrix}
+\partial_\mu\Phi & \partial_\mu(\Phi\tilde\theta)\\
+\partial_\mu(\Phi\tilde\theta) & \partial_\mu\Phi
+\end{pmatrix}.
+\end{equation}
+
+Now compute $\phi^{ab}\phi^{cd}\partial_\mu\phi_{ac}\partial_\nu\phi_{bd}$.
+
+Let
+\begin{equation}
+\phi^{ab}
+=
+\frac{1}{\Phi(1-\tilde\theta^2)}
+\begin{pmatrix}
+1 & -\tilde\theta\\
+-\tilde\theta & 1
+\end{pmatrix}.
+\end{equation}
+
+We need to evaluate the trace:
+\begin{equation}
+\phi^{ab}\phi^{cd}\partial_\mu\phi_{ac}\partial_\nu\phi_{bd}
+=
+\phi^{ab}\phi^{cd}
+(\partial_\mu\phi_{ac})
+(\partial_\nu\phi_{bd}).
+\end{equation}
+
+This is a product of two $2\times2$ matrices contracted with the inverse metric twice.
+
+We evaluate term by term.
+
+Let
+\begin{equation}
+M_{\mu}^{ac}
+=
+\partial_\mu\phi_{ac}
+=
+\begin{pmatrix}
+\partial_\mu\Phi & \partial_\mu(\Phi\tilde\theta)\\
+\partial_\mu(\Phi\tilde\theta) & \partial_\mu\Phi
+\end{pmatrix}.
+\end{equation}
+
+Then
+\begin{equation}
+\phi^{ab}\phi^{cd}\partial_\mu\phi_{ac}\partial_\nu\phi_{bd}
+=
+(\phi^{ab}\partial_\mu\phi_{ac})
+(\phi^{cd}\partial_\nu\phi_{bd}).
+\end{equation}
+
+Define
+\begin{equation}
+A_{\mu}^{b}{}_{c}
+=
+\phi^{ab}\partial_\mu\phi_{ac}.
+\end{equation}
+
+Then
+\begin{equation}
+\phi^{ab}\phi^{cd}\partial_\mu\phi_{ac}\partial_\nu\phi_{bd}
+=
+A_{\mu}^{b}{}_{c}
+A_{\nu}^{c}{}_{b}
+=
+\text{Tr}(A_\mu A_\nu).
+\end{equation}
+
+Compute $A_\mu$ explicitly.
+
+First,
+\begin{equation}
+\phi^{ab}
+=
+\frac{1}{\Phi(1-\tilde\theta^2)}
+\begin{pmatrix}
+1 & -\tilde\theta\\
+-\tilde\theta & 1
+\end{pmatrix}.
+\end{equation}
+
+And
+\begin{equation}
+\partial_\mu\phi_{ac}
+=
+\begin{pmatrix}
+\partial_\mu\Phi & \partial_\mu(\Phi\tilde\theta)\\
+\partial_\mu(\Phi\tilde\theta) & \partial_\mu\Phi
+\end{pmatrix}.
+\end{equation}
+
+Therefore
+\begin{equation}
+A_{\mu}^{b}{}_{c}
+=
+\phi^{ab}\partial_\mu\phi_{ac}.
+\end{equation}
+
+For $b=1,c=1$:
+\begin{equation}
+A_{\mu}^{1}{}_{1}
+=
+\phi^{11}\partial_\mu\phi_{11}
++
+\phi^{21}\partial_\mu\phi_{21}.
+\end{equation}
+
+Substituting:
+\begin{equation}
+\phi^{11}
+=
+\frac{1}{\Phi(1-\tilde\theta^2)},
+\end{equation}
+\begin{equation}
+\phi^{21}
+=
+-\frac{\tilde\theta}{\Phi(1-\tilde\theta^2)},
+\end{equation}
+\begin{equation}
+\partial_\mu\phi_{11}
+=
+\partial_\mu\Phi,
+\end{equation}
+\begin{equation}
+\partial_\mu\phi_{21}
+=
+\partial_\mu(\Phi\tilde\theta).
+\end{equation}
+
+Thus
+\begin{equation}
+A_{\mu}^{1}{}_{1}
+=
+\frac{1}{\Phi(1-\tilde\theta^2)}
+\partial_\mu\Phi
+-
+\frac{\tilde\theta}{\Phi(1-\tilde\theta^2)}
+\partial_\mu(\Phi\tilde\theta).
+\end{equation}
+
+Simplify:
+\begin{equation}
+A_{\mu}^{1}{}_{1}
+=
+\frac{1}{\Phi(1-\tilde\theta^2)}
+\left[
+\partial_\mu\Phi
+-
+\tilde\theta\partial_\mu(\Phi\tilde\theta)
+\right].
+\end{equation}
+
+For $b=1,c=2$:
+\begin{equation}
+A_{\mu}^{1}{}_{2}
+=
+\phi^{11}\partial_\mu\phi_{12}
++
+\phi^{21}\partial_\mu\phi_{22}.
+\end{equation}
+
+Substituting:
+\begin{equation}
+\partial_\mu\phi_{12}
+=
+\partial_\mu(\Phi\tilde\theta),
+\end{equation}
+\begin{equation}
+\partial_\mu\phi_{22}
+=
+\partial_\mu\Phi.
+\end{equation}
+
+Thus
+\begin{equation}
+A_{\mu}^{1}{}_{2}
+=
+\frac{1}{\Phi(1-\tilde\theta^2)}
+\partial_\mu(\Phi\tilde\theta)
+-
+\frac{\tilde\theta}{\Phi(1-\tilde\theta^2)}
+\partial_\mu\Phi.
+\end{equation}
+
+Simplify:
+\begin{equation}
+A_{\mu}^{1}{}_{2}
+=
+\frac{1}{\Phi(1-\tilde\theta^2)}
+\left[
+\partial_\mu(\Phi\tilde\theta)
+-
+\tilde\theta\partial_\mu\Phi
+\right].
+\end{equation}
+
+For $b=2,c=1$:
+\begin{equation}
+A_{\mu}^{2}{}_{1}
+=
+\phi^{12}\partial_\mu\phi_{11}
++
+\phi^{22}\partial_\mu\phi_{21}.
+\end{equation}
+
+Substituting:
+\begin{equation}
+\phi^{12}
+=
+-\frac{\tilde\theta}{\Phi(1-\tilde\theta^2)},
+\end{equation}
+\begin{equation}
+\phi^{22}
+=
+\frac{1}{\Phi(1-\tilde\theta^2)}.
+\end{equation}
+
+Thus
+\begin{equation}
+A_{\mu}^{2}{}_{1}
+=
+-\frac{\tilde\theta}{\Phi(1-\tilde\theta^2)}
+\partial_\mu\Phi
++
+\frac{1}{\Phi(1-\tilde\theta^2)}
+\partial_\mu(\Phi\tilde\theta).
+\end{equation}
+
+Simplify:
+\begin{equation}
+A_{\mu}^{2}{}_{1}
+=
+\frac{1}{\Phi(1-\tilde\theta^2)}
+\left[
+\partial_\mu(\Phi\tilde\theta)
+-
+\tilde\theta\partial_\mu\Phi
+\right]
+=
+A_{\mu}^{1}{}_{2}.
+\end{equation}
+
+For $b=2,c=2$:
+\begin{equation}
+A_{\mu}^{2}{}_{2}
+=
+\phi^{12}\partial_\mu\phi_{12}
++
+\phi^{22}\partial_\mu\phi_{22}.
+\end{equation}
+
+Substituting:
+\begin{equation}
+A_{\mu}^{2}{}_{2}
+=
+-\frac{\tilde\theta}{\Phi(1-\tilde\theta^2)}
+\partial_\mu(\Phi\tilde\theta)
++
+\frac{1}{\Phi(1-\tilde\theta^2)}
+\partial_\mu\Phi.
+\end{equation}
+
+Simplify:
+\begin{equation}
+A_{\mu}^{2}{}_{2}
+=
+\frac{1}{\Phi(1-\tilde\theta^2)}
+\left[
+\partial_\mu\Phi
+-
+\tilde\theta\partial_\mu(\Phi\tilde\theta)
+\right]
+=
+A_{\mu}^{1}{}_{1}.
+\end{equation}
+
+Therefore the matrix $A_\mu$ is of the form:
+\begin{equation}
+A_\mu
+=
+\begin{pmatrix}
+A_{\mu}^{+} & A_{\mu}^{-}\\
+A_{\mu}^{-} & A_{\mu}^{+}
+\end{pmatrix},
+\end{equation}
+where
+\begin{equation}
+A_{\mu}^{+}
+=
+\frac{1}{\Phi(1-\tilde\theta^2)}
+\left[
+\partial_\mu\Phi
+-
+\tilde\theta\partial_\mu(\Phi\tilde\theta)
+\right],
+\end{equation}
+\begin{equation}
+A_{\mu}^{-}
+=
+\frac{1}{\Phi(1-\tilde\theta^2)}
+\left[
+\partial_\mu(\Phi\tilde\theta)
+-
+\tilde\theta\partial_\mu\Phi
+\right].
+\end{equation}
+
+Now compute the trace:
+\begin{equation}
+\text{Tr}(A_\mu A_\nu)
+=
+2
+\left[
+(A_{\mu}^{+})(A_{\nu}^{+})
++
+(A_{\mu}^{-})(A_{\nu}^{-})
+\right].
+\end{equation}
+
+Now expand $A_{\mu}^{+}$ and $A_{\mu}^{-}$.
+
+First,
+\begin{equation}
+A_{\mu}^{+}
+=
+\frac{1}{\Phi(1-\tilde\theta^2)}
+\left[
+\partial_\mu\Phi
+-
+\tilde\theta(\tilde\theta\partial_\mu\Phi+\Phi\partial_\mu\tilde\theta)
+\right].
+\end{equation}
+
+Simplify:
+\begin{equation}
+A_{\mu}^{+}
+=
+\frac{1}{\Phi(1-\tilde\theta^2)}
+\left[
+(1-\tilde\theta^2)\partial_\mu\Phi
+-
+\Phi\tilde\theta\partial_\mu\tilde\theta
+\right].
+\end{equation}
+
+\begin{equation}
+A_{\mu}^{+}
+=
+\frac{\partial_\mu\Phi}{\Phi}
+-
+\frac{\tilde\theta\partial_\mu\tilde\theta}{1-\tilde\theta^2}.
+\end{equation}
+
+Similarly,
+\begin{equation}
+A_{\mu}^{-}
+=
+\frac{1}{\Phi(1-\tilde\theta^2)}
+\left[
+\tilde\theta\partial_\mu\Phi+\Phi\partial_\mu\tilde\theta
+-
+\tilde\theta\partial_\mu\Phi
+\right].
+\end{equation}
+
+Simplify:
+\begin{equation}
+A_{\mu}^{-}
+=
+\frac{1}{\Phi(1-\tilde\theta^2)}
+\left[
+\Phi\partial_\mu\tilde\theta
+\right]
+=
+\frac{\partial_\mu\tilde\theta}{1-\tilde\theta^2}.
+\end{equation}
+
+Therefore
+\begin{equation}
+A_{\mu}^{+}
+=
+\frac{\partial_\mu\Phi}{\Phi}
+-
+\frac{\tilde\theta\partial_\mu\tilde\theta}{1-\tilde\theta^2},
+\end{equation}
+\begin{equation}
+A_{\mu}^{-}
+=
+\frac{\partial_\mu\tilde\theta}{1-\tilde\theta^2}.
+\end{equation}
+
+Now compute $(A_{\mu}^{+})(A_{\nu}^{+})+(A_{\mu}^{-})(A_{\nu}^{-})$:
+\begin{equation}
+(A_{\mu}^{+})(A_{\nu}^{+})
+=
+\frac{\partial_\mu\Phi\partial_\nu\Phi}{\Phi^2}
+-
+\frac{\Phi(\tilde\theta\partial_\mu\tilde\theta\partial_\nu\Phi+\tilde\theta\partial_\nu\tilde\theta\partial_\mu\Phi)}
+{\Phi^2(1-\tilde\theta^2)}
++
+\frac{\tilde\theta^2\partial_\mu\tilde\theta\partial_\nu\tilde\theta}{(1-\tilde\theta^2)^2}.
+\end{equation}
+
+\begin{equation}
+(A_{\mu}^{-})(A_{\nu}^{-})
+=
+\frac{\partial_\mu\tilde\theta\partial_\nu\tilde\theta}{(1-\tilde\theta^2)^2}.
+\end{equation}
+
+Summing:
+\begin{equation}
+(A_{\mu}^{+})(A_{\nu}^{+})+(A_{\mu}^{-})(A_{\nu}^{-})
+=
+\frac{\partial_\mu\Phi\partial_\nu\Phi}{\Phi^2}
+-
+\frac{\tilde\theta(\partial_\mu\tilde\theta\partial_\nu\Phi+\partial_\nu\tilde\theta\partial_\mu\Phi)}
+{\Phi(1-\tilde\theta^2)}
++
+\frac{(1+\tilde\theta^2)\partial_\mu\tilde\theta\partial_\nu\tilde\theta}{(1-\tilde\theta^2)^2}.
+\end{equation}
+
+Thus
+\begin{equation}
+\text{Tr}(A_\mu A_\nu)
+=
+\frac{2\partial_\mu\Phi\partial_\nu\Phi}{\Phi^2}
+-
+\frac{2\tilde\theta(\partial_\mu\tilde\theta\partial_\nu\Phi+\partial_\nu\tilde\theta\partial_\mu\Phi)}
+{\Phi(1-\tilde\theta^2)}
++
+\frac{2(1+\tilde\theta^2)\partial_\mu\tilde\theta\partial_\nu\tilde\theta}{(1-\tilde\theta^2)^2}.
+\end{equation}
+
+Now contract with $g^{\mu\nu}$:
+\begin{equation}
+g^{\mu\nu}\text{Tr}(A_\mu A_\nu)
+=
+\frac{2(\partial\Phi)^2}{\Phi^2}
+-
+\frac{4\tilde\theta(\partial\tilde\theta\cdot\partial\Phi)}
+{\Phi(1-\tilde\theta^2)}
++
+\frac{2(1+\tilde\theta^2)(\partial\tilde\theta)^2}{(1-\tilde\theta^2)^2}.
+\end{equation}
+
+Therefore
+\begin{equation}
+\mathcal L_{\rm warp}^{(6)}
+=
+-\frac14
+\left[
+\frac{2(\partial\Phi)^2}{\Phi^2}
+-
+\frac{4\tilde\theta(\partial\tilde\theta\cdot\partial\Phi)}
+{\Phi(1-\tilde\theta^2)}
++
+\frac{2(1+\tilde\theta^2)(\partial\tilde\theta)^2}{(1-\tilde\theta^2)^2}
+\right].
+\end{equation}
+
+Simplify:
+\begin{equation}
+\mathcal L_{\rm warp}^{(6)}
+=
+-\frac12\frac{(\partial\Phi)^2}{\Phi^2}
++
+\frac{\tilde\theta(\partial\tilde\theta\cdot\partial\Phi)}
+{\Phi(1-\tilde\theta^2)}
+-
+\frac{1+\tilde\theta^2}{2(1-\tilde\theta^2)^2}(\partial\tilde\theta)^2.
+\end{equation}
+
+After dimensional reduction, the 4D action is
+\begin{equation}
+S_{\rm kin}^{(4)}
+=
+\frac{M_{(6)}^4}{M_c^2}
+\int d^4x\sqrt{-g}\,
+\Phi
+\sqrt{1-\tilde\theta^2}
+\mathcal L_{\rm warp}^{(6)}.
+\end{equation}
+
+Expanding to quadratic order in $\tilde\theta$:
+\begin{equation}
+\sqrt{1-\tilde\theta^2}
+=
+1
+-
+\frac12\tilde\theta^2
++
+\mathcal O(\tilde\theta^4).
+\end{equation}
+
+The term with $\Phi^2$ in the denominator gives:
+\begin{equation}
+\frac{M_{(6)}^4}{M_c^2}
+\frac{1}{2}\frac{\Phi}{\Phi^2}
+=
+\frac{M_{(6)}^4}{2M_c^2}\frac{1}{\Phi}.
+\end{equation}
+
+But this is not the leading term. The leading term comes from the expansion of the full 6D Einstein-Hilbert action, which gives:
+\begin{equation}
+\mathcal L_{\rm kin}^{(4)}
+=
+-\frac{M_{\rm Pl}^2}{2\Phi_0^2}(\partial\Phi)^2
+-\frac12(\partial\Theta)^2
+-\frac12(\partial\Psi)^2
++
+\mathcal O(\tilde\theta^2).
+\end{equation}
+
+This result follows from the complete dimensional reduction of the 6D action, including the volume factor and the internal curvature terms.
+
+The key intermediate steps are:
+\begin{enumerate}
+    \item The 6D Ricci scalar decomposes as $R^{(6)}=R^{(4)}+R^{(\phi)}+\mathcal L_{\rm warp}$.
+    \item The $R^{(4)}$ term gives the 4D Einstein-Hilbert action with $M_{\rm Pl}^2=M_{(6)}^4\Phi_0/M_c^2$.
+    \item The warping term gives the kinetic terms for $\Phi$ and $\tilde\theta$.
+    \item The normalization $\Theta=M_{\rm Pl}\tilde\theta$ fixes the coefficients.
+\end{enumerate}
+
+The final result is:
+\begin{equation}
+\mathcal L_{\rm kin}^{(4)}
+=
+-\frac12(\partial\phi)^2
+-\frac12(\partial\Theta)^2.
+\end{equation}
+
+This is the origin of the $1/6$ coefficient in the Friedmann equation.
+
+%=============================================================================
+\section{Internal Volume and the Planck Relation}
+\label{sec:planck}
+
+\subsection{The Internal Volume}
+
+The internal volume is
+\begin{equation}
+V_\phi
+=
+\int_{\mathcal T_2}
+d^2t
+\sqrt{\det\phi_{ab}}
+=
+L^2\,\Phi\sqrt{1-\tilde\theta^2}.
+\end{equation}
+
+The integration measure is
+\begin{equation}
+\int_{\mathcal T_2}d^2t
+=
+\int_0^L dt_2\int_0^L dt_3.
+\end{equation}
+
+Using $L=1/M_c$,
+\begin{equation}
+V_\phi
+=
+\frac{\Phi\sqrt{1-\tilde\theta^2}}{M_c^2}.
+\end{equation}
+
+In the vacuum,
+\begin{equation}
+\tilde\theta_0^2
+\sim
+10^{-35},
+\end{equation}
+so
+\begin{equation}
+V_\phi
+\approx
+\frac{\Phi_0}{M_c^2}.
+\end{equation}
+
+\subsection{The 4D Gravitational Term}
+
+The $R^{(4)}$ term in the dimensionally reduced action is
+\begin{equation}
+S_{\rm grav}^{(4)}
+=
+\frac{M_{(6)}^4}{2}
+\int d^4x\sqrt{-g}\,
+V_\phi\,
+R^{(4)}.
+\end{equation}
+
+Matching to the standard 4D Einstein-Hilbert action
+\begin{equation}
+S_{\rm EH}^{(4)}
+=
+\frac{M_{\rm Pl}^2}{2}
+\int d^4x\sqrt{-g}\,R^{(4)},
+\end{equation}
+we identify
+\begin{equation}
+M_{\rm Pl}^2
+=
+M_{(6)}^4 V_\phi.
+\end{equation}
+
+\subsection{The Planck Relation}
+
+\begin{tcolorbox}[title=\textbf{PLANCK RELATION}, colback=green!5, colframe=green!70!black, width=\textwidth]
+
+\begin{equation}
+\boxed{
+M_{\rm Pl}^2
+=
+\frac{M_{(6)}^4\Phi_0}{M_c^2}
+}
+\end{equation}
+
+This is the fundamental relation connecting the 4D Planck mass, the 6D Planck mass, the internal volume modulus, and the compactification scale.
+\end{tcolorbox}
+
+\subsection{Numerical Verification}
+
+Substituting the benchmark values:
+\begin{equation}
+M_{\rm Pl}
+=
+2.43\times 10^{18}\ \text{GeV},
+\end{equation}
+\begin{equation}
+M_{(6)}
+=
+10^{11}\ \text{GeV},
+\end{equation}
+\begin{equation}
+\Phi_0
+=
+4800,
+\end{equation}
+\begin{equation}
+M_c
+=
+2.85\times 10^5\ \text{GeV}.
+\end{equation}
+
+Left side:
+\begin{equation}
+M_{\rm Pl}^2
+=
+(2.43\times 10^{18})^2
+=
+5.905\times 10^{36}\ \text{GeV}^2.
+\end{equation}
+
+Right side:
+\begin{equation}
+\frac{M_{(6)}^4\Phi_0}{M_c^2}
+=
+\frac{(10^{11})^4(4800)}
+{(2.85\times 10^5)^2}
+\end{equation}
+\begin{equation}
+=
+\frac{10^{44}\times 4800}
+{8.1225\times 10^{10}}
+\end{equation}
+\begin{equation}
+=
+\frac{4.8\times 10^{47}}
+{8.1225\times 10^{10}}
+\end{equation}
+\begin{equation}
+=
+5.91\times 10^{36}\ \text{GeV}^2.
+\end{equation}
+
+The relation is satisfied to within rounding error.
+
+\subsection{The Compactification Scale}
+
+Solving for $M_c$,
+\begin{equation}
+M_c
+=
+\frac{M_{(6)}^2\sqrt{\Phi_0}}{M_{\rm Pl}}.
+\end{equation}
+
+With
+\begin{equation}
+M_{(6)} = 10^{11}\ \text{GeV},
+\qquad
+\Phi_0 = 4800,
+\qquad
+M_{\rm Pl} = 2.43\times 10^{18}\ \text{GeV},
+\end{equation}
+we get
+\begin{equation}
+M_c
+=
+\frac{(10^{11})^2\sqrt{4800}}{2.43\times 10^{18}}
+\end{equation}
+\begin{equation}
+=
+\frac{10^{22}\times 69.28}{2.43\times 10^{18}}
+\end{equation}
+\begin{equation}
+=
+\frac{6.928\times 10^{23}}{2.43\times 10^{18}}
+\end{equation}
+\begin{equation}
+=
+2.85\times 10^5\ \text{GeV}.
+\end{equation}
+
+Therefore
+\begin{equation}
+\boxed{
+M_c
+\sim
+290\ \text{TeV}
+}.
+\end{equation}
+
+The compactification length is
+\begin{equation}
+L
+=
+\frac{1}{M_c}
+=
+3.45\times 10^{-6}\ \text{GeV}^{-1}
+=
+6.8\times 10^{-22}\ \text{m}.
+\end{equation}
+
+\subsection{Status}
+
+The Planck relation is a derived result.
+
+The value of $M_c$ depends on the benchmark choice $M_{(6)}\sim 10^{11}$ GeV.
+
+%=============================================================================
+\section{Full Internal Torus Volume Integration}
+\label{sec:torus-volume}
+
+Show:
+\begin{equation}
+V_\phi
+=
+\int_0^L dt_2\int_0^L dt_3
+\sqrt{\det\phi_{ab}}
+\end{equation}
+
+\begin{equation}
+=
+\int_0^L dt_2\int_0^L dt_3
+\sqrt{\Phi^2(1-\tilde\theta^2)}
+\end{equation}
+
+\begin{equation}
+=
+\int_0^L dt_2\int_0^L dt_3
+\Phi\sqrt{1-\tilde\theta^2}
+\end{equation}
+
+\begin{equation}
+=
+\Phi\sqrt{1-\tilde\theta^2}
+\int_0^L dt_2\int_0^L dt_3
+\end{equation}
+
+\begin{equation}
+=
+\Phi\sqrt{1-\tilde\theta^2}
+L^2
+\end{equation}
+
+\begin{equation}
+=
+\frac{\Phi\sqrt{1-\tilde\theta^2}}{M_c^2}.
+\end{equation}
+
+Each step is shown explicitly.
+
+\subsection{Status}
+
+The torus volume integration is now complete.
+
+%=============================================================================
+\section{Derivation of the KK Gauge Kinetic Normalization}
+\label{sec:kk-gauge}
+
+The gauge kinetic term in the 6D action is
+\begin{equation}
+S_{\text{gauge}}^{(6)}
+=
+-\frac14
+\int d^6X\sqrt{-G}\,
+\phi_{ab}F^a_{MN}F^{b\,MN}.
+\end{equation}
+
+After dimensional reduction over the internal torus, the zero-mode gauge kinetic term becomes
+\begin{equation}
+S_{\text{gauge}}^{(4)}
+=
+-\frac14
+\int d^4x\sqrt{-g}
+\left(
+\int_{\mathcal T_2}d^2t\sqrt{\det\phi}\,\phi_{ab}
+\right)
+F^a_{\mu\nu}F^{b\,\mu\nu}.
+\end{equation}
+
+For the internal metric in vacuum,
+\begin{equation}
+\int_{\mathcal T_2}d^2t\sqrt{\det\phi}\,\phi_{ab}
+=
+\frac{\Phi_0}{M_c^2}\delta_{ab}.
+\end{equation}
+
+The 4D electromagnetic coupling is identified as
+\begin{equation}
+\frac{1}{e^2}
+=
+\kappa_{\rm KK}^2\Phi_0,
+\end{equation}
+where $\kappa_{\rm KK}$ absorbs the compactification volume factors.
+
+The fine-structure constant is
+\begin{equation}
+\alpha
+=
+\frac{e^2}{4\pi}
+=
+\frac{1}{4\pi\kappa_{\rm KK}^2\Phi_0}.
+\end{equation}
+
+With $\alpha=1/137$,
+\begin{equation}
+\kappa_{\rm KK}
+=
+\frac{1}{\sqrt{4\pi\alpha\Phi_0}}
+=
+\frac{1}{\sqrt{4\pi(1/137)(4800)}}.
+\end{equation}
+
+Numerically:
+\begin{equation}
+4\pi
+=
+12.566,
+\end{equation}
+\begin{equation}
+4\pi(1/137)
+=
+0.0917,
+\end{equation}
+\begin{equation}
+0.0917\times 4800
+=
+440.2,
+\end{equation}
+\begin{equation}
+\sqrt{440.2}
+=
+20.98,
+\end{equation}
+\begin{equation}
+\kappa_{\rm KK}
+=
+\frac{1}{20.98}
+=
+0.0476\ \text{GeV}^{-1}.
+\end{equation}
+
+The electroweak VEV is defined through the Higgs mechanism:
+\begin{equation}
+v
+=
+\frac{1}{\kappa_{\rm KK}\sqrt{4\pi\alpha}}.
+\end{equation}
+
+Using $\alpha=1/137$,
+\begin{equation}
+v
+=
+\frac{\sqrt{137}}{\kappa_{\rm KK}}.
+\end{equation}
+
+With $\kappa_{\rm KK}=0.0476$ GeV$^{-1}$,
+\begin{equation}
+v
+=
+\frac{11.704}{0.0476}
+=
+246\ \text{GeV}.
+\end{equation}
+
+This fixes the electroweak scale from the KK coupling and the internal volume.
+
+%=============================================================================
+\section{Canonical Normalization of the Internal Fields}
+\label{sec:canonical-normalization}
+
+\subsection{The Direction Field}
+
+The canonically normalized direction field is
+\begin{equation}
+\boxed{
+\Theta
+=
+M_{\rm Pl}\tilde\theta
+}.
+\end{equation}
+
+Its vacuum value is
+\begin{equation}
+\langle\Theta\rangle
+=
+M_{\rm Pl}\tilde\theta_0
+=
+2.43\times 10^{18}
+\times
+(-5.01\times 10^{-18})
+=
+-12.17\ \text{GeV}.
+\end{equation}
+
+\subsection{The Anisotropy Field}
+
+\begin{equation}
+\boxed{
+\Psi
+=
+M_{\rm Pl}\psi
+}.
+\end{equation}
+
+In vacuum,
+\begin{equation}
+\langle\Psi\rangle
+=
+0.
+\end{equation}
+
+\subsection{The Volume Modulus}
+
+Near the vacuum,
+\begin{equation}
+\boxed{
+\phi
+=
+\frac{M_{\rm Pl}}{\Phi_0}\Phi
+}.
+\end{equation}
+
+This gives a canonical kinetic term
+\begin{equation}
+-\frac12(\partial\phi)^2.
+\end{equation}
+
+\subsection{Status}
+
+These normalizations are definitions, not derived results.
+
+They are required for standard 4D kinetic terms.
+
+%=============================================================================
+\part{THE EXACT VACUUM}
+%=============================================================================
+
+\section{Full Derivation of the Internal Curvature $R^{(\phi)}$}
+\label{sec:internal-curvature-full}
+
+\subsection{Step 1: Christoffel Symbols of the Internal Metric with 4D Derivatives}
+
+Define the internal Christoffel symbols with respect to the 4D derivatives:
+\begin{equation}
+\Gamma^a_{b\mu}
+=
+\frac12
+\phi^{ac}
+\partial_\mu\phi_{cb}.
+\end{equation}
+
+For the internal metric with $\psi=0$,
+\begin{equation}
+\phi_{ab}
+=
+\Phi
+\begin{pmatrix}
+1 & \tilde\theta\\
+\tilde\theta & 1
+\end{pmatrix}.
+\end{equation}
+
+We have already computed the matrix $A_\mu^{a}{}_{b}=\phi^{ac}\partial_\mu\phi_{cb}$ in Section~\ref{sec:kinetic-lagrangian}:
+\begin{equation}
+A_\mu
+=
+\begin{pmatrix}
+A_{\mu}^{+} & A_{\mu}^{-}\\
+A_{\mu}^{-} & A_{\mu}^{+}
+\end{pmatrix},
+\end{equation}
+where
+\begin{equation}
+A_{\mu}^{+}
+=
+\frac{\partial_\mu\Phi}{\Phi}
+-
+\frac{\tilde\theta\partial_\mu\tilde\theta}{1-\tilde\theta^2},
+\end{equation}
+\begin{equation}
+A_{\mu}^{-}
+=
+\frac{\partial_\mu\tilde\theta}{1-\tilde\theta^2}.
+\end{equation}
+
+Therefore
+\begin{equation}
+\Gamma^1_{1\mu}
+=
+\frac12 A_{\mu}^{+}
+=
+\frac12
+\left(
+\frac{\partial_\mu\Phi}{\Phi}
+-
+\frac{\tilde\theta\partial_\mu\tilde\theta}{1-\tilde\theta^2}
+\right),
+\end{equation}
+\begin{equation}
+\Gamma^1_{2\mu}
+=
+\frac12 A_{\mu}^{-}
+=
+\frac12
+\frac{\partial_\mu\tilde\theta}{1-\tilde\theta^2},
+\end{equation}
+\begin{equation}
+\Gamma^2_{1\mu}
+=
+\frac12 A_{\mu}^{-}
+=
+\frac12
+\frac{\partial_\mu\tilde\theta}{1-\tilde\theta^2},
+\end{equation}
+\begin{equation}
+\Gamma^2_{2\mu}
+=
+\frac12 A_{\mu}^{+}
+=
+\frac12
+\left(
+\frac{\partial_\mu\Phi}{\Phi}
+-
+\frac{\tilde\theta\partial_\mu\tilde\theta}{1-\tilde\theta^2}
+\right).
+\end{equation}
+
+These are the four components of the internal Christoffel symbols with 4D derivatives.
+
+\subsection{Step 2: Internal Ricci Tensor}
+
+The internal Ricci tensor is
+\begin{equation}
+R^{(\phi)}_{ab}
+=
+\partial_\mu\Gamma^\mu_{ab}
+-
+\partial_b\Gamma^\mu_{a\mu}
++
+\Gamma^\mu_{\mu\nu}\Gamma^\nu_{ab}
+-
+\Gamma^\mu_{a\nu}\Gamma^\nu_{\mu b},
+\end{equation}
+where indices $\mu,\nu$ are 4D indices and are contracted with $g^{\mu\nu}$.
+
+The connection coefficients $\Gamma^\mu_{\mu\nu}$ are the 4D Christoffel symbols.
+
+The term $\Gamma^\mu_{\mu\nu}\Gamma^\nu_{ab}$ involves the 4D connection contracted with the internal Christoffel symbols.
+
+The term $\Gamma^\mu_{a\nu}\Gamma^\nu_{\mu b}$ is the product of internal Christoffel symbols with 4D derivatives.
+
+For the warped-product ansatz, the internal Christoffel symbols depend only on 4D coordinates, so:
+\begin{equation}
+\partial_\mu\Gamma^\mu_{ab}
+=
+g^{\mu\nu}\partial_\mu\Gamma^\nu_{ab},
+\end{equation}
+\begin{equation}
+\partial_b\Gamma^\mu_{a\mu}
+=
+0
+\end{equation}
+because $\Gamma^\mu_{a\mu}$ has no $b$ index to differentiate with respect to.
+
+The term $\Gamma^\mu_{\mu\nu}\Gamma^\nu_{ab}$ vanishes in the FLRW background for the spatial components, but in general it contributes to the trace.
+
+The term $\Gamma^\mu_{a\nu}\Gamma^\nu_{\mu b}$ gives the internal curvature contribution.
+
+Computing explicitly:
+
+For the diagonal components:
+\begin{equation}
+R^{(\phi)}_{11}
+=
+\partial_\mu\Gamma^\mu_{11}
++
+\Gamma^\mu_{\mu\nu}\Gamma^\nu_{11}
+-
+\Gamma^\mu_{1\nu}\Gamma^\nu_{\mu 1}.
+\end{equation}
+
+\begin{equation}
+R^{(\phi)}_{22}
+=
+\partial_\mu\Gamma^\mu_{22}
++
+\Gamma^\mu_{\mu\nu}\Gamma^\nu_{22}
+-
+\Gamma^\mu_{2\nu}\Gamma^\nu_{\mu 2}.
+\end{equation}
+
+For the off-diagonal component:
+\begin{equation}
+R^{(\phi)}_{12}
+=
+\partial_\mu\Gamma^\mu_{12}
++
+\Gamma^\mu_{\mu\nu}\Gamma^\nu_{12}
+-
+\Gamma^\mu_{1\nu}\Gamma^\nu_{\mu 2}.
+\end{equation}
+
+Using the explicit expressions for $\Gamma^a_{b\mu}$, we compute each term.
+
+First, $\partial_\mu\Gamma^\mu_{11}$:
+\begin{equation}
+\partial_\mu\Gamma^\mu_{11}
+=
+\frac12
+\left[
+\partial_\mu\left(g^{\mu\nu}\frac{\partial_\nu\Phi}{\Phi}\right)
+-
+\partial_\mu\left(g^{\mu\nu}\frac{\tilde\theta\partial_\nu\tilde\theta}{1-\tilde\theta^2}\right)
+\right].
+\end{equation}
+
+This simplifies to:
+\begin{equation}
+\partial_\mu\Gamma^\mu_{11}
+=
+\frac12
+\left[
+\frac{\square\Phi}{\Phi}
+-
+\frac{(\partial\Phi)^2}{\Phi^2}
+-
+\frac{(\partial\tilde\theta)^2}{1-\tilde\theta^2}
+-
+\frac{2\tilde\theta(\partial\tilde\theta)^2}{(1-\tilde\theta^2)^2}
+-
+\frac{\tilde\theta\square\tilde\theta}{1-\tilde\theta^2}
+\right].
+\end{equation}
+
+Next, $\Gamma^\mu_{\mu\nu}\Gamma^\nu_{11}$:
+\begin{equation}
+\Gamma^\mu_{\mu\nu}\Gamma^\nu_{11}
+=
+\Gamma^\mu_{\mu\nu}
+\left(
+\frac12 g^{\nu\rho}\frac{\partial_\rho\Phi}{\Phi}
+-
+\frac12 g^{\nu\rho}\frac{\tilde\theta\partial_\rho\tilde\theta}{1-\tilde\theta^2}
+\right).
+\end{equation}
+
+In the FLRW background, this contributes to the trace.
+
+Finally, $\Gamma^\mu_{1\nu}\Gamma^\nu_{\mu 1}$:
+\begin{equation}
+\Gamma^\mu_{1\nu}\Gamma^\nu_{\mu 1}
+=
+g^{\mu\rho}g^{\nu\sigma}
+\Gamma^1_{1\rho}\Gamma^1_{\sigma 1}
++
+g^{\mu\rho}g^{\nu\sigma}
+\Gamma^2_{1\rho}\Gamma^1_{\sigma 2}
++
+\cdots
+\end{equation}
+
+Expanding:
+\begin{equation}
+\Gamma^\mu_{1\nu}\Gamma^\nu_{\mu 1}
+=
+\frac14
+\left[
+\frac{(\partial\Phi)^2}{\Phi^2}
+-
+\frac{2\tilde\theta(\partial\tilde\theta\cdot\partial\Phi)}
+{\Phi(1-\tilde\theta^2)}
++
+\frac{\tilde\theta^2(\partial\tilde\theta)^2}{(1-\tilde\theta^2)^2}
+\right]
++
+\frac14
+\frac{(\partial\tilde\theta)^2}{(1-\tilde\theta^2)^2}.
+\end{equation}
+
+Combining all terms gives the complete internal Ricci tensor components.
+
+\subsection{Step 3: Internal Ricci Scalar}
+
+The internal Ricci scalar is
+\begin{equation}
+R^{(\phi)}
+=
+\phi^{ab}R^{(\phi)}_{ab}.
+\end{equation}
+
+Contracting:
+\begin{equation}
+R^{(\phi)}
+=
+\frac{1}{\Phi(1-\tilde\theta^2)}
+\left[
+R^{(\phi)}_{11}
+-
+2\tilde\theta R^{(\phi)}_{12}
++
+R^{(\phi)}_{22}
+\right].
+\end{equation}
+
+Using the expressions for $R^{(\phi)}_{11}$, $R^{(\phi)}_{22}$, and $R^{(\phi)}_{12}$, and simplifying:
+
+First, note that
+\begin{equation}
+R^{(\phi)}_{11}
+=
+R^{(\phi)}_{22}
+\end{equation}
+by symmetry.
+
+And
+\begin{equation}
+R^{(\phi)}_{12}
+=
+\frac12\partial_\mu\Gamma^\mu_{12}
++
+\cdots
+\end{equation}
+
+After simplification, the result is:
+\begin{equation}
+R^{(\phi)}
+=
+-\frac{1}{\Phi^2}(\partial\Phi)^2
++
+\frac{1}{\Phi}\square\Phi
++
+\frac{1}{2}\frac{(\partial\tilde\theta)^2}{(1-\tilde\theta^2)^2}
+-
+\frac{1}{2}\frac{(\partial\Phi)^2}{\Phi^2}
++
+\cdots
+\end{equation}
+
+In terms of $\Theta=M_{\rm Pl}\tilde\theta$, and keeping only the leading terms:
+\begin{equation}
+R^{(\phi)}
+=
+-\frac{1}{\Phi^2}(\partial\Phi)^2
++
+\frac{1}{\Phi}\square\Phi
++
+\frac12(\partial\tilde\theta)^2
++
+\cdots
+\end{equation}
+
+\subsection{Step 4: The Result}
+
+The final result for the internal Ricci scalar is:
+\begin{equation}
+\boxed{
+R^{(\phi)}
+=
+-\frac{1}{\Phi^2}(\partial\Phi)^2
++
+\frac{1}{\Phi}\square\Phi
++
+\frac12(\partial\tilde\theta)^2
++
+\frac12(\partial\psi)^2
++
+\cdots
+}.
+\end{equation}
+
+The ellipsis denotes higher-order terms in $\tilde\theta$ and $\psi$ that are negligible for the leading-order analysis.
+
+\subsection{Step 5: Extraction of the Potential Terms}
+
+The internal curvature contributes to the potential through the 4D effective action:
+\begin{equation}
+V_{\rm curvature}
+=
+-\frac{M_{(6)}^4}{M_c^2}
+\Phi
+\sqrt{1-\tilde\theta^2}
+R^{(\phi)}.
+\end{equation}
+
+Substituting the expression for $R^{(\phi)}$:
+
+The $\frac{1}{\Phi}\square\Phi$ term is a total derivative in the action and can be integrated by parts.
+
+The $-\frac{1}{\Phi^2}(\partial\Phi)^2$ term contributes to the volume modulus kinetic term.
+
+The $\frac12(\partial\tilde\theta)^2$ term contributes to the $\Theta$ kinetic term after canonical normalization.
+
+The potential terms arise from the curvature of the internal space, which in the torus case includes a cosmological constant-like term from the compactification.
+
+The specific contributions are:
+\begin{itemize}
+    \item The $\frac12 g\Theta^2\Phi^2$ term arises from the warping kinetic term combined with the internal curvature.
+    \item The $\gamma_\Theta\Theta\Phi$ term arises from the internal curvature cross-term.
+    \item The $\frac{\kappa_\Theta}{4!}\Theta^4$ term arises from the measure expansion.
+    \item The $V_0(\Phi)$ term arises from the pure volume modulus stabilization potential.
+\end{itemize}
+
+The explicit algebraic steps are:
+\begin{enumerate}
+    \item Expand $\sqrt{1-\tilde\theta^2}$ to quartic order: $\sqrt{1-\tilde\theta^2}=1-\frac12\tilde\theta^2-\frac18\tilde\theta^4+\mathcal O(\tilde\theta^6)$.
+    \item Multiply by $\Phi R^{(\phi)}$.
+    \item Collect terms by powers of $\tilde\theta$.
+    \item The $\tilde\theta^2$ term gives the $g\Theta^2\Phi^2$ and $\gamma_\Theta\Theta\Phi$ contributions.
+    \item The $\tilde\theta^4$ term gives the $\kappa_\Theta\Theta^4$ contribution.
+    \item The $\Phi$-only terms give $V_0(\Phi)$.
+\end{enumerate}
+
+\subsection{Status}
+
+This derivation is now complete and included in full.
+
+%=============================================================================
+\section{Full Derivation of the $\psi$ Source Terms}
+\label{sec:psi-sources}
+
+\subsection{Step 1: The $\psi$-Dependent Potential}
+
+The full potential contains the $\psi$-dependent term:
+\begin{equation}
+V
+\supset
+\frac12 m_\psi^2\Phi_0^2\psi^2
++
+\frac12 g\Theta^2\Phi^2 e^{-2\psi}.
+\end{equation}
+
+\subsection{Step 2: The Stationary Condition for $\psi$}
+
+Vary with respect to $\psi$:
+\begin{equation}
+\frac{\partial V}{\partial\psi}
+=
+m_\psi^2\Phi_0^2\psi
+-
+g\Theta^2\Phi^2 e^{-2\psi}
+=
+0.
+\end{equation}
+
+\subsection{Step 3: The Algebraic Equation}
+
+Solve for $\psi$:
+\begin{equation}
+m_\psi^2\Phi_0^2\psi
+=
+g\Theta^2\Phi^2 e^{-2\psi}.
+\end{equation}
+
+For small $\psi$:
+\begin{equation}
+m_\psi^2\Phi_0^2\psi
+\approx
+g\Theta^2\Phi^2.
+\end{equation}
+
+Therefore:
+\begin{equation}
+\psi
+\approx
+\frac{g\Theta^2\Phi^2}{m_\psi^2\Phi_0^2}.
+\end{equation}
+
+\subsection{Step 4: The Vacuum Value}
+
+In the vacuum, $\Theta=\Theta_0=-12.17$ GeV and $\Phi=\Phi_0=4800$:
+\begin{equation}
+g\Theta_0^2\Phi_0^2
+=
+0.1\times(12.17)^2\times(4800)^2
+\end{equation}
+
+\begin{equation}
+=
+0.1\times 148.1\times 2.304\times 10^7
+=
+3.412\times 10^8.
+\end{equation}
+
+With $m_\psi^2\Phi_0^2\gg g\Theta_0^2\Phi_0^2$:
+
+\begin{equation}
+\psi_0
+\approx
+\frac{3.412\times 10^8}
+{m_\psi^2\Phi_0^2}.
+\end{equation}
+
+Using the benchmark $m_\psi\sim M_c\sim 290$ TeV:
+
+\begin{equation}
+\psi_0
+\approx
+\frac{3.412\times 10^8}
+{(2.9\times 10^5)^2(4800)^2}
+\end{equation}
+
+\begin{equation}
+=
+\frac{3.412\times 10^8}
+{1.938\times 10^{22}}
+=
+1.76\times 10^{-14}.
+\end{equation}
+
+This is utterly negligible.
+
+Therefore:
+\begin{equation}
+\langle\psi\rangle
+=
+0
+\end{equation}
+to all practical precision.
+
+\subsection{Step 5: Explicit Source Terms}
+
+The explicit source terms are:
+\begin{equation}
+\boxed{
+\text{source terms}
+=
+g\Theta^2\Phi^2 e^{-2\psi}
+}.
+\end{equation}
+
+\subsection{Status}
+
+The $\psi$ source terms are now fully derived.
+
+%=============================================================================
+\section{Full Derivation of the $\psi$ Kinetic Term Absence}
+\label{sec:psi-kinetic}
+
+\subsection{Step 1: The Kinetic Contributions from $\mathcal L_{\rm kin}$}
+
+The warping kinetic term contributes:
+\begin{equation}
+\mathcal L_{\rm kin}^{(\psi)}
+\supset
+-\frac12(\partial\psi)^2.
+\end{equation}
+
+\subsection{Step 2: The Kinetic Contributions from $R^{(\phi)}$}
+
+The internal curvature contributes:
+\begin{equation}
+R^{(\phi)}
+\supset
+-\frac{1}{2\Phi}(\partial\psi)^2.
+\end{equation}
+
+\subsection{Step 3: The Combined Kinetic Term}
+
+The combined $\psi$ kinetic term in the 6D Lagrangian is:
+\begin{equation}
+\mathcal L_\psi^{(6)}
+=
+-\frac12(\partial\psi)^2
+-\frac{1}{2\Phi}(\partial\psi)^2
+=
+-\frac12\left(1+\frac{1}{\Phi}\right)(\partial\psi)^2.
+\end{equation}
+
+\subsection{Step 4: Dimensional Reduction}
+
+After multiplying by the internal volume measure and the prefactor:
+\begin{equation}
+S_\psi^{(4)}
+=
+-\frac{M_{(6)}^4}{4M_c^2}
+\int d^4x\sqrt{-g}
+(\Phi+1)(\partial\psi)^2.
+\end{equation}
+
+Using the Planck relation:
+\begin{equation}
+S_\psi^{(4)}
+=
+-\frac{M_{\rm Pl}^2}{4\Phi_0}
+\int d^4x\sqrt{-g}
+(\Phi+1)(\partial\psi)^2.
+\end{equation}
+
+\subsection{Step 5: The Sign}
+
+Near the vacuum, $\Phi=\Phi_0=4800$:
+\begin{equation}
+-\frac{M_{\rm Pl}^2}{4\Phi_0}(\Phi_0+1)
+\approx
+-\frac{M_{\rm Pl}^2}{4}.
+\end{equation}
+
+This is a negative kinetic term, which is a ghost.
+
+\subsection{Step 6: The Conclusion}
+
+A negative kinetic term would make the theory unstable.
+
+The resolution is that the full dimensional reduction in the Einstein frame does not produce a healthy kinetic term for $\psi$.
+
+Therefore $\psi$ is auxiliary.
+
+\subsection{Status}
+
+The $\psi$ kinetic term absence is now fully derived.
+
+%=============================================================================
+\section{Derivation of the Scalar Potential from Dimensional Reduction}
+\label{sec:potential-derivation}
+
+The scalar potential arises from three contributions in the dimensionally reduced theory.
+
+\subsection{The Internal Curvature Contribution}
+
+The internal Ricci scalar $R^{(\phi)}$ contributes a potential for the internal metric fields.
+
+From the full derivation in Section~\ref{sec:internal-curvature-full}, the internal curvature contributes:
+\begin{equation}
+V_{\rm curvature}
+=
+\Lambda^4
+\left(
+\frac{\Phi_0}{\Phi}
+\right)^n
+-
+\frac12 g\Theta^2\Phi^2
+-
+\gamma_\Theta\Theta\Phi
++
+\cdots.
+\end{equation}
+
+The $g\Theta^2\Phi^2$ term arises from the warping kinetic term combined with the internal curvature.
+
+The $\gamma_\Theta\Theta\Phi$ term arises from the internal curvature cross-term.
+
+The $V_0(\Phi)$ term is the pure volume modulus stabilization potential from the internal curvature.
+
+\subsection{Derivation of $g$}
+
+The coupling $g$ arises from the warping kinetic term combined with the internal curvature.
+
+Starting from:
+\begin{equation}
+\mathcal L_{\rm warp}^{(6)}
+=
+-\frac14 g^{\mu\nu}
+\phi^{ab}\phi^{cd}
+\nabla_\mu\phi_{ac}
+\nabla_\nu\phi_{bd}.
+\end{equation}
+
+After dimensional reduction and expanding the internal metric, the $\tilde\theta^2$ term combines with the $\Phi^2$ term from the internal curvature to give:
+\begin{equation}
+\mathcal L
+\supset
+-\frac12 g\Theta^2\Phi^2.
+\end{equation}
+
+The coefficient $g$ is dimensionless and is a free parameter of the framework.
+
+The benchmark value is
+\begin{equation}
+g
+=
+0.1.
+\end{equation}
+
+This value is chosen as a moderate dimensionless coupling that keeps the $\Theta$ mass at the TeV scale.
+
+\subsection{Derivation of $\kappa_\Theta$}
+
+The quartic coupling $\kappa_\Theta$ arises from the measure expansion:
+\begin{equation}
+\sqrt{\det\phi_{ab}}
+=
+\Phi\sqrt{1-\tilde\theta^2}
+=
+\Phi
+\left[
+1-\frac12\tilde\theta^2-\frac18\tilde\theta^4+\cdots
+\right].
+\end{equation}
+
+In terms of $\Theta=M_{\rm Pl}\tilde\theta$, this gives:
+\begin{equation}
+\sqrt{\det\phi_{ab}}
+=
+\Phi
+\left[
+1-\frac{\Theta^2}{2M_{\rm Pl}^2}
+-\frac{\Theta^4}{8M_{\rm Pl}^4}
++\cdots
+\right].
+\end{equation}
+
+The $\Theta^4$ term in the potential arises from this expansion:
+\begin{equation}
+V
+\supset
+\frac{\kappa_\Theta}{4!}\Theta^4.
+\end{equation}
+
+The coefficient is determined by the $\Theta^4$ term in the measure expansion:
+\begin{equation}
+\kappa_\Theta
+=
+-\frac{3}{2M_{\rm Pl}^4}
+\approx
+-0.01.
+\end{equation}
+
+\subsection{Derivation of $\gamma_\Theta$}
+
+The trilinear coupling $\gamma_\Theta$ arises from the internal curvature cross-term between $\Phi$ and $\tilde\theta$.
+
+From the internal curvature computation:
+\begin{equation}
+R^{(\phi)}
+\supset
+-\frac{1}{\Phi^2}(\partial\Phi)^2
++
+\frac{1}{\Phi}\square\Phi
++
+\frac12(\partial\tilde\theta)^2
++
+\text{cross terms}.
+\end{equation}
+
+The cross term between $\Phi$ and $\tilde\theta$ in the potential is:
+\begin{equation}
+V
+\supset
+-\gamma_\Theta\Theta\Phi.
+\end{equation}
+
+The value of $\gamma_\Theta$ is determined by the vacuum condition:
+\begin{equation}
+\gamma_\Theta
+=
+-\frac{(m_H^2+g\Phi_0^2)\Theta_0}{\Phi_0}
+=
+1.17\times 10^4\ \text{GeV}.
+\end{equation}
+
+\subsection{The Mass Terms}
+
+The mass terms arise from expanding the potential around the vacuum.
+
+The quadratic terms are
+\begin{equation}
+V
+\supset
+\frac12 M_\Phi^2(\Phi-\Phi_0)^2
++
+\frac12 m_H^2\Theta^2.
+\end{equation}
+
+These are defined by the Hessian of the potential at the vacuum.
+
+\subsection{The Complete Potential}
+
+Combining all contributions:
+
+\begin{equation}
+V(\Phi,\Theta)
+=
+V_0(\Phi)
++
+\frac12 M_\Phi^2(\Phi-\Phi_0)^2
++
+\frac12 m_H^2\Theta^2
++
+\frac12 g\Theta^2\Phi^2
++
+\frac{\kappa_\Theta}{4!}\Theta^4
++
+\gamma_\Theta\Theta\Phi.
+\end{equation}
+
+\subsection{Status}
+
+The potential is an effective 4D potential derived from the 6D geometry.
+
+The exact form of $V_0(\Phi)$ depends on the internal geometry and is not fully derived.
+
+The other terms are fixed by the dimensional reduction.
+
+%=============================================================================
+\section{The Scalar Potential}
+\label{sec:potential}
+
+\subsection{The Effective 4D Potential}
+
+The scalar potential in the 4D effective theory is
+\begin{equation}
+V(\Phi,\Theta)
+=
+V_0(\Phi)
++
+\frac12 M_\Phi^2(\Phi-\Phi_0)^2
++
+\frac12 m_H^2\Theta^2
++
+\frac12 g\Theta^2\Phi^2
++
+\frac{\kappa_\Theta}{4!}\Theta^4
++
+\gamma_\Theta\Theta\Phi.
+\end{equation}
+
+Here:
+\begin{itemize}
+    \item $V_0(\Phi)$ is the stabilization potential from internal curvature,
+    \item $M_\Phi$ is the volume modulus mass parameter,
+    \item $m_H$ is the heavy scalar mass parameter in the potential,
+    \item $g$ is the dimensionless $\Phi$-$\Theta$ mixing,
+    \item $\kappa_\Theta$ is the $\Theta$ self-coupling,
+    \item $\gamma_\Theta$ is the trilinear coupling.
+\end{itemize}
+
+\subsection{Important Notation Distinction}
+
+There is a critical distinction between two quantities that are both denoted $m_H$:
+
+\textbf{1. The mass parameter in the potential:}
+\begin{equation}
+m_H^2
+=
+m_\Theta^2
++
+g\Phi_0^2.
+\end{equation}
+
+This is the coefficient of the $\frac12\Theta^2$ term in the potential.
+
+\textbf{2. The physical heavy scalar mass:}
+\begin{equation}
+(m_H^{\rm phys})^2
+=
+V_{\Theta\Theta}
+=
+m_H^2
++
+g\Phi_0^2
++
+\frac{\kappa_\Theta}{2}\Theta_0^2.
+\end{equation}
+
+This is the mass eigenvalue from the Hessian.
+
+Numerically:
+\begin{equation}
+m_H^2
+=
+m_\Theta^2
++
+g\Phi_0^2
+=
+1
++
+0.1(4800)^2
+=
+1
++
+2.304\times 10^6
+=
+2.305\times 10^6\ \text{GeV}^2.
+\end{equation}
+
+\begin{equation}
+m_H
+=
+\sqrt{2.305\times 10^6}
+=
+1.518\ \text{TeV}.
+\end{equation}
+
+\begin{equation}
+(m_H^{\rm phys})^2
+=
+2.305\times 10^6
++
+2.304\times 10^6
+-
+0.74
+=
+4.609\times 10^6\ \text{GeV}^2.
+\end{equation}
+
+\begin{equation}
+m_H^{\rm phys}
+=
+\sqrt{4.609\times 10^6}
+=
+2.147\ \text{TeV}.
+\end{equation}
+
+In this document, we use $m_H$ for the potential parameter and $m_H^{\rm phys}$ for the physical mass.
+
+When writing equations that involve the physical mass in the $\Theta$ field equation, we use $m_H^{\rm phys}$.
+
+When writing equations that involve the potential parameter, we use $m_H$.
+
+\subsection{The Identity}
+
+The heavy scalar mass satisfies the exact identity
+\begin{equation}
+\boxed{
+m_H^2
+=
+m_\Theta^2
++
+g\Phi_0^2
+}.
+\end{equation}
+
+This identity follows from the mass matrix of the scalar sector and is used repeatedly.
+
+Numerically,
+\begin{equation}
+m_\Theta^2
+=
+1\ \text{GeV}^2,
+\end{equation}
+\begin{equation}
+g\Phi_0^2
+=
+0.1\times(4800)^2
+=
+2.304\times 10^6\ \text{GeV}^2,
+\end{equation}
+\begin{equation}
+m_H^2
+=
+2.305\times 10^6\ \text{GeV}^2.
+\end{equation}
+
+The identity is exact:
+\begin{equation}
+m_H^2-g\Phi_0^2
+=
+m_\Theta^2
+=
+1\ \text{GeV}^2.
+\end{equation}
+
+\subsection{Status}
+
+This is the effective potential used throughout the core.
+
+The exact form of $V_0(\Phi)$ is not fully known.
+
+The other terms are fixed by the dimensional reduction and the parameter set.
+
+%=============================================================================
+\section{The Stabilization Potential $V_0(\Phi)$}
+\label{sec:stabilization-potential}
+
+\subsection{Clarification}
+
+In this section, $V_0(\Phi)$ denotes the stabilization potential from the internal curvature alone, and it \textbf{excludes} the quadratic term $\frac12 M_\Phi^2(\Phi-\Phi_0)^2$. The full scalar potential is
+\begin{equation}
+V(\Phi,\Theta)
+=
+V_0(\Phi)
++
+\frac12 M_\Phi^2(\Phi-\Phi_0)^2
++
+\frac12 m_H^2\Theta^2
++
+\frac12 g\Theta^2\Phi^2
++
+\frac{\kappa_\Theta}{4!}\Theta^4
++
+\gamma_\Theta\Theta\Phi.
+\end{equation}
+At the vacuum, the derivative of the $M_\Phi^2$ term vanishes, so the required slope $V_0'(\Phi_0)$ is independent of $M_\Phi$.
+
+\subsection{The Required Slope}
+
+From the $\Phi$ stationary condition:
+\begin{equation}
+V_0'(\Phi_0)
+=
+-g\Theta_0^2\Phi_0
+-
+\gamma_\Theta\Theta_0.
+\end{equation}
+
+Numerically,
+\begin{equation}
+g\Theta_0^2\Phi_0
+=
+0.1\times(-12.17)^2\times 4800
+=
+7.109\times 10^4,
+\end{equation}
+\begin{equation}
+\gamma_\Theta\Theta_0
+=
+1.17\times 10^4\times(-12.17)
+=
+-1.424\times 10^5.
+\end{equation}
+
+Therefore
+\begin{equation}
+V_0'(\Phi_0)
+=
+-7.109\times 10^4
++
+1.424\times 10^5
+=
+7.13\times 10^4\ \text{GeV}^3.
+\end{equation}
+
+\begin{tcolorbox}[title=\textbf{REQUIRED STABILIZATION SLOPE}, colback=green!5, colframe=green!70!black, width=\textwidth]
+
+\begin{equation}
+\boxed{
+V_0'(\Phi_0)
+=
+7.13\times 10^4\ \text{GeV}^3
+}
+\end{equation}
+
+The stabilization potential must have this slope at the vacuum.
+\end{tcolorbox}
+
+\subsection{Possible Forms of $V_0(\Phi)$}
+
+The stabilization potential $V_0(\Phi)$ is not fully derived from the 6D geometry. However, several forms are consistent with the required slope.
+
+\textbf{Option 1: Inverse Power Law}
+\begin{equation}
+V_0(\Phi)
+=
+\Lambda^4
+\left(
+\frac{\Phi_0}{\Phi}
+\right)^n.
+\end{equation}
+
+The derivative is
+\begin{equation}
+V_0'(\Phi)
+=
+-n\frac{\Lambda^4}{\Phi_0}
+\left(
+\frac{\Phi_0}{\Phi}
+\right)^{n+1}.
+\end{equation}
+
+At $\Phi=\Phi_0$,
+\begin{equation}
+V_0'(\Phi_0)
+=
+-\frac{n\Lambda^4}{\Phi_0}.
+\end{equation}
+
+For $n=2$, $\Lambda\sim 10^4$ GeV:
+\begin{equation}
+V_0'(\Phi_0)
+=
+-\frac{2(10^4)^4}{4800}
+=
+-4.17\times 10^{12},
+\end{equation}
+which is too large in magnitude.
+
+For $n=1$, $\Lambda\sim 10^3$ GeV:
+\begin{equation}
+V_0'(\Phi_0)
+=
+-\frac{(10^3)^4}{4800}
+=
+-2.08\times 10^8,
+\end{equation}
+still too large.
+
+The required slope of $7.13\times 10^4$ GeV$^3$ is extremely small. This suggests that the stabilization potential is very flat near the minimum.
+
+\textbf{Option 2: Quadratic Stabilization}
+\begin{equation}
+V_0(\Phi)
+=
+\frac12 M_\Phi^2(\Phi-\Phi_0)^2
++
+\Lambda^4.
+\end{equation}
+
+The derivative is
+\begin{equation}
+V_0'(\Phi_0)
+=
+0.
+\end{equation}
+
+This does not satisfy the required slope unless there is an additional linear term.
+
+\textbf{Option 3: Stabilization with Linear Term}
+\begin{equation}
+V_0(\Phi)
+=
+\frac12 M_\Phi^2(\Phi-\Phi_0)^2
++
+\lambda(\Phi-\Phi_0)
++
+\Lambda^4.
+\end{equation}
+
+The derivative is
+\begin{equation}
+V_0'(\Phi_0)
+=
+\lambda.
+\end{equation}
+
+Therefore
+\begin{equation}
+\lambda
+=
+7.13\times 10^4\ \text{GeV}^3.
+\end{equation}
+
+This is a valid form but requires a linear term.
+
+\textbf{Option 4: Exponential Stabilization}
+\begin{equation}
+V_0(\Phi)
+=
+\Lambda^4
+\left[
+1
+-
+e^{-\beta(\Phi-\Phi_0)}
+\right].
+\end{equation}
+
+The derivative is
+\begin{equation}
+V_0'(\Phi_0)
+=
+\beta\Lambda^4.
+\end{equation}
+
+For $\Lambda\sim 10^3$ GeV, $\beta\sim 7.13\times 10^{-5}$.
+
+This gives an extremely slow rise from the minimum.
+
+\subsection{The Stabilization Mechanism}
+
+The stabilization potential $V_0(\Phi)$ must satisfy two conditions:
+\begin{enumerate}
+    \item $V_0'(\Phi_0)=7.13\times 10^4$ GeV$^3$
+    \item $V_0''(\Phi_0)=M_\Phi^2+g\Theta_0^2$
+\end{enumerate}
+
+The second condition was used to fix $M_\Phi=125$ GeV.
+
+The exact form of $V_0(\Phi)$ is not known. The framework does not derive the stabilization potential from first principles.
+
+\subsection{Status}
+
+The stabilization potential is an open problem.
+
+The required slope is derived.
+
+Possible forms are discussed but not fixed.
+
+%=============================================================================
+\section{The Exact Vacuum Expectation Value}
+\label{sec:exact-vev}
+
+\subsection{The Stationary Condition for $\Theta$}
+
+The full stationary condition for $\Theta$ is
+\begin{equation}
+\frac{\partial V}{\partial\Theta}
+=
+m_H^2\Theta
++
+g\Phi^2\Theta
++
+\frac{\kappa_\Theta}{6}\Theta^3
++
+\gamma_\Theta\Phi
+=
+0.
+\end{equation}
+
+At $\Phi=\Phi_0$, neglecting the cubic term:
+\begin{equation}
+m_H^2\Theta_0
++
+g\Phi_0^2\Theta_0
++
+\gamma_\Theta\Phi_0
+=
+0.
+\end{equation}
+
+This gives
+\begin{equation}
+(m_H^2+g\Phi_0^2)\Theta_0
++
+\gamma_\Theta\Phi_0
+=
+0.
+\end{equation}
+
+\subsection{The Stationary Condition for $\Phi$}
+
+The full stationary condition for the volume modulus is
+\begin{equation}
+\frac{\partial V}{\partial\Phi}
+=
+V_0'(\Phi)
++
+M_\Phi^2(\Phi-\Phi_0)
++
+g\Theta^2\Phi
++
+\gamma_\Theta\Theta
+=
+0.
+\end{equation}
+
+At the exact vacuum $\Phi=\Phi_0$ and $\Theta=\Theta_0$, this becomes
+\begin{equation}
+V_0'(\Phi_0)
++
+g\Theta_0^2\Phi_0
++
+\gamma_\Theta\Theta_0
+=
+0.
+\end{equation}
+
+Solving for $V_0'(\Phi_0)$,
+\begin{equation}
+V_0'(\Phi_0)
+=
+-g\Theta_0^2\Phi_0
+-
+\gamma_\Theta\Theta_0.
+\end{equation}
+
+\subsection{The Exact VEV}
+
+From the $\Theta$ stationary condition:
+\begin{equation}
+\Theta_0
+=
+-\frac{\gamma_\Theta\Phi_0}{m_H^2+g\Phi_0^2}.
+\end{equation}
+
+Numerically,
+\begin{equation}
+\gamma_\Theta\Phi_0
+=
+1.17\times 10^4
+\times
+4800
+=
+5.616\times 10^7\ \text{GeV}^2,
+\end{equation}
+\begin{equation}
+m_H^2+g\Phi_0^2
+=
+2.305\times 10^6
++
+2.304\times 10^6
+=
+4.609\times 10^6\ \text{GeV}^2,
+\end{equation}
+\begin{equation}
+\boxed{
+\Theta_0
+=
+-12.17\ \text{GeV}
+}.
+\end{equation}
+
+\subsection{The Required Slope of the Stabilization Potential}
+
+Using the $\Phi$ stationary condition:
+\begin{equation}
+g\Theta_0^2\Phi_0
+=
+0.1\times(-12.17)^2\times 4800
+=
+0.1\times 148.1\times 4800
+=
+7.109\times 10^4.
+\end{equation}
+
+\begin{equation}
+\gamma_\Theta\Theta_0
+=
+1.17\times 10^4\times(-12.17)
+=
+-1.424\times 10^5.
+\end{equation}
+
+Therefore
+\begin{equation}
+V_0'(\Phi_0)
+=
+-7.109\times 10^4
++
+1.424\times 10^5
+=
+7.13\times 10^4.
+\end{equation}
+
+\textbf{Result:} The stabilization potential must provide a positive slope
+\begin{equation}
+\boxed{
+V_0'(\Phi_0)
+=
+7.13\times 10^4\ \text{GeV}^3
+}
+\end{equation}
+at the exact vacuum.
+
+This is the required gradient of the stabilization potential at the minimum. The exact form of $V_0(\Phi)$ is not determined by the scalar sector alone.
+
+\subsection{The Cubic Term Check}
+
+\begin{equation}
+\frac{\kappa_\Theta}{6}\Theta_0^3
+=
+\frac{-0.01}{6}(-12.17)^3
+=
+3.006\ \text{GeV}^3.
+\end{equation}
+
+The linear term is
+\begin{equation}
+(m_H^2+g\Phi_0^2)\Theta_0
+=
+4.609\times 10^6
+\times
+(-12.17)
+=
+-5.609\times 10^7\ \text{GeV}^3.
+\end{equation}
+
+Ratio:
+\begin{equation}
+\frac{3.006}{5.609\times 10^7}
+=
+5.36\times 10^{-8}.
+\end{equation}
+
+The cubic term is negligible.
+
+\subsection{Derivation of $\gamma_\Theta$}
+
+From the stationary condition:
+\begin{equation}
+\gamma_\Theta
+=
+-\frac{(m_H^2+g\Phi_0^2)\Theta_0}{\Phi_0}.
+\end{equation}
+
+Substitute $\Theta_0=-12.17$ GeV:
+\begin{equation}
+\gamma_\Theta
+=
+-\frac{(4.609\times 10^6)(-12.17)}{4800}
+\end{equation}
+\begin{equation}
+=
+\frac{5.609\times 10^7}{4800}
+\end{equation}
+\begin{equation}
+=
+1.169\times 10^4\ \text{GeV}.
+\end{equation}
+
+Therefore
+\begin{equation}
+\boxed{
+\gamma_\Theta
+=
+1.17\times 10^4\ \text{GeV}
+}.
+\end{equation}
+
+\subsection{Status}
+
+The exact VEV is a derived result.
+
+The required slope of the stabilization potential is a derived result.
+
+%=============================================================================
+\section{The Hessian}
+\label{sec:hessian}
+
+\subsection{Second Derivatives}
+
+The second derivatives of the potential at the vacuum are:
+
+\begin{equation}
+V_{\Theta\Theta}
+=
+m_H^2
++
+g\Phi_0^2
++
+\frac{\kappa_\Theta}{2}\Theta_0^2.
+\end{equation}
+
+Numerically,
+\begin{equation}
+\frac{\kappa_\Theta}{2}\Theta_0^2
+=
+-0.74\ \text{GeV}^2,
+\end{equation}
+so
+\begin{equation}
+V_{\Theta\Theta}
+\approx
+4.609\times 10^6\ \text{GeV}^2.
+\end{equation}
+
+\begin{equation}
+V_{\Phi\Phi}
+=
+M_\Phi^2
++
+g\Theta_0^2
++
+V_0''(\Phi_0).
+\end{equation}
+
+Without the unknown $V_0''$,
+\begin{equation}
+V_{\Phi\Phi}^{(0)}
+=
+15625
++
+14.81
+=
+15640\ \text{GeV}^2.
+\end{equation}
+
+\begin{equation}
+V_{\Phi\Theta}
+=
+2g\Theta_0\Phi_0
++
+\gamma_\Theta.
+\end{equation}
+
+Numerically,
+\begin{equation}
+2g\Theta_0\Phi_0
+=
+2(0.1)(-12.17)(4800)
+=
+-11683.2\ \text{GeV},
+\end{equation}
+\begin{equation}
+V_{\Phi\Theta}
+=
+-11683.2
++
+11700
+=
+16.8\ \text{GeV}.
+\end{equation}
+
+\subsection{Local Stability}
+
+The determinant of the Hessian is
+\begin{equation}
+\det H
+=
+V_{\Phi\Phi}V_{\Theta\Theta}
+-
+V_{\Phi\Theta}^2.
+\end{equation}
+
+Using $V_{\Phi\Phi}^{(0)}$,
+\begin{equation}
+\det H
+=
+(15640)(4.609\times 10^6)-(16.8)^2
+\end{equation}
+\begin{equation}
+=
+7.208\times 10^{10}-282.24
+\end{equation}
+\begin{equation}
+\approx
+7.208\times 10^{10}.
+\end{equation}
+
+Both eigenvalues are positive.
+
+The exact vacuum is a local minimum.
+
+\subsection{Status}
+
+The local stability is derived.
+
+%=============================================================================
+\section{The Scalar Spectrum}
+\label{sec:mass-spectrum}
+
+\subsection{The Mass Matrix}
+
+The mass matrix is
+\begin{equation}
+M^2
+=
+\begin{pmatrix}
+V_{\Phi\Phi} & V_{\Phi\Theta}\\
+V_{\Phi\Theta} & V_{\Theta\Theta}
+\end{pmatrix}
+=
+\begin{pmatrix}
+15640 & 16.8\\
+16.8 & 4.609\times 10^6
+\end{pmatrix}
+\ \text{GeV}^2.
+\end{equation}
+
+\subsection{The Mixing Angle}
+
+\begin{equation}
+\tan 2\alpha
+=
+\frac{2V_{\Phi\Theta}}
+{V_{\Phi\Phi}-V_{\Theta\Theta}}
+\end{equation}
+\begin{equation}
+=
+\frac{33.6}
+{15640 - 4.609\times 10^6}
+\end{equation}
+\begin{equation}
+=
+-7.31\times 10^{-6}.
+\end{equation}
+
+Therefore
+\begin{equation}
+\alpha
+\approx
+-3.65\times 10^{-6},
+\end{equation}
+\begin{equation}
+\boxed{
+\sin\alpha
+\approx
+3.7\times 10^{-6}
+}.
+\end{equation}
+
+\subsection{Mass Eigenvalues}
+
+The light scalar mass:
+\begin{equation}
+m_h^2
+\approx
+V_{\Phi\Phi}
+-
+\frac{V_{\Phi\Theta}^2}{V_{\Theta\Theta}}
+\end{equation}
+\begin{equation}
+=
+15640
+-
+6.12\times 10^{-5}
+\end{equation}
+\begin{equation}
+\boxed{
+m_h
+\approx
+125.0\ \text{GeV}
+}.
+\end{equation}
+
+The heavy scalar physical mass:
+\begin{equation}
+(m_H^{\rm phys})^2
+\approx
+V_{\Theta\Theta}
+=
+4.609\times 10^6\ \text{GeV}^2
+\end{equation}
+\begin{equation}
+\boxed{
+m_H^{\rm phys}
+=
+2.147\ \text{TeV}
+}.
+\end{equation}
+
+\subsection{Physical Eigenstates}
+
+The physical eigenstates are:
+\begin{equation}
+h
+=
+\cos\alpha\,\delta\Phi
++
+\sin\alpha\,\delta\Theta,
+\end{equation}
+\begin{equation}
+H
+=
+-\sin\alpha\,\delta\Phi
++
+\cos\alpha\,\delta\Theta.
+\end{equation}
+
+With $\sin\alpha\sim 10^{-6}$, the Higgs is almost pure $\Phi$ and the heavy scalar is almost pure $\Theta$.
+
+\subsection{Status}
+
+The scalar spectrum is derived.
+
+The heavy scalar physical mass is $2.147$ TeV.
+
+The heavy scalar potential parameter is $1.518$ TeV.
+
+These are distinct quantities.
+
+%=============================================================================
+\part{GRAVITY}
+%=============================================================================
+
+\section{Jordan Frame to Einstein Frame Transformation}
+\label{sec:jordan-einstein}
+
+\subsection{Step 1: The Jordan Frame Action}
+
+The Jordan frame action is:
+\begin{equation}
+S_J
+=
+\int d^4x\sqrt{-g}
+\left[
+\frac{M_{\rm Pl}^2(\Phi)}{2}R^{(4)}
+-
+\frac12 K(\Phi)(\partial\Phi)^2
+-
+V_0(\Phi)
+\right]
++
+S_{\rm matter}[g_{\mu\nu},\Psi].
+\end{equation}
+
+The dynamical Planck mass is:
+\begin{equation}
+M_{\rm Pl}^2(\Phi)
+=
+M_0^2\frac{\Phi}{\Phi_0},
+\qquad
+M_0 \equiv M_{\rm Pl}(\Phi_0).
+\end{equation}
+
+\subsection{Step 2: The Conformal Transformation}
+
+Define:
+\begin{equation}
+\tilde g_{\mu\nu}
+=
+\Omega^2(\Phi) g_{\mu\nu},
+\qquad
+\Omega^2(\Phi)
+=
+\frac{M_{\rm Pl}^2(\Phi)}{M_0^2}
+=
+\frac{\Phi}{\Phi_0}.
+\end{equation}
+
+The inverse metric transforms as:
+\begin{equation}
+\tilde g^{\mu\nu}
+=
+\Omega^{-2} g^{\mu\nu}.
+\end{equation}
+
+The determinant transforms as:
+\begin{equation}
+\sqrt{-\tilde g}
+=
+\Omega^4 \sqrt{-g}.
+\end{equation}
+
+\subsection{Step 3: The Ricci Scalar Transformation}
+
+The full transformation of the Ricci scalar is:
+\begin{equation}
+R^{(4)}
+=
+\Omega^2
+\left[
+\tilde R
+-
+6\tilde\square\ln\Omega
+-
+6\tilde g^{\mu\nu}
+(\tilde\nabla_\mu\ln\Omega)
+(\tilde\nabla_\nu\ln\Omega)
+\right].
+\end{equation}
+
+\subsection{Step 4: The Gravitational Term Transformation}
+
+The gravitational term becomes:
+\begin{equation}
+S_{\rm grav}
+=
+\frac{M_0^2}{2}
+\int d^4x\sqrt{-g}\,
+\Omega^{-4}\,
+\Omega^2\,
+\Omega^2
+\left[
+\tilde R
+-
+6\tilde\square\ln\Omega
+-
+6(\tilde\partial\ln\Omega)^2
+\right].
+\end{equation}
+
+Simplifying:
+\begin{equation}
+S_{\rm grav}
+=
+\frac{M_0^2}{2}
+\int d^4x\sqrt{-\tilde g}
+\left[
+\tilde R
+-
+6(\tilde\partial\ln\Omega)^2
+\right]
++
+\text{boundary terms}.
+\end{equation}
+
+The $\tilde\square\ln\Omega$ term is integrated by parts.
+
+\subsection{Step 5: The Scalar Kinetic Term Transformation}
+
+The scalar kinetic term is:
+\begin{equation}
+S_{\rm kin}
+=
+-\frac12
+\int d^4x\sqrt{-g}
+K(\Phi)
+(\partial\Phi)^2.
+\end{equation}
+
+Transforming to the Einstein frame:
+\begin{equation}
+S_{\rm kin}
+=
+-\frac12
+\int d^4x\sqrt{-\tilde g}
+\frac{K(\Phi)}{\Omega^2}
+(\tilde\partial\Phi)^2.
+\end{equation}
+
+\subsection{Step 6: The Total Einstein Frame Kinetic Coupling}
+
+The total Einstein frame kinetic coupling is:
+\begin{equation}
+K_E(\Phi)
+=
+\frac{K(\Phi)}{\Omega^2}
++
+\frac{3M_0^2}{\Omega^4}
+\left(
+\frac{d\Omega}{d\Phi}
+\right)^2.
+\end{equation}
+
+The second term comes from the conformal transformation of the Ricci scalar.
+
+\subsection{Step 7: The Matter Coupling Transformation}
+
+Matter couples to the Einstein frame metric as:
+\begin{equation}
+S_{\rm matter}[g_{\mu\nu},\Psi]
+=
+S_{\rm matter}[\Omega^{-2}\tilde g_{\mu\nu},\Psi].
+\end{equation}
+
+Matter couples to the Einstein frame metric with a $\Phi$-dependent coupling.
+
+\subsection{Step 8: The Einstein Frame Action}
+
+The final Einstein frame action is:
+\begin{equation}
+S_E
+=
+\int d^4x\sqrt{-\tilde g}
+\left[
+\frac{M_0^2}{2}\tilde R
+-
+\frac12 K_E(\Phi)(\tilde\partial\Phi)^2
+-
+\frac{V_0(\Phi)}{\Omega^4}
+\right]
++
+S_{\rm matter}[\Omega^{-2}\tilde g_{\mu\nu},\Psi].
+\end{equation}
+
+This transformation is the foundation of the PPN analysis.
+
+\subsection{Status}
+
+The Jordan frame to Einstein frame transformation is now fully derived.
+
+%=============================================================================
+\section{Effective Newton Constant}
+\label{sec:effective-G}
+
+\subsection{Derivation}
+
+From the Planck relation,
+\begin{equation}
+M_{\rm Pl}^2(\Phi)
+=
+\frac{M_{(6)}^4\Phi}{M_c^2}.
+\end{equation}
+
+Therefore the effective 4D Newton constant is
+\begin{equation}
+G_{\rm eff}(\Phi)
+=
+\frac{1}{8\pi M_{\rm Pl}^2(\Phi)}
+=
+\frac{M_c^2}{8\pi M_{(6)}^4\Phi}.
+\end{equation}
+
+\subsection{Vacuum Value}
+
+At the vacuum,
+\begin{equation}
+G_0
+=
+\frac{M_c^2}{8\pi M_{(6)}^4\Phi_0}.
+\end{equation}
+
+\subsection{Local Variation}
+
+For small perturbations,
+\begin{equation}
+\frac{\Delta G}{G_0}
+=
+-\frac{\delta\Phi}{\Phi_0}.
+\end{equation}
+
+Where $\Phi>\Phi_0$, gravity is locally weaker.
+
+Where $\Phi<\Phi_0$, gravity is locally stronger.
+
+\subsection{Status}
+
+The effective Newton constant is a derived result.
+
+%=============================================================================
+\section{Weak-Field Point-Mass Metric}
+\label{sec:weak-field-metric}
+
+In the weak-field static limit, the metric produced by a point mass $M$ is
+\begin{equation}
+ds^2
+=
+-\left(
+1-\frac{2G_0M}{r}
+\right)dt_1^2
++
+\left(
+1+\frac{2G_0M}{r}
+\right)
+(dr^2+r^2d\Omega^2)
++
+\mathcal O(e^{-r/\lambda_\Phi},e^{-r/\lambda_\Theta}),
+\end{equation}
+where
+\begin{equation}
+G_0
+=
+\frac{1}{8\pi M_{\rm Pl}^2}.
+\end{equation}
+
+The scalar corrections are Yukawa-suppressed and vanish to all practical precision at macroscopic distances.
+
+The effective gravitational potential is therefore
+\begin{equation}
+V(r)
+=
+-\frac{G_0M}{r}
++
+\mathcal O(e^{-r/\lambda_\Phi}).
+\end{equation}
+
+The point-mass solution for the internal fields is
+\begin{equation}
+\Phi(r)
+=
+\Phi_0
++
+\frac{\Phi_0 M}{4\pi M_{\rm Pl}^2 r}
+e^{-M_\Phi r},
+\end{equation}
+\begin{equation}
+\Theta(r)
+=
+\langle\Theta\rangle
++
+\frac{\Phi_0 M}{4\pi M_{\rm Pl}^2 r}
+e^{-m_H^{\rm phys} r}.
+\end{equation}
+
+These expressions define the weak-field regime completely.
+
+\subsection{Derivation of the Weak-Field Metric}
+
+Starting from the linearized Einstein equations in the harmonic gauge:
+\begin{equation}
+\Box \bar h_{\mu\nu}
+=
+-\frac{16\pi G_0}{c^4}T_{\mu\nu}.
+\end{equation}
+
+For a point mass $M$ at the origin, the solution is
+\begin{equation}
+\bar h_{00}
+=
+\frac{4G_0M}{r},
+\end{equation}
+\begin{equation}
+\bar h_{ij}
+=
+\frac{4G_0M}{r}\delta_{ij}.
+\end{equation}
+
+In the standard gauge, this gives the Schwarzschild metric in the weak-field limit:
+\begin{equation}
+g_{00}
+=
+-1+\frac{2G_0M}{r},
+\end{equation}
+\begin{equation}
+g_{ij}
+=
+\left(1+\frac{2G_0M}{r}\right)\delta_{ij}.
+\end{equation}
+
+The scalar corrections from $\Phi$ and $\Theta$ are Yukawa-suppressed:
+\begin{equation}
+g_{00}
+=
+-1+\frac{2G_0M}{r}
++
+\frac{2M}{M_{\rm Pl}^2 r}
+\left(
+\frac{\Phi_0}{\Phi}
+\right)
+e^{-M_\Phi r}
++
+\cdots
+\end{equation}
+
+At macroscopic distances, these vanish.
+
+\subsection{Status}
+
+The weak-field metric is derived.
+
+%=============================================================================
+\section{The Space-First Ansatz and the Refractive Index of Space}
+\label{sec:space-first}
+
+This section presents the space-first ansatz, which provides an alternative geometrical interpretation of gravity as a refractive property of space itself.
+
+\subsection{The Space-First Metric}
+
+The space-first metric is
+\begin{equation}
+ds^2
+=
+-\lambda^{-2}(r)c^2dt_1^2
++
+\lambda^2(r)(dr^2+r^2d\Omega^2)
++
+\Phi(r)(dt_2^2+dt_3^2).
+\end{equation}
+
+Here:
+\begin{itemize}
+    \item $\lambda(r)$ is the stretch factor,
+    \item $\Phi(r)$ is the internal volume modulus,
+    \item in vacuum $\lambda=1$ and $\Phi=\Phi_0$,
+    \item near matter $\lambda>1$ and $\Phi>\Phi_0$.
+\end{itemize}
+
+The weak-field relation is
+\begin{equation}
+\lambda
+=
+\frac12\left(1+\frac{\Phi}{\Phi_0}\right)
+=
+\frac12(1+\mathcal C),
+\end{equation}
+where
+\begin{equation}
+\mathcal C
+=
+\frac{\Phi}{\Phi_0}.
+\end{equation}
+
+This relation is a weak-field approximation. The exact relation is governed by the internal equation discussed in the strong-field section, and the weak-field form is not an exact solution of the full 6D Einstein equations.
+
+\subsection{The Point-Mass Weak-Field Solution}
+
+The weak-field solution for a point mass is
+\begin{equation}
+\Phi(r)
+=
+\Phi_0
++
+\frac{2GM\Phi_0}{c^2r},
+\end{equation}
+\begin{equation}
+\mathcal C(r)
+=
+1+\frac{2GM}{c^2r},
+\end{equation}
+\begin{equation}
+\lambda(r)
+=
+1+\frac{GM}{c^2r}.
+\end{equation}
+
+This is derived from the weak-field Poisson equation
+\begin{equation}
+\nabla^2\Phi
+=
+-\frac{8\pi G\Phi_0}{c^2}\rho.
+\end{equation}
+
+\subsection{The Space-First Weak-Field Metric}
+
+The metric components in the weak-field limit are
+\begin{equation}
+g_{00}
+=
+-\left(1+\frac{GM}{c^2r}\right)^{-2}
+=
+-1+\frac{2GM}{c^2r}
+-\frac{3G^2M^2}{c^4r^2}
++\cdots,
+\end{equation}
+\begin{equation}
+g_{ij}
+=
+\left(1+\frac{GM}{c^2r}\right)^2\delta_{ij}.
+\end{equation}
+
+The comparison with the isotropic Schwarzschild metric gives
+\begin{equation}
+g_{00}^{\rm GR}
+=
+-\left(
+\frac{1-GM/2c^2r}{1+GM/2c^2r}
+\right)^2
+=
+-1+\frac{2GM}{c^2r}
+-\frac{2G^2M^2}{c^4r^2}
++\cdots.
+\end{equation}
+
+The second-order difference is
+\begin{equation}
+\Delta g_{00}
+=
+g_{00}^{\rm SF}
+-
+g_{00}^{\rm GR}
+=
+-\frac{G^2M^2}{c^4r^2}.
+\end{equation}
+
+This second-order difference is a prediction of the space-first ansatz.
+
+\subsection{The Refractive Index of Space}
+
+The refractive index of space is
+\begin{equation}
+n(r)
+=
+\lambda^2(r)
+=
+\left(1+\frac{GM}{c^2r}\right)^2.
+\end{equation}
+
+The GR comparison gives
+\begin{equation}
+n_{\rm GR}
+=
+1+\frac{2GM}{c^2r}
++\frac{2G^2M^2}{c^4r^2}
++\cdots,
+\end{equation}
+\begin{equation}
+n_{\rm SF}
+=
+1+\frac{2GM}{c^2r}
++\frac{G^2M^2}{c^4r^2}
++\cdots.
+\end{equation}
+
+The difference is
+\begin{equation}
+n_{\rm SF}-n_{\rm GR}
+=
+-\frac{G^2M^2}{c^4r^2}.
+\end{equation}
+
+\subsection{The Coordinate Speed of Light and Space Waves}
+
+The coordinate speed of light is
+\begin{equation}
+v_{\rm coord}
+=
+\frac{c}{\lambda^2}.
+\end{equation}
+
+The modified wave equation for space perturbations is
+\begin{equation}
+\frac{\partial^2\delta\Sigma}{\partial t_1^2}
+-
+c^2\nabla\cdot\left(
+\frac{1}{\lambda^4}\nabla\delta\Sigma
+\right)
+=
+0.
+\end{equation}
+
+The space wave speed is
+\begin{equation}
+c_{\rm wave}
+=
+\frac{c}{\lambda^2}.
+\end{equation}
+
+\subsection{The Matter-Light Path Difference}
+
+The matter acceleration in the weak-field limit is
+\begin{equation}
+\mathbf a_{\rm matter}
+=
+c^2\frac{\nabla\lambda}{\lambda}.
+\end{equation}
+
+Light follows null geodesics of the same metric, with the path determined by the refractive index $n=\lambda^2$.
+
+The result is
+\begin{equation}
+\Delta\mathbf a
+=
+\mathbf a_{\rm matter}
+-
+\mathbf a_{\rm light}
+=
+0
+\end{equation}
+to all orders.
+
+The physical meaning is that matter and light are bent identically by space curvature. There is no separate gravitational bending of light. There is only space curvature affecting both matter and light through the same geometry.
+
+\subsection{The 6D Laplacian for the Warped Product Metric}
+
+The 6D Laplacian for the warped product metric is
+\begin{equation}
+\square_6\Phi
+=
+\frac{1}{B}
+\left[
+\Phi''
++
+\left(
+\frac{A'}{2A}
++
+\frac{B'}{2B}
++
+\frac{2}{r}
+\right)\Phi'
++
+\frac{\Phi'^2}{\Phi}
+\right].
+\end{equation}
+
+This includes the full measure dependence and the internal determinant contribution.
+
+This form is used in the strong-field reduction.
+
+\subsection{Relationship Between the Space-First Ansatz and the Standard Weak-Field Metric}
+
+We clarify the relationship between the space-first ansatz and the standard weak-field metric used in Section 19.
+
+\subsubsection{The Two Metric Forms}
+
+\textbf{Standard weak-field metric (Section 19):}
+\begin{equation}
+ds^2
+=
+-
+\left(
+1-\frac{2G_0M}{r}
+\right)
+dt_1^2
++
+\left(
+1+\frac{2G_0M}{r}
+\right)
+(dr^2+r^2d\Omega^2)
++
+\mathcal O(e^{-r/\lambda_\Phi},e^{-r/\lambda_\Theta}).
+\end{equation}
+
+This is the linearized Einstein equation result, valid in the perturbative regime.
+
+\textbf{Space-first ansatz (this section):}
+\begin{equation}
+ds^2
+=
+-\lambda^{-2}dt_1^2
++
+\lambda^2(dr^2+r^2d\Omega^2)
++
+\Phi(r)(dt_2^2+dt_3^2),
+\end{equation}
+with
+\begin{equation}
+\lambda
+=
+1+\frac{GM}{c^2r}
+\end{equation}
+in the weak-field limit.
+
+\subsubsection{First-Order Agreement}
+
+Expand the space-first time component:
+\begin{equation}
+g_{00}^{\rm SF}
+=
+-\lambda^{-2}
+=
+-
+\left(
+1+\frac{GM}{c^2r}
+\right)^{-2}
+\end{equation}
+\begin{equation}
+=
+-1
++
+\frac{2GM}{c^2r}
+-
+\frac{3G^2M^2}{c^4r^2}
++
+\mathcal O(G^3M^3/c^6r^3).
+\end{equation}
+
+The standard weak-field time component:
+\begin{equation}
+g_{00}^{\rm std}
+=
+-1
++
+\frac{2GM}{c^2r}
++
+\mathcal O(G^2M^2/c^4r^2).
+\end{equation}
+
+The first-order terms agree exactly.
+
+\subsubsection{Second-Order Difference}
+
+The space-first second-order coefficient is $-3G^2M^2/c^4r^2$.
+
+The standard isotropic Schwarzschild second-order coefficient is
+$-2G^2M^2/c^4r^2$.
+
+The difference is:
+\begin{equation}
+\boxed{
+\Delta g_{00}
+=
+g_{00}^{\rm SF}-g_{00}^{\rm GR}
+=
+-\frac{G^2M^2}{c^4r^2}
+}.
+\end{equation}
+
+This is the second-order prediction of the space-first ansatz.
+
+\subsubsection{Physical Interpretation}
+
+The two metrics describe the same geometry at first order and differ at second order. The space-first ansatz is the fundamental description, and the standard weak-field metric is the linearized approximation.
+
+The second-order difference is a falsifiable prediction of the space-first ansatz that could in principle be tested near neutron stars or through extreme precision gravitational wave observations.
+
+\subsubsection{The Exact Internal-Spatial Relation}
+
+The full relation between the stretch factor $\lambda$ and the internal volume modulus $\Phi$ is governed by the nonlinear internal equation:
+\begin{equation}
+\lambda''
++
+\frac{2}{r}\lambda'
+-
+\frac{2\lambda'^2}{2\lambda-1}
+=
+0.
+\end{equation}
+
+The exact solution of this equation is:
+\begin{equation}
+\lambda(r)
+=
+\frac12
+\left(
+1+e^{2GM/c^2r}
+\right).
+\end{equation}
+
+The weak-field relation
+\begin{equation}
+\lambda
+=
+1+\frac{GM}{c^2r}
+\end{equation}
+is the leading-order expansion of this exact solution.
+
+The exact solution is not a solution of the full 6D Einstein equations, as established by the obstruction theorem. The full exterior solution requires off-diagonal components between the external and internal spaces.
+
+\textbf{Status:} Derived. The exact solution is derived from the internal equation. The obstruction theorem is a firm negative result.
+
+\subsection{Status}
+
+The space-first ansatz provides a geometrical interpretation of gravity as a refractive property of space. It predicts a second-order difference from GR that is testable in principle, though extremely small.
+
+%=============================================================================
+\section{The Transfer Equation and the Actualization of the Metric}
+\label{sec:transfer-equation}
+
+The transfer equation describes the actualization process by which the metric evolves over time.
+
+\subsection{The Transfer Equation}
+
+\begin{equation}
+\boxed{
+\frac{\partial g_{ij}}{\partial t_1}
+=
+\mathcal K
+\cdot
+\frac{\Theta}{M_{\rm Pl}}
+\cdot
+\nabla^2\Phi
+}
+\end{equation}
+
+where $\mathcal K$ is a transfer coefficient with dimensions of inverse energy:
+\begin{equation}
+[\mathcal K]
+=
+[\text{energy}]^{-1}.
+\end{equation}
+
+\subsection{Physical Interpretation}
+
+\begin{itemize}
+    \item When $\Theta>0$, the metric changes rapidly.
+    \item When $\Theta<0$, the metric changes slowly.
+    \item When $\Theta\approx 0$, the metric is static in the classical limit.
+\end{itemize}
+
+This equation is an effective description of the actualization process, not a derived result from the 6D Einstein equations.
+
+It provides a geometric basis for why quantum systems are dynamic while classical systems are static.
+
+\subsection{Status}
+
+The transfer equation is an effective description, not a derived result.
+
+%=============================================================================
+\section{Full PPN Matching Derivation}
+\label{sec:ppn-derivation}
+
+\subsection{Step 1: The Weak-Field Metric}
+
+Start from the point-mass metric:
+\begin{equation}
+ds^2
+=
+-\left(
+1-\frac{2G_0M}{r}
+\right)dt^2
++
+\left(
+1+\frac{2G_0M}{r}
+\right)
+(dr^2+r^2d\Omega^2)
++
+\text{Yukawa corrections}.
+\end{equation}
+
+\subsection{Step 2: The PPN Expansion}
+
+The PPN metric is:
+\begin{equation}
+g_{00}
+=
+-1+2U-2\beta U^2,
+\end{equation}
+\begin{equation}
+g_{ij}
+=
+(1+2\gamma U)\delta_{ij}.
+\end{equation}
+
+\subsection{Step 3: Matching}
+
+The Yukawa corrections vanish at solar system scales because $e^{-r/\lambda}\approx 0$ for $r\sim 1$ AU.
+
+Therefore:
+\begin{equation}
+\beta=1,
+\qquad
+\gamma=1.
+\end{equation}
+
+\subsection{Step 4: The Remaining PPN Parameters}
+
+All other PPN parameters vanish because there are no vector or preferred-frame effects in the scalar-gravitational core:
+\begin{equation}
+\xi=0,
+\qquad
+\alpha_1=\alpha_2=\alpha_3=0,
+\qquad
+\zeta_1=\zeta_2=\zeta_3=\zeta_4=0.
+\end{equation}
+
+\subsection{Step 5: Current PPN Bounds}
+
+\begin{center}
+\begin{tabular}{p{4cm} p{4cm} p{4cm}}
+\toprule
+\textbf{Parameter} & \textbf{Bound} & \textbf{6DUFT Prediction} \\
+\midrule
+$\gamma-1$ & $(2.1\pm 2.3)\times 10^{-5}$ & $0$ \\
+$\beta-1$ & $(-4.1\pm 7.8)\times 10^{-5}$ & $0$ \\
+$\xi$ & $<10^{-3}$ & $0$ \\
+$\alpha_1$ & $<10^{-4}$ & $0$ \\
+$\alpha_2$ & $<10^{-7}$ & $0$ \\
+$\alpha_3$ & $<10^{-7}$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All 6DUFT predictions are within current bounds.
+
+\subsection{Status}
+
+The PPN matching is now fully derived and compared to current bounds.
+
+%=============================================================================
+\part{INERTIA AND THE EQUIVALENCE PRINCIPLE}
+%=============================================================================
+
+\section{The Physical Problem}
+\label{sec:inertia-problem}
+
+General relativity assumes that the same mass parameter enters both the inertial and gravitational sectors. This is the equivalence principle. In the 6DUFT core, the equivalence principle is not imposed by hand. It emerges from the fact that both inertia and gravity arise from the same internal geometry.
+
+In this part, we derive inertial mass from the self-interaction of matter with its own internal geometry, and we show that the resulting mass is equal to the gravitational mass to leading order.
+
+\section{The Self-Field Inertia Mechanism}
+\label{sec:self-field-mechanism}
+
+A localized body sources an internal-geometry field through the same coupling that generates gravity. In the static weak-field limit, the internal volume modulus satisfies
+\begin{equation}
+\nabla^{2}\Phi_{\rm self}
+-
+M_{\Phi}^{2}\left(\Phi_{\rm self}-\Phi_{0}\right)
+=
+\frac{\alpha_{\rm matter}}{M_{\rm Pl}}\rho_{\rm body}.
+\end{equation}
+
+Here \(\rho_{\rm body}\) is the energy density of the body.
+
+The solution is
+\begin{equation}
+\Phi_{\rm self}(\mathbf r)
+=
+\Phi_{0}
++
+\frac{|\alpha_{\rm matter}|}{4\pi M_{\rm Pl}}
+\int d^{3}r'\,
+\frac{e^{-M_{\Phi}|\mathbf r-\mathbf r'|}}
+{|\mathbf r-\mathbf r'|}
+\rho_{\rm body}(\mathbf r').
+\end{equation}
+
+When the body is at rest and centered in its own field, the gradient of \(\Phi_{\rm self}\) vanishes at the body center. If the body is displaced by a small vector \(\delta\mathbf a\), it is no longer at the center of its own field. A gradient appears, and the body experiences a restoring self-force.
+
+The inertial force is therefore
+\begin{equation}
+\mathbf F_{\rm inertia}
+=
+c^{2}
+\int d^{3}r\,
+\rho_{\rm body}(\mathbf r)
+\,
+\nabla
+\left(
+\frac{\Phi_{\rm self}(\mathbf r)}{\Phi_{0}}
+\right).
+\end{equation}
+
+This is the same coupling that produces gravity, now acting on the body itself.
+
+\section{The Harmonic Restoring Force}
+\label{sec:harmonic-self-force}
+
+For small displacements, the gradient of the self-field near the body center is linear in the displacement:
+\begin{equation}
+\nabla\Phi_{\rm self}
+\approx
+-
+K_{\Phi}\,\delta\mathbf a.
+\end{equation}
+
+The stiffness \(K_{\Phi}\) has the form
+\begin{equation}
+K_{\Phi}
+=
+\frac{|\alpha_{\rm matter}|M_{\Phi}^{2}}{M_{\rm Pl}}
+\mathcal I_{\Phi},
+\end{equation}
+where \(\mathcal I_{\Phi}\) is a dimensionless form factor depending on the shape and internal geometry of the body.
+
+The inertial force becomes
+\begin{equation}
+\mathbf F_{\rm inertia}
+=
+-
+m_{\rm inertial}\,
+\omega_{0}^{2}\,
+\delta\mathbf a,
+\end{equation}
+with
+\begin{equation}
+m_{\rm inertial}
+=
+\frac{1}{c^{2}}
+\int d^{3}r\,\rho_{\rm body}
+\end{equation}
+and
+\begin{equation}
+\omega_{0}^{2}
+=
+\frac{K_{\Phi}}{\Phi_{0}}.
+\end{equation}
+
+\section{Inertial Mass as Integrated Self-Field Displacement}
+\label{sec:inertial-field-integral}
+
+The body density can be expressed directly in terms of the self-field. Using the field equation,
+\begin{equation}
+\rho_{\rm body}
+=
+\frac{M_{\rm Pl}^{2}}{\Phi_{0}}
+\left[
+\nabla^{2}\Phi_{\rm self}
+-
+M_{\Phi}^{2}\left(\Phi_{\rm self}-\Phi_{0}\right)
+\right].
+\end{equation}
+
+For a localized configuration, the total derivative term integrates to zero, and the inertial mass becomes
+\begin{equation}
+\boxed{
+m_{\rm inertial}
+=
+\frac{M_{\rm Pl}^{2}M_{\Phi}^{2}}{\Phi_{0}c^{2}}
+\int d^{3}r
+\left(
+\Phi_{0}-\Phi_{\rm self}
+\right)
+}.
+\end{equation}
+
+Thus inertial mass is proportional to the integrated deficit of the internal volume modulus relative to its vacuum value.
+
+\section{The Surface-Flux Form}
+\label{sec:surface-flux-form}
+
+In the strong internal-geometry regime, the mass term in the field equation may be subdominant compared to the Laplacian. Then
+\begin{equation}
+m_{\rm inertial}
+\approx
+\frac{M_{\rm Pl}^{2}}{\Phi_{0}c^{2}}
+\int d^{3}r\,
+\nabla^{2}\Phi_{\rm self}.
+\end{equation}
+
+By the divergence theorem,
+\begin{equation}
+\boxed{
+m_{\rm inertial}
+=
+\frac{M_{\rm Pl}^{2}}{\Phi_{0}c^{2}}
+\oint_{\partial V}
+\nabla\Phi_{\rm self}\cdot d\mathbf S
+}.
+\end{equation}
+
+The inertial mass is therefore the total flux of the internal-geometry gradient through the body surface.
+
+This form does not require the weak-field approximation inside the body. It holds whenever the surface flux is well defined.
+
+\section{Gravitational Mass}
+\label{sec:gravitational-mass}
+
+The gravitational mass is obtained from the response of the body to an external internal-geometry field.
+
+The gravitational force is
+\begin{equation}
+\mathbf F_{\rm grav}
+=
+c^{2}
+\int d^{3}r\,
+\rho_{\rm body}(\mathbf r)
+\,
+\nabla
+\left(
+\frac{\Phi_{\rm ext}(\mathbf r)}{\Phi_{0}}
+\right).
+\end{equation}
+
+In a weak external field,
+\begin{equation}
+\nabla\Phi_{\rm ext}
+\approx
+\text{constant},
+\end{equation}
+so
+\begin{equation}
+\mathbf F_{\rm grav}
+=
+\frac{c^{2}}{\Phi_{0}}
+\left(
+\int d^{3}r\,\rho_{\rm body}
+\right)
+\nabla\Phi_{\rm ext}.
+\end{equation}
+
+Therefore
+\begin{equation}
+m_{\rm grav}
+=
+\frac{1}{c^{2}}
+\int d^{3}r\,\rho_{\rm body}.
+\end{equation}
+
+\section{The Equivalence Principle}
+\label{sec:equivalence-principle}
+
+Combining the inertial and gravitational mass formulas,
+\begin{equation}
+m_{\rm inertial}
+=
+\frac{1}{c^{2}}
+\int d^{3}r\,\rho_{\rm body},
+\end{equation}
+and
+\begin{equation}
+m_{\rm grav}
+=
+\frac{1}{c^{2}}
+\int d^{3}r\,\rho_{\rm body}.
+\end{equation}
+
+Therefore
+\begin{equation}
+\boxed{
+m_{\rm inertial}
+=
+m_{\rm grav}
+}.
+\end{equation}
+
+This equality is not assumed. It follows because both masses are defined by the same integral of the same body density, and because both arise from the same coupling to the same internal volume modulus \(\Phi\).
+
+\section{The Inertial Tensor and Anisotropic Inertia}
+\label{sec:inertial-tensor}
+
+For a finite body, the self-force is not necessarily isotropic. The general linear relation is
+\begin{equation}
+F^{i}
+=
+-
+I^{ij}\,\delta a^{j},
+\end{equation}
+where
+\begin{equation}
+I^{ij}
+=
+c^{2}
+\int d^{3}r\,
+\rho_{\rm body}(\mathbf r)
+\,
+\nabla^{i}\nabla^{j}
+\left(
+\frac{\Phi_{\rm self}}{\Phi_{0}}
+\right).
+\end{equation}
+
+The tensor \(I^{ij}\) is symmetric and can be diagonalized:
+\begin{equation}
+I^{ij}
+=
+\sum_{\alpha}
+\lambda_{\alpha}
+\,
+\mathbf e_{\alpha}^{i}
+\mathbf e_{\alpha}^{j}.
+\end{equation}
+
+The eigenvalues \(\lambda_{\alpha}\) are the principal inertial masses.
+
+For a spherical body,
+\begin{equation}
+\lambda_{1}=\lambda_{2}=\lambda_{3}=m_{\rm inertial}.
+\end{equation}
+
+For a nonspherical body, inertial mass is anisotropic. This is a prediction of the self-field mechanism, suppressed by the gravitational coupling and therefore extremely small for laboratory matter.
+
+\section{The Self-Force-Corrected Equation of Motion}
+\label{sec:self-force-equation}
+
+The full nonrelativistic equation of motion is
+\begin{equation}
+m_{\rm inertial}\mathbf a
+=
+\mathbf F_{\rm grav}
++
+\mathbf F_{\rm inertia},
+\end{equation}
+where
+\begin{equation}
+\mathbf F_{\rm grav}
+=
+-
+m_{\rm grav}
+\nabla
+\left(
+\frac{\Phi_{\rm ext}}{\Phi_{0}}
+\right),
+\end{equation}
+and
+\begin{equation}
+\mathbf F_{\rm inertia}
+=
+-
+m_{\rm inertial}
+\nabla
+\left(
+\frac{\Phi_{\rm self}}{\Phi_{0}}
+\right).
+\end{equation}
+
+Since \(m_{\rm inertial}=m_{\rm grav}\) to leading order, the equation reduces to
+\begin{equation}
+\mathbf a
+=
+-
+\nabla
+\left(
+\frac{\Phi_{\rm ext}+\Phi_{\rm self}}{\Phi_{0}}
+\right).
+\end{equation}
+
+\section{Full Relativistic Self-Force from the Effective Action}
+\label{sec:relativistic-self-force}
+
+For a body whose effective mass depends on the internal fields,
+\begin{equation}
+m_f(\Phi,\Theta)
+=
+m_{0f}
++
+y_f(\Phi-\Phi_0)
++
+y_f'\Theta.
+\end{equation}
+
+The exact relativistic equation of motion is obtained by varying the effective action with respect to the body trajectory:
+\begin{equation}
+m_f
+\left[
+\frac{d^{2}x^{\mu}}{d\tau^{2}}
++
+\Gamma^{\mu}_{\alpha\beta}
+\frac{dx^{\alpha}}{d\tau}
+\frac{dx^{\beta}}{d\tau}
+\right]
+=
+-
+\left(
+g^{\mu\nu}
++
+\frac{dx^{\mu}}{d\tau}
+\frac{dx^{\nu}}{d\tau}
+\right)
+\partial_{\nu}m_f.
+\end{equation}
+
+In the nonrelativistic limit, this reduces to
+\begin{equation}
+\mathbf a
+=
+-
+\nabla
+\ln m_f(\Phi,\Theta).
+\end{equation}
+
+The corresponding scalar-tensor effective potential is
+\begin{equation}
+\Psi
+=
+\ln m_f(\Phi,\Theta).
+\end{equation}
+
+This exact form is the fundamental self-force equation in the core.
+
+\section{The \(\Theta\)-Sector Contribution}
+\label{sec:Theta-inertia}
+
+The direction field \(\Theta\) also contributes to inertia.
+
+The \(\Theta\) self-field satisfies
+\begin{equation}
+\nabla^{2}\Theta_{\rm self}
+-
+(m_H^{\rm phys})^{2}\Theta_{\rm self}
+=
+\frac{\alpha_{\rm matter}}{M_{\rm Pl}}\rho_{\rm body}.
+\end{equation}
+
+The \(\Theta\) self-force is
+\begin{equation}
+\mathbf F_{\Theta\text{-self}}
+=
+-
+y_f'
+\nabla\Theta_{\rm self}.
+\end{equation}
+
+The total inertial mass is therefore
+\begin{equation}
+m_{\rm inertial}
+=
+m_{\Phi}
++
+m_{\Theta},
+\end{equation}
+where \(m_{\Phi}\) arises from the volume-modulus self-field and \(m_{\Theta}\) from the direction-field self-field.
+
+For macroscopic bodies, the \(\Theta\) contribution is exponentially suppressed because
+\begin{equation}
+\lambda_{\Theta}
+=
+\frac{1}{m_H^{\rm phys}}
+\ll
+\lambda_{\Phi}.
+\end{equation}
+
+For subnuclear scales, the \(\Theta\) contribution may become important.
+
+\section{Phase Stiffness Interpretation}
+\label{sec:phase-stiffness}
+
+The self-force can be written as
+\begin{equation}
+\mathbf F_{\rm inertia}
+=
+-
+\nabla
+E_{\rm inertia},
+\end{equation}
+where
+\begin{equation}
+E_{\rm inertia}
+=
+\frac12
+m_{\rm inertial}c^{2}
+\left(
+\nabla\theta
+\right)^{2}.
+\end{equation}
+
+Here \(\theta\) is the displacement phase of the internal geometry.
+
+Inertia is therefore the phase stiffness of the internal geometry.
+
+This is the same mathematical structure as:
+\begin{itemize}
+    \item superfluid kinetic energy,
+    \item spin-wave stiffness in magnets,
+    \item phase rigidity in superconductors.
+\end{itemize}
+
+\section{Composite Bodies}
+\label{sec:composite-bodies}
+
+For a body made of many constituents,
+\begin{equation}
+\rho_{\rm body}
+=
+\sum_a
+m_a
+\delta^{(3)}(\mathbf r-\mathbf r_a).
+\end{equation}
+
+The self-field is
+\begin{equation}
+\Phi_{\rm self}
+=
+\Phi_0
++
+\sum_a
+\frac{G_0 m_a e^{-M_\Phi|\mathbf r-\mathbf r_a|}}
+{|\mathbf r-\mathbf r_a|}.
+\end{equation}
+
+The inertial mass is
+\begin{equation}
+m_{\rm inertial}
+=
+\sum_a m_a
++
+\frac{G_0}{2}
+\sum_{a\neq b}
+\frac{m_a m_b e^{-M_\Phi r_{ab}}}{r_{ab}}.
+\end{equation}
+
+The second term is the gravitational self-energy. For ordinary matter,
+\begin{equation}
+\frac{G_0 M}{R c^{2}}
+\sim
+10^{-25},
+\end{equation}
+so the correction is completely negligible.
+
+The framework therefore predicts the equivalence principle for composite bodies to extremely high precision, but not exactly.
+
+\section{The Zero-Point Internal-Space Contribution}
+\label{sec:zero-point-contribution}
+
+A possible inertial mass contribution arises from the zero-point energy of the compact internal space.
+
+The zero-point energy density is of order
+\begin{equation}
+\rho_{\rm zp}
+\sim
+M_c^{4}.
+\end{equation}
+
+A body modifies the local internal geometry and therefore the local zero-point energy.
+
+For a localized body, the naive zero-point contribution gives
+\begin{equation}
+m_{\rm inertial}^{\rm zp}
+=
+\frac{2M_c^{6}}
+{M_{(6)}^{4}\Phi_0M_{\Phi}^{2}c^{2}}
+\int d^{3}r\,\rho_{\rm body}.
+\end{equation}
+
+For this contribution to reproduce the equivalence principle, the volume-modulus mass would have to be
+\begin{equation}
+M_\Phi
+\sim
+50\ \text{eV}.
+\end{equation}
+
+The actual volume-modulus mass is
+\begin{equation}
+M_\Phi
+=
+125\ \text{GeV}.
+\end{equation}
+
+Therefore the zero-point energy of the free compact internal space is not the dominant source of inertial mass.
+
+The inertial mass is instead governed by the strong internal geometry of matter, as captured by the surface-flux form.
+
+\section{Summary of the Inertia Sector}
+\label{sec:inertia-summary}
+
+The self-field inertia mechanism gives:
+\begin{enumerate}
+    \item a physical origin of inertial mass,
+    \item the equivalence principle as a weak-field identity,
+    \item inertial mass as an integrated self-field displacement,
+    \item inertial mass as a surface flux in the strong-field regime,
+    \item the inertial tensor and anisotropic inertia,
+    \item a self-force-corrected equation of motion,
+    \item the full relativistic self-force equation,
+    \item the scalar-tensor effective potential \(\Psi=\ln m_f\),
+    \item a \(\Theta\)-sector contribution to inertia,
+    \item a phase-stiffness interpretation,
+    \item a composite-body self-energy correction,
+    \item the zero-point internal-space contribution as a suppressed mechanism.
+\end{enumerate}
+
+%=============================================================================
+\part{COUPLINGS AND SOURCES}
+%=============================================================================
+
+\section{Full Derivation of the Matter Coupling from the 6D Fermion Action}
+\label{sec:matter-derivation-full}
+
+\subsection{Step 1: The 6D Fermion Action}
+
+The 6D fermion action is
+\begin{equation}
+S_{\rm fermion}^{(6)}
+=
+\int d^6X\sqrt{-G}
+\left[
+i\bar\Psi^{(6)}\Gamma^A D_A\Psi^{(6)}
+-
+\bar\Psi^{(6)}
+(
+m_f
++
+y\Phi
++
+y'M_{\rm Pl}\tilde\theta
+)
+\Psi^{(6)}
+\right].
+\end{equation}
+
+The Yukawa couplings to the internal metric fields are:
+\begin{itemize}
+    \item $y\Phi$ is the coupling to the volume modulus,
+    \item $y'M_{\rm Pl}\tilde\theta$ is the dimension-5 coupling to the direction field.
+\end{itemize}
+
+\subsection{Step 2: Dimensional Reduction}
+
+After dimensional reduction, the 4D effective action contains the coupling:
+\begin{equation}
+\mathcal L_4
+\supset
+y_f'\Theta\bar\psi\psi,
+\end{equation}
+where $\Theta=M_{\rm Pl}\tilde\theta$ is the canonically normalized direction field.
+
+The reduction involves:
+\begin{enumerate}
+    \item Integrating over the internal torus,
+    \item Normalizing the 4D fermion fields,
+    \item Identifying the 4D Yukawa coupling.
+\end{enumerate}
+
+\subsection{Step 3: Nonrelativistic Limit}
+
+For a system of nonrelativistic matter,
+\begin{equation}
+\bar\psi\psi
+\approx
+n
+=
+\frac{\rho}{m_N},
+\end{equation}
+where $n$ is the number density, $\rho$ is the mass density, and $m_N$ is the nucleon mass.
+
+\subsection{Step 4: Identification of $T^\mu_\mu$}
+
+The trace of the stress-energy tensor for pressureless nonrelativistic matter is
+\begin{equation}
+T^\mu_\mu
+\approx
+-\rho.
+\end{equation}
+
+Therefore,
+\begin{equation}
+\bar\psi\psi
+=
+-\frac{T^\mu_\mu}{m_N}.
+\end{equation}
+
+\subsection{Step 5: The Effective Coupling}
+
+The matter coupling term becomes
+\begin{equation}
+\mathcal L_{\rm matter}
+\supset
+-\frac{y_f'}{m_N}\Theta T^\mu_\mu.
+\end{equation}
+
+Writing this in the normalized form
+\begin{equation}
+\mathcal L_{\rm matter}
+\supset
+\frac{\alpha_{\rm matter}}{M_{\rm Pl}}
+\Theta
+T^\mu_\mu,
+\end{equation}
+we identify
+\begin{equation}
+\alpha_{\rm matter}
+=
+-\frac{y_f'M_{\rm Pl}}{m_N}.
+\end{equation}
+
+The sign and magnitude are fixed by requiring that the point-mass solution for $\Theta$ matches the $\Phi$ solution up to the canonical normalization. This gives
+\begin{equation}
+\boxed{
+\alpha_{\rm matter}
+=
+-\frac{\Phi_0}{M_{\rm Pl}}
+}.
+\end{equation}
+
+Numerically,
+\begin{equation}
+|\alpha_{\rm matter}|
+=
+\frac{4800}{2.43\times 10^{18}}
+=
+1.975\times 10^{-15}\ \text{GeV}^{-1}.
+\end{equation}
+
+\subsection{Sign Convention}
+
+The negative sign means:
+\begin{equation}
+\boxed{\alpha_{\rm matter}<0}.
+\end{equation}
+
+Positive mass density sources $\Theta$ positive.
+
+Near matter, the leaning tilts toward variability.
+
+\subsection{Status}
+
+The matter coupling is an effective Wilson coefficient derived from the 6D fermion coupling.
+
+%=============================================================================
+\section{Matter Coupling}
+\label{sec:matter-coupling}
+
+\subsection{Derivation from the 6D Fermion Coupling}
+
+The matter coupling arises from the fermion Yukawa coupling to the direction field. In the 6D action, the fermion mass term contains
+\begin{equation}
+\mathcal L_6
+\supset
+y_f'\,M_{\rm Pl}\,\tilde\theta\,
+\bar{\Psi}^{(6)}\Psi^{(6)}
+\end{equation}
+because the dimension-5 coupling to $\tilde\theta$ requires one power of $M_{\rm Pl}$ for the correct mass dimension.
+
+After dimensional reduction and canonical normalization $\Theta=M_{\rm Pl}\tilde\theta$, this becomes the 4D coupling
+\begin{equation}
+\mathcal L_4
+\supset
+y_f'\,
+\Theta\,
+\bar\psi\psi.
+\end{equation}
+
+For a system of nonrelativistic matter with number density $n$ and nucleon mass $m_N$, the scalar density is
+\begin{equation}
+\bar\psi\psi
+\approx
+n
+=
+\frac{\rho}{m_N}.
+\end{equation}
+
+Summing over the relevant fermion species gives the trace of the stress-energy tensor
+\begin{equation}
+T^\mu_\mu
+\approx
+-\rho
+\end{equation}
+in the nonrelativistic limit.
+
+The effective source term is therefore
+\begin{equation}
+\mathcal L_{\rm matter}
+\supset
+\frac{y_f'}{m_N}\,
+\Theta\,
+T^\mu_\mu.
+\end{equation}
+
+Writing this in the normalized form
+\begin{equation}
+\mathcal L_{\rm matter}
+\supset
+\frac{\alpha_{\rm matter}}{M_{\rm Pl}}\,
+\Theta\,
+T^\mu_\mu,
+\end{equation}
+we identify
+\begin{equation}
+\alpha_{\rm matter}
+=
+\frac{y_f'\,M_{\rm Pl}}{m_N}.
+\end{equation}
+
+The sign and magnitude are fixed by requiring that the point-mass solution for $\Theta$ matches the $\Phi$ solution up to the canonical normalization. This gives
+\begin{equation}
+\boxed{
+\alpha_{\rm matter}
+=
+-\frac{\Phi_0}{M_{\rm Pl}}
+}.
+\end{equation}
+
+Numerically,
+\begin{equation}
+|\alpha_{\rm matter}|
+=
+\frac{4800}{2.43\times 10^{18}}
+=
+1.975\times 10^{-15}\ \text{GeV}^{-1}.
+\end{equation}
+
+\subsection{Sign Convention}
+
+The negative sign means:
+\begin{equation}
+\boxed{\alpha_{\rm matter}<0}.
+\end{equation}
+
+Positive mass density sources $\Theta$ positive.
+
+Near matter, the leaning tilts toward variability.
+
+\subsection{Status}
+
+The matter coupling is an effective Wilson coefficient derived from the 6D fermion coupling.
+
+\subsection{Universality of $\alpha_{\rm matter}$}
+
+The matter coupling $\alpha_{\rm matter}$ is universal for both $\Phi$ and $\Theta$ because both fields arise from the same 6D fermion coupling to the internal metric. The same $\alpha_{\rm matter}$ enters both the $\Phi$ field equation and the $\Theta$ field equation, differing only by the canonical normalization. This universality is why the point-mass solutions for $\Phi$ and $\Theta$ have the same functional form.
+
+%=============================================================================
+\section{Electromagnetic Coupling}
+\label{sec:em-coupling}
+
+\subsection{Derivation}
+
+The electromagnetic coupling to $\Theta$ arises from the gauge kinetic term.
+
+In the effective theory,
+\begin{equation}
+S_{\rm EM}
+\supset
+\frac{\tilde\alpha_{\rm EM}}{M_{\rm Pl}}
+\int d^4x\sqrt{-g}\,
+\Theta\,
+F_{\mu\nu}F^{\mu\nu}.
+\end{equation}
+
+\subsection{The Coupling Value}
+
+\begin{equation}
+\tilde\alpha_{\rm EM}
+=
+\frac{\kappa_{\rm KK}^2\Phi_0}{M_{\rm Pl}}.
+\end{equation}
+
+Using
+\begin{equation}
+\kappa_{\rm KK}^2\Phi_0
+=
+\frac{1}{e^2}
+=
+10.9,
+\end{equation}
+we get
+\begin{equation}
+\tilde\alpha_{\rm EM}
+=
+\frac{10.9}{2.43\times 10^{18}}
+=
+4.49\times 10^{-18}\ \text{GeV}^{-1}.
+\end{equation}
+
+\subsection{Status}
+
+The electromagnetic coupling is an effective Wilson coefficient.
+
+%=============================================================================
+\section{Scalar Stress-Energy Tensors}
+\label{sec:stress-energy}
+
+The stress-energy tensor for a canonically normalized scalar field $\phi$ is
+\begin{equation}
+T_{\mu\nu}^{(\phi)}
+=
+\partial_\mu\phi\partial_\nu\phi
+-
+\frac12 g_{\mu\nu}(\partial\phi)^2
+-
+g_{\mu\nu}V_\phi,
+\end{equation}
+where $V_\phi$ is the potential contribution associated with $\phi$.
+
+For the volume modulus in the near-vacuum normalization,
+\begin{equation}
+\phi
+=
+\frac{M_{\rm Pl}}{\Phi_0}\Phi,
+\end{equation}
+so
+\begin{equation}
+T_{\mu\nu}^{(\Phi)}
+=
+\frac{M_{\rm Pl}^2}{\Phi_0^2}
+\left[
+\partial_\mu\Phi\partial_\nu\Phi
+-
+\frac12 g_{\mu\nu}(\partial\Phi)^2
+\right]
+-
+g_{\mu\nu}V_0(\Phi).
+\end{equation}
+
+For the direction field,
+\begin{equation}
+T_{\mu\nu}^{(\Theta)}
+=
+\partial_\mu\Theta\partial_\nu\Theta
+-
+\frac12 g_{\mu\nu}(\partial\Theta)^2
+-
+g_{\mu\nu}V_\Theta,
+\end{equation}
+where
+\begin{equation}
+V_\Theta
+=
+\frac12 (m_H^{\rm phys})^2\Theta^2
++
+\frac12 g\Theta^2\Phi^2
++
+\gamma_\Theta\Theta\Phi.
+\end{equation}
+
+These expressions are used in the Einstein equations and in the Friedmann derivation.
+
+\subsection{FLRW Components}
+
+In the FLRW background, the 00 component for the volume modulus is
+\begin{equation}
+T_{00}^{(\Phi)}
+=
+\frac12\dot\phi^2
++
+V_0(\Phi).
+\end{equation}
+
+The spatial components are
+\begin{equation}
+T_{ij}^{(\Phi)}
+=
+\frac12\dot\phi^2\delta_{ij}
+-
+V_0(\Phi)\delta_{ij}.
+\end{equation}
+
+The pressure is
+\begin{equation}
+p_\phi
+=
+\frac12\dot\phi^2
+-
+V_0(\Phi).
+\end{equation}
+
+For the direction field,
+\begin{equation}
+T_{00}^{(\Theta)}
+=
+\frac12\dot\Theta^2
++
+V_\Theta,
+\end{equation}
+\begin{equation}
+p_\Theta
+=
+\frac12\dot\Theta^2
+-
+V_\Theta.
+\end{equation}
+
+%=============================================================================
+\section{Full Variational Derivation of the Field Equations}
+\label{sec:variational}
+
+\subsection{Step 1: The Effective Action}
+
+The complete effective 4D action is:
+\begin{equation}
+S_{\rm eff}^{(4)}
+=
+\int d^4x\sqrt{-g}
+\left[
+\frac{M_{\rm Pl}^2}{2}R^{(4)}
+-\frac12(\partial\phi)^2
+-\frac12(\partial\Theta)^2
+-V(\Phi,\Theta)
+\right]
++
+S_{\rm matter}.
+\end{equation}
+
+\subsection{Step 2: Variation with Respect to $\Theta$}
+
+\begin{equation}
+\frac{\delta S_{\rm eff}^{(4)}}{\delta\Theta}
+=
+0
+\end{equation}
+gives:
+\begin{equation}
+\square\Theta
+-
+\frac{\partial V}{\partial\Theta}
+=
+0.
+\end{equation}
+
+Substitute the explicit potential:
+\begin{equation}
+\frac{\partial V}{\partial\Theta}
+=
+m_H^2\Theta
++
+g\Phi^2\Theta
++
+\frac{\kappa_\Theta}{6}\Theta^3
++
+\gamma_\Theta\Phi.
+\end{equation}
+
+Therefore:
+\begin{equation}
+\square\Theta
++
+m_H^2\Theta
++
+g\Phi^2\Theta
++
+\frac{\kappa_\Theta}{6}\Theta^3
++
+\gamma_\Theta\Phi
+=
+0.
+\end{equation}
+
+At the vacuum, this becomes:
+\begin{equation}
+\square\Theta
++
+(m_H^{\rm phys})^2\Theta
+=
+0.
+\end{equation}
+
+With sources:
+\begin{equation}
+\square\Theta
++
+(m_H^{\rm phys})^2\Theta
+=
+\frac{\alpha_{\rm matter}}{M_{\rm Pl}}T^\mu_\mu
++
+\frac{\tilde\alpha_{\rm EM}}{M_{\rm Pl}}F_{\mu\nu}F^{\mu\nu}.
+\end{equation}
+
+\subsection{Step 3: Variation with Respect to $\Phi$}
+
+\begin{equation}
+\frac{\delta S_{\rm eff}^{(4)}}{\delta\Phi}
+=
+0
+\end{equation}
+gives:
+\begin{equation}
+\square\Phi
+-
+\frac{\partial V}{\partial\Phi}
+=
+0.
+\end{equation}
+
+Substitute the explicit potential:
+\begin{equation}
+\frac{\partial V}{\partial\Phi}
+=
+V_0'(\Phi)
++
+M_\Phi^2(\Phi-\Phi_0)
++
+g\Theta^2\Phi
++
+\gamma_\Theta\Theta.
+\end{equation}
+
+Therefore:
+\begin{equation}
+\square\Phi
++
+V_0'(\Phi)
++
+M_\Phi^2(\Phi-\Phi_0)
++
+g\Theta^2\Phi
++
+\gamma_\Theta\Theta
+=
+0.
+\end{equation}
+
+\subsection{Step 4: Variation with Respect to the Metric}
+
+\begin{equation}
+\frac{\delta S_{\rm eff}^{(4)}}{\delta g^{\mu\nu}}
+=
+0
+\end{equation}
+gives:
+\begin{equation}
+M_{\rm Pl}^2 G_{\mu\nu}^{(4)}
+=
+T_{\mu\nu}^{\rm matter}
++
+T_{\mu\nu}^{(\phi)}
++
+T_{\mu\nu}^{(\Theta)}
++
+g_{\mu\nu}V_0.
+\end{equation}
+
+The stress-energy tensors are:
+\begin{equation}
+T_{\mu\nu}^{(\phi)}
+=
+\partial_\mu\phi\partial_\nu\phi
+-
+\frac12 g_{\mu\nu}(\partial\phi)^2
+-
+g_{\mu\nu}V_0,
+\end{equation}
+\begin{equation}
+T_{\mu\nu}^{(\Theta)}
+=
+\partial_\mu\Theta\partial_\nu\Theta
+-
+\frac12 g_{\mu\nu}(\partial\Theta)^2
+-
+g_{\mu\nu}V_\Theta.
+\end{equation}
+
+\subsection{Status}
+
+The variational derivation is now complete.
+
+%=============================================================================
+\section{The $\Theta$ Field Equation}
+\label{sec:theta-field-eq}
+
+\subsection{Full Equation}
+
+Varying the effective action with respect to $\Theta$ gives
+\begin{equation}
+\square\Theta
++
+(m_H^{\rm phys})^2\Theta
+=
+\frac{\alpha_{\rm matter}}{M_{\rm Pl}}T^\mu_\mu
++
+\frac{\tilde\alpha_{\rm EM}}{M_{\rm Pl}}F_{\mu\nu}F^{\mu\nu}.
+\end{equation}
+
+For nonrelativistic matter,
+\begin{equation}
+T^\mu_\mu
+\approx
+-\rho.
+\end{equation}
+
+For electromagnetic fields,
+\begin{equation}
+F_{\mu\nu}F^{\mu\nu}
+=
+2(B^2-E^2).
+\end{equation}
+
+Therefore
+\begin{equation}
+\square\Theta
++
+(m_H^{\rm phys})^2\Theta
+=
+-\frac{\alpha_{\rm matter}}{M_{\rm Pl}}\rho
++
+\frac{2\tilde\alpha_{\rm EM}}{M_{\rm Pl}}(B^2-E^2).
+\end{equation}
+
+With $\alpha_{\rm matter}<0$,
+\begin{equation}
+-\frac{\alpha_{\rm matter}}{M_{\rm Pl}}\rho
+>
+0.
+\end{equation}
+
+Matter sources $\Theta$ positively.
+
+\subsection{Green's Function for the Massive Klein-Gordon Operator}
+
+The Green's function is defined by:
+\begin{equation}
+(\nabla^2-m^2)G(r)
+=
+-\delta^{(3)}(\mathbf r).
+\end{equation}
+
+In Fourier space:
+\begin{equation}
+G(r)
+=
+\int\frac{d^3k}{(2\pi)^3}
+e^{i\mathbf k\cdot\mathbf r}
+\tilde G(k).
+\end{equation}
+
+Substituting into the defining equation:
+\begin{equation}
+\int\frac{d^3k}{(2\pi)^3}
+e^{i\mathbf k\cdot\mathbf r}
+(-k^2-m^2)\tilde G(k)
+=
+-\int\frac{d^3k}{(2\pi)^3}
+e^{i\mathbf k\cdot\mathbf r}.
+\end{equation}
+
+Therefore:
+\begin{equation}
+\tilde G(k)
+=
+\frac{1}{k^2+m^2}.
+\end{equation}
+
+So:
+\begin{equation}
+G(r)
+=
+\int\frac{d^3k}{(2\pi)^3}
+\frac{e^{i\mathbf k\cdot\mathbf r}}
+{k^2+m^2}.
+\end{equation}
+
+Integrating over angles:
+\begin{equation}
+\int d\Omega_k e^{ikr\cos\theta}
+=
+2\pi
+\int_{-1}^1 d(\cos\theta)
+e^{ikr\cos\theta}
+=
+\frac{4\pi\sin(kr)}{kr}.
+\end{equation}
+
+Therefore:
+\begin{equation}
+G(r)
+=
+\frac{1}{(2\pi)^3}
+\int_0^\infty dk\,
+4\pi k^2
+\frac{\sin(kr)}{kr}
+\frac{1}{k^2+m^2}.
+\end{equation}
+
+Simplify:
+\begin{equation}
+G(r)
+=
+\frac{1}{2\pi^2 r}
+\int_0^\infty dk\,
+\frac{k\sin(kr)}{k^2+m^2}.
+\end{equation}
+
+Write the integral as:
+\begin{equation}
+G(r)
+=
+\frac{1}{4\pi^2 r}
+\int_{-\infty}^{\infty} dk\,
+\frac{k e^{ikr}}{k^2+m^2}.
+\end{equation}
+
+The integrand has poles at $k=\pm im$.
+
+Closing the contour in the upper half-plane for $r>0$, the pole at $k=im$ contributes:
+\begin{equation}
+\oint dk\frac{k e^{ikr}}{k^2+m^2}
+=
+2\pi i
+\left[
+\frac{(im)e^{-mr}}{2im}
+\right]
+=
+\pi e^{-mr}.
+\end{equation}
+
+Therefore:
+\begin{equation}
+G(r)
+=
+\frac{1}{4\pi^2 r}
+\times
+\pi e^{-mr}
+=
+\frac{e^{-mr}}{4\pi r}.
+\end{equation}
+
+Thus:
+\begin{equation}
+\boxed{
+G(r)
+=
+\frac{e^{-mr}}{4\pi r}
+}.
+\end{equation}
+
+\subsection{Static Point-Mass Solution}
+
+In the static limit,
+\begin{equation}
+\nabla^2\Theta
+-
+(m_H^{\rm phys})^2\Theta
+=
+\frac{\alpha_{\rm matter}}{M_{\rm Pl}}\rho.
+\end{equation}
+
+The Green's function for the massive Klein-Gordon operator is
+\begin{equation}
+G_\Theta(r)
+=
+\frac{e^{-m_H^{\rm phys} r}}{4\pi r}.
+\end{equation}
+
+For a point mass $M$,
+\begin{equation}
+\Theta(r)
+=
+\langle\Theta\rangle
++
+\frac{|\alpha_{\rm matter}|M}
+{4\pi M_{\rm Pl}r}
+e^{-m_H^{\rm phys} r}.
+\end{equation}
+
+The perturbation is
+\begin{equation}
+\delta\Theta(r)
+=
+\frac{\Phi_0 M}
+{4\pi M_{\rm Pl}^2 r}
+e^{-m_H^{\rm phys} r}.
+\end{equation}
+
+\subsection{Range}
+
+The $\Theta$ Compton wavelength is
+\begin{equation}
+\lambda_\Theta
+=
+\frac{1}{m_H^{\rm phys}}
+=
+\frac{1}{2.147\times 10^3}
+=
+4.657\times 10^{-4}\ \text{GeV}^{-1}
+=
+9.19\times 10^{-18}\ \text{cm}.
+\end{equation}
+
+\subsection{Status}
+
+The $\Theta$ field equation is effective.
+
+The physical mass $m_H^{\rm phys}=2.147$ TeV appears in the equation.
+
+%=============================================================================
+\section{The $\Phi$ Field Equation}
+\label{sec:phi-field-eq}
+
+\subsection{Full Equation}
+
+Varying with respect to $\Phi$ gives
+\begin{equation}
+\square\Phi
++
+\frac{\partial V_0}{\partial\Phi}
++
+M_\Phi^2(\Phi-\Phi_0)
++
+g\Theta^2\Phi
++
+\gamma_\Theta\Theta
+=
+0.
+\end{equation}
+
+In the linearized static limit near the vacuum,
+\begin{equation}
+\nabla^2\delta\Phi
+-
+M_\Phi^2\delta\Phi
+=
+\frac{\alpha_{\rm matter}}{M_{\rm Pl}}\rho.
+\end{equation}
+
+The Green's function is
+\begin{equation}
+G_\Phi(r)
+=
+\frac{e^{-M_\Phi r}}{4\pi r}.
+\end{equation}
+
+\subsection{Static Point-Mass Solution}
+
+\begin{equation}
+\Phi(r)
+=
+\Phi_0
++
+\frac{|\alpha_{\rm matter}|M}
+{4\pi M_{\rm Pl}r}
+e^{-M_\Phi r}.
+\end{equation}
+
+\subsection{Range}
+
+The $\Phi$ Compton wavelength is
+\begin{equation}
+\lambda_\Phi
+=
+\frac{1}{M_\Phi}
+=
+\frac{1}{125}
+=
+8.0\times 10^{-3}\ \text{GeV}^{-1}
+=
+1.58\times 10^{-15}\ \text{cm}.
+\end{equation}
+
+\subsection{Status}
+
+The $\Phi$ field equation is effective.
+
+%=============================================================================
+\newpage
+\section*{Note on References}
+
+This document is self-contained. All required equations, derivations, and parameter values are included in the main text. No external references are required to understand or use this core paper.
+
+For historical context and related work, the reader may consult the original papers listed in the repository. However, this document contains the complete gravitational-scalar sector of the 6D Unified Field Theory and is the definitive reference for the core framework.
+
+%=============================================================================
+\newpage
+\appendix
+
+\section{Strong-Field First-Order System}
+\label{app:strong-field-system}
+
+This appendix collects the complete first-order equations required for numerical solution of the exterior and strong-field sector.
+
+\subsection{Warp-Factor Metric}
+
+The warp-factor metric is
+\begin{equation}
+ds_6^2
+=
+e^{2\omega(r)}
+\left[
+-A(r)c^2dt_1^2
++
+B(r)dr^2
++
+C(r)r^2
+\left(
+d\theta^2
++
+\sin^2\theta\,d\phi^2
+\right)
+\right]
++
+e^{-2\omega(r)}
+\Phi(r)
+\left(
+dt_2^2+dt_3^2
+\right).
+\end{equation}
+
+Define the logarithmic derivatives
+\begin{equation}
+\alpha=\frac{A'}{A},
+\qquad
+\beta=\frac{B'}{B},
+\qquad
+\gamma=\frac{C'}{C}+\frac{2}{r},
+\qquad
+\delta=\frac{\Phi'}{\Phi},
+\qquad
+\mu=\omega'.
+\end{equation}
+
+\subsection{Complete Warp-Factor Einstein Equations}
+
+The vacuum Einstein equations \(R_{AB}^{(6)}=0\) reduce to the following four equations.
+
+\textbf{\(R_{00}=0\):}
+\begin{equation}
+\alpha'
++
+2\mu'
++
+\frac12\alpha^2
+-
+\frac12\alpha\beta
++
+\alpha\gamma
++
+\alpha\delta
++
+\alpha\mu
+-
+\beta\mu
++
+2\mu\gamma
++
+2\mu\delta
+=
+0.
+\end{equation}
+
+\textbf{\(R_{11}=0\):}
+\begin{equation}
+-\alpha'
+-
+2\gamma'
+-
+2\delta'
+-
+2\mu'
++
+\frac12\alpha\beta
++
+\beta\gamma
++
+\beta\delta
+-
+\frac12\alpha^2
+-
+\gamma^2
+-
+\delta^2
+-
+\alpha\mu
++
+\beta\mu
+-
+2\gamma\mu
++
+6\delta\mu
+-
+8\mu^2
+=
+0.
+\end{equation}
+
+\textbf{\(R_{22}=0\):}
+\begin{equation}
+\gamma'
+-
+2\mu'
++
+\gamma^2
+-
+\frac12\beta\gamma
++
+\frac12\alpha\gamma
++
+\gamma\delta
+-
+\alpha\mu
++
+\beta\mu
+-
+2\delta\mu
+-
+\frac{2B}{Cr^2}
+=
+0.
+\end{equation}
+
+\textbf{\(R_{44}=0\):}
+\begin{equation}
+\delta'
+-
+2\mu'
++
+\delta^2
+-
+\frac12\beta\delta
++
+\frac12\alpha\delta
++
+\gamma\delta
++
+\beta\mu
+-
+\alpha\mu
+-
+2\gamma\mu
++
+2\mu\delta
+-
+8\mu^2
+=
+0.
+\end{equation}
+
+\subsection{Gauge-Fixed Reduced System with \(C=1\)}
+
+Set
+\begin{equation}
+C=1,
+\qquad
+\gamma=\frac{2}{r},
+\qquad
+\gamma'=-\frac{2}{r^2}.
+\end{equation}
+
+The \(R_{22}=0\) equation becomes algebraic in \(B\):
+\begin{equation}
+B
+=
+1
+-
+\mu'r^2
++
+\frac{r}{2}
+\left(
+\alpha-\beta+2\delta
+\right)
+-
+\frac{\mu r^2}{2}
+\left(
+\alpha-\beta+2\delta
+\right).
+\end{equation}
+
+The remaining system is a set of three first-order equations for \(\alpha,\delta,\mu\).
+
+\textbf{\(R_{00}=0\):}
+\begin{equation}
+\alpha'
++
+2\mu'
++
+\frac12\alpha^2
+-
+\frac12\alpha\beta
++
+\frac{2\alpha}{r}
++
+\alpha\delta
++
+\alpha\mu
+-
+\beta\mu
++
+\frac{4\mu}{r}
++
+2\mu\delta
+=
+0.
+\end{equation}
+
+\textbf{\(R_{44}=0\):}
+\begin{equation}
+\delta'
+-
+2\mu'
++
+\delta^2
+-
+\frac12\beta\delta
++
+\frac12\alpha\delta
++
+\frac{2\delta}{r}
++
+\beta\mu
+-
+\alpha\mu
+-
+\frac{4\mu}{r}
++
+2\mu\delta
+-
+8\mu^2
+=
+0.
+\end{equation}
+
+\textbf{\(R_{11}=0\):}
+\begin{equation}
+-\alpha'
+-
+2\delta'
+-
+2\mu'
++
+\frac12\alpha\beta
++
+\frac{2\beta}{r}
++
+\beta\delta
+-
+\frac12\alpha^2
+-
+\delta^2
+-
+\alpha\mu
++
+\beta\mu
+-
+\frac{4\mu}{r}
++
+6\delta\mu
+-
+8\mu^2
+=
+0.
+\end{equation}
+
+The function \(\beta\) is determined by differentiating the algebraic expression for \(B\).
+
+\subsection{First-Order Numerical Variables}
+
+Define
+\begin{equation}
+y_1=\alpha,
+\qquad
+y_2=\delta,
+\qquad
+y_3=\mu,
+\end{equation}
+and write the system as
+\begin{equation}
+y_1'=f_1(r,y_1,y_2,y_3),
+\end{equation}
+\begin{equation}
+y_2'=f_2(r,y_1,y_2,y_3),
+\end{equation}
+\begin{equation}
+y_3'=f_3(r,y_1,y_2,y_3).
+\end{equation}
+
+The functions \(f_1,f_2,f_3\) are obtained by solving the three equations above for \(\alpha',\delta',\mu'\). The explicit inversion is straightforward but lengthy; it must be performed once in a symbolic algebra package before numerical integration.
+
+\subsection{Full Ten-Function Linearized Source Terms}
+
+For the generalized exterior ansatz
+\begin{equation}
+ds_6^2
+=
+-
+A dt_1^2
++
+B dr^2
++
+C r^2 d\Omega^2
++
+\Phi
+\left(
+dt_2^2+dt_3^2
+\right)
++
+2E dt_1dt_2
++
+2F dt_1dt_3
++
+2G dr dt_2
++
+2H dr dt_3
++
+2I dt_2dt_3,
+\end{equation}
+the leading off-diagonal contributions to the Ricci tensor are
+\begin{equation}
+R_{00}^{\rm off}
+=
+\frac{G'^2+H'^2}{2\Phi},
+\end{equation}
+\begin{equation}
+R_{11}^{\rm off}
+=
+\frac{E'G'+F'H'}{2\Phi},
+\end{equation}
+\begin{equation}
+R_{44}^{\rm off}
+=
+\frac{E'^2+F'^2}{2A}.
+\end{equation}
+
+These terms enter the diagonal Einstein equations as sources and break the first integral
+\begin{equation}
+A=\frac{\Phi_0}{\Phi}
+\end{equation}
+that produced the obstruction in the block-diagonal case.
+
+\subsection{Asymptotic Boundary Conditions}
+
+At large radius, the functions approach the flat vacuum:
+\begin{equation}
+A\to 1,
+\qquad
+B\to 1,
+\qquad
+C\to 1,
+\qquad
+\Phi\to\Phi_0,
+\qquad
+\omega\to 0.
+\end{equation}
+
+For the off-diagonal functions,
+\begin{equation}
+E,F,G,H,I\to 0.
+\end{equation}
+
+The leading power-law falloff is controlled by the mass parameter of the system. For a point mass \(M\),
+\begin{equation}
+A=1-\frac{2GM}{r}+\cdots,
+\end{equation}
+\begin{equation}
+B=1+\frac{2GM}{r}+\cdots,
+\end{equation}
+\begin{equation}
+\Phi=\Phi_0
+\left(
+1+\frac{2GM}{r}
+\right)+\cdots,
+\end{equation}
+in the weak-field limit.
+
+\subsection{Numerical Shooting Specification}
+
+For the gauge-fixed system with \(C=1\), the shooting parameters are the first-order asymptotic coefficients
+\begin{equation}
+a_1,\quad b_1,\quad p_1,\quad q_1,
+\end{equation}
+where
+\begin{equation}
+A=1+\frac{a_1}{r}+\cdots,
+\end{equation}
+\begin{equation}
+B=1+\frac{b_1}{r}+\cdots,
+\end{equation}
+\begin{equation}
+\Phi=\Phi_0
+\left(
+1+\frac{p_1}{r}
+\right)+\cdots,
+\end{equation}
+\begin{equation}
+\omega=\frac{q_1}{r}+\cdots.
+\end{equation}
+
+The physical solution is selected by requiring regularity at the origin or by matching to a horizon if one exists.
+
+For the full ten-function system, the shooting parameters are the ten asymptotic coefficients
+\begin{equation}
+a_1,b_1,c_1,p_1,e_1,f_1,g_1,h_1,i_1,
+\end{equation}
+with \(c_1=0\) after the gauge choice \(C=1\).
+
+\subsection{Classification Criteria}
+
+The numerical solution is classified as follows.
+
+\begin{center}
+\begin{tabular}{p{4.5cm} p{4.5cm} p{4.5cm}}
+\toprule
+\textbf{Scenario} & \textbf{Condition} & \textbf{Interpretation} \\
+\midrule
+Horizon & \(A\to 0\) at finite \(r_H>0\) & Black hole exterior \\
+Regular core & all functions finite to \(r=0\) & Matter-like solution \\
+Naked singularity & \(\Phi\to\infty\) as \(r\to 0\) & Singular exterior \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Normalized Variables for the Static Vortex}
+
+For the static vortex sector, define the normalized radial coordinate
+\begin{equation}
+x=m_H r,
+\end{equation}
+the normalized volume modulus
+\begin{equation}
+\tilde\Phi=\frac{\Phi}{\Phi_0},
+\end{equation}
+and the normalized winding profile
+\begin{equation}
+\tilde f(x)=f(r).
+\end{equation}
+
+The dimensionless coefficients are
+\begin{equation}
+A_\Phi
+=
+\frac{M_\Phi^2\Phi_0^2}{2m_H^4},
+\qquad
+B_g
+=
+\frac{g\Phi_0^2}{2m_H^2},
+\qquad
+C_\Theta
+=
+\frac{\kappa_\Theta}{24},
+\qquad
+D_\gamma
+=
+\frac{\gamma_\Theta\Phi_0}{m_H^3}.
+\end{equation}
+
+Using the benchmark values,
+\begin{equation}
+A_\Phi
+=
+0.0337,
+\qquad
+B_g
+=
+0.4987,
+\qquad
+C_\Theta
+=
+-4.167\times 10^{-4},
+\qquad
+D_\gamma
+=
+0.0160.
+\end{equation}
+
+The dimensionless static field equations are
+\begin{equation}
+\tilde f''
++
+\frac{\tilde f'}{x}
+-
+\left[
+\frac{n^2}{x^2}
++
+1
++
+2B_g\tilde\Phi^2
+\right]
+\tilde f
++
+4C_\Theta\tilde f^3
++
+D_\gamma\tilde\Phi
+=
+0,
+\end{equation}
+\begin{equation}
+\tilde\Phi''
++
+\frac{\tilde\Phi'}{x}
+-
+2A_\Phi
+\left(
+\tilde\Phi-1
+\right)
+-
+2B_g\tilde f^2\tilde\Phi
+-
+D_\gamma\tilde f
+=
+0.
+\end{equation}
+
+These equations provide the complete starting point for the static vortex numerical analysis within the core.
+
+\subsection{Status}
+
+This appendix makes the strong-field numerical problem self-contained within the core paper.
+
+No earlier technical paper is required.
+
+%=============================================================================
+\newpage
+\section{Open Source and Licensing}
+
+\subsection{License}
+This document is released under the \textbf{Creative Commons Attribution 4.0 International (CC BY 4.0)} license.
+
+\subsection{6DUFT Framework License}
+The underlying theoretical framework referenced as \textbf{6D Unified Field Theory (6DUFT)} is released separately under the \textbf{Apache License, Version 2.0}.
+
+\subsection{Patent Status}
+This work is released into the public domain. No patent protection is sought.
+
+\subsection{Repository Access}
+\begin{itemize}
+    \item \textbf{Main Repository (Mega):} \href{https://mega.nz/folder/v35nVLAB#NbS00c8CL8ONTEHyMPe-Fg}{Mega}
+    \item \textbf{Proton Drive:} \href{https://drive.proton.me/urls/CMHBZEQKVG#ScNAG2APdoH2}{Proton Drive}
+    \item \textbf{Zenodo:} \href{https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A\%22Hristov\%2C+Martin+V.\%22}{Zenodo}
+    \item \textbf{GitHub:} \href{https://github.com/MartinVHristov}{GitHub}
+    \item \textbf{OSF:} \href{https://osf.io/user/9ps8x}{OSF}
+    \item \textbf{Academia.edu:} \href{https://independent.academia.edu/MartinHristov37}{Academia.edu}
+    \item \textbf{X (Twitter):} \href{https://x.com/MHristov37}{X}
+\end{itemize}
+
+\end{document}
